@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bunsen burner: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=1p4GDlfzJ5E" target="_blank" rel="noopener">▶ How to light a Bunsen burner</a><a href="https://www.youtube.com/watch?v=egQH8e9ZO9Y" target="_blank" rel="noopener">▶ Types of flames</a><a href="https://en.wikipedia.org/wiki/Bunsen_burner" target="_blank" rel="noopener">Wikipedia: Bunsen burner</a><a href="https://fliphtml5.com/rwbnv/sjnn/Chemistry_Form_One/68" target="_blank" rel="noopener">Student&#x27;s Book, Chapter 3</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Chemistry</div>
+  <h1>The Bunsen burner</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Its parts, and luminous and non-luminous flames. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book and a pencil.</li>
+    <li><b>Never light a Bunsen burner on your own.</b> Only in the laboratory, with your teacher.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=1p4GDlfzJ5E" target="_blank" rel="noopener">▶ How to light a Bunsen burner</a><a href="https://www.youtube.com/watch?v=egQH8e9ZO9Y" target="_blank" rel="noopener">▶ Types of flames</a><a href="https://en.wikipedia.org/wiki/Bunsen_burner" target="_blank" rel="noopener">Wikipedia: Bunsen burner</a><a href="https://fliphtml5.com/rwbnv/sjnn/Chemistry_Form_One/68" target="_blank" rel="noopener">Student&#x27;s Book, Chapter 3</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 752.0, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 27.99, "k": "s2_0"}, {"t": 57.06, "k": "s3_0"}, {"t": 86.07, "k": "s4_0"}, {"t": 115.87, "k": "s4_1"}, {"t": 121.97, "k": "s5_0"}, {"t": 127.21, "k": "s5_1"}, {"t": 136.8, "k": "s5_2"}, {"t": 154.05, "k": "s6_0"}, {"t": 174.54, "k": "s6_1"}, {"t": 181.35, "k": "s7_0"}, {"t": 203.39, "k": "s7_1"}, {"t": 209.09, "k": "s7_2"}, {"t": 220.84, "k": "s7_3"}, {"t": 223.37, "k": "s7_4"}, {"t": 226.41, "k": "s7_5"}, {"t": 234.74, "k": "s7_6"}, {"t": 250.56, "k": "s7_7"}, {"t": 258.23, "k": "s8_0"}, {"t": 274.14, "k": "s8_1"}, {"t": 283.56, "k": "s8_2"}, {"t": 290.59, "k": "s8_3"}, {"t": 305.92, "k": "s8_4"}, {"t": 309.85, "k": "s8_5"}, {"t": 316.13, "k": "s9_0"}, {"t": 325.56, "k": "s10_0"}, {"t": 333.21, "k": "s10_1"}, {"t": 338.66, "k": "s11_0"}, {"t": 364.08, "k": "s11_1"}, {"t": 370.28, "k": "s11_2"}, {"t": 377.01, "k": "s11_3"}, {"t": 386.11, "k": "s11_4"}, {"t": 391.2, "k": "s11_5"}, {"t": 398.76, "k": "s11_6"}, {"t": 403.8, "k": "s12_0"}, {"t": 421.22, "k": "s12_1"}, {"t": 426.67, "k": "s12_2"}, {"t": 429.49, "k": "s12_3"}, {"t": 432.17, "k": "s12_4"}, {"t": 435.04, "k": "s12_5"}, {"t": 457.2, "k": "s13_0"}, {"t": 463.06, "k": "s13_1"}, {"t": 465.31, "k": "s13_2"}, {"t": 467.41, "k": "s13_3"}, {"t": 472.03, "k": "s13_4"}, {"t": 479.06, "k": "s14_0"}, {"t": 490.36, "k": "s14_1"}, {"t": 498.03, "k": "s15_0"}, {"t": 511.27, "k": "s15_1"}, {"t": 519.62, "k": "s16_0"}, {"t": 529.75, "k": "s16_1"}, {"t": 548.33, "k": "s16_2"}, {"t": 554.15, "k": "s17_0"}, {"t": 562.72, "k": "s17_1"}, {"t": 579.49, "k": "s17_2"}, {"t": 588.51, "k": "s18_0"}, {"t": 613.29, "k": "s18_1"}, {"t": 616.22, "k": "s18_2"}, {"t": 620.43, "k": "s18_3"}, {"t": 624.66, "k": "s19_0"}, {"t": 629.11, "k": "s19_1"}, {"t": 649.83, "k": "s20_0"}, {"t": 680.08, "k": "s20_1"}, {"t": 685.87, "k": "s20_2"}, {"t": 688.42, "k": "s20_3"}, {"t": 690.28, "k": "s20_4"}, {"t": 692.85, "k": "s20_5"}, {"t": 713.7, "k": "s21_0"}, {"t": 733.74, "k": "s21_1"}], "captions": [{"t": 0.6, "e": 4.03, "s": "Hello, and welcome to Form One Chemistry."}, {"t": 4.58, "e": 7.23, "s": "I will guide you through this lesson."}, {"t": 7.78, "e": 14.35, "s": "Today's lesson is the Bunsen burner: its parts, and luminous and non-luminous flames."}, {"t": 14.9, "e": 18.38, "s": "You will need your exercise book and a pencil."}, {"t": 18.93, "e": 21.83, "s": "When the video stops, it is your turn."}, {"t": 22.13, "e": 25.73, "s": "Answer the question, and then the lesson will go on."}, {"t": 26.28, "e": 27.54, "s": "Let's begin."}, {"t": 28.44, "e": 31.24, "s": "Here is our journey, in five steps."}, {"t": 31.79, "e": 34.95, "s": "First we Engage: we think about flames."}, {"t": 35.25, "e": 40.71, "s": "Next we Explore: we learn to light a burner safely, and we observe the flames."}, {"t": 41.26, "e": 44.63, "s": "Then we Explain: we name the parts of the burner."}, {"t": 44.93, "e": 47.81, "s": "After that we Elaborate: you practise."}, {"t": 48.11, "e": 51.78, "s": "Last, we Evaluate, with a short exit ticket."}, {"t": 52.33, "e": 56.61, "s": "Our big question today is this: why does a flame change colour?"}, {"t": 57.51, "e": 65.22, "s": "By the end of this lesson, you will know that a flame is a zone of burning gases that produces heat and light."}, {"t": 65.77, "e": 72.53, "s": "You will know the parts of a Bunsen burner, and its two kinds of flame: luminous and non-luminous."}, {"t": 73.08, "e": 85.62, "s": "You will be able to label six parts of the burner, list three differences between the two flames, explain how to light a burner safely, and explain why we heat with the non-luminous flame."}, {"t": 86.52, "e": 88.36, "s": "Look at these two flames."}, {"t": 88.66, "e": 90.77, "s": "One is a candle flame."}, {"t": 91.07, "e": 93.95, "s": "The other is a Bunsen burner flame."}, {"t": 94.5, "e": 96.95, "s": "Think about a cooking pot at home."}, {"t": 97.25, "e": 102.63, "s": "Over a yellow kerosene flame, the bottom of the pot turns black with soot."}, {"t": 102.93, "e": 105.96, "s": "Over a blue gas flame, there is no soot."}, {"t": 106.26, "e": 107.11, "s": "Why?"}, {"t": 107.66, "e": 110.84, "s": "The word luminous means giving out light."}, {"t": 111.39, "e": 115.02, "s": "Is a candle flame luminous or non-luminous?"}, {"t": 116.02, "e": 119.58, "s": "A candle flame is yellow and gives out light."}, {"t": 119.88, "e": 121.52, "s": "So it is luminous."}, {"t": 122.42, "e": 126.86, "s": "Our guiding question today is: why does a flame change colour?"}, {"t": 127.36, "e": 130.3, "s": "Here is a sentence frame for today:"}, {"t": 130.6, "e": 136.45, "s": "\"When the air hole is something, the flame is something.\" We will fill it in as we learn."}, {"t": 136.95, "e": 139.91, "s": "Say the sentence frame aloud, twice."}, {"t": 145.46, "e": 148.32, "s": "Why do you think a flame changes colour?"}, {"t": 148.62, "e": 150.73, "s": "Write your first idea."}, {"t": 151.03, "e": 153.4, "s": "There is no wrong answer yet."}, {"t": 154.3, "e": 158.8, "s": "A Bunsen burner is used to heat things in the laboratory."}, {"t": 159.1, "e": 161.6, "s": "Before we light it, think carefully."}, {"t": 162.15, "e": 167.8, "s": "Gas is dangerous if it comes out before there is a flame ready to burn it."}, {"t": 168.35, "e": 173.69, "s": "What should you do first: turn on the gas, or close the air hole and light the match?"}, {"t": 174.69, "e": 178.01, "s": "First, close the air hole and light the match."}, {"t": 178.31, "e": 180.9, "s": "Only then turn on the gas."}, {"t": 181.8, "e": 183.37, "s": "Now we Explore."}, {"t": 183.67, "e": 187.24, "s": "Here is the order for lighting a Bunsen burner."}, {"t": 187.79, "e": 189.96, "s": "This is very important."}, {"t": 190.26, "e": 193.48, "s": "Never light a Bunsen burner on your own."}, {"t": 193.78, "e": 198.2, "s": "Only light one in the laboratory, when your teacher is with you."}, {"t": 198.75, "e": 203.04, "s": "Tie back long hair, and keep loose clothing away from the flame."}, {"t": 203.54, "e": 208.74, "s": "Step one: check that the gas tap is off, and that the rubber tube is joined."}, {"t": 209.24, "e": 212.87, "s": "Step two: close the air hole by turning the collar."}, {"t": 213.42, "e": 215.72, "s": "The air hole is closed."}, {"t": 216.02, "e": 219.99, "s": "What comes next: strike the match, or turn on the gas?"}, {"t": 220.99, "e": 223.02, "s": "Step three: strike the match."}, {"t": 223.52, "e": 226.06, "s": "Step four: turn on the gas tap."}, {"t": 226.56, "e": 231.21, "s": "Step five: bring the lit match to the top of the barrel, from the side."}, {"t": 231.51, "e": 234.39, "s": "The burner lights with a yellow flame."}, {"t": 234.89, "e": 239.86, "s": "Step six: open the air hole slowly, and watch the flame turn blue."}, {"t": 240.41, "e": 242.09, "s": "You have finished heating."}, {"t": 242.39, "e": 244.68, "s": "How do you put the flame out safely?"}, {"t": 244.98, "e": 249.71, "s": "Do you blow it out, close the air hole, or turn off the gas at the tap?"}, {"t": 250.71, "e": 254.55, "s": "Step seven: at the end, turn the gas off at the tap."}, {"t": 254.85, "e": 257.78, "s": "Never blow out a Bunsen flame."}, {"t": 258.68, "e": 261.36, "s": "Now let us compare the two flames."}, {"t": 261.66, "e": 267.1, "s": "In the laboratory, you would light a burner with your teacher and record what you see."}, {"t": 267.65, "e": 269.15, "s": "Make a prediction."}, {"t": 269.45, "e": 273.29, "s": "When the air hole is closed, what colour is the flame?"}, {"t": 274.29, "e": 278.72, "s": "Colour: with the air hole closed, the luminous flame is yellow."}, {"t": 279.02, "e": 283.21, "s": "With the air hole open, the non-luminous flame is blue."}, {"t": 283.71, "e": 286.54, "s": "Sound: the luminous flame is quiet."}, {"t": 286.84, "e": 290.24, "s": "The non-luminous flame makes a roaring noise."}, {"t": 290.74, "e": 297.09, "s": "Soot: hold a white porcelain dish with tongs in the yellow flame, and it turns black with soot."}, {"t": 297.39, "e": 300.02, "s": "In the blue flame, there is no soot."}, {"t": 300.57, "e": 305.07, "s": "Which flame do you think is hotter: the yellow one, or the blue one?"}, {"t": 306.07, "e": 309.5, "s": "Hotness: the blue, non-luminous flame is hotter."}, {"t": 310.0, "e": 315.68, "s": "Air hole: closed for the luminous flame, and open for the non-luminous flame."}, {"t": 316.58, "e": 322.27, "s": "After this lesson, you can watch two short videos and read about the Bunsen burner."}, {"t": 322.57, "e": 325.11, "s": "The links are under this video."}, {"t": 326.01, "e": 327.89, "s": "Let's check your memory."}, {"t": 328.44, "e": 332.36, "s": "What did you see on the dish held in the yellow flame?"}, {"t": 333.36, "e": 334.99, "s": "You saw black soot."}, {"t": 335.29, "e": 338.21, "s": "Soot is carbon that has not burned."}, {"t": 339.11, "e": 340.73, "s": "Now we Explain."}, {"t": 341.03, "e": 343.14, "s": "Look at this Bunsen burner."}, {"t": 343.44, "e": 345.02, "s": "It has six parts."}, {"t": 345.32, "e": 349.2, "s": "As each name appears, label it in your own drawing."}, {"t": 349.75, "e": 354.32, "s": "In Kiswahili, we call the Bunsen burner Burna ya Bunsen."}, {"t": 354.87, "e": 357.24, "s": "Before we name the parts, think."}, {"t": 357.54, "e": 363.23, "s": "Which part do you turn to let more or less air in: the barrel, the collar, or the base?"}, {"t": 364.23, "e": 369.93, "s": "The barrel, also called the chimney, is the tall tube where gas and air mix."}, {"t": 370.43, "e": 374.25, "s": "The collar is the ring near the bottom, and you turn it."}, {"t": 374.55, "e": 376.66, "s": "In Kiswahili, Kola."}, {"t": 377.16, "e": 379.66, "s": "The air hole lets air in."}, {"t": 379.96, "e": 382.9, "s": "The collar opens it and closes it."}, {"t": 383.2, "e": 385.76, "s": "In Kiswahili, Tundu la hewa."}, {"t": 386.26, "e": 390.85, "s": "The gas inlet is where the gas comes in, through the rubber tube."}, {"t": 391.35, "e": 396.27, "s": "The jet is a tiny opening inside, at the bottom of the barrel."}, {"t": 396.57, "e": 398.41, "s": "The gas shoots up from it."}, {"t": 398.91, "e": 403.35, "s": "The base is wide and heavy, so the burner does not fall over."}, {"t": 404.25, "e": 407.28, "s": "Here are the two flames side by side."}, {"t": 407.58, "e": 411.16, "s": "With the air hole closed, the flame is luminous."}, {"t": 411.46, "e": 414.04, "s": "In Kiswahili, Yenye mwanga."}, {"t": 414.34, "e": 417.69, "s": "With the air hole open, it is non-luminous."}, {"t": 417.99, "e": 420.87, "s": "In Kiswahili, Isiyo na mwanga."}, {"t": 421.37, "e": 426.32, "s": "Colour: yellow for the luminous flame, blue for the non-luminous flame."}, {"t": 426.82, "e": 429.14, "s": "Sound: quiet, and roaring."}, {"t": 429.64, "e": 431.82, "s": "Soot: black soot, and none."}, {"t": 432.32, "e": 434.69, "s": "Heat: less hot, and hotter."}, {"t": 435.19, "e": 437.68, "s": "Air hole: closed, and open."}, {"t": 438.23, "e": 441.09, "s": "Why does the blue flame leave no soot?"}, {"t": 441.39, "e": 445.98, "s": "Is it because it has enough oxygen, or because it has less gas?"}, {"t": 446.98, "e": 450.99, "s": "It has enough oxygen, so the gas burns completely."}, {"t": 451.29, "e": 456.75, "s": "When there is too little oxygen, some carbon does not burn, and it becomes soot."}, {"t": 457.65, "e": 460.6, "s": "Let's go through the lighting steps again."}, {"t": 460.9, "e": 462.71, "s": "Say them with me."}, {"t": 463.21, "e": 464.96, "s": "Close the air hole."}, {"t": 465.46, "e": 467.06, "s": "Then strike the match."}, {"t": 467.56, "e": 471.68, "s": "Turn on the gas, and bring the match to the top of the barrel."}, {"t": 472.18, "e": 474.63, "s": "Open the air hole slowly."}, {"t": 475.18, "e": 478.61, "s": "Remember: close, match, gas, open slowly."}, {"t": 479.51, "e": 481.41, "s": "Now spot the mistake."}, {"t": 481.96, "e": 489.51, "s": "A student says, \"The yellow flame is the hottest, because it is the brightest.\" Is this true or false?"}, {"t": 490.51, "e": 491.37, "s": "False."}, {"t": 491.67, "e": 497.58, "s": "The blue, non-luminous flame is hotter, even though the yellow flame is brighter."}, {"t": 498.48, "e": 502.59, "s": "Now an exam question, like the ones NECTA can ask."}, {"t": 503.14, "e": 508.03, "s": "Give three differences between a luminous and a non-luminous flame."}, {"t": 508.33, "e": 510.42, "s": "It is worth three marks."}, {"t": 511.42, "e": 515.5, "s": "You could name colour, soot, heat, noise and air supply."}, {"t": 515.8, "e": 519.17, "s": "Check that each difference compares both flames."}, {"t": 520.07, "e": 521.73, "s": "Now we Elaborate."}, {"t": 522.03, "e": 523.95, "s": "It is time to practise."}, {"t": 524.5, "e": 526.57, "s": "Look at the numbered drawing."}, {"t": 526.87, "e": 528.9, "s": "Name parts one to six."}, {"t": 529.9, "e": 532.48, "s": "One is the barrel, or chimney."}, {"t": 532.78, "e": 534.51, "s": "Two is the collar."}, {"t": 534.81, "e": 536.92, "s": "Three is the air hole."}, {"t": 537.22, "e": 538.99, "s": "Four is the jet."}, {"t": 539.29, "e": 541.53, "s": "Five is the gas inlet."}, {"t": 541.83, "e": 543.45, "s": "Six is the base."}, {"t": 544.0, "e": 547.48, "s": "Why do we light the match before turning on the gas?"}, {"t": 548.48, "e": 553.7, "s": "So that gas does not collect in the air, and explode when the match is struck."}, {"t": 554.6, "e": 557.01, "s": "Here is practice round two."}, {"t": 557.56, "e": 561.87, "s": "Compare the two flames: their colour, soot, heat and sound."}, {"t": 562.87, "e": 565.05, "s": "Colour: yellow, and blue."}, {"t": 565.35, "e": 568.19, "s": "Soot: black soot on the dish, and no soot."}, {"t": 568.49, "e": 571.11, "s": "Heat: less hot, and very hot."}, {"t": 571.41, "e": 573.74, "s": "Sound: quiet, and roaring."}, {"t": 574.29, "e": 578.64, "s": "Why do cooking pots turn black over a kerosene lamp flame?"}, {"t": 579.64, "e": 588.06, "s": "There is too little air, so the fuel burns incompletely and gives soot, which is carbon, just like the luminous flame."}, {"t": 588.96, "e": 594.34, "s": "Now the most important question of the lesson, the Ultimate Assessment Question."}, {"t": 594.64, "e": 598.57, "s": "Work alone, in silence, and take about three minutes."}, {"t": 599.12, "e": 605.09, "s": "Explain why chemists heat with the non-luminous flame and not the luminous flame."}, {"t": 605.39, "e": 606.9, "s": "Give two reasons."}, {"t": 607.9, "e": 612.94, "s": "Before we look at the model answer, here are the codes for marking your own work."}, {"t": 613.44, "e": 615.87, "s": "A tick means all correct."}, {"t": 616.37, "e": 620.08, "s": "S means you need the sentence frame to help you."}, {"t": 620.58, "e": 624.21, "s": "R means redo it, and ask your teacher for help."}, {"t": 625.11, "e": 628.76, "s": "Here is the question again, with a model answer."}, {"t": 629.26, "e": 643.79, "s": "Chemists use the non-luminous flame because, first, it is hotter, so it heats faster; and second, it burns completely and gives no soot, so the apparatus stays clean and the results are not spoilt."}, {"t": 644.34, "e": 646.62, "s": "Now mark your own answer."}, {"t": 646.92, "e": 649.18, "s": "Which code do you give yourself?"}, {"t": 650.08, "e": 651.94, "s": "Now we Evaluate."}, {"t": 652.24, "e": 654.35, "s": "This is your exit ticket."}, {"t": 654.65, "e": 656.89, "s": "Work alone, with no help."}, {"t": 657.44, "e": 659.87, "s": "Question one: what is a flame?"}, {"t": 660.42, "e": 664.77, "s": "Question two: which flame forms when the air hole is closed?"}, {"t": 665.32, "e": 669.27, "s": "Question three: what colour is the non-luminous flame?"}, {"t": 669.82, "e": 672.57, "s": "Question four: which flame leaves soot?"}, {"t": 673.12, "e": 676.94, "s": "Question five: why is the non-luminous flame hotter?"}, {"t": 677.94, "e": 679.73, "s": "Let's check your answers."}, {"t": 680.23, "e": 685.52, "s": "One: a flame is a zone of burning gases producing heat and light."}, {"t": 686.02, "e": 688.07, "s": "Two: the luminous flame."}, {"t": 688.57, "e": 689.93, "s": "Three: blue."}, {"t": 690.43, "e": 692.5, "s": "Four: the luminous flame."}, {"t": 693.0, "e": 696.61, "s": "Five: it has enough oxygen for complete burning."}, {"t": 697.16, "e": 699.16, "s": "Count your correct answers."}, {"t": 699.46, "e": 703.35, "s": "If you got four or five, you are ready for the next lesson."}, {"t": 703.65, "e": 707.51, "s": "If you got two or three, go over the two flames again."}, {"t": 707.81, "e": 713.25, "s": "If you got one or none, watch the Explain part again, and ask your teacher for help."}, {"t": 714.15, "e": 716.03, "s": "Here is your homework."}, {"t": 716.33, "e": 725.65, "s": "Read your Form One Student's Book, pages 58 to 65, and draw a labelled Bunsen burner with its two flames."}, {"t": 726.2, "e": 730.74, "s": "Now, our big question from the start: why does a flame change colour?"}, {"t": 731.29, "e": 732.89, "s": "Write your answer."}, {"t": 733.89, "e": 737.48, "s": "A flame changes colour with the air supply."}, {"t": 737.78, "e": 742.49, "s": "That is why chemists heat with the hot, sootless, non-luminous flame."}, {"t": 743.04, "e": 744.17, "s": "Well done."}, {"t": 744.47, "e": 749.59, "s": "Remember: only light a Bunsen burner in the laboratory, with your teacher."}, {"t": 749.89, "e": 751.0, "s": "Goodbye."}], "pauses": [{"code": "C1", "t": 115.47, "resume": 115.72}, {"code": "C2", "t": 153.85, "resume": 154.0}, {"code": "C3", "t": 174.14, "resume": 174.39}, {"code": "C4", "t": 220.44, "resume": 220.69}, {"code": "C5", "t": 250.16, "resume": 250.41}, {"code": "C6", "t": 273.74, "resume": 273.99}, {"code": "C7", "t": 305.52, "resume": 305.77}, {"code": "C8", "t": 332.81, "resume": 333.06}, {"code": "C9", "t": 363.68, "resume": 363.93}, {"code": "C10", "t": 446.43, "resume": 446.68}, {"code": "C11", "t": 489.96, "resume": 490.21}, {"code": "C12", "t": 510.87, "resume": 511.12}, {"code": "C13", "t": 529.35, "resume": 529.6}, {"code": "C14", "t": 547.93, "resume": 548.18}, {"code": "C15", "t": 562.32, "resume": 562.57}, {"code": "C16", "t": 579.09, "resume": 579.34}, {"code": "C17", "t": 607.35, "resume": 607.6}, {"code": "C18", "t": 649.63, "resume": 649.78}, {"code": "C19", "t": 677.39, "resume": 677.64}, {"code": "C20", "t": 733.34, "resume": 733.59}], "questions": {"C1": {"title": "Is a candle flame luminous or non-luminous?", "fields": [{"kind": "choice", "label": "", "opts": ["Luminous", "Non-luminous"], "a": 0}], "gate": "check", "hint": "Luminous means giving out light."}, "C2": {"title": "Why do you think a flame changes colour?", "fields": [{"kind": "text", "label": "My first idea", "m": "It depends on the air supply."}], "gate": "any", "hint": ""}, "C3": {"title": "What should you do first?", "fields": [{"kind": "choice", "label": "", "opts": ["Turn on the gas", "Close the air hole and light the match"], "a": 1}], "gate": "check", "hint": "Gas must never come out before there is a flame ready to burn it."}, "C4": {"title": "The air hole is closed. What comes next?", "fields": [{"kind": "choice", "label": "", "opts": ["Strike the match", "Turn on the gas"], "a": 0}], "gate": "check", "hint": "If the gas came out first, it would collect in the air."}, "C5": {"title": "How do you put the flame out safely?", "fields": [{"kind": "choice", "label": "", "opts": ["Blow it out", "Close the air hole", "Turn off the gas at the tap"], "a": 2}], "gate": "check", "hint": "The flame only stops safely when no more gas comes out."}, "C6": {"title": "Predict: with the air hole closed, the flame is …", "fields": [{"kind": "choice", "label": "", "opts": ["yellow", "blue"], "a": 0}], "gate": "check", "hint": "With the air hole closed there is little air, like a candle flame."}, "C7": {"title": "Which flame is hotter?", "fields": [{"kind": "choice", "label": "", "opts": ["The yellow flame", "The blue flame"], "a": 1}], "gate": "check", "hint": "Which flame on a gas cooker heats food faster?"}, "C8": {"title": "What did you see on the dish held in the yellow flame?", "fields": [{"kind": "choice", "label": "", "opts": ["Black soot", "Water drops", "Nothing"], "a": 0}], "gate": "check", "hint": "Think of the bottom of a pot over a yellow flame."}, "C9": {"title": "Which part lets more or less air in when you turn it?", "fields": [{"kind": "choice", "label": "", "opts": ["the barrel", "the collar", "the base"], "a": 1}], "gate": "check", "hint": "It is a ring near the bottom of the tube."}, "C10": {"title": "Why does the blue flame leave no soot?", "fields": [{"kind": "choice", "label": "", "opts": ["It has enough oxygen", "It has less gas"], "a": 0}], "gate": "check", "hint": "Opening the air hole lets more air in. What in air helps things burn?"}, "C11": {"title": "“The yellow flame is the hottest because it is the brightest.” True or false?", "fields": [{"kind": "choice", "label": "", "opts": ["True", "False"], "a": 1}], "gate": "check", "hint": "Brighter does not mean hotter. Which flame has enough oxygen?"}, "C12": {"title": "Give three differences between the two flames. (3 marks)", "fields": [{"kind": "text", "label": "Difference 1"}, {"kind": "text", "label": "Difference 2"}, {"kind": "text", "label": "Difference 3", "m": "Any three of: colour, soot, heat, noise, air supply."}], "gate": "any", "hint": ""}, "C13": {"title": "Name the numbered parts 1 to 6.", "fields": [{"kind": "choice", "label": "1", "opts": ["base", "gas inlet", "jet", "barrel", "collar", "air hole"], "a": 3}, {"kind": "choice", "label": "2", "opts": ["base", "gas inlet", "jet", "barrel", "collar", "air hole"], "a": 4}, {"kind": "choice", "label": "3", "opts": ["base", "gas inlet", "jet", "barrel", "collar", "air hole"], "a": 5}, {"kind": "choice", "label": "4", "opts": ["base", "gas inlet", "jet", "barrel", "collar", "air hole"], "a": 2}, {"kind": "choice", "label": "5", "opts": ["base", "gas inlet", "jet", "barrel", "collar", "air hole"], "a": 1}, {"kind": "choice", "label": "6", "opts": ["base", "gas inlet", "jet", "barrel", "collar", "air hole"], "a": 0}], "gate": "check", "hint": "Start with what you can see: the heavy bottom is the base, and the tall tube is the barrel."}, "C14": {"title": "Why light the match before turning on the gas?", "fields": [{"kind": "choice", "label": "", "opts": ["So gas does not collect in the air and explode", "So the flame is yellow", "To save gas"], "a": 0}], "gate": "check", "hint": "Think what happens if gas fills the air and then you strike a match."}, "C15": {"title": "Compare the two flames.", "fields": [{"kind": "choice", "label": "Colour", "opts": ["luminous yellow, non-luminous blue", "luminous blue, non-luminous yellow"], "a": 0}, {"kind": "choice", "label": "Soot", "opts": ["luminous none, non-luminous black soot", "luminous black soot, non-luminous none"], "a": 1}, {"kind": "choice", "label": "Heat", "opts": ["luminous less hot, non-luminous very hot", "luminous very hot, non-luminous less hot"], "a": 0}, {"kind": "choice", "label": "Sound", "opts": ["luminous roaring, non-luminous quiet", "luminous quiet, non-luminous roaring"], "a": 1}], "gate": "check", "hint": "The luminous flame has the air hole closed: yellow, sooty, less hot and quiet."}, "C16": {"title": "Why do cooking pots turn black over a kerosene lamp flame?", "fields": [{"kind": "choice", "label": "", "opts": ["Too little air: the fuel burns incompletely and gives soot", "Too much air: the fuel burns too fast", "The flame paints the pot"], "a": 0}], "gate": "check", "hint": "A yellow flame has too little air. What does it leave behind?"}, "C17": {"title": "The big question: why do chemists heat with the non-luminous flame? Give two reasons.", "fields": [{"kind": "text", "label": "Reason 1"}, {"kind": "text", "label": "Reason 2", "m": "(1) It is hotter, so it heats faster. (2) It burns completely and gives no soot, so the apparatus stays clean and results are not spoilt."}], "gate": "any", "hint": "", "uaq": true}, "C18": {"title": "Mark your own work", "fields": [{"kind": "choice", "label": "Which code do you give yourself?", "opts": ["✔ all correct", "S I need the sentence frame", "R redo and ask my teacher"]}], "gate": "any", "hint": ""}, "C19": {"title": "Exit ticket", "fields": [{"kind": "text", "label": "1. What is a flame?", "a": "burn\\w*\\s+gas|gas\\w*.{0,20}burn", "m": "A zone of burning gases producing heat and light."}, {"kind": "choice", "label": "2. Which flame forms when the air hole is closed?", "opts": ["luminous", "non-luminous"], "a": 0}, {"kind": "choice", "label": "3. What colour is the non-luminous flame?", "opts": ["yellow", "blue", "red"], "a": 1}, {"kind": "choice", "label": "4. Which flame leaves soot?", "opts": ["luminous", "non-luminous"], "a": 0}, {"kind": "choice", "label": "5. Why is the non-luminous flame hotter?", "opts": ["It has enough oxygen for complete burning", "It has more gas", "It is brighter"], "a": 0}], "gate": "any", "hint": "", "exit": true}, "C20": {"title": "Why does a flame change colour?", "fields": [{"kind": "text", "label": "My answer", "m": "It changes with the air supply: little air gives a yellow flame, plenty of air a blue one."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s7_5": "shots/s7_5.webp", "s7_6": "shots/s7_6.webp", "s7_7": "shots/s7_7.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s8_5": "shots/s8_5.webp", "s9_0": "shots/s9_0.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s11_6": "shots/s11_6.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s20_2": "shots/s20_2.webp", "s20_3": "shots/s20_3.webp", "s20_4": "shots/s20_4.webp", "s20_5": "shots/s20_5.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Chemistry L029';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l029-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L029', title: 'The Bunsen burner'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, lesson: LESSON.code, title: LESSON.title, subject: 'Chemistry', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 4 ? 'Secure' : score >= 2 ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused) A.currentTime = done.resume;   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform');
+  $('qtitle').textContent = q.title; f.textContent = ''; picks = [];
+  q.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      picks[i].value = () => t.value.trim() || null;
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0;
+}
+function closeAsk(){ asking = null; $('app').classList.remove('asking'); $('play').disabled = false; }
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+function check(){
+  const p = asking; if(!p) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const marks = q.fields.map((fd, i) => isRight(fd, values[i]));
+  const entry = {answers: q.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: q.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString()};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check') return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+  picks.forEach((x, i) => { if(marks[i] !== null){ x.box.classList.toggle('right', marks[i]); x.box.classList.toggle('wrong', !marks[i]); } });
+  const used = S.tries[p.code] || 0;
+  if(!marks.includes(false)) return finish(used ? 'right on the second try' : 'right first time', 'Correct! Well done.', 'ok');
+  if(!used){ S.tries[p.code] = 1; save(); return feedback('Not quite. ' + q.hint + ' Try again.', 'bad'); }
+  picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+  finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+}
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} correct.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Chemistry  ·  L029 The Bunsen burner', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on the second try: ${n('right on the second try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} correct.`,
+    ex && (ex[0] >= 4 ? 'Secure: you are ready for the next lesson.' : ex[0] >= 2 ? 'Developing: go over the two flames again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = r.a.result === 'right on the second try' || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L029 The Bunsen burner  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L029 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L029 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
