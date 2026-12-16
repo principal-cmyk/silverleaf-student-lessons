@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classes of numbers: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/29/" target="_blank" rel="noopener">📖 Textbook: Form One Mathematics, pages 22–23 (number 29 online)</a><a href="https://www.youtube.com/watch?v=Ksu1lo312BM" target="_blank" rel="noopener">▶ Khan Academy: Number sets</a><a href="https://commons.wikimedia.org/wiki/File:Yemi_Alade_performing_for_50,000_fans_in_Benjamin_Mkapa_National_Stadium,_Dar-es-Salaam,_Tanzania.png" target="_blank" rel="noopener">Photo: Benjamin Mkapa Stadium</a><a href="https://commons.wikimedia.org/wiki/Category:Number_lines" target="_blank" rel="noopener">Pictures of number lines</a><a href="https://www.mathsisfun.com/whole-numbers.html" target="_blank" rel="noopener">Math is Fun: whole numbers and integers</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Mathematics</div>
+  <h1>Classes of numbers</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Natural numbers, whole numbers and integers. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Maths book (or its online copy). You need the internet for a 5-minute video.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/29/" target="_blank" rel="noopener">📖 Textbook: Form One Mathematics, pages 22–23 (number 29 online)</a><a href="https://www.youtube.com/watch?v=Ksu1lo312BM" target="_blank" rel="noopener">▶ Khan Academy: Number sets</a><a href="https://commons.wikimedia.org/wiki/File:Yemi_Alade_performing_for_50,000_fans_in_Benjamin_Mkapa_National_Stadium,_Dar-es-Salaam,_Tanzania.png" target="_blank" rel="noopener">Photo: Benjamin Mkapa Stadium</a><a href="https://commons.wikimedia.org/wiki/Category:Number_lines" target="_blank" rel="noopener">Pictures of number lines</a><a href="https://www.mathsisfun.com/whole-numbers.html" target="_blank" rel="noopener">Math is Fun: whole numbers and integers</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 770.9, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 20.44, "k": "s2_0"}, {"t": 27.58, "k": "s3_0"}, {"t": 39.44, "k": "s4_0"}, {"t": 52.56, "k": "s4_1"}, {"t": 58.54, "k": "s4_2"}, {"t": 75.31, "k": "s4_3"}, {"t": 87.94, "k": "s5_0"}, {"t": 97.71, "k": "s5_1"}, {"t": 99.47, "k": "s5_2"}, {"t": 100.89, "k": "s5_3"}, {"t": 102.29, "k": "s5_4"}, {"t": 104.09, "k": "s5_5"}, {"t": 112.11, "k": "s6_0"}, {"t": 145.91, "k": "s6_1"}, {"t": 154.2, "k": "s6_2"}, {"t": 161.27, "k": "s6_3"}, {"t": 170.55, "k": "s7_0"}, {"t": 184.85, "k": "s8_0"}, {"t": 196.36, "k": "s8_1"}, {"t": 199.76, "k": "s8_2"}, {"t": 203.16, "k": "s8_3"}, {"t": 206.37, "k": "s9_0"}, {"t": 211.88, "k": "s9_1"}, {"t": 215.9, "k": "s9_2"}, {"t": 217.24, "k": "s9_3"}, {"t": 218.63, "k": "s9_4"}, {"t": 219.96, "k": "s9_5"}, {"t": 225.44, "k": "s9_6"}, {"t": 234.6, "k": "s10_0"}, {"t": 240.73, "k": "s10_1"}, {"t": 244.62, "k": "s10_2"}, {"t": 246.19, "k": "s10_3"}, {"t": 247.61, "k": "s10_4"}, {"t": 249.0, "k": "s10_5"}, {"t": 250.38, "k": "s10_6"}, {"t": 252.28, "k": "s11_0"}, {"t": 258.93, "k": "s11_1"}, {"t": 263.69, "k": "s11_2"}, {"t": 266.11, "k": "s11_3"}, {"t": 315.8, "k": "s12_0"}, {"t": 325.32, "k": "s12_1"}, {"t": 331.33, "k": "s12_2"}, {"t": 337.25, "k": "s12_3"}, {"t": 340.92, "k": "s13_0"}, {"t": 348.19, "k": "s13_1"}, {"t": 353.25, "k": "s13_2"}, {"t": 359.6, "k": "s13_3"}, {"t": 367.33, "k": "s13_4"}, {"t": 370.69, "k": "s13_5"}, {"t": 374.64, "k": "s14_0"}, {"t": 381.18, "k": "s14_1"}, {"t": 384.09, "k": "s14_2"}, {"t": 389.54, "k": "s14_3"}, {"t": 393.75, "k": "s15_0"}, {"t": 402.92, "k": "s15_1"}, {"t": 407.09, "k": "s15_2"}, {"t": 410.04, "k": "s15_3"}, {"t": 413.1, "k": "s16_0"}, {"t": 426.81, "k": "s16_1"}, {"t": 430.72, "k": "s16_2"}, {"t": 434.89, "k": "s16_3"}, {"t": 445.18, "k": "s17_0"}, {"t": 462.9, "k": "s17_1"}, {"t": 465.38, "k": "s17_2"}, {"t": 468.23, "k": "s17_3"}, {"t": 471.21, "k": "s17_4"}, {"t": 474.1, "k": "s17_5"}, {"t": 477.34, "k": "s18_0"}, {"t": 487.45, "k": "s18_1"}, {"t": 491.02, "k": "s18_2"}, {"t": 541.49, "k": "s19_0"}, {"t": 551.85, "k": "s19_1"}, {"t": 554.78, "k": "s19_2"}, {"t": 557.39, "k": "s19_3"}, {"t": 561.07, "k": "s19_4"}, {"t": 565.32, "k": "s19_5"}, {"t": 578.58, "k": "s20_0"}, {"t": 580.72, "k": "s20_1"}, {"t": 589.05, "k": "s20_2"}, {"t": 594.22, "k": "s20_3"}, {"t": 606.03, "k": "s21_0"}, {"t": 677.97, "k": "s22_0"}, {"t": 738.49, "k": "s23_0"}, {"t": 756.0, "k": "s23_1"}], "captions": [{"t": 0.6, "e": 4.18, "s": "Hello, and welcome to Form One Mathematics."}, {"t": 4.73, "e": 7.38, "s": "I will guide you through this lesson."}, {"t": 7.93, "e": 11.64, "s": "Today we ask: are all numbers the same kind of number?"}, {"t": 12.19, "e": 16.54, "s": "Have your exercise book, a pencil and your textbook ready."}, {"t": 17.09, "e": 19.99, "s": "When the video stops, it is your turn."}, {"t": 20.89, "e": 22.47, "s": "We have five steps:"}, {"t": 22.77, "e": 27.13, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 28.03, "e": 34.45, "s": "By the end, you will know three sets of numbers: natural numbers, whole numbers and integers."}, {"t": 35.0, "e": 38.99, "s": "A set is a collection of things that belong together."}, {"t": 39.89, "e": 42.7, "s": "We count fans with 1, 2, 3."}, {"t": 43.0, "e": 47.4, "s": "Are −7, 28 and 0 the same kind of number?"}, {"t": 47.7, "e": 49.21, "s": "Think for a moment."}, {"t": 52.71, "e": 58.19, "s": "About 50,000 fans filled Benjamin Mkapa Stadium for a concert."}, {"t": 58.69, "e": 63.07, "s": "On Kilimanjaro, a night can be −7 degrees."}, {"t": 63.37, "e": 67.14, "s": "In Dar es Salaam it can be 28 degrees."}, {"t": 67.69, "e": 74.46, "s": "Which of these is a counting number, like 1, 2, 3: −7, 28 or 0?"}, {"t": 75.46, "e": 78.51, "s": "Only 28 is a counting number."}, {"t": 78.81, "e": 87.49, "s": "The number −7 is below zero, and 0 means there is nothing to count, like an empty mobile money account."}, {"t": 88.39, "e": 92.55, "s": "Which number could you use to count the learners in your class?"}, {"t": 92.85, "e": 94.36, "s": "Think for a moment."}, {"t": 97.86, "e": 99.12, "s": "You count one,"}, {"t": 99.62, "e": 100.54, "s": "two,"}, {"t": 101.04, "e": 101.94, "s": "three,"}, {"t": 102.44, "e": 103.74, "s": "and so on."}, {"t": 104.24, "e": 108.74, "s": "We never use 0 or a negative number to count the learners."}, {"t": 109.04, "e": 111.66, "s": "We use a positive counting number."}, {"t": 112.56, "e": 114.14, "s": "Now we Explore."}, {"t": 114.44, "e": 117.62, "s": "Draw three circles, one inside another."}, {"t": 118.17, "e": 125.49, "s": "The middle circle is for natural numbers, the second is for whole numbers, and the big one is for integers."}, {"t": 126.04, "e": 129.9, "s": "A big circle also holds everything inside it."}, {"t": 130.45, "e": 132.28, "s": "Now place these numbers:"}, {"t": 132.58, "e": 138.41, "s": "1, 9, 0, −3, −8, one half, and 2.5."}, {"t": 138.96, "e": 143.03, "s": "Where do 0, −8 and 2.5 go?"}, {"t": 143.33, "e": 145.06, "s": "Choose on your screen."}, {"t": 146.06, "e": 148.88, "s": "The big circle is Z, the integers."}, {"t": 149.18, "e": 153.85, "s": "The negative numbers −8 and −3 go here."}, {"t": 154.35, "e": 157.78, "s": "The second circle is W, the whole numbers."}, {"t": 158.08, "e": 160.92, "s": "0 goes here, but not in the middle."}, {"t": 161.42, "e": 166.35, "s": "The middle circle is N, the counting numbers, such as 1 and 9."}, {"t": 166.65, "e": 170.1, "s": "One half and 2.5 stay outside."}, {"t": 171.0, "e": 174.14, "s": "Under the video there are links to read more."}, {"t": 174.69, "e": 178.55, "s": "Some websites say that 0 can be a natural number."}, {"t": 178.85, "e": 182.26, "s": "In your textbook, natural numbers start at 1."}, {"t": 182.56, "e": 184.4, "s": "Follow your textbook."}, {"t": 185.3, "e": 186.92, "s": "Now we Explain."}, {"t": 187.22, "e": 190.89, "s": "Your textbook calls this the concept of numbers."}, {"t": 191.19, "e": 196.01, "s": "Each set has a letter, and its numbers go inside curly brackets."}, {"t": 196.51, "e": 199.41, "s": "The letter N is for natural numbers."}, {"t": 199.91, "e": 202.81, "s": "The letter W is for whole numbers."}, {"t": 203.31, "e": 205.92, "s": "The letter Z is for integers."}, {"t": 206.82, "e": 208.18, "s": "Key point one."}, {"t": 208.48, "e": 211.53, "s": "Natural numbers are the counting numbers."}, {"t": 212.03, "e": 212.82, "s": "One."}, {"t": 213.12, "e": 215.55, "s": "We never count zero learners."}, {"t": 216.05, "e": 216.89, "s": "Two."}, {"t": 217.39, "e": 218.28, "s": "Three."}, {"t": 218.78, "e": 219.61, "s": "Four."}, {"t": 220.11, "e": 221.03, "s": "Five."}, {"t": 221.58, "e": 224.59, "s": "What is the biggest natural number of all?"}, {"t": 225.59, "e": 227.59, "s": "There is no biggest one."}, {"t": 227.89, "e": 231.41, "s": "You can always add 1, so the list never ends."}, {"t": 231.71, "e": 234.15, "s": "That is what the three dots mean."}, {"t": 235.05, "e": 236.45, "s": "Key point two."}, {"t": 236.75, "e": 240.38, "s": "Whole numbers are the natural numbers plus zero."}, {"t": 240.88, "e": 244.27, "s": "So 0 is whole, but it is not natural."}, {"t": 244.77, "e": 245.84, "s": "Then 1,"}, {"t": 246.34, "e": 247.26, "s": "2,"}, {"t": 247.76, "e": 248.65, "s": "3,"}, {"t": 249.15, "e": 250.03, "s": "4,"}, {"t": 250.53, "e": 251.83, "s": "and so on."}, {"t": 252.73, "e": 254.14, "s": "Key point three."}, {"t": 254.44, "e": 258.58, "s": "Integers are the whole numbers plus the negative numbers."}, {"t": 259.08, "e": 263.34, "s": "On the number line, the negatives are to the left of 0."}, {"t": 263.84, "e": 265.76, "s": "Zero is in the middle."}, {"t": 266.26, "e": 268.84, "s": "The positives are to the right."}, {"t": 269.14, "e": 273.33, "s": "The dots show that integers go on for ever, both ways."}, {"t": 273.88, "e": 277.74, "s": "Your textbook shows that there are even more sets of numbers."}, {"t": 278.29, "e": 283.81, "s": "Open pages 22 and 23, or use the link on your screen."}, {"t": 284.36, "e": 288.44, "s": "On page 22, read the part called Real numbers."}, {"t": 288.74, "e": 293.3, "s": "On page 23, look at Figure 2.1 and the Note."}, {"t": 293.85, "e": 295.05, "s": "Your turn."}, {"t": 295.35, "e": 298.93, "s": "Read the two pages, then answer on your screen."}, {"t": 299.93, "e": 305.16, "s": "Natural numbers, whole numbers and integers are all rational numbers."}, {"t": 305.71, "e": 311.04, "s": "The biggest set is the real numbers, which also holds the irrational numbers."}, {"t": 311.59, "e": 315.35, "s": "And 0 is neither positive nor negative."}, {"t": 316.25, "e": 317.65, "s": "Key point four."}, {"t": 317.95, "e": 322.5, "s": "Our three sets sit one inside another, like bowls in a stack."}, {"t": 322.8, "e": 324.97, "s": "We call them nested sets."}, {"t": 325.47, "e": 326.71, "s": "Take 5."}, {"t": 327.01, "e": 330.98, "s": "It is natural, so it is also whole and an integer."}, {"t": 331.48, "e": 332.8, "s": "Now 0."}, {"t": 333.1, "e": 336.9, "s": "It is not natural, but it is whole and an integer."}, {"t": 337.4, "e": 340.47, "s": "And −2 is only an integer."}, {"t": 341.37, "e": 345.98, "s": "To classify a number means to say which sets it belongs to."}, {"t": 346.28, "e": 347.84, "s": "Use four steps."}, {"t": 348.34, "e": 350.6, "s": "One: is it a counting number?"}, {"t": 350.9, "e": 352.9, "s": "Then it is in N."}, {"t": 353.4, "e": 356.58, "s": "Two: is it 0 or a counting number?"}, {"t": 356.88, "e": 359.25, "s": "Then it is in W."}, {"t": 359.75, "e": 364.57, "s": "Three: is it positive, negative or zero, with no fraction part?"}, {"t": 364.87, "e": 366.98, "s": "Then it is in Z."}, {"t": 367.48, "e": 370.34, "s": "Four: list every set it belongs to."}, {"t": 370.84, "e": 374.19, "s": "Your teacher may mark your work with these codes."}, {"t": 375.09, "e": 377.14, "s": "Now try the four steps."}, {"t": 377.69, "e": 380.33, "s": "List all the sets for −2."}, {"t": 381.33, "e": 383.74, "s": "The answer is Z only."}, {"t": 384.24, "e": 389.19, "s": "It is negative, so it is not a counting number, and it is not 0."}, {"t": 389.69, "e": 393.3, "s": "But it has no fraction part, so it is an integer."}, {"t": 394.2, "e": 396.1, "s": "Now spot the mistake."}, {"t": 396.65, "e": 400.27, "s": "A student says that 0 is a natural number."}, {"t": 400.57, "e": 402.07, "s": "True or false?"}, {"t": 403.07, "e": 403.92, "s": "False."}, {"t": 404.22, "e": 406.74, "s": "Natural numbers start at 1."}, {"t": 407.24, "e": 409.69, "s": "But 0 is a whole number,"}, {"t": 410.19, "e": 412.65, "s": "and 0 is an integer."}, {"t": 413.55, "e": 415.72, "s": "Now an exam question."}, {"t": 416.27, "e": 425.96, "s": "From −4, 0, 3, two and a half, 17 and −1, write the natural numbers, the whole numbers and the integers."}, {"t": 426.96, "e": 430.37, "s": "The natural numbers are 3 and 17."}, {"t": 430.87, "e": 434.54, "s": "The whole numbers are 0, 3 and 17."}, {"t": 435.04, "e": 440.5, "s": "The integers are −4, −1, 0, 3 and 17."}, {"t": 440.8, "e": 444.73, "s": "Two and a half has a fraction part, so it is in none of them."}, {"t": 445.63, "e": 447.29, "s": "Now we Elaborate."}, {"t": 447.59, "e": 451.69, "s": "For each number, name the smallest set that it belongs to."}, {"t": 451.99, "e": 455.06, "s": "That is the innermost circle that holds it."}, {"t": 455.61, "e": 462.05, "s": "Choose the smallest set for 7, 0, −4, 100 and −1."}, {"t": 463.05, "e": 465.03, "s": "For 7, it is N."}, {"t": 465.53, "e": 467.88, "s": "For 0, it is W."}, {"t": 468.38, "e": 470.86, "s": "For −4, it is Z."}, {"t": 471.36, "e": 473.75, "s": "For 100, it is N."}, {"t": 474.25, "e": 476.89, "s": "And for −1, it is Z."}, {"t": 477.79, "e": 479.28, "s": "Now the Switcher."}, {"t": 479.58, "e": 481.27, "s": "Look at the number line."}, {"t": 481.82, "e": 484.53, "s": "Is 2.5 an integer?"}, {"t": 484.83, "e": 486.6, "s": "Prove it, then answer."}, {"t": 487.6, "e": 490.67, "s": "The integers next to it are 2 and 3."}, {"t": 491.17, "e": 494.39, "s": "So 2.5 is not an integer."}, {"t": 494.69, "e": 498.17, "s": "It has a decimal part, and it sits between them."}, {"t": 498.72, "e": 502.05, "s": "Now watch a lesson from Khan Academy."}, {"t": 502.35, "e": 506.74, "s": "The teacher sorts one third, 7 and −15."}, {"t": 507.29, "e": 512.9, "s": "Listen for how he writes 7 as a fraction, and which sets each number belongs to."}, {"t": 513.45, "e": 514.65, "s": "Your turn."}, {"t": 514.95, "e": 518.57, "s": "Watch the video, then answer the questions below it."}, {"t": 519.57, "e": 524.29, "s": "One third is rational, but not natural, whole or an integer."}, {"t": 524.84, "e": 527.74, "s": "He writes 7 as 7 over 1."}, {"t": 528.29, "e": 534.46, "s": "The number −15 is an integer and rational, but not natural or whole."}, {"t": 535.01, "e": 541.04, "s": "Numbers that cannot be written as a fraction of two integers are called irrational."}, {"t": 541.94, "e": 544.84, "s": "Now the Ultimate Assessment Question."}, {"t": 545.14, "e": 547.85, "s": "Work alone, and show every step."}, {"t": 548.4, "e": 551.5, "s": "The codes show what a good answer needs."}, {"t": 552.0, "e": 554.43, "s": "A tick means all correct."}, {"t": 554.93, "e": 557.04, "s": "S means a missed step."}, {"t": 557.54, "e": 560.72, "s": "Z means zero is in the wrong place."}, {"t": 561.22, "e": 564.97, "s": "N means a negative number is in the wrong set."}, {"t": 565.47, "e": 567.76, "s": "R means we teach it again."}, {"t": 568.31, "e": 575.01, "s": "Which of −4, 0, 7, 15 and −1 belong to all three sets?"}, {"t": 575.31, "e": 577.93, "s": "Explain why the others do not."}, {"t": 578.83, "e": 580.37, "s": "Check your answer."}, {"t": 580.87, "e": 584.68, "s": "The numbers 7 and 15 are in all three sets."}, {"t": 584.98, "e": 588.7, "s": "0 is whole and an integer, but not natural."}, {"t": 589.2, "e": 593.87, "s": "The numbers −4 and −1 are only integers,"}, {"t": 594.37, "e": 598.34, "s": "because natural and whole numbers are never negative."}, {"t": 598.89, "e": 601.68, "s": "Which code do you give your own answer?"}, {"t": 602.68, "e": 605.58, "s": "If something is missing, add it now."}, {"t": 606.48, "e": 609.09, "s": "Here are five practice questions."}, {"t": 609.39, "e": 611.92, "s": "Write your answers in your book."}, {"t": 612.47, "e": 614.78, "s": "Do questions one and two."}, {"t": 615.78, "e": 616.67, "s": "One:"}, {"t": 616.97, "e": 619.34, "s": "0, 1, 2 and 3."}, {"t": 619.64, "e": 623.52, "s": "Two: −2, −1, 0 and 1."}, {"t": 623.82, "e": 627.79, "s": "The end numbers, −3 and 2, are not between."}, {"t": 628.34, "e": 630.28, "s": "Now do question three."}, {"t": 631.28, "e": 639.65, "s": "The number 14 is in all three sets, −14 is only in Z, and 0 is in W and Z."}, {"t": 640.2, "e": 649.75, "s": "In question four, 3 and 21 go in the middle, 0 in the second circle, and −7 and −1 in the big circle."}, {"t": 650.3, "e": 652.12, "s": "Now question five."}, {"t": 652.42, "e": 659.69, "s": "Write both as integers, then find the distance from the bottom of the borehole to the top of the tower."}, {"t": 660.69, "e": 668.35, "s": "The bottom of the borehole is at −45 metres, and the top of the tower is at +12 metres."}, {"t": 668.9, "e": 673.1, "s": "Up to the ground is 45 metres, then 12 more."}, {"t": 673.4, "e": 677.52, "s": "45 + 12 = 57 metres."}, {"t": 678.42, "e": 680.43, "s": "Now your exit ticket."}, {"t": 680.73, "e": 683.03, "s": "Do not look back at your notes."}, {"t": 683.58, "e": 686.48, "s": "One: write the first five natural numbers."}, {"t": 687.03, "e": 690.44, "s": "Two: which whole number is not a natural number?"}, {"t": 690.99, "e": 694.64, "s": "Three: classify −6, 0 and 9."}, {"t": 695.19, "e": 699.18, "s": "Four: give a real-life situation for −5."}, {"t": 699.73, "e": 700.63, "s": "Five:"}, {"t": 700.93, "e": 705.73, "s": "Neema says that 0 is a natural number because it is a number."}, {"t": 706.03, "e": 707.29, "s": "Is she right?"}, {"t": 708.29, "e": 709.18, "s": "One:"}, {"t": 709.48, "e": 712.09, "s": "1, 2, 3, 4 and 5."}, {"t": 712.39, "e": 713.22, "s": "Two:"}, {"t": 713.52, "e": 714.41, "s": "0."}, {"t": 714.96, "e": 722.75, "s": "Three: −6 is an integer only, 0 is whole and an integer, and 9 is in all three sets."}, {"t": 723.3, "e": 726.86, "s": "Four: for example, 5 degrees below zero."}, {"t": 727.16, "e": 728.59, "s": "Five: no."}, {"t": 728.89, "e": 731.45, "s": "Natural numbers start from 1."}, {"t": 732.0, "e": 734.78, "s": "With four or five marks, you are ready."}, {"t": 735.08, "e": 738.04, "s": "With fewer, go over the Explain part again."}, {"t": 738.94, "e": 743.08, "s": "For homework, read Concept of numbers on page 7."}, {"t": 743.63, "e": 750.2, "s": "Then, as in Activity 2.1, write five numbers you see at home, and name their sets."}, {"t": 750.75, "e": 753.67, "s": "Are all numbers the same kind of number?"}, {"t": 753.97, "e": 755.15, "s": "Say why."}, {"t": 756.15, "e": 756.98, "s": "No."}, {"t": 757.28, "e": 762.23, "s": "The set N sits inside W, and W sits inside Z."}, {"t": 762.53, "e": 767.24, "s": "Some numbers, such as 2.5, are in none of these three sets."}, {"t": 767.79, "e": 769.9, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 74.91, "resume": 75.16}, {"code": "C2", "t": 145.51, "resume": 145.76}, {"code": "C3", "t": 225.04, "resume": 225.29}, {"code": "C4", "t": 299.38, "resume": 299.63}, {"code": "C5", "t": 380.78, "resume": 381.03}, {"code": "C6", "t": 402.52, "resume": 402.77}, {"code": "C7", "t": 426.41, "resume": 426.66}, {"code": "C8", "t": 462.5, "resume": 462.75}, {"code": "C9", "t": 487.05, "resume": 487.3}, {"code": "C10", "t": 519.02, "resume": 519.27}, {"code": "C11", "t": 578.38, "resume": 578.53}, {"code": "C12", "t": 602.13, "resume": 602.38}, {"code": "C13", "t": 615.23, "resume": 615.48}, {"code": "C14", "t": 630.73, "resume": 630.98}, {"code": "C15", "t": 660.14, "resume": 660.39}, {"code": "C16", "t": 707.74, "resume": 707.99}, {"code": "C17", "t": 755.6, "resume": 755.85}], "questions": {"C1": {"title": "Which of −7, 28 and 0 is a counting number?", "fields": [{"label": "", "kind": "choice", "opts": ["28 and 0", "only 28", "all three"], "a": 1}], "hint": "Counting starts at 1 and goes up.", "gate": "check"}, "C2": {"title": "Where do 0, −8 and 2.5 go in the circles?", "fields": [{"label": "0 goes", "kind": "choice", "opts": ["in the middle circle", "in the second circle, but not the middle", "only in the big circle", "outside all the circles"], "a": 1}, {"label": "−8 goes", "kind": "choice", "opts": ["outside all the circles", "in the big circle, but not the second", "in the middle circle", "in the second circle"], "a": 1}, {"label": "2.5 goes", "kind": "choice", "opts": ["in the middle circle", "only in the big circle", "outside all the circles"], "a": 2}], "hint": "The middle circle holds counting numbers. Each bigger circle adds more kinds of number.", "gate": "check"}, "C3": {"title": "What is the biggest natural number?", "fields": [{"label": "", "kind": "choice", "opts": ["100", "1,000,000", "There is no biggest one"], "a": 2}], "hint": "Think of any big number. What happens if you add 1?", "gate": "check"}, "C4": {"title": "Textbook: what do pages 22 and 23 say?", "read": {"book": "Mathematics for Secondary Schools, Form One (Tanzania Institute of Education)", "pages": "22–23", "look": "Read Real numbers on page 22, then look at Figure 2.1 and the Note on page 23.", "link": "https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/29/"}, "fields": [{"label": "Natural numbers, whole numbers and integers are all", "kind": "choice", "opts": ["irrational numbers", "rational numbers", "fractions"], "a": 1}, {"label": "In Figure 2.1, the biggest set, which holds all the others, is", "kind": "choice", "opts": ["rational numbers", "integers", "real numbers"], "a": 2}, {"label": "In Figure 2.1, which set is outside the rational numbers?", "kind": "choice", "opts": ["irrational numbers", "whole numbers", "natural numbers"], "a": 0}, {"label": "The Note says that 0 is neither", "kind": "choice", "opts": ["whole nor natural", "positive nor negative", "rational nor real"], "a": 1}], "hint": "Look at the words under Real numbers on page 22, then at the figure and the Note on page 23.", "gate": "check"}, "C5": {"title": "Which sets does −2 belong to?", "fields": [{"label": "", "kind": "choice", "opts": ["N, W and Z", "W and Z only", "Z only"], "a": 2}], "hint": "Is it a counting number? Is it 0? Does it have a fraction part?", "gate": "check"}, "C6": {"title": "“0 is a natural number.” True or false?", "fields": [{"label": "", "kind": "choice", "opts": ["True", "False"], "a": 1}], "hint": "Where does counting start?", "gate": "check"}, "C7": {"title": "From −4, 0, 3, 2½, 17, −1: make three lists", "fields": [{"label": "(a) the natural numbers", "kind": "text", "a": "^(?=.*3)(?=.*17)[^\\d\\-−–½]*\\+?(?:3|17)(?:[^\\d\\-−–½]+\\+?(?:3|17)){1}[^\\d\\-−–½]*$", "eg": "3, 17", "m": "3, 17"}, {"label": "(b) the whole numbers", "kind": "text", "a": "^(?=.*0)(?=.*3)(?=.*17)[^\\d\\-−–½]*\\+?(?:0|3|17)(?:[^\\d\\-−–½]+\\+?(?:0|3|17)){2}[^\\d\\-−–½]*$", "eg": "0, 3, 17", "m": "0, 3, 17"}, {"label": "(c) the integers", "kind": "text", "a": "^(?=.*4)(?=.*[-−–]\\s*1)(?=.*0)(?=.*3)(?=.*17)[^\\d\\-−–½]*(?:[-−–]\\s*[41]|\\+?(?:0|3|17))(?:[^\\d\\-−–½]+(?:[-−–]\\s*[41]|\\+?(?:0|3|17))){4}[^\\d\\-−–½]*$", "eg": "-4, -1, 0, 3, 17", "m": "−4, −1, 0, 3, 17"}], "hint": "Natural numbers start at 1. Whole numbers also have 0. Integers also have the negatives, but no fractions.", "gate": "check"}, "C8": {"title": "What is the smallest set for each card?", "fields": [{"label": "7", "kind": "choice", "opts": ["N", "W", "Z"], "a": 0}, {"label": "0", "kind": "choice", "opts": ["N", "W", "Z"], "a": 1}, {"label": "−4", "kind": "choice", "opts": ["N", "W", "Z"], "a": 2}, {"label": "100", "kind": "choice", "opts": ["N", "W", "Z"], "a": 0}, {"label": "−1", "kind": "choice", "opts": ["N", "W", "Z"], "a": 2}], "hint": "Try N first. If it does not fit, try W, then Z.", "gate": "check"}, "C9": {"title": "Is 2.5 an integer?", "fields": [{"label": "", "kind": "choice", "opts": ["Yes", "No"], "a": 1}, {"label": "How do you know?", "kind": "text", "m": "An integer has no fraction or decimal part. 2.5 lies between the integers 2 and 3."}], "hint": "Find the integers just before and just after 2.5.", "gate": "check"}, "C10": {"title": "Video: what are 1/3, 7 and −15?", "watch": {"youtube": "Ksu1lo312BM", "start": 0, "end": 316, "title": "Khan Academy: Number sets"}, "fields": [{"label": "One third is", "kind": "choice", "opts": ["a whole number", "an integer", "rational, but not an integer"], "a": 2}, {"label": "To show that 7 is rational, the teacher writes it as", "kind": "choice", "opts": ["7 + 0", "7 over 1", "7 × 7"], "a": 1}, {"label": "The number −15 is", "kind": "choice", "opts": ["an integer, but not a whole number", "a whole number and an integer", "a natural number"], "a": 0}, {"label": "A number that cannot be written as a fraction of two integers is called", "kind": "text", "a": "^\\s*(an?\\s+)?ir{1,2}ational(\\s+numbers?)?\\s*\\.?\\s*$", "eg": "irrational", "m": "an irrational number"}], "hint": "Watch again from where the teacher starts sorting the numbers, at about 2 minutes 40 seconds.", "gate": "check"}, "C11": {"title": "The big question (UAQ): all three sets", "fields": [{"label": "Which of −4, 0, 7, 15, −1 are in all three sets?", "kind": "text", "a": "^[^\\d\\-−–]*(7[^\\d\\-−–]+15|15[^\\d\\-−–]+7)[^\\d\\-−–]*$", "eg": "7, 15", "m": "7 and 15"}, {"label": "Why are the others not in all three?", "kind": "text", "m": "0 is a whole number and an integer, but not a natural number. −4 and −1 are only integers, because natural and whole numbers are never negative."}], "uaq": true, "gate": "any", "hint": ""}, "C12": {"title": "Mark your own answer to the big question", "fields": [{"label": "Which code do you give yourself?", "kind": "choice", "opts": ["✔ all correct", "S step missed", "Z zero misplaced", "N negative in the wrong set", "R teach me again"]}], "gate": "any", "hint": ""}, "C13": {"title": "Practice 1 and 2: list the numbers", "fields": [{"label": "1. The whole numbers less than 4", "kind": "text", "a": "^(?=.*0)(?=.*1)(?=.*2)(?=.*3)[^\\d\\-−–]*\\+?[0-3](?:[^\\d\\-−–]+\\+?[0-3]){3}[^\\d\\-−–]*$", "eg": "0, 1, 2, 3", "m": "0, 1, 2, 3"}, {"label": "2. The integers between −3 and 2", "kind": "text", "a": "^(?=.*[-−–]\\s*2)(?=.*[-−–]\\s*1)(?=.*0)(?=.*(?:^|[^\\-−–\\s])\\s*\\+?1)[^\\d\\-−–]*(?:[-−–]\\s*[12]|\\+?[01])(?:[^\\d\\-−–]+(?:[-−–]\\s*[12]|\\+?[01])){3}[^\\d\\-−–]*$", "eg": "-2, -1, 0, 1", "m": "−2, −1, 0, 1"}], "hint": "Less than 4 does not include 4. Between −3 and 2 does not include −3 or 2.", "gate": "check"}, "C14": {"title": "Practice 3: classify 14, −14 and 0", "fields": [{"label": "14 is in", "kind": "choice", "opts": ["N, W and Z", "N only", "Z only"], "a": 0}, {"label": "−14 is in", "kind": "choice", "opts": ["W and Z", "Z only", "N, W and Z"], "a": 1}, {"label": "0 is in", "kind": "choice", "opts": ["N, W and Z", "Z only", "W and Z"], "a": 2}], "hint": "Check each number: is it a counting number, is it 0, or is it negative?", "gate": "check"}, "C15": {"title": "Practice 5: the borehole and the water tower", "fields": [{"label": "The bottom of the borehole, as an integer", "kind": "text", "a": "^\\s*[-−–]\\s*45\\s*(m|metres?|meters?)?\\s*\\.?\\s*$", "eg": "-45", "m": "−45"}, {"label": "The top of the tower, as an integer", "kind": "text", "a": "^\\s*\\+?\\s*12\\s*(m|metres?|meters?)?\\s*\\.?\\s*$", "eg": "12", "m": "+12"}, {"label": "The distance from the bottom to the top, in metres", "kind": "text", "a": "^\\s*\\+?\\s*57\\s*(m|metres?|meters?)?\\s*\\.?\\s*$", "eg": "57", "m": "57 m, because 45 + 12 = 57"}], "hint": "Go from the bottom up to the ground, then from the ground up to the top.", "gate": "check"}, "C16": {"title": "Exit ticket", "fields": [{"label": "1. Write the first five natural numbers", "kind": "text", "a": "^\\D*1\\D+2\\D+3\\D+4\\D+5\\D*$", "eg": "1, 2, 3, 4, 5", "m": "1, 2, 3, 4, 5"}, {"label": "2. Which whole number is not a natural number?", "kind": "text", "a": "^\\s*(0|zero)\\s*\\.?\\s*$", "eg": "0", "m": "0"}, {"label": "3. Classify −6, 0 and 9", "kind": "choice", "opts": ["−6: W and Z; 0: N, W and Z; 9: N only", "−6: Z only; 0: N, W and Z; 9: N, W and Z", "−6: Z only; 0: W and Z; 9: N, W and Z"], "a": 2}, {"label": "4. Give a real-life situation for −5", "kind": "text", "m": "For example: 5 degrees below zero, owing 5 shillings, or 5 m below sea level."}, {"label": "5. Neema: “0 is a natural number because it is a number.” Is she right?", "kind": "choice", "opts": ["Yes, every number is a natural number", "No, natural numbers are counting numbers starting from 1", "No, because 0 is not a number"], "a": 1}], "exit": true, "gate": "any", "hint": ""}, "C17": {"title": "Are all numbers the same kind of number?", "fields": [{"label": "My answer", "kind": "text", "m": "No. Natural numbers are inside the whole numbers, which are inside the integers. Some numbers, such as 2.5, are in none of these three sets."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s5_4": "shots/s5_4.webp", "s5_5": "shots/s5_5.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s9_6": "shots/s9_6.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s10_6": "shots/s10_6.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s13_5": "shots/s13_5.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s17_4": "shots/s17_4.webp", "s17_5": "shots/s17_5.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s20_2": "shots/s20_2.webp", "s20_3": "shots/s20_3.webp", "s21_0": "shots/s21_0.webp", "s22_0": "shots/s22_0.webp", "s23_0": "shots/s23_0.webp", "s23_1": "shots/s23_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Mathematics L005';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l005-mathematics-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L005', title: 'Classes of numbers'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, lesson: LESSON.code, title: LESSON.title, subject: 'Mathematics', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused) A.currentTime = done.resume;   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform');
+  $('qtitle').textContent = q.title; f.textContent = ''; picks = [];
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  q.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0;
+}
+function closeAsk(){ asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${Math.round((w.end - w.start) / 60)} minutes). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent:`📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+function check(){
+  const p = asking; if(!p) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const marks = q.fields.map((fd, i) => isRight(fd, values[i]));
+  const entry = {answers: q.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: q.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString()};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check') return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+  picks.forEach((x, i) => { if(marks[i] !== null){ x.box.classList.toggle('right', marks[i]); x.box.classList.toggle('wrong', !marks[i]); } });
+  const used = S.tries[p.code] || 0;
+  if(!marks.includes(false)) return finish(used ? 'right on the second try' : 'right first time', 'Correct! Well done.', 'ok');
+  if(!used){ S.tries[p.code] = 1; save(); return feedback('Not quite. ' + q.hint + ' Try again.', 'bad'); }
+  picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+  finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+}
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Mathematics  ·  L005 Classes of numbers', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on the second try: ${n('right on the second try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = r.a.result === 'right on the second try' || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L005 Classes of numbers  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L005 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L005 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>

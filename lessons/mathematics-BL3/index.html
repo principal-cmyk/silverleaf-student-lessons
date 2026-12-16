@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning from mistakes: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=WtKJrB5rOKs" target="_blank" rel="noopener">▶ Video: Growing your mind (Khan Academy)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Mathematics</div>
+  <h1>Learning from mistakes</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Sort your mistakes, correct them and set a target. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book and a pencil. You need the internet for a 3-minute video.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=WtKJrB5rOKs" target="_blank" rel="noopener">▶ Video: Growing your mind (Khan Academy)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 729.72, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 30.47, "k": "s2_0"}, {"t": 50.52, "k": "s3_0"}, {"t": 76.16, "k": "s4_0"}, {"t": 80.93, "k": "s4_1"}, {"t": 83.35, "k": "s4_2"}, {"t": 86.15, "k": "s4_3"}, {"t": 119.42, "k": "s5_0"}, {"t": 123.37, "k": "s5_1"}, {"t": 127.95, "k": "s5_2"}, {"t": 138.8, "k": "s5_3"}, {"t": 198.05, "k": "s6_0"}, {"t": 203.69, "k": "s6_1"}, {"t": 214.5, "k": "s6_2"}, {"t": 220.12, "k": "s6_3"}, {"t": 242.31, "k": "s7_0"}, {"t": 248.04, "k": "s7_1"}, {"t": 262.88, "k": "s7_2"}, {"t": 269.85, "k": "s7_3"}, {"t": 277.47, "k": "s7_4"}, {"t": 292.0, "k": "s7_5"}, {"t": 304.27, "k": "s8_0"}, {"t": 308.05, "k": "s8_1"}, {"t": 324.94, "k": "s8_2"}, {"t": 332.59, "k": "s8_3"}, {"t": 340.2, "k": "s8_4"}, {"t": 368.27, "k": "s9_0"}, {"t": 374.15, "k": "s9_1"}, {"t": 381.16, "k": "s9_2"}, {"t": 391.15, "k": "s10_0"}, {"t": 395.49, "k": "s10_1"}, {"t": 398.25, "k": "s10_2"}, {"t": 401.83, "k": "s10_3"}, {"t": 405.57, "k": "s10_4"}, {"t": 408.29, "k": "s10_5"}, {"t": 440.63, "k": "s11_0"}, {"t": 453.51, "k": "s11_1"}, {"t": 461.35, "k": "s11_2"}, {"t": 468.96, "k": "s11_3"}, {"t": 475.28, "k": "s12_0"}, {"t": 486.92, "k": "s12_1"}, {"t": 504.53, "k": "s12_2"}, {"t": 511.03, "k": "s12_3"}, {"t": 515.2, "k": "s12_4"}, {"t": 526.79, "k": "s13_0"}, {"t": 552.13, "k": "s13_1"}, {"t": 560.65, "k": "s13_2"}, {"t": 564.87, "k": "s13_3"}, {"t": 581.47, "k": "s14_0"}, {"t": 587.99, "k": "s14_1"}, {"t": 593.65, "k": "s14_2"}, {"t": 598.57, "k": "s14_3"}, {"t": 624.4, "k": "s15_0"}, {"t": 704.52, "k": "s16_0"}, {"t": 717.8, "k": "s16_1"}], "captions": [{"t": 0.6, "e": 4.18, "s": "Hello, and welcome to Form One Mathematics."}, {"t": 4.73, "e": 7.38, "s": "I will guide you through this lesson."}, {"t": 7.93, "e": 10.75, "s": "Everyone makes mistakes in Maths."}, {"t": 11.05, "e": 13.93, "s": "Today you learn how to use them."}, {"t": 14.48, "e": 17.97, "s": "You do not need a marked paper for this lesson."}, {"t": 18.27, "e": 21.84, "s": "You only need your exercise book and a pencil."}, {"t": 22.39, "e": 25.01, "s": "You will also watch a short video."}, {"t": 25.56, "e": 28.46, "s": "When the video stops, it is your turn."}, {"t": 28.76, "e": 30.02, "s": "Let's begin."}, {"t": 30.92, "e": 32.71, "s": "We have five stages:"}, {"t": 33.01, "e": 37.36, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 37.91, "e": 44.83, "s": "You will look at a mistake, sort mistakes, watch corrections, practise, and then take an exit ticket."}, {"t": 45.38, "e": 47.55, "s": "The big question is this."}, {"t": 47.85, "e": 50.07, "s": "How can mistakes help me learn?"}, {"t": 50.97, "e": 54.28, "s": "By the end, you will know three kinds of mistake."}, {"t": 54.83, "e": 58.48, "s": "A careless error is a slip in a method you know."}, {"t": 58.78, "e": 62.87, "s": "A method error is a wrong step, or a missing step."}, {"t": 63.17, "e": 67.69, "s": "A concept error means that you have misunderstood an idea."}, {"t": 68.24, "e": 75.71, "s": "You will also learn that a correction must show the working, and that a good check uses the opposite operation."}, {"t": 76.61, "e": 78.21, "s": "Look at this answer."}, {"t": 78.51, "e": 80.58, "s": "Many learners write it."}, {"t": 81.08, "e": 83.0, "s": "They start with one half."}, {"t": 83.5, "e": 85.8, "s": "Then they add one fifth."}, {"t": 86.3, "e": 88.12, "s": "And they write two sevenths."}, {"t": 88.42, "e": 90.4, "s": "Something has gone wrong."}, {"t": 90.7, "e": 95.37, "s": "Here is a sentence for today: mistakes show me what to learn next."}, {"t": 95.92, "e": 98.61, "s": "Say that sentence aloud, twice."}, {"t": 104.16, "e": 107.81, "s": "One half plus one fifth is not two sevenths."}, {"t": 108.11, "e": 110.22, "s": "What kind of mistake is this?"}, {"t": 111.22, "e": 113.78, "s": "This is a misunderstanding."}, {"t": 114.08, "e": 118.97, "s": "The learner does not yet see what the bottom number of a fraction means."}, {"t": 119.87, "e": 123.02, "s": "Let us look closely at what the learner did."}, {"t": 123.52, "e": 125.74, "s": "They added the top numbers:"}, {"t": 126.04, "e": 127.6, "s": "1 + 1."}, {"t": 128.1, "e": 130.83, "s": "Then they added the bottom numbers:"}, {"t": 131.13, "e": 132.67, "s": "2 + 5."}, {"t": 133.22, "e": 136.48, "s": "Is it OK to add the bottom numbers?"}, {"t": 136.78, "e": 137.95, "s": "Say why."}, {"t": 138.95, "e": 139.79, "s": "No."}, {"t": 140.09, "e": 143.52, "s": "The bottom number tells you how big the parts are."}, {"t": 143.82, "e": 147.15, "s": "A half and a fifth are not the same size."}, {"t": 147.45, "e": 151.18, "s": "The parts must be the same size before you add them."}, {"t": 151.73, "e": 155.94, "s": "Before we go on, watch a short video from Khan Academy."}, {"t": 156.24, "e": 158.24, "s": "It is about three minutes long."}, {"t": 158.79, "e": 161.88, "s": "You can turn on subtitles if they help."}, {"t": 162.43, "e": 172.03, "s": "Listen for three things: what the speaker compares your brain with, when your brain grows the most, and what you should do after a wrong answer."}, {"t": 172.58, "e": 173.78, "s": "Your turn."}, {"t": 174.08, "e": 178.67, "s": "Watch the video on your screen, then answer the questions below it."}, {"t": 179.67, "e": 183.12, "s": "The speaker says your brain is like a muscle."}, {"t": 183.42, "e": 185.94, "s": "It gets stronger when it struggles."}, {"t": 186.49, "e": 192.25, "s": "The video says it grows the most when you get a question wrong, and then look at why."}, {"t": 192.8, "e": 195.32, "s": "So a mistake is not the end."}, {"t": 195.62, "e": 197.6, "s": "It is a chance to learn."}, {"t": 198.5, "e": 200.08, "s": "Now we Explore."}, {"t": 200.38, "e": 203.34, "s": "Sort your mistakes into three piles."}, {"t": 203.84, "e": 206.34, "s": "The letter C means careless."}, {"t": 206.64, "e": 210.01, "s": "Your method was right, but you made a small slip."}, {"t": 210.31, "e": 214.15, "s": "Ask yourself: would I get it right if I did it slowly?"}, {"t": 214.65, "e": 217.25, "s": "The letter M means method."}, {"t": 217.55, "e": 219.77, "s": "You chose the wrong steps."}, {"t": 220.27, "e": 222.75, "s": "The letter K means knowledge."}, {"t": 223.05, "e": 225.93, "s": "You are not sure what the idea means."}, {"t": 226.23, "e": 228.94, "s": "Give your reason first, then the letter."}, {"t": 229.49, "e": 232.54, "s": "Think of one mistake you made in Maths."}, {"t": 232.84, "e": 235.2, "s": "Which pile is it, and why?"}, {"t": 236.2, "e": 238.51, "s": "There is no wrong choice here."}, {"t": 238.81, "e": 241.86, "s": "An honest label shows you what to practise."}, {"t": 242.76, "e": 244.38, "s": "Now we Explain."}, {"t": 244.68, "e": 247.69, "s": "Key point one is a careless mistake."}, {"t": 248.19, "e": 254.48, "s": "A learner writes that 34 × 26 = 864."}, {"t": 255.03, "e": 260.0, "s": "34 × 26 is not 864."}, {"t": 260.3, "e": 262.03, "s": "What is the right answer?"}, {"t": 263.03, "e": 264.61, "s": "Rework it slowly."}, {"t": 264.91, "e": 269.5, "s": "First, 34 × 20 = 680."}, {"t": 270.0, "e": 274.24, "s": "Next, 34 × 6 = 204."}, {"t": 274.54, "e": 277.12, "s": "The learner forgot to carry here."}, {"t": 277.62, "e": 278.77, "s": "Now add:"}, {"t": 279.07, "e": 285.15, "s": "680 + 204 = 884."}, {"t": 285.7, "e": 288.76, "s": "You found 884."}, {"t": 289.06, "e": 291.15, "s": "Which calculation checks it?"}, {"t": 292.15, "e": 298.33, "s": "The check is 884 ÷ 26 = 34."}, {"t": 298.63, "e": 303.82, "s": "Dividing is the opposite of multiplying, so the answer is right."}, {"t": 304.72, "e": 307.7, "s": "Key point two is a method mistake."}, {"t": 308.2, "e": 316.78, "s": "A learner writes that 6,000 − 2,458 = 4,458."}, {"t": 317.08, "e": 319.21, "s": "Look closely at each digit."}, {"t": 319.76, "e": 321.73, "s": "What did the learner do wrong?"}, {"t": 322.03, "e": 324.09, "s": "And what is the right answer?"}, {"t": 325.09, "e": 329.79, "s": "In each column, the learner took the small digit from the big digit."}, {"t": 330.09, "e": 332.24, "s": "That is the wrong method."}, {"t": 332.74, "e": 335.09, "s": "We must regroup, or borrow."}, {"t": 335.39, "e": 339.85, "s": "The right answer is 3,542."}, {"t": 340.35, "e": 341.91, "s": "Check it by adding:"}, {"t": 342.21, "e": 349.69, "s": "3,542 + 2,458 = 6,000."}, {"t": 350.24, "e": 352.57, "s": "Now go back to our first sum."}, {"t": 352.87, "e": 355.34, "s": "How many tenths are one half?"}, {"t": 355.64, "e": 358.25, "s": "How many tenths are one fifth?"}, {"t": 358.55, "e": 359.95, "s": "Then add them."}, {"t": 360.95, "e": 365.05, "s": "One half is five tenths, and one fifth is two tenths."}, {"t": 365.35, "e": 367.82, "s": "Together they make seven tenths."}, {"t": 368.72, "e": 373.8, "s": "Key point three is a concept mistake, so we go back to the idea."}, {"t": 374.3, "e": 375.62, "s": "Look at the bar."}, {"t": 375.92, "e": 377.99, "s": "The whole bar is one."}, {"t": 378.29, "e": 380.81, "s": "One half is five tenths of it."}, {"t": 381.31, "e": 383.74, "s": "One fifth is two tenths of it."}, {"t": 384.04, "e": 387.73, "s": "We can only add parts when they are the same size."}, {"t": 388.03, "e": 390.7, "s": "So the answer is seven tenths."}, {"t": 391.6, "e": 395.14, "s": "Here is how to fix a mistake, in four steps."}, {"t": 395.64, "e": 397.9, "s": "Step one: find the error."}, {"t": 398.4, "e": 401.48, "s": "Step two: label it C, M or K."}, {"t": 401.98, "e": 405.22, "s": "Step three: correct it, and show your working."}, {"t": 405.72, "e": 407.94, "s": "Step four: write your target."}, {"t": 408.44, "e": 411.04, "s": "Your teacher may mark with codes."}, {"t": 411.34, "e": 413.77, "s": "A tick means all correct."}, {"t": 414.07, "e": 417.57, "s": "The letter W means working is missing."}, {"t": 417.87, "e": 422.58, "s": "The letter I means you did not check with the opposite operation."}, {"t": 422.88, "e": 426.17, "s": "The letter R means you will be taught again."}, {"t": 426.72, "e": 432.31, "s": "You know how to multiply well, but you were in a hurry, and you forgot to carry a 1."}, {"t": 432.61, "e": 434.23, "s": "Which letter is it?"}, {"t": 435.23, "e": 437.24, "s": "It is C, for careless."}, {"t": 437.54, "e": 440.18, "s": "You knew the method, and you made a slip."}, {"t": 441.08, "e": 442.75, "s": "Now we Elaborate."}, {"t": 443.05, "e": 445.22, "s": "Here are three mistakes."}, {"t": 445.52, "e": 447.04, "s": "Label each one."}, {"t": 447.59, "e": 452.66, "s": "Choose C, M or K for each of the three mistakes on the screen."}, {"t": 453.66, "e": 457.5, "s": "The first one is M: the decimal places are wrong."}, {"t": 457.8, "e": 461.0, "s": "The right answer is 0.21."}, {"t": 461.5, "e": 466.15, "s": "The second is K: the learner moved the wrong way on the number line."}, {"t": 466.45, "e": 468.61, "s": "The right answer is 4."}, {"t": 469.11, "e": 471.75, "s": "The third is C: a small slip."}, {"t": 472.05, "e": 474.83, "s": "The right answer is 700."}, {"t": 475.73, "e": 478.97, "s": "Now it is your turn to work out four answers."}, {"t": 479.27, "e": 481.62, "s": "Show full working in your book."}, {"t": 482.17, "e": 486.07, "s": "Work out all four on the screen, and type your answers."}, {"t": 487.07, "e": 495.18, "s": "First, 6,000 − 2,458 = 3,542."}, {"t": 495.48, "e": 496.39, "s": "Check it:"}, {"t": 496.69, "e": 504.18, "s": "3,542 + 2,458 = 6,000."}, {"t": 504.68, "e": 510.68, "s": "Second, 0.7 × 0.3 = 0.21."}, {"t": 511.18, "e": 514.85, "s": "Third, −5 + 9 = 4."}, {"t": 515.35, "e": 520.34, "s": "Fourth, 25% of 60,000 is 15,000."}, {"t": 520.64, "e": 522.0, "s": "You can check it:"}, {"t": 522.3, "e": 526.34, "s": "15,000 × 4 = 60,000."}, {"t": 527.24, "e": 529.41, "s": "Here is a story problem."}, {"t": 529.71, "e": 534.55, "s": "A school buys 35 chairs at 40,000 shillings each."}, {"t": 534.85, "e": 538.25, "s": "It has already paid 600,000 shillings."}, {"t": 538.55, "e": 542.37, "s": "A learner says that 2,000,000 shillings are still owed."}, {"t": 542.92, "e": 545.13, "s": "The learner made a mistake."}, {"t": 545.43, "e": 547.4, "s": "What do all the chairs cost?"}, {"t": 547.7, "e": 549.3, "s": "What is still owed?"}, {"t": 549.6, "e": 551.28, "s": "Then choose a check."}, {"t": 552.28, "e": 555.27, "s": "The learner added, but we must subtract."}, {"t": 555.57, "e": 560.3, "s": "First, all the chairs cost 35 × 40,000."}, {"t": 560.8, "e": 564.52, "s": "That is 1,400,000 shillings."}, {"t": 565.02, "e": 568.86, "s": "Take away the 600,000 already paid."}, {"t": 569.16, "e": 572.66, "s": "The school still owes TZS 800,000."}, {"t": 572.96, "e": 573.68, "s": "Check:"}, {"t": 573.98, "e": 581.02, "s": "800,000 + 600,000 = 1,400,000."}, {"t": 581.92, "e": 587.64, "s": "In class, your teacher may put you in one of three learning groups, after the baseline."}, {"t": 588.14, "e": 593.3, "s": "Extension is for learners who are secure in 4 or 5 sections."}, {"t": 593.8, "e": 598.22, "s": "Core is for learners who are secure in 2 or 3 sections."}, {"t": 598.72, "e": 603.64, "s": "Support is for learners who are secure in 0 or 1 section."}, {"t": 603.94, "e": 607.02, "s": "The groups change, so no group is for ever."}, {"t": 607.57, "e": 612.2, "s": "What one thing will make the biggest difference to your Maths this term?"}, {"t": 612.5, "e": 613.97, "s": "And how do you know?"}, {"t": 614.97, "e": 618.49, "s": "A good target names one topic or habit."}, {"t": 618.79, "e": 623.95, "s": "Your evidence can be a mistake you remember, or a question you found hard."}, {"t": 624.85, "e": 627.99, "s": "Now we Evaluate, with your exit ticket."}, {"t": 628.29, "e": 630.59, "s": "Do not look back at your notes."}, {"t": 631.14, "e": 634.64, "s": "One: what do the letters C, M and K stand for?"}, {"t": 635.19, "e": 640.71, "s": "Two: correct 168 ÷ 12 = 13."}, {"t": 641.26, "e": 644.7, "s": "Three: label this mistake C, M or K:"}, {"t": 645.0, "e": 650.01, "s": "0.9 × 0.2 = 1.8."}, {"t": 650.56, "e": 654.91, "s": "Four: correct one third plus one fifth equals two eighths."}, {"t": 655.46, "e": 659.07, "s": "Five: write your action plan, with your evidence."}, {"t": 660.07, "e": 662.82, "s": "One: careless, method and knowledge."}, {"t": 663.37, "e": 665.72, "s": "Two: the answer is 14."}, {"t": 666.02, "e": 666.94, "s": "Check it:"}, {"t": 667.24, "e": 671.74, "s": "14 × 12 = 168."}, {"t": 672.29, "e": 676.08, "s": "Three: it is M, because of the decimal places."}, {"t": 676.38, "e": 679.58, "s": "The right answer is 0.18."}, {"t": 680.13, "e": 685.23, "s": "Four: one third is five fifteenths, and one fifth is three fifteenths."}, {"t": 685.53, "e": 688.31, "s": "So the answer is eight fifteenths."}, {"t": 688.86, "e": 693.1, "s": "Five: a good plan names a target and your evidence for it."}, {"t": 693.65, "e": 697.53, "s": "With four correct answers, you are ready for the next lesson."}, {"t": 697.83, "e": 701.1, "s": "With two or three, go over the four steps again."}, {"t": 701.4, "e": 704.07, "s": "With fewer, ask your teacher for help."}, {"t": 704.97, "e": 710.73, "s": "For homework, finish your action plan, and stick it inside the front cover of your book."}, {"t": 711.03, "e": 714.27, "s": "Then finish correcting the five questions."}, {"t": 714.82, "e": 716.95, "s": "How can mistakes help you learn?"}, {"t": 717.95, "e": 720.81, "s": "Mistakes show me what to learn next."}, {"t": 721.11, "e": 726.06, "s": "So label them, correct them with working, check them and set a target."}, {"t": 726.61, "e": 728.72, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 110.67, "resume": 110.92}, {"code": "C2", "t": 138.4, "resume": 138.65}, {"code": "C3", "t": 179.12, "resume": 179.37}, {"code": "C4", "t": 235.65, "resume": 235.9}, {"code": "C5", "t": 262.48, "resume": 262.73}, {"code": "C6", "t": 291.6, "resume": 291.85}, {"code": "C7", "t": 324.54, "resume": 324.79}, {"code": "C8", "t": 360.4, "resume": 360.65}, {"code": "C9", "t": 434.68, "resume": 434.93}, {"code": "C10", "t": 453.11, "resume": 453.36}, {"code": "C11", "t": 486.52, "resume": 486.77}, {"code": "C12", "t": 551.73, "resume": 551.98}, {"code": "C13", "t": 614.42, "resume": 614.67}, {"code": "C14", "t": 659.52, "resume": 659.77}, {"code": "C15", "t": 717.4, "resume": 717.65}], "questions": {"C1": {"title": "What kind of mistake is 1/2 + 1/5 = 2/7?", "fields": [{"kind": "choice", "opts": ["Careless: a small slip", "A misunderstanding of what the bottom number means", "It is not a mistake"], "a": 1, "label": ""}], "hint": "Think about what the bottom number of a fraction tells you.", "gate": "check"}, "C2": {"title": "Is it OK to add the bottom numbers?", "fields": [{"label": "My answer", "kind": "choice", "opts": ["Yes", "No"], "a": 1}, {"label": "Why?", "kind": "text", "m": "The bottom number tells you the size of the parts. The parts must be the same size before you add them."}], "hint": "Are a half and a fifth the same size?", "gate": "check"}, "C3": {"title": "Video: what does it say about mistakes?", "watch": {"youtube": "WtKJrB5rOKs", "start": 0, "end": 186, "title": "Khan Academy: Growing your mind"}, "fields": [{"label": "The speaker says your brain is like", "kind": "choice", "opts": ["a box that fills up", "a muscle", "a computer that never changes"], "a": 1}, {"label": "Your brain grows the most when you", "kind": "choice", "opts": ["get every question right", "do only the easy questions", "get a question wrong and look at why"], "a": 2}, {"label": "Name one thing that helps your brain to grow", "kind": "text", "m": "Struggling with hard things, using your brain a lot, or looking again at why you got something wrong."}], "hint": "Watch again from the middle: listen for muscles, struggle and wrong answers.", "gate": "check"}, "C4": {"title": "One mistake of your own: which pile?", "fields": [{"label": "Which letter fits it?", "kind": "choice", "opts": ["C careless", "M method", "K knowledge"]}, {"label": "The mistake, and why it is that letter", "kind": "text", "m": "For example: I wrote 8 + 7 = 14. It is careless, because I know how to add and I rushed."}], "gate": "any", "hint": ""}, "C5": {"title": "34 × 26 is not 864. What is the right answer?", "fields": [{"label": "Right answer", "kind": "text", "a": "^\\s*884\\s*\\.?\\s*$", "eg": "884", "m": "884"}], "hint": "Split 26 into 20 and 6.", "gate": "check"}, "C6": {"title": "Which calculation checks 34 × 26 = 884?", "fields": [{"kind": "choice", "opts": ["884 + 26 = 910", "884 ÷ 26 = 34", "884 − 34 = 850"], "a": 1, "label": ""}], "hint": "Use the opposite of multiplying.", "gate": "check"}, "C7": {"title": "6,000 − 2,458 = 4,458: what went wrong?", "fields": [{"label": "The learner", "kind": "choice", "opts": ["took the small digit from the big digit in each column", "added the two numbers", "wrote the numbers in the wrong order"], "a": 0}, {"label": "The right answer", "kind": "text", "a": "^\\s*3[\\s,.]?542\\s*\\.?\\s*$", "eg": "3,542", "m": "3,542, because 3,542 + 2,458 = 6,000"}], "hint": "Look at the digits in the ones column, then regroup.", "gate": "check"}, "C8": {"title": "Add one half and one fifth", "fields": [{"label": "One half = how many tenths?", "kind": "text", "a": "^\\s*(5|five)(\\s*tenths?|\\s*/\\s*10)?\\s*\\.?\\s*$", "eg": "5", "m": "5 tenths"}, {"label": "One fifth = how many tenths?", "kind": "text", "a": "^\\s*(2|two)(\\s*tenths?|\\s*/\\s*10)?\\s*\\.?\\s*$", "eg": "2", "m": "2 tenths"}, {"label": "So the sum is", "kind": "text", "a": "^\\s*(7\\s*/\\s*10|seven\\s+tenths|0\\.7)\\s*\\.?\\s*$", "eg": "7/10", "m": "7/10"}], "hint": "Cut the whole into ten equal parts and count.", "gate": "check"}, "C9": {"title": "You forgot to carry a 1: which letter?", "fields": [{"kind": "choice", "opts": ["C: careless", "M: method", "K: knowledge"], "a": 0, "label": ""}], "hint": "You know the method well. What happened?", "gate": "check"}, "C10": {"title": "Label three mistakes: C, M or K", "fields": [{"label": "0.7 × 0.3 = 2.1", "kind": "choice", "opts": ["C careless", "M method", "K knowledge"], "a": 1}, {"label": "−5 + 9 = −14", "kind": "choice", "opts": ["C careless", "M method", "K knowledge"], "a": 2}, {"label": "300 + 400 = 800", "kind": "choice", "opts": ["C careless", "M method", "K knowledge"], "a": 0}], "hint": "Ask: is it a slip, the wrong steps, or an idea not yet understood?", "gate": "check"}, "C11": {"title": "Work out four answers", "fields": [{"label": "6,000 − 2,458", "kind": "text", "a": "^\\s*3[\\s,.]?542\\s*\\.?\\s*$", "eg": "3,542", "m": "3,542"}, {"label": "0.7 × 0.3", "kind": "text", "a": "^\\s*0?\\.21\\s*\\.?\\s*$", "eg": "0.21", "m": "0.21"}, {"label": "−5 + 9", "kind": "text", "a": "^\\s*\\+?\\s*(4|four)\\s*\\.?\\s*$", "eg": "4", "m": "4"}, {"label": "25% of 60,000", "kind": "text", "a": "^\\s*(tzs|tshs?|shs?)?\\s*15[\\s,.]?000\\s*(/=|/-|=)?\\s*\\.?\\s*$", "eg": "15,000", "m": "15,000"}], "hint": "Check each one: add back, or think about the size of the answer.", "gate": "check"}, "C12": {"title": "35 chairs and a deposit", "fields": [{"label": "Cost of all the chairs, in shillings", "kind": "text", "a": "^\\s*(tzs|tshs?|shs?)?\\s*1[\\s,.]?400[\\s,.]?000\\s*(/=|/-|=|shillings?)?\\s*\\.?\\s*$", "eg": "1,400,000", "m": "35 × 40,000 = 1,400,000"}, {"label": "Money still owed, in shillings", "kind": "text", "a": "^\\s*(tzs|tshs?|shs?)?\\s*800[\\s,.]?000\\s*(/=|/-|=|shillings?)?\\s*\\.?\\s*$", "eg": "800,000", "m": "1,400,000 − 600,000 = 800,000"}, {"label": "A check", "kind": "choice", "opts": ["800,000 − 600,000 = 200,000", "800,000 + 600,000 = 1,400,000", "1,400,000 + 600,000 = 2,000,000"], "a": 1}], "hint": "Find the cost of all the chairs first, then take away what is paid.", "gate": "check"}, "C13": {"title": "The one thing that will help your Maths most", "fields": [{"label": "My target", "kind": "text"}, {"label": "How I know (my evidence)", "kind": "text", "m": "For example: I will practise adding fractions, because I added the bottom numbers in my last work."}], "uaq": true, "gate": "any", "hint": ""}, "C14": {"title": "Exit ticket", "fields": [{"label": "1. C, M and K stand for", "kind": "choice", "opts": ["correct, mistake, keep", "careless, method, knowledge", "copy, mark, know"], "a": 1}, {"label": "2. Correct 168 ÷ 12 = 13", "kind": "text", "a": "^\\s*(14|fourteen)\\s*\\.?\\s*$", "eg": "14", "m": "14, because 14 × 12 = 168"}, {"label": "3. 0.9 × 0.2 = 1.8 is which mistake?", "kind": "choice", "opts": ["C: careless", "M: method", "K: knowledge"], "a": 1}, {"label": "4. Correct 1/3 + 1/5 = 2/8", "kind": "text", "a": "^\\s*(8\\s*/\\s*15|eight\\s+fifteenths)\\s*\\.?\\s*$", "eg": "8/15", "m": "5/15 + 3/15 = 8/15"}, {"label": "5. My action plan, with my evidence", "kind": "text", "m": "For example: I will practise subtraction with regrouping for ten minutes, twice a week, because I often make that mistake."}], "exit": true, "gate": "any", "hint": ""}, "C15": {"title": "How can mistakes help you learn?", "fields": [{"label": "My answer", "kind": "text", "m": "They show me what to learn next: I label them, correct them with working, check them and set a target."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s7_5": "shots/s7_5.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s15_0": "shots/s15_0.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Mathematics BL3';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'bl3-mathematics-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'BL3', title: 'Learning from mistakes'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, lesson: LESSON.code, title: LESSON.title, subject: 'Mathematics', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused) A.currentTime = done.resume;   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform');
+  $('qtitle').textContent = q.title; f.textContent = ''; picks = [];
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  q.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0;
+}
+function closeAsk(){ asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${Math.round((w.end - w.start) / 60)} minutes). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent:`📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+function check(){
+  const p = asking; if(!p) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const marks = q.fields.map((fd, i) => isRight(fd, values[i]));
+  const entry = {answers: q.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: q.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString()};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check') return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+  picks.forEach((x, i) => { if(marks[i] !== null){ x.box.classList.toggle('right', marks[i]); x.box.classList.toggle('wrong', !marks[i]); } });
+  const used = S.tries[p.code] || 0;
+  if(!marks.includes(false)) return finish(used ? 'right on the second try' : 'right first time', 'Correct! Well done.', 'ok');
+  if(!used){ S.tries[p.code] = 1; save(); return feedback('Not quite. ' + q.hint + ' Try again.', 'bad'); }
+  picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+  finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+}
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Mathematics  ·  BL3 Learning from mistakes', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on the second try: ${n('right on the second try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = r.a.result === 'right on the second try' || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`BL3 Learning from mistakes  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'BL3 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `BL3 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is Mathematics?: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/8/" target="_blank" rel="noopener">📖 Textbook: Form One Mathematics, page 1 (number 8 online)</a><a href="https://www.ted.com/talks/eddie_woo_mathematics_is_the_sense_you_never_knew_you_had" target="_blank" rel="noopener">▶ TED talk: Eddie Woo on seeing patterns</a><a href="https://commons.wikimedia.org/wiki/File:Students_in_classroom_Tanzania.JPG" target="_blank" rel="noopener">Photo: a classroom in Tanzania</a><a href="https://en.wikipedia.org/wiki/Mathematics" target="_blank" rel="noopener">Wikipedia: Mathematics</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Mathematics</div>
+  <h1>What is Mathematics?</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Patterns, relations and a language. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Maths book (or its online copy). You need the internet for a 5-minute video.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/8/" target="_blank" rel="noopener">📖 Textbook: Form One Mathematics, page 1 (number 8 online)</a><a href="https://www.ted.com/talks/eddie_woo_mathematics_is_the_sense_you_never_knew_you_had" target="_blank" rel="noopener">▶ TED talk: Eddie Woo on seeing patterns</a><a href="https://commons.wikimedia.org/wiki/File:Students_in_classroom_Tanzania.JPG" target="_blank" rel="noopener">Photo: a classroom in Tanzania</a><a href="https://en.wikipedia.org/wiki/Mathematics" target="_blank" rel="noopener">Wikipedia: Mathematics</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 934.12, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 26.8, "k": "s2_0"}, {"t": 41.07, "k": "s3_0"}, {"t": 54.0, "k": "s4_0"}, {"t": 72.93, "k": "s4_1"}, {"t": 77.18, "k": "s4_2"}, {"t": 84.49, "k": "s4_3"}, {"t": 93.6, "k": "s5_0"}, {"t": 96.75, "k": "s5_1"}, {"t": 100.04, "k": "s5_2"}, {"t": 103.36, "k": "s5_3"}, {"t": 105.56, "k": "s5_4"}, {"t": 116.48, "k": "s5_5"}, {"t": 126.3, "k": "s6_0"}, {"t": 144.94, "k": "s6_1"}, {"t": 168.49, "k": "s6_2"}, {"t": 186.34, "k": "s6_3"}, {"t": 197.55, "k": "s7_0"}, {"t": 210.39, "k": "s8_0"}, {"t": 222.94, "k": "s8_1"}, {"t": 233.43, "k": "s8_2"}, {"t": 238.73, "k": "s8_3"}, {"t": 242.68, "k": "s8_4"}, {"t": 246.45, "k": "s8_5"}, {"t": 310.16, "k": "s9_0"}, {"t": 313.67, "k": "s9_1"}, {"t": 322.8, "k": "s10_0"}, {"t": 328.72, "k": "s10_1"}, {"t": 335.41, "k": "s10_2"}, {"t": 338.15, "k": "s10_3"}, {"t": 347.85, "k": "s10_4"}, {"t": 350.44, "k": "s10_5"}, {"t": 356.61, "k": "s11_0"}, {"t": 366.35, "k": "s11_1"}, {"t": 383.8, "k": "s11_2"}, {"t": 387.71, "k": "s11_3"}, {"t": 448.12, "k": "s12_0"}, {"t": 451.84, "k": "s12_1"}, {"t": 454.24, "k": "s12_2"}, {"t": 456.32, "k": "s12_3"}, {"t": 459.27, "k": "s12_4"}, {"t": 462.01, "k": "s12_5"}, {"t": 475.42, "k": "s13_0"}, {"t": 488.28, "k": "s13_1"}, {"t": 494.73, "k": "s13_2"}, {"t": 497.77, "k": "s13_3"}, {"t": 501.15, "k": "s13_4"}, {"t": 504.85, "k": "s13_5"}, {"t": 510.03, "k": "s14_0"}, {"t": 521.27, "k": "s14_1"}, {"t": 526.23, "k": "s14_2"}, {"t": 529.19, "k": "s14_3"}, {"t": 532.27, "k": "s14_4"}, {"t": 543.19, "k": "s15_0"}, {"t": 554.99, "k": "s15_1"}, {"t": 561.59, "k": "s15_2"}, {"t": 564.61, "k": "s15_3"}, {"t": 567.79, "k": "s15_4"}, {"t": 571.34, "k": "s15_5"}, {"t": 575.11, "k": "s15_6"}, {"t": 582.28, "k": "s16_0"}, {"t": 596.36, "k": "s16_1"}, {"t": 603.07, "k": "s16_2"}, {"t": 608.45, "k": "s16_3"}, {"t": 618.46, "k": "s17_0"}, {"t": 638.25, "k": "s17_1"}, {"t": 642.06, "k": "s17_2"}, {"t": 644.2, "k": "s17_3"}, {"t": 647.18, "k": "s17_4"}, {"t": 650.19, "k": "s17_5"}, {"t": 656.67, "k": "s17_6"}, {"t": 659.77, "k": "s17_7"}, {"t": 667.37, "k": "s18_0"}, {"t": 680.16, "k": "s18_1"}, {"t": 683.09, "k": "s18_2"}, {"t": 686.21, "k": "s18_3"}, {"t": 689.44, "k": "s18_4"}, {"t": 708.18, "k": "s19_0"}, {"t": 710.57, "k": "s19_1"}, {"t": 723.56, "k": "s19_2"}, {"t": 733.74, "k": "s19_3"}, {"t": 737.38, "k": "s19_4"}, {"t": 750.9, "k": "s20_0"}, {"t": 812.65, "k": "s21_0"}, {"t": 894.28, "k": "s22_0"}, {"t": 919.72, "k": "s22_1"}], "captions": [{"t": 0.6, "e": 4.18, "s": "Hello, and welcome to Form One Mathematics."}, {"t": 4.73, "e": 7.38, "s": "I will guide you through this lesson."}, {"t": 7.93, "e": 11.96, "s": "Today we ask a big question: what is Mathematics?"}, {"t": 12.51, "e": 15.99, "s": "You will need your exercise book and a pencil."}, {"t": 16.54, "e": 21.34, "s": "You will also read a page of your textbook and watch a short video."}, {"t": 21.89, "e": 24.79, "s": "When the video stops, it is your turn."}, {"t": 25.09, "e": 26.35, "s": "Let's begin."}, {"t": 27.25, "e": 28.83, "s": "We have five steps:"}, {"t": 29.13, "e": 33.48, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 34.03, "e": 40.62, "s": "You will look, find rules, learn the key ideas, practise, and then take a short exit ticket."}, {"t": 41.52, "e": 47.58, "s": "By the end, you will be able to say what Mathematics is, and find the rule of a pattern."}, {"t": 48.13, "e": 53.55, "s": "You will also see that Mathematics is a language, written in symbols."}, {"t": 54.45, "e": 57.37, "s": "Picture a kanga, with its bright shapes."}, {"t": 57.67, "e": 60.4, "s": "Then picture a bus timetable."}, {"t": 60.95, "e": 62.81, "s": "What do they have in common?"}, {"t": 63.11, "e": 64.62, "s": "Think for a moment."}, {"t": 68.17, "e": 72.08, "s": "What do a kanga and a bus timetable have in common?"}, {"t": 73.08, "e": 76.83, "s": "On the kanga, the same shape repeats along the cloth."}, {"t": 77.33, "e": 84.14, "s": "On the timetable, we see 6:00, 6:15, 6:30, 6:45, and so on."}, {"t": 84.64, "e": 88.63, "s": "Both have a pattern: something that repeats by a rule."}, {"t": 88.93, "e": 93.15, "s": "Mathematics helps us see patterns and relationships."}, {"t": 94.05, "e": 96.4, "s": "Look closely at the bus times."}, {"t": 96.9, "e": 99.69, "s": "The first bus leaves at 6:00."}, {"t": 100.19, "e": 103.01, "s": "The next one leaves at 6:15."}, {"t": 103.51, "e": 105.21, "s": "Then 6:30."}, {"t": 105.71, "e": 107.68, "s": "Then 6:45."}, {"t": 107.98, "e": 110.92, "s": "The gap is 15 minutes each time."}, {"t": 111.47, "e": 115.63, "s": "What time does the next bus leave, after 6:45?"}, {"t": 116.63, "e": 121.94, "s": "It leaves at 7:00, which is 15 minutes after 6:45."}, {"t": 122.24, "e": 125.85, "s": "When you know the rule, you can predict what comes next."}, {"t": 126.75, "e": 128.33, "s": "Now we Explore."}, {"t": 128.63, "e": 130.95, "s": "Here are three small tasks."}, {"t": 131.25, "e": 133.58, "s": "In each one, look for the rule."}, {"t": 134.13, "e": 135.36, "s": "Task one."}, {"t": 135.66, "e": 140.1, "s": "Bottle tops are in rows of 3, then 5, then 7."}, {"t": 140.4, "e": 144.09, "s": "How many go in the next two rows, and what is the rule?"}, {"t": 145.09, "e": 148.57, "s": "Each row has 2 more tops than the row before."}, {"t": 148.87, "e": 153.97, "s": "So the rule is add 2, and the next rows have 9 and 11 tops."}, {"t": 154.52, "e": 155.8, "s": "Task two."}, {"t": 156.1, "e": 164.67, "s": "1 kilogram of rice costs 2,800 shillings, and 2 kilograms cost 5,600."}, {"t": 164.97, "e": 167.64, "s": "How much do 5 kilograms cost?"}, {"t": 168.64, "e": 173.61, "s": "Multiply the price of 1 kilogram by the number of kilograms."}, {"t": 173.91, "e": 179.07, "s": "2,800 × 5 = 14,000 shillings."}, {"t": 179.62, "e": 180.93, "s": "Task three."}, {"t": 181.23, "e": 183.89, "s": "Look at the sign on the third line."}, {"t": 184.19, "e": 185.49, "s": "What does it mean?"}, {"t": 186.49, "e": 188.61, "s": "It means is less than."}, {"t": 188.91, "e": 191.83, "s": "For example, 3 is less than 8."}, {"t": 192.13, "e": 197.1, "s": "In all three tasks, the rule stays the same, but the numbers change."}, {"t": 198.0, "e": 206.04, "s": "Under the video there are links: a classroom in Tanzania, a page about Mathematics, and a talk by Eddie Woo."}, {"t": 206.59, "e": 209.94, "s": "Look for patterns in your own classroom too."}, {"t": 210.84, "e": 212.46, "s": "Now we Explain."}, {"t": 212.76, "e": 219.97, "s": "Mathematics is the science of numbers, quantity, shape, pattern and the relations between them."}, {"t": 220.52, "e": 222.59, "s": "It has five key words."}, {"t": 223.09, "e": 226.66, "s": "First, numbers, such as 3 or 400."}, {"t": 226.96, "e": 233.08, "s": "The word Mathematics comes from a Greek word, mathema, which means that which is learnt."}, {"t": 233.58, "e": 238.38, "s": "Second, quantity: how much there is, such as a bucket of water."}, {"t": 238.88, "e": 242.33, "s": "Third, shape, such as the triangle of a roof."}, {"t": 242.83, "e": 246.1, "s": "Fourth, pattern, something that follows a rule."}, {"t": 246.6, "e": 251.57, "s": "Fifth, relations: how things are linked, such as more than, or less than."}, {"t": 252.12, "e": 253.83, "s": "Pause the video now."}, {"t": 254.13, "e": 258.07, "s": "Write the definition, and underline the five key words."}, {"t": 258.62, "e": 263.36, "s": "Now read what your textbook says about the meaning of Mathematics."}, {"t": 263.91, "e": 270.33, "s": "Open page 1 of your Form One Mathematics book, or use the link on your screen."}, {"t": 270.88, "e": 275.51, "s": "Read the introduction, and the part called Meaning of Mathematics."}, {"t": 276.06, "e": 281.48, "s": "Look for what Mathematics grew from, and why it is called a language of science."}, {"t": 282.03, "e": 283.22, "s": "Your turn."}, {"t": 283.52, "e": 287.75, "s": "Read page 1, then answer the questions on your screen."}, {"t": 288.75, "e": 295.85, "s": "The book says that numbers, measurements, shapes and equations are only a small part of Mathematics."}, {"t": 296.4, "e": 302.25, "s": "Mathematics grew from counting, measuring, and describing the shapes of objects."}, {"t": 302.8, "e": 309.71, "s": "It is called a language of science, because its reasoning helps us understand and predict nature."}, {"t": 310.61, "e": 313.32, "s": "Key point one is the definition."}, {"t": 313.82, "e": 318.36, "s": "Shape and pattern are in it, so Mathematics is more than numbers."}, {"t": 318.66, "e": 322.35, "s": "A builder uses shape, and a tailor uses pattern."}, {"t": 323.25, "e": 326.26, "s": "Key point two: a pattern has a rule."}, {"t": 326.56, "e": 328.37, "s": "Watch how I find it."}, {"t": 328.87, "e": 332.05, "s": "I start with 5, and I look at the change:"}, {"t": 332.35, "e": 335.06, "s": "9 − 5 = 4."}, {"t": 335.56, "e": 337.8, "s": "So I add 4 to get 9."}, {"t": 338.3, "e": 340.14, "s": "Next is 13."}, {"t": 340.44, "e": 341.82, "s": "I check again:"}, {"t": 342.12, "e": 345.04, "s": "13 − 9 = 4."}, {"t": 345.34, "e": 347.5, "s": "The rule is add 4."}, {"t": 348.0, "e": 350.09, "s": "Then comes 17."}, {"t": 350.59, "e": 352.4, "s": "Now I can predict:"}, {"t": 352.7, "e": 356.16, "s": "17 + 4 = 21."}, {"t": 357.06, "e": 358.42, "s": "Key point three:"}, {"t": 358.72, "e": 361.28, "s": "Mathematics is a language."}, {"t": 361.58, "e": 366.0, "s": "Its symbols and letters stand for ideas, as words do."}, {"t": 366.5, "e": 373.58, "s": "The first line, 3x + 2 = 11, says: three times a number, plus two, is eleven."}, {"t": 374.13, "e": 375.33, "s": "Your turn."}, {"t": 375.63, "e": 378.66, "s": "How do we say the second line in words?"}, {"t": 378.96, "e": 382.95, "s": "And in the third line, which letter is the larger number?"}, {"t": 383.95, "e": 387.36, "s": "The second line says: half of a number is 7."}, {"t": 387.86, "e": 391.34, "s": "The third line says that a is less than b."}, {"t": 391.64, "e": 396.12, "s": "The open side of the sign always faces the larger number."}, {"t": 396.67, "e": 402.68, "s": "Now you will watch part of a talk by Eddie Woo, a mathematics teacher in Australia."}, {"t": 403.23, "e": 407.76, "s": "He says that mathematics is a sense, like sight and touch."}, {"t": 408.31, "e": 416.48, "s": "Listen for three things: what this sense is for, what he compares a river delta with, and the name of the shapes he shows."}, {"t": 417.03, "e": 418.22, "s": "Your turn."}, {"t": 418.52, "e": 423.11, "s": "Watch the video on your screen, then answer the questions below it."}, {"t": 424.11, "e": 431.36, "s": "Eddie Woo says that mathematics is our sense for patterns, relationships and logical connections."}, {"t": 431.91, "e": 435.09, "s": "He compares a river delta with a tree."}, {"t": 435.39, "e": 437.78, "s": "Both branch in the same way."}, {"t": 438.33, "e": 441.98, "s": "Mathematicians call shapes like these fractals."}, {"t": 442.53, "e": 447.67, "s": "Look for them on your way home: in a tree, in a leaf, or in the clouds."}, {"t": 448.57, "e": 451.49, "s": "For any pattern, use these four steps."}, {"t": 451.99, "e": 453.89, "s": "One: look at the change."}, {"t": 454.39, "e": 455.97, "s": "Two: say the rule."}, {"t": 456.47, "e": 458.92, "s": "Three: use the rule to predict."}, {"t": 459.42, "e": 461.66, "s": "Four: check with the next term."}, {"t": 462.16, "e": 464.76, "s": "Your teacher may mark with codes."}, {"t": 465.06, "e": 467.5, "s": "A tick means all correct."}, {"t": 467.8, "e": 470.51, "s": "S means a step is missing."}, {"t": 470.81, "e": 474.97, "s": "R means no rule, and K means a symbol misread."}, {"t": 475.87, "e": 478.85, "s": "Now check yourself with a new pattern:"}, {"t": 479.15, "e": 481.9, "s": "2, 6, 18, 54."}, {"t": 482.2, "e": 483.87, "s": "Use the four steps."}, {"t": 484.42, "e": 487.43, "s": "What is the next term, and what is the rule?"}, {"t": 488.43, "e": 494.38, "s": "The next term is 162, and the rule is multiply by 3."}, {"t": 494.88, "e": 497.42, "s": "2 × 3 = 6."}, {"t": 497.92, "e": 500.8, "s": "6 × 3 = 18."}, {"t": 501.3, "e": 504.5, "s": "18 × 3 = 54."}, {"t": 505.0, "e": 509.58, "s": "And 54 × 3 = 162."}, {"t": 510.48, "e": 512.38, "s": "Now spot the mistake."}, {"t": 512.93, "e": 517.95, "s": "A student says: a pattern must always add the same number each time."}, {"t": 518.25, "e": 520.42, "s": "Is this true or false?"}, {"t": 521.42, "e": 522.7, "s": "It is false."}, {"t": 523.0, "e": 525.88, "s": "Look at this pattern, which starts with 2."}, {"t": 526.38, "e": 528.84, "s": "2 × 2 = 4."}, {"t": 529.34, "e": 531.92, "s": "4 × 2 = 8."}, {"t": 532.42, "e": 535.1, "s": "8 × 2 = 16."}, {"t": 535.4, "e": 538.16, "s": "This one multiplies each time."}, {"t": 538.46, "e": 542.74, "s": "A pattern can add, subtract, multiply, or take turns."}, {"t": 543.64, "e": 545.82, "s": "Now an exam question."}, {"t": 546.12, "e": 548.51, "s": "Write your answer in your book."}, {"t": 549.06, "e": 554.14, "s": "Write the next two terms and the rule for 3, 6, 12, 24."}, {"t": 555.14, "e": 561.24, "s": "The answer is 48 and 96, because we multiply by 2 each time."}, {"t": 561.74, "e": 564.26, "s": "3 × 2 = 6."}, {"t": 564.76, "e": 567.44, "s": "6 × 2 = 12."}, {"t": 567.94, "e": 570.99, "s": "12 × 2 = 24."}, {"t": 571.49, "e": 574.76, "s": "24 × 2 = 48."}, {"t": 575.26, "e": 578.8, "s": "And 48 × 2 = 96."}, {"t": 579.1, "e": 581.83, "s": "In an exam, write the rule too."}, {"t": 582.73, "e": 584.39, "s": "Now we Elaborate."}, {"t": 584.69, "e": 587.47, "s": "It is time to practise reading symbols."}, {"t": 588.02, "e": 590.28, "s": "Choose the words for each line."}, {"t": 590.58, "e": 595.51, "s": "Then explain why Mathematics is a language, using two symbols."}, {"t": 596.51, "e": 598.92, "s": "Seven is less than ten."}, {"t": 599.22, "e": 602.72, "s": "The open side of the sign faces the ten."}, {"t": 603.22, "e": 608.1, "s": "Twenty-five per cent, which means 25 out of 100."}, {"t": 608.6, "e": 611.44, "s": "Four times five equals twenty."}, {"t": 611.74, "e": 618.01, "s": "Mathematics is a language because its symbols stand for ideas, just like words."}, {"t": 618.91, "e": 620.43, "s": "Next, the Switcher:"}, {"t": 620.73, "e": 623.58, "s": "1, 1, 2, 3, 5, 8."}, {"t": 623.88, "e": 625.66, "s": "The gap keeps changing."}, {"t": 625.96, "e": 627.79, "s": "Is it still a pattern?"}, {"t": 628.09, "e": 629.35, "s": "Think about it."}, {"t": 632.9, "e": 635.03, "s": "What number comes after 8?"}, {"t": 635.33, "e": 637.4, "s": "And is this still a pattern?"}, {"t": 638.4, "e": 639.87, "s": "Yes, it is."}, {"t": 640.17, "e": 641.71, "s": "We start with 1."}, {"t": 642.21, "e": 643.85, "s": "Then 1 again."}, {"t": 644.35, "e": 646.83, "s": "1 + 1 = 2."}, {"t": 647.33, "e": 649.84, "s": "1 + 2 = 3."}, {"t": 650.34, "e": 652.86, "s": "2 + 3 = 5."}, {"t": 653.16, "e": 656.32, "s": "Each term is the sum of the two before it."}, {"t": 656.82, "e": 659.42, "s": "3 + 5 = 8."}, {"t": 659.92, "e": 663.44, "s": "So next is 5 + 8 = 13."}, {"t": 663.74, "e": 666.92, "s": "A pattern needs a rule, not the same gap."}, {"t": 667.82, "e": 672.51, "s": "Now the most important question: the Ultimate Assessment Question."}, {"t": 672.81, "e": 676.03, "s": "Work alone, and show every step in your book."}, {"t": 676.58, "e": 679.81, "s": "These codes show what a good answer needs."}, {"t": 680.31, "e": 682.74, "s": "A tick means all correct."}, {"t": 683.24, "e": 685.86, "s": "S means a step is missed."}, {"t": 686.36, "e": 689.09, "s": "R means the rule is not stated."}, {"t": 689.59, "e": 692.45, "s": "K means a symbol is misread."}, {"t": 693.0, "e": 698.27, "s": "A daladala leaves Mwenge every 15 minutes from 6:00 a.m."}, {"t": 698.57, "e": 703.16, "s": "What is the pattern, and how does Mathematics help a passenger?"}, {"t": 703.46, "e": 707.53, "s": "Then, if you arrive at 6:20, how long do you wait?"}, {"t": 708.43, "e": 710.22, "s": "Let's check your answer."}, {"t": 710.72, "e": 718.34, "s": "The daladalas leave at 6:00, 6:15, 6:30, and so on: add 15 minutes each time."}, {"t": 718.64, "e": 723.21, "s": "If you arrive at 6:20, you wait 10 minutes for the 6:30."}, {"t": 723.71, "e": 728.06, "s": "Start at 6:00 and add 15 to get 6:15."}, {"t": 728.36, "e": 733.39, "s": "Mathematics finds the pattern, then uses it to predict and plan."}, {"t": 733.89, "e": 737.03, "s": "Add 15 again to get 6:30."}, {"t": 737.53, "e": 740.45, "s": "And again to get 6:45."}, {"t": 741.0, "e": 743.28, "s": "Now mark your own answer."}, {"t": 743.58, "e": 745.84, "s": "Which code do you give yourself?"}, {"t": 746.84, "e": 750.45, "s": "If something is missing, add it to your answer now."}, {"t": 751.35, "e": 753.95, "s": "Here are five practice questions."}, {"t": 754.25, "e": 756.79, "s": "Write your answers in your book."}, {"t": 757.34, "e": 759.65, "s": "Do questions one and two."}, {"t": 760.65, "e": 765.36, "s": "In question one, we add 10, so the terms are 40 and 50."}, {"t": 765.66, "e": 772.32, "s": "In question two, these are square numbers, so next is 5 × 5 = 25."}, {"t": 772.87, "e": 775.45, "s": "Now do questions three and four."}, {"t": 776.45, "e": 781.74, "s": "Question three is n + 7 = 15, and any letter is fine."}, {"t": 782.04, "e": 787.24, "s": "Question four says: twice a number, minus three, is greater than five."}, {"t": 787.54, "e": 792.0, "s": "The open side faces left, so the left side is greater."}, {"t": 792.55, "e": 794.37, "s": "Now question five."}, {"t": 794.67, "e": 798.12, "s": "Neema arrives at 7:10 a.m."}, {"t": 798.42, "e": 802.37, "s": "When is the next daladala, and how long does she wait?"}, {"t": 803.37, "e": 807.59, "s": "The daladalas leave at 7:00, then 7:15."}, {"t": 807.89, "e": 812.2, "s": "So Neema, who arrives at 7:10, waits 5 minutes."}, {"t": 813.1, "e": 816.24, "s": "Now we Evaluate, with your exit ticket."}, {"t": 816.54, "e": 818.84, "s": "Do not look back at your notes."}, {"t": 819.39, "e": 823.0, "s": "One: define Mathematics in one sentence."}, {"t": 823.55, "e": 828.37, "s": "Two: continue 3, 7, 11, 15, and state the rule."}, {"t": 828.92, "e": 831.73, "s": "Three: write the two statements in words."}, {"t": 832.28, "e": 836.21, "s": "Four: write in symbols, a number doubled is twenty."}, {"t": 836.76, "e": 837.66, "s": "Five:"}, {"t": 837.96, "e": 841.92, "s": "Amina says, Mathematics is only about numbers."}, {"t": 842.22, "e": 843.46, "s": "Do you agree?"}, {"t": 843.76, "e": 846.13, "s": "Give two pieces of evidence."}, {"t": 847.13, "e": 848.02, "s": "One:"}, {"t": 848.32, "e": 855.54, "s": "Mathematics is the science of numbers, quantity, shape, pattern and the relations between them."}, {"t": 856.09, "e": 856.92, "s": "Two:"}, {"t": 857.22, "e": 861.23, "s": "19 and 23, and the rule is add 4."}, {"t": 861.78, "e": 866.68, "s": "Three: five plus four equals nine, and twelve is greater than eight."}, {"t": 867.23, "e": 868.05, "s": "Four:"}, {"t": 868.35, "e": 870.56, "s": "2n = 20."}, {"t": 871.11, "e": 873.23, "s": "Five: you should disagree."}, {"t": 873.53, "e": 877.94, "s": "Mathematics also studies shape, pattern and relations."}, {"t": 878.49, "e": 883.51, "s": "Question two has two marks, and questions three and four have one each."}, {"t": 883.81, "e": 887.09, "s": "With four marks, you are ready for the next lesson."}, {"t": 887.39, "e": 890.87, "s": "With two or three, go over the Explain part again."}, {"t": 891.17, "e": 893.83, "s": "With fewer, ask your teacher for help."}, {"t": 894.73, "e": 900.03, "s": "For homework, do Activity 1.1, on page 2 of your textbook."}, {"t": 900.33, "e": 907.56, "s": "Find three places at home where Mathematics is used, and write the pattern or calculation for each."}, {"t": 908.11, "e": 911.67, "s": "Also finish any practice questions you missed."}, {"t": 912.22, "e": 915.19, "s": "Last of all, answer our big question."}, {"t": 915.74, "e": 918.87, "s": "What is Mathematics, and where do we see it?"}, {"t": 919.87, "e": 926.19, "s": "Mathematics helps us see patterns and relationships, and symbols are its language."}, {"t": 926.49, "e": 930.45, "s": "We see it in a kanga, a timetable and a market."}, {"t": 931.0, "e": 933.12, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 72.53, "resume": 72.78}, {"code": "C2", "t": 116.08, "resume": 116.33}, {"code": "C3", "t": 144.54, "resume": 144.79}, {"code": "C4", "t": 168.09, "resume": 168.34}, {"code": "C5", "t": 185.94, "resume": 186.19}, {"code": "C6", "t": 288.2, "resume": 288.45}, {"code": "C7", "t": 383.4, "resume": 383.65}, {"code": "C8", "t": 423.56, "resume": 423.81}, {"code": "C9", "t": 487.88, "resume": 488.13}, {"code": "C10", "t": 520.87, "resume": 521.12}, {"code": "C11", "t": 554.59, "resume": 554.84}, {"code": "C12", "t": 595.96, "resume": 596.21}, {"code": "C13", "t": 637.85, "resume": 638.1}, {"code": "C14", "t": 707.98, "resume": 708.13}, {"code": "C15", "t": 746.29, "resume": 746.54}, {"code": "C16", "t": 760.1, "resume": 760.35}, {"code": "C17", "t": 775.9, "resume": 776.15}, {"code": "C18", "t": 802.82, "resume": 803.07}, {"code": "C19", "t": 846.58, "resume": 846.83}, {"code": "C20", "t": 919.32, "resume": 919.57}], "questions": {"C1": {"title": "What do a kanga and a bus timetable have in common?", "fields": [{"label": "", "kind": "choice", "opts": ["Both are made of cloth", "Both have a pattern", "Both show prices"], "a": 1}], "hint": "Think about what happens again and again in each one.", "gate": "check"}, "C2": {"title": "What time does the next bus leave, after 6:45?", "fields": [{"label": "Next time", "kind": "text", "a": "^\\s*(0?7\\s*([:.h]?\\s*00)?\\s*(a\\.?\\s?m\\.?|o.?clock)?|seven(\\s*o.?clock)?)\\s*\\.?\\s*$", "eg": "7:00", "m": "7:00, because 6:45 + 15 minutes = 7:00"}], "hint": "Add 15 minutes to 6:45.", "gate": "check"}, "C3": {"title": "Bottle tops: 3, 5, 7. What comes next, and what is the rule?", "fields": [{"label": "Tops in the next two rows (two numbers)", "kind": "text", "a": "^[^\\d]*9[^\\d]+11[^\\d]*$", "eg": "9, 11", "m": "9 and 11"}, {"label": "The rule", "kind": "choice", "opts": ["add 2 each time", "add 3 each time", "multiply by 2"], "a": 0}], "hint": "Count how many more tops each row has than the row before it.", "gate": "check"}, "C4": {"title": "1 kg of rice costs 2,800 shillings. How much do 5 kg cost?", "fields": [{"label": "Price in shillings", "kind": "text", "a": "^\\s*(tzs|tshs?|shs?)?\\s*\\.?\\s*14[\\s,.]?000\\s*(tzs|tshs?|shs?|shillings?|/=|/-|=)?\\s*\\.?\\s*$", "eg": "14,000", "m": "14,000 shillings, because 2,800 × 5 = 14,000"}], "hint": "Every kilogram costs the same. You need 5 of them.", "gate": "check"}, "C5": {"title": "What does the sign < mean?", "fields": [{"label": "", "kind": "choice", "opts": ["is greater than", "is equal to", "is less than"], "a": 2}], "hint": "The open side of the sign faces the larger number.", "gate": "check"}, "C6": {"title": "Textbook: what does page 1 say?", "read": {"book": "Mathematics for Secondary Schools, Form One (Tanzania Institute of Education)", "pages": "1", "look": "Read the Introduction and Meaning of Mathematics.", "link": "https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/8/"}, "fields": [{"label": "Numbers, measurements, shapes and equations are", "kind": "choice", "opts": ["all of Mathematics", "a small part of Mathematics", "not part of Mathematics"], "a": 1}, {"label": "Mathematics grew from the practices of", "kind": "choice", "opts": ["buying, selling and saving", "reading, writing and drawing", "counting, measuring and describing shapes"], "a": 2}, {"label": "Name one device on the page that is made using Mathematics", "kind": "text", "a": "phone|computer|televi|\\btv|satellite", "eg": "satellite", "m": "mobile phones, computers, television sets or satellites"}, {"label": "Why is Mathematics called a language of science?", "kind": "text", "m": "Its reasoning helps us understand and predict nature."}], "hint": "Look again under Meaning of Mathematics, and at the Introduction.", "gate": "check"}, "C7": {"title": "Say the symbols in words", "fields": [{"label": "n ÷ 2 = 7 says", "kind": "choice", "opts": ["two less than a number is 7", "half of a number is 7", "twice a number is 7"], "a": 1}, {"label": "In a < b, the larger number is", "kind": "choice", "opts": ["a", "b", "neither: they are equal"], "a": 1}], "hint": "Dividing by 2 gives a half. The open side of the sign faces the larger number.", "gate": "check"}, "C8": {"title": "Video: what did Eddie Woo show you?", "watch": {"youtube": "PXwStduNw14", "start": 346, "end": 645, "title": "Eddie Woo: Mathematics is the sense you never knew you had"}, "fields": [{"label": "He says mathematics is our sense for", "kind": "choice", "opts": ["big numbers and fast adding", "patterns, relationships and logical connections", "remembering formulas"], "a": 1}, {"label": "He compares a river delta with", "kind": "choice", "opts": ["a road map", "a mountain", "a tree"], "a": 2}, {"label": "What do mathematicians call these shapes? (one word)", "kind": "text", "a": "fra[ck]t[aei]?l", "eg": "fractals", "m": "fractals"}, {"label": "Name one more place where you can see these shapes", "kind": "text", "a": "lightn|blood|vein|vessel|body|broccoli|fern|leaf|leaves|cloud", "eg": "lightning", "m": "lightning, blood vessels, broccoli, fern leaves or clouds"}], "hint": "Watch again from the river delta onwards.", "gate": "check"}, "C9": {"title": "What is the next term of 2, 6, 18, 54?", "fields": [{"label": "Next term", "kind": "text", "a": "^\\s*162\\s*\\.?\\s*$", "eg": "162", "m": "162"}, {"label": "The rule", "kind": "choice", "opts": ["add 4 each time", "add 36 each time", "multiply by 3"], "a": 2}], "hint": "The gap is not the same each time, so try multiplying.", "gate": "check"}, "C10": {"title": "“A pattern must always add the same number.” True or false?", "fields": [{"label": "", "kind": "choice", "opts": ["True", "False"], "a": 1}], "hint": "Look back at 2, 6, 18, 54. Did it add the same number?", "gate": "check"}, "C11": {"title": "Write the next two terms and the rule: 3, 6, 12, 24", "fields": [{"label": "The next two terms", "kind": "text", "a": "^[^\\d]*48[^\\d]+96[^\\d]*$", "eg": "48, 96", "m": "48 and 96"}, {"label": "The rule", "kind": "choice", "opts": ["add 3 each time", "multiply by 2", "add 6 each time"], "a": 1}], "hint": "How do you get from 3 to 6, and then from 6 to 12?", "gate": "check"}, "C12": {"title": "Read the symbols in words", "fields": [{"label": "7 < 10", "kind": "choice", "opts": ["ten is less than seven", "seven is greater than ten", "seven is less than ten"], "a": 2}, {"label": "25%", "kind": "choice", "opts": ["twenty-five per cent", "twenty-five cents", "two point five"], "a": 0}, {"label": "4 × 5 = 20", "kind": "choice", "opts": ["four plus five equals twenty", "four times five equals twenty"], "a": 1}, {"label": "Why is Mathematics a language? Use two symbols.", "kind": "text", "m": "Its symbols stand for ideas, like words in a language. For example, + means add, and < means is less than."}], "hint": "Read each line from left to right, one sign at a time.", "gate": "check"}, "C13": {"title": "1, 1, 2, 3, 5, 8: what comes next?", "fields": [{"label": "Next number", "kind": "text", "a": "^\\s*(13|thirteen)\\s*\\.?\\s*$", "eg": "13", "m": "13, because 5 + 8 = 13"}, {"label": "Is it still a pattern?", "kind": "choice", "opts": ["Yes, there is still a rule", "No, because the gap changes"], "a": 0}], "hint": "Look at the two numbers just before each new number.", "gate": "check"}, "C14": {"title": "The big question (UAQ): the daladala from Mwenge", "fields": [{"label": "What is the pattern, and how does Mathematics help a passenger?", "kind": "text", "m": "The daladalas leave at 6:00, 6:15, 6:30, 6:45 and so on: add 15 minutes each time. Mathematics finds the pattern and uses it to predict and plan."}, {"label": "You arrive at 6:20. How many minutes do you wait?", "kind": "text", "a": "^\\s*(10|ten)\\s*(min(ute)?s?)?\\s*\\.?\\s*$", "eg": "10", "m": "10 minutes, for the 6:30 daladala"}], "uaq": true, "gate": "any", "hint": ""}, "C15": {"title": "Mark your own answer to the big question", "fields": [{"label": "Which code do you give yourself?", "kind": "choice", "opts": ["✔ all correct", "S step missing", "R rule not stated", "K symbol misread"]}], "gate": "any", "hint": ""}, "C16": {"title": "Practice 1 and 2: continue the patterns", "fields": [{"label": "1. 10, 20, 30, … (the next two terms)", "kind": "text", "a": "^[^\\d]*40[^\\d]+50[^\\d]*$", "eg": "40, 50", "m": "40 and 50"}, {"label": "2. 1, 4, 9, 16, … (the next term)", "kind": "text", "a": "^\\s*25\\s*\\.?\\s*$", "eg": "25", "m": "25"}, {"label": "2. The rule", "kind": "choice", "opts": ["add 7 each time", "multiply by 4", "square numbers"], "a": 2}], "hint": "In number 1, what is added each time? In number 2, think of each number as something times itself.", "gate": "check"}, "C17": {"title": "Practice 3 and 4: words and symbols", "fields": [{"label": "3. In symbols: seven more than a number is fifteen", "kind": "text", "a": "^\\s*(([a-z]\\s*\\+\\s*(7|seven)|(7|seven)\\s*\\+\\s*[a-z])\\s*=\\s*(15|fifteen)|(15|fifteen)\\s*=\\s*([a-z]\\s*\\+\\s*(7|seven)|(7|seven)\\s*\\+\\s*[a-z]))\\s*\\.?\\s*$", "eg": "n + 7 = 15", "m": "n + 7 = 15"}, {"label": "4. In words: 2x − 3 > 5", "kind": "choice", "opts": ["Twice a number minus three is less than five", "Twice a number minus three is greater than five", "Three minus twice a number is greater than five"], "a": 1}], "hint": "“Seven more than a number” means a number add 7. The open side of the sign faces the larger side.", "gate": "check"}, "C18": {"title": "Practice 5: Neema arrives at 7:10. How long does she wait?", "fields": [{"label": "When does the next daladala leave?", "kind": "text", "a": "^\\s*(0?7\\s*[:.h]?\\s*15\\s*(a\\.?\\s?m\\.?)?|(a\\s+)?quarter\\s+past\\s+(7|seven))\\s*\\.?\\s*$", "eg": "7:15", "m": "7:15 a.m."}, {"label": "How many minutes does she wait?", "kind": "text", "a": "^\\s*(5|five)\\s*(min(ute)?s?)?\\s*\\.?\\s*$", "eg": "5", "m": "5 minutes"}], "hint": "List the times from 7:00, adding 15 minutes each time.", "gate": "check"}, "C19": {"title": "Exit ticket", "fields": [{"label": "1. Define Mathematics in one sentence.", "kind": "text", "m": "Mathematics is the science of numbers, quantity, shape, pattern and the relations between them."}, {"label": "2. Continue 3, 7, 11, 15, … (the next two terms)", "kind": "text", "a": "^[^\\d]*19[^\\d]+23[^\\d]*$", "eg": "19, 23", "m": "19 and 23"}, {"label": "2. The rule", "kind": "choice", "opts": ["multiply by 4", "add 4 each time", "add 3 each time"], "a": 1}, {"label": "3. In words: 5 + 4 = 9 and 12 > 8", "kind": "choice", "opts": ["five plus four equals nine; twelve is less than eight", "five times four equals nine; twelve is greater than eight", "five plus four equals nine; twelve is greater than eight"], "a": 2}, {"label": "4. In symbols: a number doubled is twenty", "kind": "text", "a": "^\\s*((2\\s*[×x*·.]?\\s*[a-z]|[a-z]\\s*[×x*·]\\s*2|([a-z])\\s*\\+\\s*\\3)\\s*=\\s*(20|twenty)|(20|twenty)\\s*=\\s*(2\\s*[×x*·.]?\\s*[a-z]|[a-z]\\s*[×x*·]\\s*2|([a-z])\\s*\\+\\s*\\7))\\s*\\.?\\s*$", "eg": "2n = 20", "m": "2n = 20 (any letter)"}, {"label": "5. “Mathematics is only about numbers.” Agree or disagree? Give two pieces of evidence.", "kind": "text", "m": "Disagree. It also studies shapes (such as a triangle on a roof), patterns (such as 3, 7, 11, 15) and relations (such as more than and less than)."}], "exit": true, "gate": "any", "hint": ""}, "C20": {"title": "What is Mathematics, and where do we see it?", "fields": [{"label": "My answer", "kind": "text", "m": "Mathematics helps us see patterns and relationships, and symbols are its language. We see it in a kanga, a timetable, the market and the classroom."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s5_4": "shots/s5_4.webp", "s5_5": "shots/s5_5.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s8_5": "shots/s8_5.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s13_5": "shots/s13_5.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s14_4": "shots/s14_4.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s15_4": "shots/s15_4.webp", "s15_5": "shots/s15_5.webp", "s15_6": "shots/s15_6.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s17_4": "shots/s17_4.webp", "s17_5": "shots/s17_5.webp", "s17_6": "shots/s17_6.webp", "s17_7": "shots/s17_7.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s18_4": "shots/s18_4.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s20_0": "shots/s20_0.webp", "s21_0": "shots/s21_0.webp", "s22_0": "shots/s22_0.webp", "s22_1": "shots/s22_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Mathematics L001';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l001-mathematics-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L001', title: 'What is Mathematics?'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, lesson: LESSON.code, title: LESSON.title, subject: 'Mathematics', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused) A.currentTime = done.resume;   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform');
+  $('qtitle').textContent = q.title; f.textContent = ''; picks = [];
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  q.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0;
+}
+function closeAsk(){ asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${Math.round((w.end - w.start) / 60)} minutes). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent:`📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+function check(){
+  const p = asking; if(!p) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const marks = q.fields.map((fd, i) => isRight(fd, values[i]));
+  const entry = {answers: q.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: q.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString()};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check') return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+  picks.forEach((x, i) => { if(marks[i] !== null){ x.box.classList.toggle('right', marks[i]); x.box.classList.toggle('wrong', !marks[i]); } });
+  const used = S.tries[p.code] || 0;
+  if(!marks.includes(false)) return finish(used ? 'right on the second try' : 'right first time', 'Correct! Well done.', 'ok');
+  if(!used){ S.tries[p.code] = 1; save(); return feedback('Not quite. ' + q.hint + ' Try again.', 'bad'); }
+  picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+  finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+}
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Mathematics  ·  L001 What is Mathematics?', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on the second try: ${n('right on the second try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = r.a.result === 'right on the second try' || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L001 What is Mathematics?  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L001 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L001 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
