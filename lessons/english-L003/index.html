@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How information saved Lwaga: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://ed.ted.com/on/tdUFCocK" target="_blank" rel="noopener">▶ How the Internet works in 5 minutes (TED-Ed)</a><a href="https://en.wikipedia.org/wiki/Emergency_telephone_number" target="_blank" rel="noopener">Emergency telephone number (Wikipedia): how SOS calls work</a><a href="https://commons.wikimedia.org/wiki/Category:Telecommunications_in_Tanzania" target="_blank" rel="noopener">Photo: Telecommunications in Tanzania</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One English</div>
+  <h1>How information saved Lwaga</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>A story about a phone and the internet in an emergency, and six new words. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One English Student’s Book. You need the internet for a video of about two minutes.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://ed.ted.com/on/tdUFCocK" target="_blank" rel="noopener">▶ How the Internet works in 5 minutes (TED-Ed)</a><a href="https://en.wikipedia.org/wiki/Emergency_telephone_number" target="_blank" rel="noopener">Emergency telephone number (Wikipedia): how SOS calls work</a><a href="https://commons.wikimedia.org/wiki/Category:Telecommunications_in_Tanzania" target="_blank" rel="noopener">Photo: Telecommunications in Tanzania</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 863.22, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 31.24, "k": "s2_0"}, {"t": 56.83, "k": "s3_0"}, {"t": 80.21, "k": "s4_0"}, {"t": 107.99, "k": "s4_1"}, {"t": 120.5, "k": "s5_0"}, {"t": 152.63, "k": "s5_1"}, {"t": 159.22, "k": "s6_0"}, {"t": 202.8, "k": "s7_0"}, {"t": 207.38, "k": "s7_1"}, {"t": 214.37, "k": "s7_2"}, {"t": 220.41, "k": "s7_3"}, {"t": 240.66, "k": "s7_4"}, {"t": 248.09, "k": "s8_0"}, {"t": 299.7, "k": "s9_0"}, {"t": 305.26, "k": "s9_1"}, {"t": 309.85, "k": "s9_2"}, {"t": 316.28, "k": "s9_3"}, {"t": 323.21, "k": "s9_4"}, {"t": 332.78, "k": "s9_5"}, {"t": 357.32, "k": "s10_0"}, {"t": 369.34, "k": "s10_1"}, {"t": 375.28, "k": "s10_2"}, {"t": 384.08, "k": "s10_3"}, {"t": 391.13, "k": "s10_4"}, {"t": 396.44, "k": "s10_5"}, {"t": 406.52, "k": "s10_6"}, {"t": 415.35, "k": "s11_0"}, {"t": 465.53, "k": "s11_1"}, {"t": 477.64, "k": "s11_2"}, {"t": 485.37, "k": "s11_3"}, {"t": 495.2, "k": "s11_4"}, {"t": 499.58, "k": "s11_5"}, {"t": 507.86, "k": "s12_0"}, {"t": 512.31, "k": "s12_1"}, {"t": 517.61, "k": "s12_2"}, {"t": 522.51, "k": "s12_3"}, {"t": 527.34, "k": "s12_4"}, {"t": 532.66, "k": "s12_5"}, {"t": 538.06, "k": "s13_0"}, {"t": 560.52, "k": "s13_1"}, {"t": 568.42, "k": "s14_0"}, {"t": 592.09, "k": "s14_1"}, {"t": 604.53, "k": "s15_0"}, {"t": 618.46, "k": "s15_1"}, {"t": 641.15, "k": "s15_2"}, {"t": 664.82, "k": "s16_0"}, {"t": 685.87, "k": "s16_1"}, {"t": 690.29, "k": "s16_2"}, {"t": 692.22, "k": "s16_3"}, {"t": 694.26, "k": "s16_4"}, {"t": 696.27, "k": "s16_5"}, {"t": 702.96, "k": "s17_0"}, {"t": 735.66, "k": "s18_0"}, {"t": 742.25, "k": "s18_1"}, {"t": 745.45, "k": "s18_2"}, {"t": 750.71, "k": "s18_3"}, {"t": 753.9, "k": "s18_4"}, {"t": 756.77, "k": "s18_5"}, {"t": 778.14, "k": "s19_0"}, {"t": 790.91, "k": "s19_1"}, {"t": 794.68, "k": "s19_2"}, {"t": 801.58, "k": "s19_3"}, {"t": 810.05, "k": "s19_4"}, {"t": 819.51, "k": "s19_5"}, {"t": 833.32, "k": "s20_0"}], "captions": [{"t": 0.6, "e": 3.91, "s": "Hello, and welcome to Form One English."}, {"t": 4.46, "e": 7.1, "s": "I will guide you through this lesson."}, {"t": 7.65, "e": 15.65, "s": "Today we read a story called Lost in the wild, and ask: how can a phone and the internet help a person in danger?"}, {"t": 16.2, "e": 20.87, "s": "You will need your exercise book, a pencil and your Student’s Book."}, {"t": 21.42, "e": 25.78, "s": "You will also read a page of your book and watch a short video."}, {"t": 26.33, "e": 29.23, "s": "When the video stops, it is your turn."}, {"t": 29.53, "e": 30.79, "s": "Let’s begin."}, {"t": 31.69, "e": 33.26, "s": "We have five steps:"}, {"t": 33.56, "e": 37.92, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 38.47, "e": 41.67, "s": "You will think about a phone in an emergency."}, {"t": 41.97, "e": 48.96, "s": "Then you will read a story, watch a short video, learn six words, and practise answering with evidence."}, {"t": 49.51, "e": 51.95, "s": "Keep one question in mind."}, {"t": 52.25, "e": 56.38, "s": "How can a phone and the internet help a person in danger?"}, {"t": 57.28, "e": 64.3, "s": "By the end, you will be able to complete a story map: who, where, the problem, the actions, and the ending."}, {"t": 64.85, "e": 72.04, "s": "You will match six words to their meanings, and list Lwaga’s actions in order, saying how each one helped."}, {"t": 72.59, "e": 79.76, "s": "You will also suggest two other ways the internet can improve a person’s life, with an example each."}, {"t": 80.66, "e": 84.59, "s": "Imagine you are lost and hurt in a strange place."}, {"t": 84.89, "e": 87.96, "s": "Your phone shows an aeroplane sign."}, {"t": 88.26, "e": 93.25, "s": "That means flight mode, and in flight mode the phone has no network."}, {"t": 93.8, "e": 95.55, "s": "What would you do first?"}, {"t": 95.85, "e": 97.36, "s": "Think for a moment."}, {"t": 100.91, "e": 105.1, "s": "Your phone is in flight mode, and you are lost and hurt."}, {"t": 105.4, "e": 107.14, "s": "What would you do first?"}, {"t": 108.14, "e": 112.48, "s": "A phone sends a message through network towers like these."}, {"t": 112.78, "e": 116.02, "s": "Without a network, the message cannot go."}, {"t": 116.32, "e": 120.05, "s": "So one good first step is to switch off flight mode."}, {"t": 120.95, "e": 123.66, "s": "Here is a sentence to remember:"}, {"t": 123.96, "e": 127.91, "s": "In an emergency, information helps us to, blank."}, {"t": 128.21, "e": 133.14, "s": "Information helps us to get help, to find the way, or to call family."}, {"t": 133.69, "e": 136.69, "s": "Now say the sentence aloud, twice."}, {"t": 142.24, "e": 146.23, "s": "Think of one thing you would do with a phone in an emergency."}, {"t": 146.53, "e": 147.43, "s": "Write it."}, {"t": 147.98, "e": 151.78, "s": "Write one thing you would do with a phone in an emergency."}, {"t": 152.78, "e": 158.77, "s": "Good answers are: switch off flight mode, call, send a message, or share your location."}, {"t": 159.67, "e": 161.25, "s": "Now we Explore."}, {"t": 161.55, "e": 164.56, "s": "Open your Student’s Book at page three."}, {"t": 164.86, "e": 167.4, "s": "This is the story of Lwaga."}, {"t": 167.95, "e": 171.64, "s": "Read the story slowly, one paragraph at a time."}, {"t": 171.94, "e": 180.28, "s": "Then fill in a story map in your exercise book, with five boxes: who, where, problem, actions, and rescued."}, {"t": 180.83, "e": 182.73, "s": "You have about seven minutes."}, {"t": 183.03, "e": 185.57, "s": "Pause the video now, and read."}, {"t": 185.87, "e": 189.17, "s": "Then press play, and answer three questions."}, {"t": 189.72, "e": 191.49, "s": "Why was he travelling?"}, {"t": 191.79, "e": 194.63, "s": "What did he see on his phone when he woke up?"}, {"t": 194.93, "e": 197.28, "s": "How much battery did he have?"}, {"t": 198.28, "e": 199.07, "s": "Good."}, {"t": 199.37, "e": 202.35, "s": "Now check your answers on the next slide."}, {"t": 203.25, "e": 207.03, "s": "Here are the three questions again, with the answers."}, {"t": 207.53, "e": 209.3, "s": "Why was he travelling?"}, {"t": 209.6, "e": 214.02, "s": "To Lesotho, because he won a Geography essay competition."}, {"t": 214.52, "e": 217.35, "s": "What did he see on his phone when he woke up?"}, {"t": 217.65, "e": 220.06, "s": "His phone was in flight mode."}, {"t": 220.56, "e": 222.91, "s": "How much battery did he have?"}, {"t": 223.21, "e": 225.24, "s": "Thirty-seven percent."}, {"t": 225.79, "e": 228.88, "s": "Now say the problem in one sentence."}, {"t": 229.18, "e": 230.69, "s": "Think for a moment."}, {"t": 234.24, "e": 236.51, "s": "What was Lwaga’s problem?"}, {"t": 236.81, "e": 239.81, "s": "Say it in one sentence, then type it."}, {"t": 240.81, "e": 242.44, "s": "Here is a model:"}, {"t": 242.74, "e": 247.64, "s": "Lwaga survived a plane crash and was alone, injured and lost."}, {"t": 248.54, "e": 251.66, "s": "Now watch a short video, about two minutes."}, {"t": 251.96, "e": 256.52, "s": "It shows how a message travels from a phone across the internet."}, {"t": 256.82, "e": 260.17, "s": "That is how Lwaga’s SOS travelled."}, {"t": 260.72, "e": 264.56, "s": "Listen for these things: how does information travel?"}, {"t": 264.86, "e": 266.89, "s": "What does every device have?"}, {"t": 267.19, "e": 269.34, "s": "And what do routers do?"}, {"t": 269.89, "e": 273.41, "s": "There is also a link about emergency numbers."}, {"t": 273.71, "e": 276.34, "s": "You can open it after the lesson."}, {"t": 276.89, "e": 279.13, "s": "How does information travel?"}, {"t": 279.43, "e": 281.45, "s": "What does every device have?"}, {"t": 281.75, "e": 284.27, "s": "What do routers do with packets?"}, {"t": 285.27, "e": 291.69, "s": "Information travels in small pieces called packets, and they are put back together at the end."}, {"t": 291.99, "e": 295.09, "s": "Every device has an IP address."}, {"t": 295.39, "e": 299.25, "s": "Routers pass the packets on, towards where they are going."}, {"t": 300.15, "e": 301.77, "s": "Now we Explain."}, {"t": 302.07, "e": 304.91, "s": "Check your story map against this one."}, {"t": 305.41, "e": 306.28, "s": "Who?"}, {"t": 306.58, "e": 309.5, "s": "Lwaga, a Geography essay winner."}, {"t": 310.0, "e": 310.88, "s": "Where?"}, {"t": 311.18, "e": 315.93, "s": "In an unknown place, after a plane crash on the way to Lesotho."}, {"t": 316.43, "e": 317.39, "s": "Problem?"}, {"t": 317.69, "e": 320.45, "s": "He was injured, alone and lost."}, {"t": 320.75, "e": 322.86, "s": "His phone was his tool."}, {"t": 323.36, "e": 324.45, "s": "Actions?"}, {"t": 324.75, "e": 332.43, "s": "He switched off flight mode, sent an SOS, found a signal, used Google Maps and shared his location."}, {"t": 332.93, "e": 334.04, "s": "Solution?"}, {"t": 334.34, "e": 337.83, "s": "Rescuers found him, and he woke up in hospital."}, {"t": 338.38, "e": 341.69, "s": "How many boxes in your story map were correct?"}, {"t": 341.99, "e": 343.51, "s": "Think for a moment."}, {"t": 347.06, "e": 351.19, "s": "How many of the five boxes in your story map were correct?"}, {"t": 352.19, "e": 356.87, "s": "If a box was wrong or empty, fix it now, in a different colour."}, {"t": 357.77, "e": 360.41, "s": "Here are six words from the story."}, {"t": 360.71, "e": 365.19, "s": "In your book, this is task c: match each word with its meaning."}, {"t": 365.49, "e": 368.99, "s": "Say each word twice, then listen to the meaning."}, {"t": 369.49, "e": 370.43, "s": "Daze."}, {"t": 370.73, "e": 374.93, "s": "A daze is a state of being unable to think clearly."}, {"t": 375.43, "e": 376.63, "s": "Flight mode."}, {"t": 376.93, "e": 380.53, "s": "It is a phone setting that switches off the network."}, {"t": 380.83, "e": 383.73, "s": "In Kiswahili, hali ya ndegeni."}, {"t": 384.23, "e": 385.32, "s": "Landlocked."}, {"t": 385.62, "e": 390.78, "s": "It means having no sea coast, like Lesotho, Uganda or Rwanda."}, {"t": 391.28, "e": 392.37, "s": "Pinpoint."}, {"t": 392.67, "e": 396.09, "s": "To pinpoint is to find the exact position."}, {"t": 396.59, "e": 398.01, "s": "SOS."}, {"t": 398.31, "e": 402.79, "s": "It is a message sent by a person in danger who needs help."}, {"t": 403.09, "e": 406.17, "s": "In Kiswahili, ujumbe wa dharura."}, {"t": 406.67, "e": 407.65, "s": "Signal."}, {"t": 407.95, "e": 411.55, "s": "It is the network strength that lets a phone connect."}, {"t": 411.85, "e": 414.9, "s": "In Kiswahili, mtandao wa simu."}, {"t": 415.8, "e": 419.3, "s": "Now we ask: how did information save Lwaga?"}, {"t": 419.6, "e": 422.55, "s": "First, a quick check on the six words."}, {"t": 422.85, "e": 426.15, "s": "Which word means to find the exact position?"}, {"t": 426.45, "e": 430.06, "s": "Which is a phone setting that switches off the network?"}, {"t": 430.36, "e": 433.3, "s": "And which means having no sea coast?"}, {"t": 433.6, "e": 435.12, "s": "Think for a moment."}, {"t": 438.67, "e": 441.97, "s": "Which word means to find the exact position?"}, {"t": 442.27, "e": 445.88, "s": "Which is a phone setting that switches off the network?"}, {"t": 446.18, "e": 448.91, "s": "Which means having no sea coast?"}, {"t": 449.91, "e": 453.32, "s": "To pinpoint is to find the exact position."}, {"t": 453.62, "e": 458.06, "s": "Flight mode switches off the network, but the phone is still on."}, {"t": 458.36, "e": 461.5, "s": "Landlocked means having no sea coast."}, {"t": 462.05, "e": 465.18, "s": "Now I will think aloud, in three steps."}, {"t": 465.68, "e": 467.94, "s": "Step one: find the problem."}, {"t": 468.24, "e": 473.85, "s": "In flight mode he could not send anything, so first he switched off flight mode."}, {"t": 474.15, "e": 477.29, "s": "His battery was at thirty-seven percent."}, {"t": 477.79, "e": 482.16, "s": "Then he sent an SOS to his emergency contacts."}, {"t": 482.46, "e": 485.02, "s": "It told people he needed help."}, {"t": 485.52, "e": 488.34, "s": "Step two: list the actions in order."}, {"t": 488.64, "e": 491.03, "s": "Next, he found a strong signal."}, {"t": 491.33, "e": 494.85, "s": "He dragged himself until the phone could connect."}, {"t": 495.35, "e": 499.23, "s": "After that, he used Google Maps, to know where he was."}, {"t": 499.73, "e": 502.4, "s": "Step three: say how each action helped."}, {"t": 502.7, "e": 507.41, "s": "Finally, he shared his location, so rescuers could pinpoint him."}, {"t": 508.31, "e": 511.96, "s": "Here are the new words again, with Kiswahili."}, {"t": 512.46, "e": 513.89, "s": "SOS."}, {"t": 514.19, "e": 517.26, "s": "In Kiswahili, ujumbe wa dharura."}, {"t": 517.76, "e": 518.96, "s": "Flight mode."}, {"t": 519.26, "e": 522.16, "s": "In Kiswahili, hali ya ndegeni."}, {"t": 522.66, "e": 523.64, "s": "Signal."}, {"t": 523.94, "e": 526.99, "s": "In Kiswahili, mtandao wa simu."}, {"t": 527.49, "e": 528.58, "s": "Pinpoint."}, {"t": 528.88, "e": 532.31, "s": "In Kiswahili, kubainisha mahali hasa."}, {"t": 532.81, "e": 533.9, "s": "Landlocked."}, {"t": 534.2, "e": 537.61, "s": "In Kiswahili, isiyopakana na bahari."}, {"t": 538.51, "e": 540.24, "s": "Now check yourself."}, {"t": 540.54, "e": 542.38, "s": "Here is a sentence:"}, {"t": 542.68, "e": 546.26, "s": "In flight mode, Lwaga could send an SOS."}, {"t": 546.56, "e": 548.93, "s": "Is it right, or is it wrong?"}, {"t": 549.23, "e": 550.74, "s": "Think for a moment."}, {"t": 554.29, "e": 555.79, "s": "True or false?"}, {"t": 556.09, "e": 559.67, "s": "In flight mode, Lwaga could send an SOS."}, {"t": 560.67, "e": 561.95, "s": "It is false."}, {"t": 562.25, "e": 564.58, "s": "Flight mode blocks the signal."}, {"t": 564.88, "e": 567.97, "s": "He had to switch to normal mode first."}, {"t": 568.87, "e": 571.81, "s": "Here is an exam-style question."}, {"t": 572.11, "e": 577.02, "s": "Explain how two of Lwaga’s actions helped rescuers find him."}, {"t": 577.32, "e": 580.97, "s": "Say your answer aloud first, then answer here."}, {"t": 581.27, "e": 582.78, "s": "Think for a moment."}, {"t": 586.33, "e": 591.24, "s": "Explain how two of Lwaga’s actions helped rescuers find him."}, {"t": 592.24, "e": 595.76, "s": "The SOS told people he needed help."}, {"t": 596.06, "e": 600.01, "s": "Sharing his location pinpointed where he was."}, {"t": 600.31, "e": 604.08, "s": "A good answer has both, and uses the word so."}, {"t": 604.98, "e": 606.65, "s": "Now we Elaborate."}, {"t": 606.95, "e": 610.79, "s": "Round one: retell the story in five sentences."}, {"t": 611.09, "e": 616.31, "s": "Start your sentences with First, Then, After that, Next, and Finally."}, {"t": 616.61, "e": 618.11, "s": "Take three minutes."}, {"t": 618.61, "e": 621.64, "s": "Here is a model for the first sentence:"}, {"t": 621.94, "e": 625.29, "s": "First, Lwaga woke up after a plane crash."}, {"t": 625.84, "e": 629.65, "s": "Pause the video now, and write your five sentences."}, {"t": 629.95, "e": 632.3, "s": "Then press play, and answer."}, {"t": 632.85, "e": 636.01, "s": "Retell the story in five sentences."}, {"t": 636.31, "e": 640.3, "s": "Start with First, Then, After that, Next and Finally."}, {"t": 641.3, "e": 642.94, "s": "Here is a model."}, {"t": 643.24, "e": 646.59, "s": "First, Lwaga woke up after a plane crash."}, {"t": 646.89, "e": 651.69, "s": "Then, he switched his phone to normal mode and sent an SOS."}, {"t": 651.99, "e": 654.74, "s": "After that, he found a strong signal."}, {"t": 655.04, "e": 657.11, "s": "Next, he used Google Maps."}, {"t": 657.41, "e": 661.49, "s": "Finally, he shared his location, and rescuers found him."}, {"t": 661.79, "e": 664.37, "s": "The actions follow in order."}, {"t": 665.27, "e": 666.46, "s": "Round two."}, {"t": 666.76, "e": 670.41, "s": "How else can the internet improve a person’s life?"}, {"t": 670.71, "e": 672.52, "s": "Write three ideas."}, {"t": 672.82, "e": 674.32, "s": "Take three minutes."}, {"t": 674.87, "e": 677.34, "s": "Pause the video now, and write."}, {"t": 677.64, "e": 679.99, "s": "Then press play, and answer."}, {"t": 680.54, "e": 685.02, "s": "Write three more ways the internet can improve a person’s life."}, {"t": 686.02, "e": 688.07, "s": "Here are some ideas."}, {"t": 688.37, "e": 689.94, "s": "Learning online."}, {"t": 690.44, "e": 691.87, "s": "Mobile money."}, {"t": 692.37, "e": 693.91, "s": "Finding jobs."}, {"t": 694.41, "e": 695.92, "s": "Health information."}, {"t": 696.42, "e": 698.02, "s": "Talking to family."}, {"t": 698.32, "e": 702.51, "s": "Did you write three of these, or other good ideas of your own?"}, {"t": 703.41, "e": 707.99, "s": "Now the most important question, the Ultimate Assessment Question."}, {"t": 708.29, "e": 712.32, "s": "Work alone, and write your answer in your exercise book."}, {"t": 712.62, "e": 717.21, "s": "What facilitated, that means made possible, Lwaga’s rescue?"}, {"t": 717.51, "e": 720.5, "s": "Explain the steps he took with his phone."}, {"t": 720.8, "e": 723.23, "s": "Use evidence from the story."}, {"t": 723.78, "e": 727.04, "s": "What facilitated Lwaga’s rescue?"}, {"t": 727.34, "e": 730.33, "s": "Explain the steps he took with his phone."}, {"t": 731.33, "e": 735.21, "s": "Next you will see the model answer, so you can check your own."}, {"t": 736.11, "e": 738.72, "s": "Check your answer against the model."}, {"t": 739.02, "e": 741.9, "s": "Tick each step you wrote, in the right order."}, {"t": 742.4, "e": 745.1, "s": "Step one: he switched to normal mode."}, {"t": 745.6, "e": 750.36, "s": "Step two: he sent an SOS to his emergency contacts."}, {"t": 750.86, "e": 753.55, "s": "Step three: he found a strong signal."}, {"t": 754.05, "e": 756.42, "s": "Step four: he used Google Maps."}, {"t": 756.92, "e": 764.28, "s": "Step five: he shared his location, and rescuers used the messages and the location to find him."}, {"t": 764.83, "e": 766.36, "s": "Missing a step?"}, {"t": 766.66, "e": 768.73, "s": "Add it in a different colour."}, {"t": 769.28, "e": 773.27, "s": "How many of the five steps did you write, in the right order?"}, {"t": 774.27, "e": 777.69, "s": "If you missed a step, you have it now for next time."}, {"t": 778.59, "e": 780.53, "s": "Now the exit ticket."}, {"t": 780.83, "e": 783.88, "s": "On your own, answer the five questions."}, {"t": 784.18, "e": 786.31, "s": "Then you will see the answers."}, {"t": 786.86, "e": 790.06, "s": "Answer all five questions on your own."}, {"t": 791.06, "e": 794.33, "s": "Question one: the main character is Lwaga."}, {"t": 794.83, "e": 801.23, "s": "Question two: he was travelling to Lesotho, because he had won a Geography essay competition."}, {"t": 801.73, "e": 809.7, "s": "Question three: an SOS is a signal or message that a person sends when in danger and needs help."}, {"t": 810.2, "e": 819.16, "s": "Question four: he switched off flight mode because, in flight mode, the phone cannot send messages or connect to the network."}, {"t": 819.66, "e": 829.01, "s": "Question five: he switched to normal mode, sent an SOS, found a strong signal, used Google Maps and shared his location."}, {"t": 829.31, "e": 832.87, "s": "A good answer gives at least three steps, in order."}, {"t": 833.77, "e": 834.9, "s": "Well done."}, {"t": 835.2, "e": 841.43, "s": "For homework, ask an adult at home: what is the emergency number in Tanzania?"}, {"t": 841.73, "e": 846.42, "s": "Write the number in your book, with one sentence about when to use it."}, {"t": 846.72, "e": 849.01, "s": "The number is on the slide."}, {"t": 849.56, "e": 852.31, "s": "Now go back to the guiding question."}, {"t": 852.86, "e": 857.0, "s": "How can a phone and the internet help a person in danger?"}, {"t": 858.0, "e": 860.3, "s": "Thank you for working so well."}, {"t": 860.6, "e": 862.22, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 107.59, "resume": 107.84}, {"code": "C2", "t": 152.23, "resume": 152.48}, {"code": "C3", "t": 197.73, "resume": 197.98}, {"code": "C4", "t": 240.26, "resume": 240.51}, {"code": "C5", "t": 284.72, "resume": 284.97}, {"code": "C6", "t": 351.64, "resume": 351.89}, {"code": "C7", "t": 449.36, "resume": 449.61}, {"code": "C8", "t": 560.12, "resume": 560.37}, {"code": "C9", "t": 591.69, "resume": 591.94}, {"code": "C10", "t": 640.75, "resume": 641.0}, {"code": "C11", "t": 685.47, "resume": 685.72}, {"code": "C12", "t": 730.78, "resume": 731.03}, {"code": "C13", "t": 773.72, "resume": 773.97}, {"code": "C14", "t": 790.51, "resume": 790.76}, {"code": "C15", "t": 857.45, "resume": 857.7}], "questions": {"C1": {"title": "What would you do first?", "fields": [{"kind": "text", "label": "What I would do first", "m": "For example: switch off flight mode, then call or send a message."}], "gate": "any", "hint": ""}, "C2": {"title": "One thing you would do", "fields": [{"kind": "text", "label": "One thing I would do with a phone in an emergency", "m": "For example: switch off flight mode, call, send a message, or share my location."}], "gate": "any", "hint": ""}, "C3": {"title": "Student’s Book: Lost in the wild", "read": {"book": "English for Secondary Schools, Student’s Book Form One, Chapter One", "pages": "3", "look": "Read the story “Lost in the wild” (Activity 1), one paragraph at a time. Then fill in a story map in your exercise book: WHO, WHERE, PROBLEM, ACTIONS, RESCUED."}, "fields": [{"kind": "choice", "opts": ["To Uganda, to visit his family", "To Lesotho, because he won a Geography essay competition", "To Dodoma, to start a new school"], "label": "Why was Lwaga travelling?", "a": 1}, {"kind": "choice", "opts": ["A message from his mother", "His phone was in flight mode", "A map of Lesotho"], "label": "What did he see on his phone when he woke up?", "a": 1}, {"kind": "choice", "opts": ["73%", "17%", "37%"], "label": "How much battery did he have?", "a": 2}], "hint": "Look again at the part where Lwaga wakes up and checks his phone.", "gate": "check"}, "C4": {"title": "The problem in one sentence", "fields": [{"kind": "text", "label": "The problem, in one sentence", "m": "Lwaga survived a plane crash and was alone, injured and lost."}], "gate": "any", "hint": ""}, "C5": {"title": "The video: how a message travels", "watch": {"youtube": "7_LPdttKXPc", "start": 156, "end": 268, "title": "How the Internet works in 5 minutes (TED-Ed)"}, "fields": [{"kind": "choice", "opts": ["As one big file, all at once", "In small packets that are put back together", "Only through the air, like a radio"], "label": "How does information travel across the internet?", "a": 1}, {"kind": "choice", "opts": ["An IP address", "A postbox", "A school badge"], "label": "What does every device on the internet have?", "a": 0}, {"kind": "choice", "opts": ["They keep the packets for ever", "They pass the packets on towards where they are going", "They turn the packets into pictures"], "label": "What do routers do with packets?", "a": 1}], "hint": "Watch the clip again and listen for these three points.", "gate": "check"}, "C6": {"title": "Mark your story map", "fields": [{"kind": "choice", "opts": ["All five", "Three or four", "One or two"], "label": "How many of the five boxes in your story map were correct?"}], "gate": "any", "hint": ""}, "C7": {"title": "Three of the six words", "fields": [{"kind": "choice", "opts": ["Signal", "Pinpoint", "Daze"], "label": "To find the exact position", "a": 1}, {"kind": "choice", "opts": ["Signal", "SOS", "Flight mode"], "label": "A phone setting that switches off the network", "a": 2}, {"kind": "choice", "opts": ["Daze", "Landlocked", "Pinpoint"], "label": "Having no sea coast", "a": 1}], "hint": "Think back to the six words and their meanings.", "gate": "check"}, "C8": {"title": "True or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "label": "In flight mode, Lwaga could send an SOS", "a": 1}], "hint": "Think about what flight mode does to the signal.", "gate": "check"}, "C9": {"title": "Two actions that helped", "fields": [{"kind": "choice", "opts": ["people knew he needed help", "his battery lasted longer", "he could switch on flight mode"], "label": "He sent an SOS, so…", "a": 0}, {"kind": "choice", "opts": ["the plane could fly again", "rescuers could pinpoint where he was", "his phone could take photos"], "label": "He shared his location, so…", "a": 1}, {"kind": "text", "label": "Now write both sentences in full", "m": "The SOS told people he needed help; sharing his location pinpointed where he was."}], "hint": "Ask yourself: what did each action tell the rescuers?", "gate": "check"}, "C10": {"title": "Retell the story", "fields": [{"kind": "text", "label": "My five sentences", "m": "First, Lwaga woke up after a plane crash. Then, he switched his phone to normal mode and sent an SOS. After that, he found a strong signal. Next, he used Google Maps. Finally, he shared his location and rescuers found him."}], "gate": "any", "hint": ""}, "C11": {"title": "More ways the internet helps", "fields": [{"kind": "text", "label": "Three ways the internet can improve a person’s life", "m": "For example: learning online, mobile money, finding jobs, health information, talking to family."}], "gate": "any", "hint": ""}, "C12": {"title": "The big question", "fields": [{"kind": "text", "label": "What facilitated Lwaga’s rescue? List the steps he took with his phone, in order"}, {"kind": "text", "label": "How did those steps lead to his rescue?", "m": "He switched to normal mode, sent an SOS to his emergency contacts, found a strong signal, used Google Maps and shared his location. Rescuers used the messages and the location to find him."}], "uaq": true, "gate": "any", "hint": ""}, "C13": {"title": "Mark your own answer", "fields": [{"kind": "choice", "opts": ["All five", "Three or four", "One or two"], "label": "How many of the five steps did you write, in the right order?"}], "gate": "any", "hint": ""}, "C14": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["Lwaga, a Geography essay winner", "A pilot who flew the plane", "A rescuer from the hospital"], "label": "1. Who is the main character of the story?", "a": 0}, {"kind": "choice", "opts": ["Uganda, because he wanted to see his family", "Lesotho, because he had won a Geography essay competition", "Dodoma, because he was starting school"], "label": "2. Where was he travelling to, and why?", "a": 1}, {"kind": "choice", "opts": ["A message a person sends when in danger and needs help", "A game played on a phone", "The name of a phone network"], "label": "3. What does SOS mean?", "a": 0}, {"kind": "choice", "opts": ["In flight mode the phone cannot send messages or connect to the network", "Flight mode used up all his battery", "The rescuers told him to"], "label": "4. Why did Lwaga switch off flight mode?", "a": 0}, {"kind": "text", "label": "5. Answer the Ultimate Assessment Question in order", "m": "Switched to normal mode → sent an SOS to emergency contacts → found a strong signal → used Google Maps → shared his location; rescuers used the messages and the location. A good answer gives at least three steps in order."}], "exit": true, "gate": "any", "hint": ""}, "C15": {"title": "A phone and the internet in danger", "fields": [{"kind": "text", "label": "My answer"}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s10_6": "shots/s10_6.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s16_4": "shots/s16_4.webp", "s16_5": "shots/s16_5.webp", "s17_0": "shots/s17_0.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s18_4": "shots/s18_4.webp", "s18_5": "shots/s18_5.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'English L003';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l003-english-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L003', title: 'How information saved Lwaga', subject: 'English'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'English', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused) A.currentTime = done.resume;   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform');
+  $('qtitle').textContent = q.title; f.textContent = ''; picks = [];
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  q.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0;
+}
+function closeAsk(){ asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+function check(){
+  const p = asking; if(!p) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const marks = q.fields.map((fd, i) => isRight(fd, values[i]));
+  const entry = {answers: q.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: q.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString()};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check') return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+  picks.forEach((x, i) => { if(marks[i] !== null){ x.box.classList.toggle('right', marks[i]); x.box.classList.toggle('wrong', !marks[i]); } });
+  const used = S.tries[p.code] || 0;
+  if(!marks.includes(false)) return finish(used ? 'right on the second try' : 'right first time', 'Correct! Well done.', 'ok');
+  if(!used){ S.tries[p.code] = 1; save(); return feedback('Not quite. ' + q.hint + ' Try again.', 'bad'); }
+  picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+  finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+}
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One English  ·  L003 How information saved Lwaga', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on the second try: ${n('right on the second try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = r.a.result === 'right on the second try' || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L003 How information saved Lwaga  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L003 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L003 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>

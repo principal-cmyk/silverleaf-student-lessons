@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five common web browsers: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://ed.ted.com/lessons/what-is-the-world-wide-web-twila-camp" target="_blank" rel="noopener">▶ What is the World Wide Web? (TED-Ed)</a><a href="https://en.wikipedia.org/wiki/Web_browser" target="_blank" rel="noopener">Web browser (Wikipedia): features such as tabs and bookmarks</a><a href="https://commons.wikimedia.org/wiki/Category:Web_browsers" target="_blank" rel="noopener">Photo: Web browsers (screenshots)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One English</div>
+  <h1>Five common web browsers</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Chrome, Firefox, Edge, Safari and Opera Mini, and how to choose the best browser for a user. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One English Student’s Book. You need the internet for a video of about a minute.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://ed.ted.com/lessons/what-is-the-world-wide-web-twila-camp" target="_blank" rel="noopener">▶ What is the World Wide Web? (TED-Ed)</a><a href="https://en.wikipedia.org/wiki/Web_browser" target="_blank" rel="noopener">Web browser (Wikipedia): features such as tabs and bookmarks</a><a href="https://commons.wikimedia.org/wiki/Category:Web_browsers" target="_blank" rel="noopener">Photo: Web browsers (screenshots)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 880.47, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 29.7, "k": "s2_0"}, {"t": 52.37, "k": "s3_0"}, {"t": 82.52, "k": "s4_0"}, {"t": 98.89, "k": "s4_1"}, {"t": 105.19, "k": "s4_2"}, {"t": 118.79, "k": "s5_0"}, {"t": 132.59, "k": "s5_1"}, {"t": 139.04, "k": "s6_0"}, {"t": 172.02, "k": "s6_1"}, {"t": 177.96, "k": "s6_2"}, {"t": 184.37, "k": "s6_3"}, {"t": 190.87, "k": "s6_4"}, {"t": 197.56, "k": "s6_5"}, {"t": 204.73, "k": "s7_0"}, {"t": 218.09, "k": "s7_1"}, {"t": 225.05, "k": "s8_0"}, {"t": 275.46, "k": "s9_0"}, {"t": 297.49, "k": "s9_1"}, {"t": 307.91, "k": "s9_2"}, {"t": 315.22, "k": "s9_3"}, {"t": 323.63, "k": "s9_4"}, {"t": 331.84, "k": "s9_5"}, {"t": 349.8, "k": "s10_0"}, {"t": 356.4, "k": "s10_1"}, {"t": 362.39, "k": "s10_2"}, {"t": 365.87, "k": "s10_3"}, {"t": 370.83, "k": "s10_4"}, {"t": 376.58, "k": "s10_5"}, {"t": 389.25, "k": "s11_0"}, {"t": 433.18, "k": "s11_1"}, {"t": 437.25, "k": "s11_2"}, {"t": 450.89, "k": "s11_3"}, {"t": 455.25, "k": "s11_4"}, {"t": 463.28, "k": "s11_5"}, {"t": 474.89, "k": "s12_0"}, {"t": 482.97, "k": "s12_1"}, {"t": 487.12, "k": "s12_2"}, {"t": 491.09, "k": "s12_3"}, {"t": 496.4, "k": "s12_4"}, {"t": 501.01, "k": "s12_5"}, {"t": 505.18, "k": "s13_0"}, {"t": 525.16, "k": "s13_1"}, {"t": 535.0, "k": "s14_0"}, {"t": 555.68, "k": "s14_1"}, {"t": 566.01, "k": "s15_0"}, {"t": 581.72, "k": "s15_1"}, {"t": 594.29, "k": "s15_2"}, {"t": 605.58, "k": "s15_3"}, {"t": 617.08, "k": "s15_4"}, {"t": 628.5, "k": "s15_5"}, {"t": 630.79, "k": "s16_0"}, {"t": 663.38, "k": "s16_1"}, {"t": 674.15, "k": "s16_2"}, {"t": 682.35, "k": "s16_3"}, {"t": 691.53, "k": "s17_0"}, {"t": 726.81, "k": "s17_1"}, {"t": 732.12, "k": "s17_2"}, {"t": 737.05, "k": "s17_3"}, {"t": 741.9, "k": "s18_0"}, {"t": 776.19, "k": "s19_0"}, {"t": 781.81, "k": "s19_1"}, {"t": 784.96, "k": "s19_2"}, {"t": 805.45, "k": "s20_0"}, {"t": 818.23, "k": "s20_1"}, {"t": 824.17, "k": "s20_2"}, {"t": 829.77, "k": "s20_3"}, {"t": 836.6, "k": "s20_4"}, {"t": 845.87, "k": "s20_5"}, {"t": 857.95, "k": "s21_0"}], "captions": [{"t": 0.6, "e": 3.91, "s": "Hello, and welcome to Form One English."}, {"t": 4.46, "e": 7.1, "s": "I will guide you through this lesson."}, {"t": 7.65, "e": 14.12, "s": "Today we meet five common web browsers, and ask: which browser is best for which user?"}, {"t": 14.67, "e": 19.34, "s": "You will need your exercise book, a pencil and your Student’s Book."}, {"t": 19.89, "e": 24.24, "s": "You will also read a page of your book and watch a short video."}, {"t": 24.79, "e": 27.69, "s": "When the video stops, it is your turn."}, {"t": 27.99, "e": 29.25, "s": "Let’s begin."}, {"t": 30.15, "e": 31.73, "s": "We have five steps:"}, {"t": 32.03, "e": 36.38, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 36.93, "e": 45.76, "s": "You will look at five browsers, match facts to each one, learn the parts every browser has, and practise recommending a browser."}, {"t": 46.31, "e": 48.74, "s": "Keep one question in mind."}, {"t": 49.04, "e": 51.92, "s": "Which browser is best for which user?"}, {"t": 52.82, "e": 56.34, "s": "By the end, you will know five common browsers:"}, {"t": 56.64, "e": 61.98, "s": "Chrome, Firefox, Edge, Safari and Opera Mini, and who makes each one."}, {"t": 62.53, "e": 70.7, "s": "You will name the parts that all browsers share: the address bar, tabs, back and forward buttons, refresh and bookmarks."}, {"t": 71.25, "e": 77.05, "s": "You will also recommend a browser for a student with little data, and give a reason."}, {"t": 77.35, "e": 78.87, "s": "Use this frame:"}, {"t": 79.17, "e": 82.07, "s": "I recommend, blank, because, blank."}, {"t": 82.97, "e": 86.36, "s": "Today you meet five common web browsers."}, {"t": 86.66, "e": 89.56, "s": "Each question mark stands for one of them."}, {"t": 89.86, "e": 93.72, "s": "Which have you seen or used on a phone or a computer?"}, {"t": 94.02, "e": 95.54, "s": "Think for a moment."}, {"t": 99.04, "e": 100.76, "s": "Here are the names:"}, {"t": 101.06, "e": 104.84, "s": "Chrome, Firefox, Edge, Safari and Opera."}, {"t": 105.34, "e": 108.05, "s": "Here is a sentence to remember:"}, {"t": 108.35, "e": 111.19, "s": "A browser helps me open websites."}, {"t": 111.49, "e": 113.34, "s": "Say it aloud, twice."}, {"t": 119.24, "e": 122.89, "s": "How many of the five browsers do you recognise?"}, {"t": 123.19, "e": 125.11, "s": "Count on your fingers."}, {"t": 125.41, "e": 127.54, "s": "There is no wrong answer."}, {"t": 128.09, "e": 131.74, "s": "How many of the five browsers do you recognise?"}, {"t": 132.74, "e": 135.0, "s": "Any honest count is fine."}, {"t": 135.3, "e": 138.59, "s": "By the end of this lesson, you will know all five."}, {"t": 139.49, "e": 141.07, "s": "Now we Explore."}, {"t": 141.37, "e": 143.59, "s": "Read the five fact cards."}, {"t": 143.89, "e": 147.64, "s": "Each question mark on the left is a browser name."}, {"t": 147.94, "e": 150.54, "s": "Match each card to its browser:"}, {"t": 150.84, "e": 154.68, "s": "Chrome, Firefox, Edge, Safari or Opera."}, {"t": 154.98, "e": 156.43, "s": "Take four minutes."}, {"t": 156.98, "e": 160.01, "s": "Pause the video now, and match the cards."}, {"t": 160.31, "e": 162.66, "s": "Then press play, and answer."}, {"t": 163.21, "e": 165.94, "s": "Which browser is made by Google?"}, {"t": 166.24, "e": 167.52, "s": "By Mozilla?"}, {"t": 167.82, "e": 169.49, "s": "By Microsoft?"}, {"t": 169.79, "e": 171.17, "s": "And by Apple?"}, {"t": 172.17, "e": 174.43, "s": "Chrome is made by Google."}, {"t": 174.73, "e": 177.61, "s": "It is usual on Android phones."}, {"t": 178.11, "e": 181.04, "s": "Firefox is made by Mozilla."}, {"t": 181.34, "e": 184.02, "s": "It is free on all devices."}, {"t": 184.52, "e": 187.28, "s": "Edge is made by Microsoft."}, {"t": 187.58, "e": 190.52, "s": "It is usual on Windows computers."}, {"t": 191.02, "e": 193.71, "s": "Safari is made by Apple."}, {"t": 194.01, "e": 197.21, "s": "It is on iPhones and Mac computers."}, {"t": 197.71, "e": 200.2, "s": "Opera is made by Opera."}, {"t": 200.5, "e": 204.28, "s": "Opera Mini compresses pages, to save data."}, {"t": 205.18, "e": 208.72, "s": "Now find three parts that all browsers have."}, {"t": 209.02, "e": 211.09, "s": "Look at this browser window."}, {"t": 211.39, "e": 212.93, "s": "Name one part."}, {"t": 213.23, "e": 214.74, "s": "Think for a moment."}, {"t": 218.24, "e": 224.6, "s": "Every browser has an address bar, tabs, a back button, a refresh button, and bookmarks."}, {"t": 225.5, "e": 228.36, "s": "Now watch a short video, about a minute."}, {"t": 228.66, "e": 233.01, "s": "It is a reminder of how a browser opens web pages."}, {"t": 233.31, "e": 236.59, "s": "It shows how pages are joined by links."}, {"t": 237.14, "e": 240.94, "s": "Listen for these things: how do we usually read a book?"}, {"t": 241.24, "e": 244.29, "s": "Who is the person named in the video?"}, {"t": 244.59, "e": 246.64, "s": "And what do hyperlinks do?"}, {"t": 247.19, "e": 251.29, "s": "There is also a link to read more about browser features."}, {"t": 251.59, "e": 254.21, "s": "You can open it after the lesson."}, {"t": 254.76, "e": 256.96, "s": "How do we usually read a book?"}, {"t": 257.26, "e": 260.31, "s": "Who is the person named in the video?"}, {"t": 260.61, "e": 262.44, "s": "What do hyperlinks do?"}, {"t": 263.44, "e": 268.35, "s": "Books are read in a straight line, but ideas link together like a web."}, {"t": 268.65, "e": 271.55, "s": "The video names Tim Berners-Lee."}, {"t": 271.85, "e": 275.01, "s": "And hyperlinks join one page to another."}, {"t": 275.91, "e": 277.53, "s": "Now we Explain."}, {"t": 277.83, "e": 283.4, "s": "Open your Student’s Book at page five, and find the browsers the book names."}, {"t": 283.7, "e": 286.75, "s": "Look at each browser’s name and logo."}, {"t": 287.3, "e": 289.84, "s": "Pause the video now, and read."}, {"t": 290.14, "e": 292.48, "s": "Then press play, and answer."}, {"t": 293.03, "e": 296.64, "s": "Which browsers does the book name on this page?"}, {"t": 297.64, "e": 300.03, "s": "Now compare with this table."}, {"t": 300.33, "e": 304.34, "s": "Chrome, made by Google, usually on Android phones."}, {"t": 304.64, "e": 307.56, "s": "It syncs bookmarks with a Google account."}, {"t": 308.06, "e": 312.14, "s": "Firefox, made by Mozilla, free on all devices."}, {"t": 312.44, "e": 314.87, "s": "It has strong privacy protection."}, {"t": 315.37, "e": 319.87, "s": "Edge, made by Microsoft, usually on Windows computers."}, {"t": 320.17, "e": 323.28, "s": "It has a reading mode for long pages."}, {"t": 323.78, "e": 328.52, "s": "Safari, made by Apple, on iPhones and Mac computers."}, {"t": 328.82, "e": 331.49, "s": "It is made for Apple devices."}, {"t": 331.99, "e": 338.39, "s": "Opera, or Opera Mini, made by Opera, on phones, especially basic smartphones."}, {"t": 338.69, "e": 342.68, "s": "Opera Mini saves data, with a data-saving mode."}, {"t": 343.23, "e": 349.35, "s": "Copy the five browsers, with their makers and devices, into your exercise book."}, {"t": 350.25, "e": 353.49, "s": "Every browser has the same main parts."}, {"t": 353.79, "e": 356.05, "s": "Here they are on a picture."}, {"t": 356.55, "e": 358.41, "s": "Number one, tabs."}, {"t": 358.71, "e": 362.04, "s": "Tabs let you open many pages at once."}, {"t": 362.54, "e": 365.52, "s": "Number two, the back and forward buttons."}, {"t": 366.02, "e": 368.07, "s": "Number three, refresh."}, {"t": 368.37, "e": 370.48, "s": "It loads the page again."}, {"t": 370.98, "e": 373.35, "s": "Number four, the address bar."}, {"t": 373.65, "e": 376.23, "s": "You type a website address here."}, {"t": 376.73, "e": 378.89, "s": "Number five, bookmarks."}, {"t": 379.19, "e": 382.41, "s": "They save a page, so you can come back to it."}, {"t": 382.96, "e": 388.8, "s": "Later, draw a browser window in your exercise book, and label these five parts."}, {"t": 389.7, "e": 392.82, "s": "Now a quick check on the parts of a browser."}, {"t": 393.12, "e": 395.4, "s": "What do tabs let you do?"}, {"t": 395.7, "e": 397.41, "s": "What does refresh do?"}, {"t": 397.71, "e": 399.48, "s": "And what are bookmarks for?"}, {"t": 399.78, "e": 401.29, "s": "Think for a moment."}, {"t": 404.84, "e": 407.13, "s": "What do tabs let you do?"}, {"t": 407.43, "e": 409.13, "s": "What does refresh do?"}, {"t": 409.43, "e": 411.03, "s": "What are bookmarks for?"}, {"t": 412.03, "e": 415.36, "s": "Tabs let you open many pages at once."}, {"t": 415.66, "e": 418.37, "s": "Refresh loads the page again."}, {"t": 418.67, "e": 422.11, "s": "Bookmarks save a page, so you can come back to it."}, {"t": 422.66, "e": 425.54, "s": "Now, how do we choose a browser for someone?"}, {"t": 425.84, "e": 430.85, "s": "Juma has an Android phone, and buys only small data bundles."}, {"t": 431.15, "e": 432.83, "s": "We use four steps."}, {"t": 433.33, "e": 435.68, "s": "Step one: who is the user?"}, {"t": 435.98, "e": 436.9, "s": "Juma."}, {"t": 437.4, "e": 440.56, "s": "Step two: what are his device and his need?"}, {"t": 440.86, "e": 443.71, "s": "An Android phone, and little data."}, {"t": 444.01, "e": 445.72, "s": "Which browser fits?"}, {"t": 446.02, "e": 447.54, "s": "Think for a moment."}, {"t": 451.04, "e": 453.36, "s": "Step three: which browser fits?"}, {"t": 453.66, "e": 454.9, "s": "Opera Mini."}, {"t": 455.4, "e": 457.36, "s": "Step four: give a reason."}, {"t": 457.66, "e": 462.93, "s": "Its data-saving mode makes pages smaller, so it uses less data."}, {"t": 463.43, "e": 465.22, "s": "Now use the frame:"}, {"t": 465.52, "e": 468.42, "s": "I recommend, blank, because, blank."}, {"t": 468.72, "e": 474.44, "s": "I recommend Opera Mini, because its data-saving mode uses less data."}, {"t": 475.34, "e": 478.82, "s": "Here are five new words, with Kiswahili."}, {"t": 479.12, "e": 482.62, "s": "Say each word twice, then listen to the meaning."}, {"t": 483.12, "e": 484.16, "s": "Logo."}, {"t": 484.46, "e": 486.77, "s": "In Kiswahili, nembo."}, {"t": 487.27, "e": 488.23, "s": "Feature."}, {"t": 488.53, "e": 490.74, "s": "In Kiswahili, sifa."}, {"t": 491.24, "e": 492.67, "s": "Data bundle."}, {"t": 492.97, "e": 496.05, "s": "In Kiswahili, kifurushi cha data."}, {"t": 496.55, "e": 497.59, "s": "Default."}, {"t": 497.89, "e": 500.66, "s": "In Kiswahili, chaguo-msingi."}, {"t": 501.16, "e": 501.98, "s": "Tab."}, {"t": 502.28, "e": 504.73, "s": "In Kiswahili, kichupo."}, {"t": 505.63, "e": 507.36, "s": "Now check yourself."}, {"t": 507.66, "e": 509.49, "s": "Here is a sentence:"}, {"t": 509.79, "e": 512.56, "s": "Only Chrome can open websites."}, {"t": 512.86, "e": 514.38, "s": "Right or wrong?"}, {"t": 514.68, "e": 516.19, "s": "Think for a moment."}, {"t": 519.74, "e": 521.24, "s": "True or false?"}, {"t": 521.54, "e": 524.31, "s": "Only Chrome can open websites."}, {"t": 525.31, "e": 526.59, "s": "It is false."}, {"t": 526.89, "e": 529.69, "s": "Every browser opens websites:"}, {"t": 529.99, "e": 534.55, "s": "Chrome, Firefox, Edge, Safari and Opera Mini all do."}, {"t": 535.45, "e": 538.39, "s": "Here is an exam-style question."}, {"t": 538.69, "e": 542.71, "s": "Juma has an Android phone and small data bundles."}, {"t": 543.01, "e": 546.01, "s": "Which browser do you recommend, and why?"}, {"t": 546.31, "e": 547.83, "s": "Think for a moment."}, {"t": 551.38, "e": 554.83, "s": "Which browser do you recommend for Juma, and why?"}, {"t": 555.83, "e": 560.44, "s": "Opera Mini, because its data-saving mode uses less data."}, {"t": 560.74, "e": 565.56, "s": "Another browser is fine only with a correct reason about data."}, {"t": 566.46, "e": 568.13, "s": "Now we Elaborate."}, {"t": 568.43, "e": 569.6, "s": "Round one."}, {"t": 569.9, "e": 572.8, "s": "I give a clue, and you say the browser."}, {"t": 573.1, "e": 576.56, "s": "Which browser is usual on Android phones?"}, {"t": 576.86, "e": 578.37, "s": "Think for a moment."}, {"t": 581.87, "e": 583.54, "s": "Chrome, from Google."}, {"t": 583.84, "e": 589.13, "s": "Which browser is free on all devices, with strong privacy protection?"}, {"t": 589.43, "e": 590.94, "s": "Think for a moment."}, {"t": 594.44, "e": 596.47, "s": "Firefox, from Mozilla."}, {"t": 596.77, "e": 600.42, "s": "Which browser is usual on Windows computers?"}, {"t": 600.72, "e": 602.23, "s": "Think for a moment."}, {"t": 605.73, "e": 607.69, "s": "Edge, from Microsoft."}, {"t": 607.99, "e": 611.92, "s": "Which browser is on iPhones and Mac computers?"}, {"t": 612.22, "e": 613.73, "s": "Think for a moment."}, {"t": 617.23, "e": 619.15, "s": "Safari, from Apple."}, {"t": 619.45, "e": 623.34, "s": "And which browser compresses pages to save data?"}, {"t": 623.64, "e": 625.15, "s": "Think for a moment."}, {"t": 628.65, "e": 630.34, "s": "Opera, from Opera."}, {"t": 631.24, "e": 632.43, "s": "Round two."}, {"t": 632.73, "e": 637.6, "s": "Copy the comparison table into your exercise book, and complete it:"}, {"t": 637.9, "e": 643.4, "s": "Chrome and Opera Mini, usual device, special feature and data use."}, {"t": 643.7, "e": 645.19, "s": "Take three minutes."}, {"t": 645.74, "e": 648.9, "s": "Pause the video now, and complete your table."}, {"t": 649.2, "e": 651.55, "s": "Then press play, and answer."}, {"t": 652.1, "e": 654.61, "s": "What is Chrome’s special feature?"}, {"t": 654.91, "e": 657.79, "s": "What is Opera Mini’s special feature?"}, {"t": 658.09, "e": 662.53, "s": "Which one uses normal data, and which uses low data?"}, {"t": 663.53, "e": 665.05, "s": "Usual device."}, {"t": 665.35, "e": 666.24, "s": "Chrome:"}, {"t": 666.54, "e": 669.25, "s": "Android phones and computers."}, {"t": 669.55, "e": 673.8, "s": "Opera Mini: phones, especially basic smartphones."}, {"t": 674.3, "e": 675.77, "s": "Special feature."}, {"t": 676.07, "e": 678.76, "s": "Chrome syncs with a Google account."}, {"t": 679.06, "e": 682.0, "s": "Opera Mini has a data-saving mode."}, {"t": 682.5, "e": 683.84, "s": "Data use."}, {"t": 684.14, "e": 687.92, "s": "Chrome uses normal data, and has a lite setting."}, {"t": 688.22, "e": 691.08, "s": "Opera Mini uses low data."}, {"t": 691.98, "e": 693.58, "s": "Now work alone."}, {"t": 693.88, "e": 698.44, "s": "Recommend a browser for three users, and give a reason for each."}, {"t": 698.74, "e": 701.9, "s": "One: a teacher with a Windows laptop."}, {"t": 702.2, "e": 703.03, "s": "Two:"}, {"t": 703.33, "e": 705.32, "s": "Juma, with little data."}, {"t": 705.62, "e": 707.75, "s": "Three: an iPhone user."}, {"t": 708.05, "e": 709.44, "s": "Use the frame:"}, {"t": 709.74, "e": 712.64, "s": "I recommend, blank, because, blank."}, {"t": 713.19, "e": 715.66, "s": "Pause the video now, and write."}, {"t": 715.96, "e": 718.31, "s": "Then press play, and answer."}, {"t": 718.86, "e": 725.96, "s": "Which browser do you recommend for the teacher with a Windows laptop, for Juma, and for the iPhone user?"}, {"t": 726.96, "e": 727.86, "s": "One:"}, {"t": 728.16, "e": 731.77, "s": "Edge, because it is usual on Windows computers."}, {"t": 732.27, "e": 733.1, "s": "Two:"}, {"t": 733.4, "e": 736.7, "s": "Opera Mini, because of its data-saving mode."}, {"t": 737.2, "e": 738.1, "s": "Three:"}, {"t": 738.4, "e": 741.45, "s": "Safari, because it is on iPhones."}, {"t": 742.35, "e": 746.94, "s": "Now the most important question, the Ultimate Assessment Question."}, {"t": 747.24, "e": 751.27, "s": "Work alone, and write your answer in your exercise book."}, {"t": 751.57, "e": 756.67, "s": "Juma has an Android phone and buys only small data bundles."}, {"t": 756.97, "e": 760.06, "s": "Which browser would you recommend, and why?"}, {"t": 760.36, "e": 761.81, "s": "Use evidence."}, {"t": 762.36, "e": 767.46, "s": "Juma has an Android phone and buys only small data bundles."}, {"t": 767.76, "e": 770.85, "s": "Which browser would you recommend, and why?"}, {"t": 771.85, "e": 775.74, "s": "Next you will see the model answer, so you can check your own."}, {"t": 776.64, "e": 779.24, "s": "Check your answer against the model."}, {"t": 779.54, "e": 781.46, "s": "Tick each point you wrote."}, {"t": 781.96, "e": 783.07, "s": "Point one:"}, {"t": 783.37, "e": 784.61, "s": "Opera Mini."}, {"t": 785.11, "e": 792.7, "s": "Point two: because its data-saving mode uses less data, and Juma buys only small data bundles."}, {"t": 793.25, "e": 794.87, "s": "Missing a point?"}, {"t": 795.17, "e": 797.24, "s": "Add it in a different colour."}, {"t": 797.79, "e": 800.59, "s": "How many of the two points did you write?"}, {"t": 801.59, "e": 805.0, "s": "If you missed a point, you have it now for next time."}, {"t": 805.9, "e": 807.84, "s": "Now the exit ticket."}, {"t": 808.14, "e": 811.19, "s": "On your own, answer the five questions."}, {"t": 811.49, "e": 813.63, "s": "Then you will see the answers."}, {"t": 814.18, "e": 817.38, "s": "Answer all five questions on your own."}, {"t": 818.38, "e": 823.82, "s": "Question one: any four of Chrome, Firefox, Edge, Safari and Opera."}, {"t": 824.32, "e": 825.72, "s": "Question two:"}, {"t": 826.02, "e": 829.42, "s": "Safari usually comes on iPhones."}, {"t": 829.92, "e": 836.25, "s": "Question three: any two of the address bar, tabs, the back button, bookmarks and refresh."}, {"t": 836.75, "e": 845.52, "s": "Question four: for example, Opera Mini has a data-saving mode, and Chrome is the default on most Android phones."}, {"t": 846.02, "e": 847.47, "s": "Question five:"}, {"t": 847.77, "e": 852.38, "s": "Opera Mini, because its data-saving mode uses less data."}, {"t": 852.68, "e": 857.5, "s": "Another browser is fine only with a correct reason about data."}, {"t": 858.4, "e": 859.53, "s": "Well done."}, {"t": 859.83, "e": 862.62, "s": "For homework, look at any phone at home."}, {"t": 862.92, "e": 867.51, "s": "Find the browser’s address bar and tabs, and draw them in your book."}, {"t": 868.06, "e": 870.81, "s": "Now go back to the guiding question."}, {"t": 871.36, "e": 874.24, "s": "Which browser is best for which user?"}, {"t": 875.24, "e": 877.55, "s": "Thank you for working so well."}, {"t": 877.85, "e": 879.47, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 132.19, "resume": 132.44}, {"code": "C2", "t": 171.62, "resume": 171.87}, {"code": "C3", "t": 262.89, "resume": 263.14}, {"code": "C4", "t": 297.09, "resume": 297.34}, {"code": "C5", "t": 411.48, "resume": 411.73}, {"code": "C6", "t": 524.76, "resume": 525.01}, {"code": "C7", "t": 555.28, "resume": 555.53}, {"code": "C8", "t": 662.98, "resume": 663.23}, {"code": "C9", "t": 726.41, "resume": 726.66}, {"code": "C10", "t": 771.3, "resume": 771.55}, {"code": "C11", "t": 801.04, "resume": 801.29}, {"code": "C12", "t": 817.83, "resume": 818.08}, {"code": "C13", "t": 874.69, "resume": 874.94}], "questions": {"C1": {"title": "How many do you know?", "fields": [{"kind": "choice", "opts": ["None yet", "One or two", "Three or four", "All five"], "label": "How many of the five browsers do you recognise?"}], "gate": "any", "hint": ""}, "C2": {"title": "Match the browsers", "fields": [{"kind": "choice", "opts": ["Chrome", "Firefox", "Edge"], "label": "Made by Google", "a": 0}, {"kind": "choice", "opts": ["Safari", "Firefox", "Chrome"], "label": "Made by Mozilla", "a": 1}, {"kind": "choice", "opts": ["Safari", "Edge", "Firefox"], "label": "Made by Microsoft", "a": 1}, {"kind": "choice", "opts": ["Chrome", "Edge", "Safari"], "label": "Made by Apple", "a": 2}], "hint": "Read the fact cards again. Each one starts with who made the browser.", "gate": "check"}, "C3": {"title": "The video: books and links", "watch": {"youtube": "J8hzJxb0rpc", "start": 152, "end": 210, "title": "What is the World Wide Web? (TED-Ed)"}, "fields": [{"kind": "choice", "opts": ["In a straight line, one page after another", "By jumping between pages like links", "Only from the last page"], "label": "How do we usually read a book?", "a": 0}, {"kind": "choice", "opts": ["Tim Berners-Lee", "Mark Zuckerberg", "Larry Page"], "label": "Who is the person named in the video?", "a": 0}, {"kind": "choice", "opts": ["They delete old pages", "They join pages together", "They make pages smaller"], "label": "What do hyperlinks do?", "a": 1}], "hint": "Watch the clip again and listen for these three points.", "gate": "check"}, "C4": {"title": "Student’s Book: page five", "read": {"book": "English for Secondary Schools, Student’s Book Form One, Chapter One", "pages": "5", "look": "Find the browsers that the book names (Activity 1, task f). Look at each browser’s name and logo."}, "fields": [{"kind": "text", "label": "The browsers the book names on this page", "m": "The book names Firefox and Opera Mini."}], "gate": "any", "hint": ""}, "C5": {"title": "Parts of a browser", "fields": [{"kind": "choice", "opts": ["open many pages at once", "load the page again", "save a page to come back to"], "label": "Tabs let you…", "a": 0}, {"kind": "choice", "opts": ["save a page", "load the page again", "open many pages"], "label": "Refresh will…", "a": 1}, {"kind": "choice", "opts": ["save a page to come back to", "show your phone battery", "close every page"], "label": "Bookmarks…", "a": 0}], "hint": "Think about the picture of the browser window with its five numbered parts.", "gate": "check"}, "C6": {"title": "True or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "label": "Only Chrome can open websites", "a": 1}], "hint": "Think about the other four browsers on the list.", "gate": "check"}, "C7": {"title": "A browser for Juma", "fields": [{"kind": "choice", "opts": ["Opera Mini", "Chrome", "Safari"], "label": "Which browser do you recommend for Juma?", "a": 0}, {"kind": "choice", "opts": ["Its data-saving mode uses less data", "It is made by Apple", "It is the only browser that opens websites"], "label": "Why?", "a": 0}], "hint": "Juma has an Android phone and buys only small data bundles.", "gate": "check"}, "C8": {"title": "Chrome or Opera Mini?", "fields": [{"kind": "choice", "opts": ["It syncs with a Google account", "It has a data-saving mode", "It is made for Apple devices"], "label": "Chrome’s special feature", "a": 0}, {"kind": "choice", "opts": ["It syncs with a Google account", "It has a data-saving mode", "It is made for Apple devices"], "label": "Opera Mini’s special feature", "a": 1}, {"kind": "choice", "opts": ["Normal data use", "Low data use"], "label": "Chrome’s data use", "a": 0}, {"kind": "choice", "opts": ["Normal data use", "Low data use"], "label": "Opera Mini’s data use", "a": 1}], "hint": "Look at your table again: usual device, special feature, data use.", "gate": "check"}, "C9": {"title": "A browser for three users", "fields": [{"kind": "choice", "opts": ["Edge", "Safari", "Opera Mini"], "label": "A teacher with a Windows laptop", "a": 0}, {"kind": "choice", "opts": ["Opera Mini", "Safari", "Edge"], "label": "Juma, with little data", "a": 0}, {"kind": "choice", "opts": ["Safari", "Edge", "Chrome"], "label": "An iPhone user", "a": 0}, {"kind": "text", "label": "Write one full sentence: I recommend … because …", "m": "For example: I recommend Edge because it is usual on Windows computers."}], "hint": "Match each user’s device or need to the browser that fits it.", "gate": "check"}, "C10": {"title": "The big question", "fields": [{"kind": "text", "label": "Which browser would you recommend for Juma?"}, {"kind": "text", "label": "Because…", "m": "Opera Mini, because its data-saving mode uses less data, and Juma buys only small data bundles."}], "uaq": true, "gate": "any", "hint": ""}, "C11": {"title": "Mark your own answer", "fields": [{"kind": "choice", "opts": ["Both points", "One point", "None yet"], "label": "How many of the two points did you write?"}], "gate": "any", "hint": ""}, "C12": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["Chrome, Firefox, Edge, Safari", "Google, Bing, Yahoo, DuckDuckGo", "Chrome, Bing, Edge, YouTube"], "label": "1. Name four web browsers.", "a": 0}, {"kind": "choice", "opts": ["Safari", "Edge", "Firefox"], "label": "2. Which browser usually comes on iPhones?", "a": 0}, {"kind": "choice", "opts": ["The address bar and tabs", "A camera and a speaker", "A keyboard and a mouse"], "label": "3. Name two parts that all browsers have.", "a": 0}, {"kind": "text", "label": "4. Write one difference between Chrome and Opera", "m": "For example: Opera Mini has a data-saving mode; Chrome is the default on most Android phones."}, {"kind": "choice", "opts": ["Opera Mini, because its data-saving mode uses less data", "Safari, because it is made by Apple", "Edge, because it is for Windows computers"], "label": "5. Answer Juma’s question with a reason.", "a": 0}], "exit": true, "gate": "any", "hint": ""}, "C13": {"title": "Which browser for which user?", "fields": [{"kind": "text", "label": "My answer"}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s6_4": "shots/s6_4.webp", "s6_5": "shots/s6_5.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s15_4": "shots/s15_4.webp", "s15_5": "shots/s15_5.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s18_0": "shots/s18_0.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s20_2": "shots/s20_2.webp", "s20_3": "shots/s20_3.webp", "s20_4": "shots/s20_4.webp", "s20_5": "shots/s20_5.webp", "s21_0": "shots/s21_0.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'English L005';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l005-english-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0;
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L005', title: 'Five common web browsers', subject: 'English'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'English', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused) A.currentTime = done.resume;   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform');
+  $('qtitle').textContent = q.title; f.textContent = ''; picks = [];
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  q.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0;
+}
+function closeAsk(){ asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+function check(){
+  const p = asking; if(!p) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const marks = q.fields.map((fd, i) => isRight(fd, values[i]));
+  const entry = {answers: q.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: q.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString()};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check') return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+  picks.forEach((x, i) => { if(marks[i] !== null){ x.box.classList.toggle('right', marks[i]); x.box.classList.toggle('wrong', !marks[i]); } });
+  const used = S.tries[p.code] || 0;
+  if(!marks.includes(false)) return finish(used ? 'right on the second try' : 'right first time', 'Correct! Well done.', 'ok');
+  if(!used){ S.tries[p.code] = 1; save(); return feedback('Not quite. ' + q.hint + ' Try again.', 'bad'); }
+  picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+  finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+}
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One English  ·  L005 Five common web browsers', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on the second try: ${n('right on the second try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = r.a.result === 'right on the second try' || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L005 Five common web browsers  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L005 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L005 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
