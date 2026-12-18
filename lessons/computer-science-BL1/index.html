@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to Form One Computer Science: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Computer Science</div>
+  <h1>Welcome to Form One Computer Science</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Phones and computers, your eight chapters, the computer lab rule and how the baseline check works. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book and a pen or pencil. Bring your Computer Science Student’s Book if you have it. The baseline check itself is done on paper in class, so nothing from it is shown here.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 797.69, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 42.82, "k": "s2_0"}, {"t": 75.82, "k": "s3_0"}, {"t": 103.57, "k": "s4_0"}, {"t": 127.39, "k": "s4_1"}, {"t": 147.73, "k": "s4_2"}, {"t": 157.57, "k": "s5_0"}, {"t": 179.85, "k": "s5_1"}, {"t": 222.68, "k": "s5_2"}, {"t": 235.55, "k": "s5_3"}, {"t": 246.51, "k": "s7_0"}, {"t": 257.88, "k": "s7_1"}, {"t": 276.23, "k": "s7_2"}, {"t": 291.11, "k": "s7_3"}, {"t": 308.33, "k": "s7_4"}, {"t": 344.07, "k": "s7_5"}, {"t": 387.62, "k": "s8_0"}, {"t": 399.8, "k": "s8_1"}, {"t": 410.2, "k": "s8_2"}, {"t": 445.2, "k": "s8_3"}, {"t": 475.23, "k": "s8_4"}, {"t": 491.7, "k": "s9_0"}, {"t": 515.0, "k": "s9_1"}, {"t": 522.73, "k": "s9_2"}, {"t": 525.66, "k": "s9_3"}, {"t": 532.93, "k": "s9_4"}, {"t": 541.9, "k": "s9_5"}, {"t": 550.13, "k": "s10_0"}, {"t": 568.19, "k": "s10_1"}, {"t": 585.97, "k": "s10_2"}, {"t": 594.32, "k": "s10_3"}, {"t": 616.62, "k": "s10_4"}, {"t": 623.6, "k": "s11_0"}, {"t": 650.7, "k": "s11_1"}, {"t": 662.8, "k": "s12_0"}, {"t": 680.53, "k": "s12_1"}, {"t": 770.93, "k": "s13_0"}, {"t": 775.1, "k": "s13_1"}, {"t": 781.94, "k": "s13_2"}, {"t": 789.22, "k": "s13_3"}], "captions": [{"t": 0.6, "e": 4.44, "s": "Hello, and welcome to Form One Computer Science."}, {"t": 4.99, "e": 7.64, "s": "I will guide you through this lesson."}, {"t": 8.19, "e": 11.36, "s": "This is your first Computer Science lesson."}, {"t": 11.66, "e": 20.56, "s": "You will think about phones and computers, meet your eight chapters, learn the computer lab rule, and hear how the baseline check works."}, {"t": 21.11, "e": 25.21, "s": "You do the baseline check later, in class, on paper."}, {"t": 25.51, "e": 28.96, "s": "This lesson does not show you any question from it."}, {"t": 29.51, "e": 33.91, "s": "You only need your exercise book and a pen or pencil."}, {"t": 34.21, "e": 37.36, "s": "Your Computer Science Student’s Book helps too."}, {"t": 37.91, "e": 40.82, "s": "When the video stops, it is your turn."}, {"t": 41.12, "e": 42.37, "s": "Let’s begin."}, {"t": 43.27, "e": 47.01, "s": "Every Computer Science lesson has five stages:"}, {"t": 47.31, "e": 51.66, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 52.21, "e": 58.57, "s": "Today you will think about a phone and a calculator, and hear what a baseline check is for."}, {"t": 59.12, "e": 66.26, "s": "Then you will meet the eight chapters and the computer lab rule, see how the paper is set out, and set a goal."}, {"t": 66.81, "e": 69.25, "s": "Keep one question in mind."}, {"t": 69.55, "e": 75.37, "s": "What do I already know about computers, and how will I learn Computer Science this year?"}, {"t": 76.27, "e": 84.59, "s": "By the end, you will know that Form One Computer Science has eight chapters, and that the baseline check is not graded."}, {"t": 85.14, "e": 90.69, "s": "You will know what the computer lab rule says, and that a phone is a computer too."}, {"t": 91.24, "e": 98.85, "s": "You will also be able to tell which of two machines does more jobs, and say how the baseline paper is set out."}, {"t": 99.15, "e": 103.12, "s": "Then you will set a goal, and name one thing you want to learn."}, {"t": 104.02, "e": 106.2, "s": "Let’s begin with a puzzle."}, {"t": 106.5, "e": 108.93, "s": "On one side is a phone."}, {"t": 109.23, "e": 112.19, "s": "On the other side is a calculator."}, {"t": 112.74, "e": 115.28, "s": "Both of them can add numbers."}, {"t": 115.58, "e": 117.1, "s": "Think for a moment."}, {"t": 120.65, "e": 125.15, "s": "Which one can also send money, take a photo and play music?"}, {"t": 125.45, "e": 126.54, "s": "And why?"}, {"t": 127.54, "e": 129.78, "s": "The phone can do more jobs."}, {"t": 130.08, "e": 132.7, "s": "It can run many different programs."}, {"t": 133.25, "e": 137.2, "s": "A program is what makes a computer do one job."}, {"t": 137.5, "e": 139.99, "s": "The camera is one program."}, {"t": 140.29, "e": 142.58, "s": "A music player is another."}, {"t": 142.88, "e": 147.38, "s": "A calculator has only one program, so it does one job."}, {"t": 147.88, "e": 150.31, "s": "So a phone is a computer."}, {"t": 150.61, "e": 154.19, "s": "A computer is not only a big box on a desk."}, {"t": 154.49, "e": 157.12, "s": "A tablet is a computer too."}, {"t": 158.02, "e": 159.6, "s": "Now we Explore."}, {"t": 159.9, "e": 164.06, "s": "Soon, in class, you will do a baseline check on paper."}, {"t": 164.36, "e": 167.88, "s": "You work alone, in silence, for 18 minutes."}, {"t": 168.43, "e": 171.05, "s": "Think about why your teacher gives it."}, {"t": 171.35, "e": 172.86, "s": "Think for a moment."}, {"t": 176.41, "e": 179.0, "s": "What is the baseline check used for?"}, {"t": 180.0, "e": 182.77, "s": "The baseline check is not graded."}, {"t": 183.07, "e": 187.57, "s": "It shows your teacher what you already know, so they can plan for you."}, {"t": 188.12, "e": 190.19, "s": "So you have nothing to fear."}, {"t": 190.49, "e": 192.3, "s": "Just show what you know."}, {"t": 192.85, "e": 195.43, "s": "The paper has three sections."}, {"t": 195.73, "e": 200.43, "s": "In Section A, you sort devices, and you write a letter for each one."}, {"t": 200.73, "e": 203.95, "s": "The paper tells you which letters to use."}, {"t": 204.5, "e": 208.59, "s": "In class, your teacher gives out the papers face down."}, {"t": 208.89, "e": 211.67, "s": "Think about the very start of the check."}, {"t": 211.97, "e": 213.48, "s": "Think for a moment."}, {"t": 217.03, "e": 220.02, "s": "The paper is on your desk, face down."}, {"t": 220.32, "e": 221.83, "s": "What do you do first?"}, {"t": 222.83, "e": 226.72, "s": "First, write your name and group number on the paper."}, {"t": 227.27, "e": 231.6, "s": "Then keep it face down, until your teacher says turn over."}, {"t": 232.15, "e": 235.2, "s": "In Section B, you write short answers."}, {"t": 235.7, "e": 239.15, "s": "In Section C, you think and write a little more."}, {"t": 239.7, "e": 241.67, "s": "That is the whole paper."}, {"t": 241.97, "e": 246.06, "s": "Work alone, read every instruction, and show what you know."}, {"t": 246.96, "e": 248.58, "s": "Now we Explain."}, {"t": 248.88, "e": 253.13, "s": "This year you study eight chapters of Computer Science."}, {"t": 253.43, "e": 257.53, "s": "You find them on the contents page of your Student’s Book."}, {"t": 258.03, "e": 261.87, "s": "Chapter one is Introduction to Computer Science."}, {"t": 262.17, "e": 267.07, "s": "Computer Science is about how computers work, and what they can do."}, {"t": 267.62, "e": 270.44, "s": "Chapter two is Computer Systems."}, {"t": 270.74, "e": 275.88, "s": "You learn what a computer system is, and about different kinds of computers."}, {"t": 276.38, "e": 279.24, "s": "Chapter three is Computer Hardware."}, {"t": 279.54, "e": 282.87, "s": "Hardware is the equipment of a computer."}, {"t": 283.42, "e": 286.32, "s": "Chapter four is Computer Software."}, {"t": 286.62, "e": 290.76, "s": "Software is the set of programs that a computer runs."}, {"t": 291.26, "e": 295.48, "s": "Chapter five is Computer System Handling and Care."}, {"t": 295.78, "e": 300.52, "s": "You learn to use a computer carefully, and keep it in good condition."}, {"t": 301.07, "e": 304.56, "s": "Chapter six is Computer System Maintenance."}, {"t": 304.86, "e": 307.98, "s": "You learn how to keep a computer working well."}, {"t": 308.48, "e": 312.28, "s": "Chapter seven is Computer System Troubleshooting."}, {"t": 312.58, "e": 317.29, "s": "Troubleshooting means finding out what is wrong, so that you can fix it."}, {"t": 317.84, "e": 320.53, "s": "Chapter eight is Problem Solving."}, {"t": 321.08, "e": 324.02, "s": "Now look at the eight chapters on the screen."}, {"t": 324.32, "e": 325.84, "s": "Think for a moment."}, {"t": 329.39, "e": 333.65, "s": "Which chapter is about the programs that a computer runs?"}, {"t": 334.65, "e": 337.3, "s": "Chapter four, Computer Software."}, {"t": 337.6, "e": 343.72, "s": "Software is the set of programs that a computer runs, like the camera on a phone."}, {"t": 344.22, "e": 347.72, "s": "In Term One, you study chapters one to five."}, {"t": 348.02, "e": 353.99, "s": "In Term Two, you study chapters six to eight, and you meet algorithms and flowcharts."}, {"t": 354.54, "e": 360.09, "s": "We work in the computer lab when it is available, and on paper when it is not."}, {"t": 360.64, "e": 363.05, "s": "Now look at your own Student’s Book."}, {"t": 363.35, "e": 368.6, "s": "Open it at the contents page, at the front, and read the list of chapters."}, {"t": 369.15, "e": 371.56, "s": "Pause the video now, and look."}, {"t": 371.86, "e": 374.21, "s": "Then press play, and answer."}, {"t": 374.76, "e": 377.68, "s": "Which chapter would you like to read first?"}, {"t": 377.98, "e": 380.77, "s": "And what question do you hope it will answer?"}, {"t": 381.77, "e": 383.01, "s": "Good choice."}, {"t": 383.31, "e": 384.85, "s": "Keep your book with you."}, {"t": 385.15, "e": 387.17, "s": "You will use it all year."}, {"t": 388.07, "e": 391.79, "s": "Next, a rule that keeps you and the computers safe."}, {"t": 392.09, "e": 395.99, "s": "The computer lab is the room where we use computers."}, {"t": 396.29, "e": 399.45, "s": "Our computer lab rule has three parts."}, {"t": 399.95, "e": 402.83, "s": "First, enter only with the teacher."}, {"t": 403.13, "e": 409.85, "s": "Computers use electricity, and the equipment must be looked after, so your teacher must be there."}, {"t": 410.35, "e": 414.21, "s": "Second, no eating or drinking near a computer."}, {"t": 414.51, "e": 418.5, "s": "Crumbs and spills can damage the keys and the screen."}, {"t": 419.05, "e": 421.72, "s": "Now let’s use that part of the rule."}, {"t": 422.02, "e": 426.69, "s": "Imagine that a friend wants to eat chips while using a computer."}, {"t": 426.99, "e": 428.5, "s": "Think for a moment."}, {"t": 432.05, "e": 433.8, "s": "What do you tell your friend?"}, {"t": 434.8, "e": 439.11, "s": "Tell your friend to keep food and drink away from the computers."}, {"t": 439.41, "e": 444.85, "s": "Crumbs get stuck in the keys, and a spill near electricity is dangerous."}, {"t": 445.35, "e": 449.72, "s": "Third, report any fault, spark or burning smell at once."}, {"t": 450.02, "e": 452.69, "s": "These can be signs of danger."}, {"t": 453.24, "e": 455.86, "s": "Say the whole rule aloud, twice."}, {"t": 461.41, "e": 463.95, "s": "Now think about a different problem."}, {"t": 464.25, "e": 467.6, "s": "In the lab, you see a spark come from a socket."}, {"t": 467.9, "e": 469.42, "s": "Think for a moment."}, {"t": 472.97, "e": 474.38, "s": "What must you do?"}, {"t": 475.38, "e": 478.17, "s": "Stay away from it, and do not touch it."}, {"t": 478.47, "e": 480.65, "s": "Tell your teacher at once."}, {"t": 481.2, "e": 485.91, "s": "A spark can mean a dangerous fault, and electricity can hurt you."}, {"t": 486.21, "e": 491.25, "s": "Always report a fault, a spark or a burning smell, big or small."}, {"t": 492.15, "e": 500.72, "s": "Here are five new words for your exercise book: baseline, computer, device, instruction and computer lab."}, {"t": 501.27, "e": 503.55, "s": "First, guess the Kiswahili."}, {"t": 503.85, "e": 505.37, "s": "Think for a moment."}, {"t": 508.92, "e": 511.99, "s": "Which Kiswahili word means computer?"}, {"t": 512.29, "e": 514.15, "s": "And which means device?"}, {"t": 515.15, "e": 518.26, "s": "Baseline is tathmini ya awali."}, {"t": 518.56, "e": 522.38, "s": "A baseline check shows what you know before you start."}, {"t": 522.88, "e": 525.31, "s": "Computer is kompyuta."}, {"t": 525.81, "e": 527.95, "s": "Device is kifaa."}, {"t": 528.25, "e": 532.58, "s": "A device is a machine made for a job, such as a phone."}, {"t": 533.08, "e": 535.7, "s": "Instruction is maelekezo."}, {"t": 536.0, "e": 538.82, "s": "An instruction tells you what to do."}, {"t": 539.12, "e": 541.55, "s": "For example, “Open your book.”"}, {"t": 542.05, "e": 545.4, "s": "Computer lab is maabara ya kompyuta."}, {"t": 545.95, "e": 549.68, "s": "Copy all five words into your exercise book."}, {"t": 550.58, "e": 552.24, "s": "Now we Elaborate."}, {"t": 552.54, "e": 555.36, "s": "In class, you do the baseline paper."}, {"t": 555.66, "e": 559.93, "s": "You work alone, in silence, and you read every instruction."}, {"t": 560.48, "e": 563.72, "s": "Your teacher does not help you with the answers."}, {"t": 564.02, "e": 567.84, "s": "Remember, it is not graded, so just show what you know."}, {"t": 568.34, "e": 570.62, "s": "Your teacher says begin."}, {"t": 570.92, "e": 572.8, "s": "Now think about the clock."}, {"t": 573.1, "e": 574.61, "s": "Think for a moment."}, {"t": 578.16, "e": 580.94, "s": "The paper lasts 18 minutes."}, {"t": 581.24, "e": 583.03, "s": "Eight minutes have gone."}, {"t": 583.33, "e": 585.12, "s": "How many minutes are left?"}, {"t": 586.12, "e": 589.09, "s": "So 18 − 8 = 10."}, {"t": 589.39, "e": 593.97, "s": "When 8 minutes have gone, your teacher tells you that 10 minutes are left."}, {"t": 594.47, "e": 598.12, "s": "At 15 minutes, you hear that 3 minutes are left."}, {"t": 598.42, "e": 601.66, "s": "Use that time to read your answers again."}, {"t": 602.21, "e": 605.14, "s": "Now think about the end of the paper."}, {"t": 605.44, "e": 606.95, "s": "Think for a moment."}, {"t": 610.5, "e": 614.3, "s": "At 18 minutes, your teacher says: pens down."}, {"t": 614.6, "e": 615.77, "s": "What do you do?"}, {"t": 616.77, "e": 619.95, "s": "Pens down means stop writing at once."}, {"t": 620.25, "e": 623.15, "s": "Put your pen down, and wait quietly."}, {"t": 624.05, "e": 626.61, "s": "A goal is something you want to reach."}, {"t": 626.91, "e": 631.16, "s": "Think about what you want to learn in Computer Science this year."}, {"t": 631.46, "e": 632.97, "s": "Think for a moment."}, {"t": 636.52, "e": 642.77, "s": "Then pause the video, and write your goal on the inside cover of your exercise book."}, {"t": 643.07, "e": 645.99, "s": "Press play when you are ready to answer."}, {"t": 646.54, "e": 649.85, "s": "What is your goal for Computer Science this year?"}, {"t": 650.85, "e": 657.46, "s": "Here are some examples: how M-Pesa works, how a phone saves photos, or typing fast."}, {"t": 658.01, "e": 660.77, "s": "A good goal says what you want to learn."}, {"t": 661.07, "e": 662.35, "s": "Does yours?"}, {"t": 663.25, "e": 665.1, "s": "Now we Evaluate."}, {"t": 665.4, "e": 669.2, "s": "Think about the computers around you, big or small."}, {"t": 669.5, "e": 671.01, "s": "Think for a moment."}, {"t": 674.56, "e": 679.68, "s": "Name one thing a computer does that you want to learn about this year."}, {"t": 680.68, "e": 683.31, "s": "Any answer is a good answer."}, {"t": 683.61, "e": 689.77, "s": "For example, how a phone saves photos, how M-Pesa works, or how to type fast."}, {"t": 690.32, "e": 692.01, "s": "Now the big question."}, {"t": 692.31, "e": 696.6, "s": "Work alone, and write your answer in your exercise book too."}, {"t": 697.15, "e": 704.38, "s": "A good answer has two points: what you already know about computers, and how you will learn Computer Science."}, {"t": 704.93, "e": 710.6, "s": "What do you already know about computers, and how will you learn Computer Science this year?"}, {"t": 711.6, "e": 714.14, "s": "Compare your answer with this."}, {"t": 714.44, "e": 719.07, "s": "A phone is a computer too, and it runs many different programs."}, {"t": 719.37, "e": 727.41, "s": "You learn Computer Science through eight chapters, in the computer lab when it is available, and on paper when it is not."}, {"t": 727.96, "e": 729.59, "s": "Missing a point?"}, {"t": 729.89, "e": 731.08, "s": "Add it now."}, {"t": 731.63, "e": 733.64, "s": "Now your exit ticket."}, {"t": 733.94, "e": 737.03, "s": "Answer the five questions on your own."}, {"t": 737.33, "e": 739.48, "s": "Then you will hear the answers."}, {"t": 740.03, "e": 743.23, "s": "Answer all five questions on your own."}, {"t": 744.23, "e": 750.1, "s": "Question one: a phone is a computer too, because it runs many different programs."}, {"t": 750.65, "e": 755.51, "s": "Question two: you do the baseline paper alone, and it is not graded."}, {"t": 756.06, "e": 757.47, "s": "Question three:"}, {"t": 757.77, "e": 761.4, "s": "Form One Computer Science has eight chapters."}, {"t": 761.95, "e": 766.28, "s": "Question four: you enter the computer lab only with the teacher."}, {"t": 766.83, "e": 770.48, "s": "Question five: any honest question is a good one."}, {"t": 771.38, "e": 772.51, "s": "Well done."}, {"t": 772.81, "e": 774.75, "s": "Here are your next steps."}, {"t": 775.25, "e": 778.07, "s": "In class, you do the baseline paper."}, {"t": 778.37, "e": 781.59, "s": "It shows your teacher what you already know."}, {"t": 782.09, "e": 785.78, "s": "In the computer lab, you follow the computer lab rule."}, {"t": 786.08, "e": 788.87, "s": "It keeps you and the computers safe."}, {"t": 789.37, "e": 791.91, "s": "And all year, you work on your goal."}, {"t": 792.46, "e": 794.77, "s": "Thank you for working so well."}, {"t": 795.07, "e": 796.69, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 126.99, "resume": 127.24}, {"code": "C2", "t": 179.45, "resume": 179.7}, {"code": "C3", "t": 222.28, "resume": 222.53}, {"code": "C4", "t": 334.1, "resume": 334.35}, {"code": "C5", "t": 381.22, "resume": 381.47}, {"code": "C6", "t": 434.25, "resume": 434.5}, {"code": "C7", "t": 474.83, "resume": 475.08}, {"code": "C8", "t": 514.6, "resume": 514.85}, {"code": "C9", "t": 585.57, "resume": 585.82}, {"code": "C10", "t": 616.22, "resume": 616.47}, {"code": "C11", "t": 650.3, "resume": 650.55}, {"code": "C12", "t": 680.13, "resume": 680.38}, {"code": "C13", "t": 711.05, "resume": 711.3}, {"code": "C14", "t": 743.68, "resume": 743.93}], "questions": {"C1": {"title": "Phone or calculator: which does more jobs?", "fields": [{"kind": "choice", "opts": ["The calculator", "The phone", "Both do the same jobs"], "a": 1, "label": "Which one can do more jobs?"}, {"kind": "choice", "opts": ["It is bigger", "It has more buttons", "It can run many different programs"], "a": 2, "label": "Why?"}], "hint": "Think about how many different jobs each one can do.", "alt": [{"title": "Clock or smartphone: which does more jobs?", "fields": [{"kind": "choice", "opts": ["The smartphone", "The small clock", "Both do exactly the same jobs"], "a": 0, "label": "A small clock only shows the time. A smartphone shows the time, takes photos and plays music. Which one can do more jobs?"}, {"kind": "choice", "opts": ["It is heavier", "It can run many different programs", "It costs less"], "a": 1, "label": "Why can it do more jobs?"}]}, {"title": "Torch or tablet: which does more jobs?", "fields": [{"kind": "choice", "opts": ["The torch", "The tablet", "Both do exactly the same jobs"], "a": 1, "label": "A torch only gives light. A tablet can play videos, take photos and run games. Which one can do more jobs?"}, {"kind": "choice", "opts": ["It can run many different programs", "It has a longer name", "It is a darker colour"], "a": 0, "label": "What lets it do more jobs?"}]}], "gate": "check"}, "C2": {"title": "What is a baseline check for?", "fields": [{"kind": "choice", "opts": ["To show your teacher what you already know", "To give you a grade for your school report", "To find out who writes the fastest"], "a": 0, "label": ""}], "hint": "Think about why a teacher gives a check before planning the year.", "alt": [{"title": "A fact about the baseline check", "fields": [{"kind": "choice", "opts": ["It decides your grade in the school report", "It shows what you already know, so your teacher can plan", "It is only for the learners who finish first"], "a": 1, "label": "Which sentence about the baseline check is true?"}]}, {"title": "Why does your teacher give a baseline check?", "fields": [{"kind": "choice", "opts": ["To plan lessons that fit what you already know", "To choose who sits at the front", "To find out who made mistakes, and punish them"], "a": 0, "label": "Why does your teacher give you a baseline check?"}]}], "gate": "check"}, "C3": {"title": "The paper is face down: what do you do first?", "fields": [{"kind": "choice", "opts": ["Turn it over and start at once", "Ask a friend what to write", "Write your name and group number, then wait until your teacher says turn over"], "a": 2, "label": ""}], "hint": "Think about what you do before you begin, and who tells you when to begin.", "alt": [{"title": "Your teacher gives out the paper", "fields": [{"kind": "choice", "opts": ["Write your name, then keep it face down until you are told to turn it over", "Turn it over to see the questions first", "Show the paper to your neighbour"], "a": 0, "label": "In class, your teacher gives you the baseline paper face down. What do you do?"}]}, {"title": "Before the baseline paper starts", "fields": [{"kind": "choice", "opts": ["Start answering at once", "Talk quietly to your partner", "Write your name and group number on it"], "a": 2, "label": "The class is about to start the baseline paper. What should you do before you turn the paper over?"}]}], "gate": "check"}, "C4": {"title": "Which chapter is about the programs a computer runs?", "fields": [{"kind": "choice", "opts": ["Chapter one", "Chapter four", "Chapter seven"], "a": 1, "label": "Which chapter is about the programs that a computer runs?"}], "hint": "Read the eight chapter titles on the screen again.", "alt": [{"title": "Which chapter finds what is wrong?", "fields": [{"kind": "choice", "opts": ["Chapter two", "Chapter three", "Chapter seven"], "a": 2, "label": "Which chapter would teach you to find out what is wrong with a computer?"}]}, {"title": "Which chapter is about care?", "fields": [{"kind": "choice", "opts": ["Chapter five", "Chapter one", "Chapter eight"], "a": 0, "label": "Which chapter would teach you to use a computer carefully and keep it in good condition?"}]}], "gate": "check"}, "C5": {"title": "Student’s Book: the chapter list", "read": {"book": "Computer Science Student’s Book Form One", "look": "Find the contents page, the list of chapters. Read the chapter titles."}, "fields": [{"kind": "text", "label": "The chapter you would like to read first"}, {"kind": "text", "label": "One question you hope it will answer", "m": "Any honest question, for example: How does a computer store photos?"}], "gate": "any", "hint": ""}, "C6": {"title": "A friend wants to eat chips at the computers", "fields": [{"kind": "choice", "opts": ["Share the chips quietly", "It is fine at the back of the lab", "Keep food and drink away from the computers"], "a": 2, "label": "What do you tell your friend?"}], "hint": "Look back at the second part of the rule.", "alt": [{"title": "A bottle of juice at the keyboard", "fields": [{"kind": "choice", "opts": ["Next to the keyboard", "Anywhere in the computer lab", "Away from the computers"], "a": 2, "label": "You have a bottle of juice. Where can you drink it?"}]}, {"title": "A friend wants to go in alone", "fields": [{"kind": "choice", "opts": ["Go in quickly before anyone sees", "We enter only with the teacher", "It is fine if the door is open"], "a": 1, "label": "At break time, a friend wants to go into the computer lab alone. What do you tell your friend?"}]}], "gate": "check"}, "C7": {"title": "A spark from a socket: what do you do?", "fields": [{"kind": "choice", "opts": ["Move away, do not touch it, and tell your teacher at once", "Touch the socket to see if it is hot", "Wait and see if it stops"], "a": 0, "label": "What must you do?"}], "hint": "Think about the third part of the rule, and about what is safe near electricity.", "alt": [{"title": "A burning smell in the computer lab", "fields": [{"kind": "choice", "opts": ["Keep working and hope it stops", "Tell your teacher at once", "Open the computer to look inside"], "a": 1, "label": "You smell something burning near a computer. What must you do?"}]}, {"title": "A cable is smoking", "fields": [{"kind": "choice", "opts": ["Stay back and tell your teacher at once", "Pull it out with your bare hand", "Wait until the end of the lesson"], "a": 0, "label": "A cable behind a computer starts to smoke. What must you do?"}]}], "gate": "check"}, "C8": {"title": "Two Kiswahili words", "fields": [{"kind": "choice", "opts": ["Kifaa", "Kompyuta", "Maelekezo"], "a": 1, "label": "Computer"}, {"kind": "choice", "opts": ["Kifaa", "Tathmini ya awali", "Maabara ya kompyuta"], "a": 0, "label": "Device"}], "hint": "Think about what each English word means, then match it to the Kiswahili word that fits.", "alt": [{"title": "Two more Kiswahili words", "fields": [{"kind": "choice", "opts": ["Maelekezo", "Kompyuta", "Kifaa"], "a": 0, "label": "Which Kiswahili word means instruction?"}, {"kind": "choice", "opts": ["Tathmini ya awali", "Maabara ya kompyuta", "Maelekezo"], "a": 1, "label": "Which Kiswahili word means computer lab?"}]}, {"title": "What do these Kiswahili words mean?", "fields": [{"kind": "choice", "opts": ["Baseline", "Instruction", "Device"], "a": 2, "label": "What does kifaa mean?"}, {"kind": "choice", "opts": ["Computer lab", "Baseline", "Computer"], "a": 1, "label": "What does tathmini ya awali mean?"}]}], "gate": "check"}, "C9": {"title": "The clock: how many minutes are left?", "fields": [{"kind": "text", "label": "The paper lasts 18 minutes. Eight minutes have gone. How many minutes are left?", "a": "^\\s*(10|ten)(\\s*min(ute)?s?)?\\s*$", "eg": "10", "m": "10 minutes: 18 − 8 = 10"}], "hint": "Take the minutes that have gone away from the 18 minutes in total.", "alt": [{"title": "Another paper: how many minutes are left?", "fields": [{"kind": "text", "label": "A paper lasts 18 minutes. 15 minutes have gone. How many minutes are left?", "a": "^\\s*(3|three)(\\s*min(ute)?s?)?\\s*$", "eg": "3", "m": "3 minutes: 18 − 15 = 3"}]}, {"title": "A shorter paper: how many minutes are left?", "fields": [{"kind": "text", "label": "A paper lasts 20 minutes. 5 minutes have gone. How many minutes are left?", "a": "^\\s*(15|fifteen)(\\s*min(ute)?s?)?\\s*$", "eg": "15", "m": "15 minutes: 20 − 5 = 15"}]}], "gate": "check"}, "C10": {"title": "Pens down: what do you do?", "fields": [{"kind": "choice", "opts": ["Finish the page first, then stop", "Keep writing until the teacher comes to you", "Stop writing and put your pen down"], "a": 2, "label": "At 18 minutes, your teacher says: pens down. What do you do?"}], "hint": "Think about the last thing your teacher says, and what it asks of you.", "alt": [{"title": "Time is up in the middle of a sentence", "fields": [{"kind": "choice", "opts": ["Finish the whole page first", "Stop writing at once", "Ask a friend to finish it for you"], "a": 1, "label": "You are in the middle of a sentence when your teacher says pens down. What do you do?"}]}, {"title": "What does pens down mean?", "fields": [{"kind": "choice", "opts": ["Start a new section", "Swap papers with a friend", "Stop writing and wait quietly"], "a": 2, "label": "At the end of the paper, your teacher says pens down. What does this mean?"}]}], "gate": "check"}, "C11": {"title": "Your goal for Computer Science", "fields": [{"kind": "text", "label": "My goal for Computer Science this year is…", "m": "A goal that says what you want to learn, for example: I want to learn how M-Pesa works."}], "gate": "any", "hint": ""}, "C12": {"title": "One thing a computer does that you want to learn", "fields": [{"kind": "text", "label": "One thing a computer does that I want to learn about", "m": "Any answer, for example: how a phone saves photos, how M-Pesa works, or how to type fast."}], "gate": "any", "hint": ""}, "C13": {"title": "The big question: what you know and how you learn", "fields": [{"kind": "text", "label": "What do you already know about computers?"}, {"kind": "text", "label": "How will you learn Computer Science this year?", "m": "A phone is a computer too, and it runs many different programs. I will learn Computer Science through eight chapters, in the computer lab when it is available, and on paper when it is not."}], "uaq": true, "gate": "any", "hint": ""}, "C14": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["Only a big box on a desk is a computer", "A phone is a computer too", "A calculator can do more jobs than a phone"], "a": 1, "label": "1. Which sentence is true?"}, {"kind": "choice", "opts": ["You do it alone, and it is not graded", "You do it with a partner, and it is graded", "You do it in the lab, and it is graded"], "a": 0, "label": "2. About the baseline check"}, {"kind": "choice", "opts": ["Six", "Ten", "Eight"], "a": 2, "label": "3. How many chapters does Form One Computer Science have?"}, {"kind": "choice", "opts": ["Eat lunch at your computer", "Enter only with the teacher", "Go in before the teacher arrives"], "a": 1, "label": "4. Which is part of the computer lab rule?"}, {"kind": "text", "label": "5. One question you hope Computer Science will answer", "m": "Any honest question, for example: How does a phone save photos?"}], "exit": true, "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s7_5": "shots/s7_5.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Computer Science BL1';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'bl1-computer-science-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'BL1', title: 'Welcome to Form One Computer Science', subject: 'Computer Science'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Computer Science', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Computer Science  ·  BL1 Welcome to Form One Computer Science', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`BL1 Welcome to Form One Computer Science  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'BL1 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `BL1 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
