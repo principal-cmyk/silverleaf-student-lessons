@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meaning of religion in the Qur’an and the Sunnah: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:5_Pillars_of_Islam_artwork_in_the_Garden_of_Religions.jpg" target="_blank" rel="noopener">The five pillars of Islam (artwork)</a><a href="https://commons.wikimedia.org/wiki/File:Masjed_Ngazija_mosque,_Dar_es_Salaam,_Tanzania_2017.jpg" target="_blank" rel="noopener">Ngazija Mosque, Dar es Salaam (picture)</a><a href="https://quran.com/3/19" target="_blank" rel="noopener">Qur’an 3:19 (quran.com)</a><a href="https://sunnah.com/muslim:8" target="_blank" rel="noopener">Hadith: Muslim 8 (sunnah.com)</a><a href="https://en.wikipedia.org/wiki/Hadith_of_Gabriel" target="_blank" rel="noopener">Hadith of Jibril (Ihsan): Wikipedia</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Islamic Knowledge</div>
+  <h1>Meaning of religion in the Qur’an and the Sunnah</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>What religion means in Islam, its three parts from the Hadith of Jibril, and why there is no compulsion in religion. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your notebook and a pen. If you have it, keep your Islamic Knowledge Student’s Book near you (Sub-topic 1.1(b), the section on Religion). The pictures and readings need the internet.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:5_Pillars_of_Islam_artwork_in_the_Garden_of_Religions.jpg" target="_blank" rel="noopener">The five pillars of Islam (artwork)</a><a href="https://commons.wikimedia.org/wiki/File:Masjed_Ngazija_mosque,_Dar_es_Salaam,_Tanzania_2017.jpg" target="_blank" rel="noopener">Ngazija Mosque, Dar es Salaam (picture)</a><a href="https://quran.com/3/19" target="_blank" rel="noopener">Qur’an 3:19 (quran.com)</a><a href="https://sunnah.com/muslim:8" target="_blank" rel="noopener">Hadith: Muslim 8 (sunnah.com)</a><a href="https://en.wikipedia.org/wiki/Hadith_of_Gabriel" target="_blank" rel="noopener">Hadith of Jibril (Ihsan): Wikipedia</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 1004.18, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 31.77, "k": "s2_0"}, {"t": 66.69, "k": "s3_0"}, {"t": 98.33, "k": "s4_0"}, {"t": 125.65, "k": "s4_1"}, {"t": 145.19, "k": "s5_0"}, {"t": 156.51, "k": "s5_1"}, {"t": 163.6, "k": "s5_2"}, {"t": 179.69, "k": "s6_0"}, {"t": 209.25, "k": "s6_1"}, {"t": 226.43, "k": "s7_0"}, {"t": 256.26, "k": "s8_0"}, {"t": 274.57, "k": "s8_1"}, {"t": 294.97, "k": "s9_0"}, {"t": 323.67, "k": "s9_1"}, {"t": 329.55, "k": "s9_2"}, {"t": 335.92, "k": "s9_3"}, {"t": 345.08, "k": "s9_4"}, {"t": 357.16, "k": "s10_0"}, {"t": 364.66, "k": "s10_1"}, {"t": 376.13, "k": "s10_2"}, {"t": 388.05, "k": "s10_3"}, {"t": 426.18, "k": "s11_0"}, {"t": 436.27, "k": "s11_1"}, {"t": 440.29, "k": "s11_2"}, {"t": 463.35, "k": "s11_3"}, {"t": 474.36, "k": "s12_0"}, {"t": 503.88, "k": "s12_1"}, {"t": 507.79, "k": "s12_2"}, {"t": 514.65, "k": "s12_3"}, {"t": 524.47, "k": "s13_0"}, {"t": 573.85, "k": "s13_1"}, {"t": 585.39, "k": "s13_2"}, {"t": 596.44, "k": "s13_3"}, {"t": 607.79, "k": "s13_4"}, {"t": 618.9, "k": "s13_5"}, {"t": 630.86, "k": "s14_0"}, {"t": 652.27, "k": "s14_1"}, {"t": 663.92, "k": "s15_0"}, {"t": 688.81, "k": "s15_1"}, {"t": 704.09, "k": "s16_0"}, {"t": 725.18, "k": "s16_1"}, {"t": 731.87, "k": "s16_2"}, {"t": 735.85, "k": "s16_3"}, {"t": 747.96, "k": "s17_0"}, {"t": 778.87, "k": "s17_1"}, {"t": 785.34, "k": "s17_2"}, {"t": 794.36, "k": "s17_3"}, {"t": 811.43, "k": "s18_0"}, {"t": 838.48, "k": "s19_0"}, {"t": 847.27, "k": "s19_1"}, {"t": 860.9, "k": "s19_2"}, {"t": 877.51, "k": "s19_3"}, {"t": 884.95, "k": "s20_0"}, {"t": 907.89, "k": "s21_0"}, {"t": 911.69, "k": "s21_1"}, {"t": 921.58, "k": "s21_2"}, {"t": 926.43, "k": "s21_3"}, {"t": 930.75, "k": "s21_4"}, {"t": 939.0, "k": "s21_5"}, {"t": 951.18, "k": "s22_0"}], "captions": [{"t": 0.6, "e": 5.85, "s": "Assalamu alaykum, and welcome to Form One Islamic Knowledge."}, {"t": 6.4, "e": 8.45, "s": "Please reply aloud:"}, {"t": 8.75, "e": 10.73, "s": "Wa alaykumus-salam."}, {"t": 11.28, "e": 13.93, "s": "I will guide you through this lesson."}, {"t": 14.48, "e": 19.7, "s": "Today we study the meaning of religion, in the Qur'an and the Sunnah."}, {"t": 20.25, "e": 22.79, "s": "You need your notebook and a pen."}, {"t": 23.09, "e": 26.31, "s": "If you have your Student's Book, keep it near you."}, {"t": 26.86, "e": 29.76, "s": "When the video stops, it is your turn."}, {"t": 30.06, "e": 31.32, "s": "Let's begin."}, {"t": 32.22, "e": 35.02, "s": "Every lesson has five stages:"}, {"t": 35.32, "e": 39.67, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 40.22, "e": 42.71, "s": "In Engage, you look at a drawing."}, {"t": 43.01, "e": 47.13, "s": "In Explore, you read your Student's Book and fill in a table."}, {"t": 47.68, "e": 51.44, "s": "In Explain, you listen and copy the main points."}, {"t": 51.74, "e": 54.79, "s": "In Elaborate, you write your own examples."}, {"t": 55.09, "e": 58.52, "s": "And in Evaluate, you answer an exit ticket."}, {"t": 59.07, "e": 61.5, "s": "Keep one question in mind."}, {"t": 61.8, "e": 66.24, "s": "Why does religion touch a person's whole life, not only Salah?"}, {"t": 67.14, "e": 74.54, "s": "By the end of this lesson, you will know what religion means from the Islamic point of view, and what its three parts are."}, {"t": 74.84, "e": 79.09, "s": "You will know what the Qur'an says about compulsion in religion."}, {"t": 79.39, "e": 82.91, "s": "And you will know how religion guides our lives."}, {"t": 83.46, "e": 91.05, "s": "Then you will be able to explain the meaning of religion in your own words, and name a verse of the Qur'an about it."}, {"t": 91.35, "e": 97.88, "s": "You will also write three examples of how religion guides daily life, at home and at school."}, {"t": 98.78, "e": 102.98, "s": "Let's begin with a drawing of the religion of Islam."}, {"t": 103.28, "e": 105.48, "s": "So far it shows two things:"}, {"t": 105.78, "e": 107.68, "s": "Salah and Sawm."}, {"t": 108.23, "e": 112.52, "s": "Look at it carefully, and think about the religion of Islam."}, {"t": 112.82, "e": 114.33, "s": "Think for a moment."}, {"t": 117.88, "e": 121.23, "s": "What else belongs to the religion of Islam?"}, {"t": 121.53, "e": 124.8, "s": "Name one thing, besides Salah and Sawm."}, {"t": 125.8, "e": 127.97, "s": "Here is the whole drawing."}, {"t": 128.27, "e": 135.36, "s": "Besides Salah and Sawm, it shows Zakah, Hajj, the Shahada, good character and truthfulness."}, {"t": 135.91, "e": 140.15, "s": "So the religion of Islam is not only Salah and Sawm."}, {"t": 140.45, "e": 141.71, "s": "There is more."}, {"t": 142.01, "e": 144.74, "s": "If you named one of these, well done."}, {"t": 145.64, "e": 148.86, "s": "Here is the guiding question for today."}, {"t": 149.16, "e": 153.6, "s": "Why does religion touch a person's whole life, not only Salah?"}, {"t": 153.9, "e": 156.16, "s": "We come back to it at the end."}, {"t": 156.66, "e": 160.09, "s": "Here is what you will be able to do by the end."}, {"t": 160.39, "e": 163.25, "s": "You can read the four points on the slide."}, {"t": 163.75, "e": 167.12, "s": "And here is the Ultimate Assessment Question."}, {"t": 167.42, "e": 175.72, "s": "Explain the meaning of religion from the Islamic point of view, name its three parts and give one example of each part."}, {"t": 176.02, "e": 179.24, "s": "You write your answer later in the lesson."}, {"t": 180.14, "e": 181.72, "s": "Now we Explore."}, {"t": 182.02, "e": 183.79, "s": "This is your task."}, {"t": 184.09, "e": 187.46, "s": "Copy the table from the slide into your notebook."}, {"t": 187.76, "e": 189.56, "s": "It has three rows:"}, {"t": 189.86, "e": 192.5, "s": "Islam, Iman and Ihsan."}, {"t": 192.8, "e": 198.22, "s": "It has three columns: the part, its short meaning, and an everyday example."}, {"t": 198.77, "e": 205.53, "s": "Open your Student's Book, Form One, Sub-topic 1.1(b), the section on Religion."}, {"t": 205.83, "e": 208.9, "s": "Read it carefully, and fill in your table."}, {"t": 209.4, "e": 219.88, "s": "Read Qur'an 3:19 and Qur'an 2:256, and the explanation of the Hadith of Jibril."}, {"t": 220.18, "e": 221.25, "s": "No book?"}, {"t": 221.55, "e": 224.13, "s": "Fill in what you already know."}, {"t": 224.43, "e": 225.98, "s": "We check it together."}, {"t": 226.88, "e": 232.15, "s": "While you work, look at this picture of the Ngazija Mosque, in Dar es Salaam."}, {"t": 232.45, "e": 237.98, "s": "Look at it carefully for one minute, and connect it to the explanation in your book."}, {"t": 238.53, "e": 245.25, "s": "There is also an extra reading, Qur'an 3:19, for when you finish early."}, {"t": 245.55, "e": 247.73, "s": "Both are under the video."}, {"t": 248.28, "e": 251.13, "s": "Now pause the video, and do your task."}, {"t": 251.43, "e": 253.31, "s": "You have about six minutes."}, {"t": 253.61, "e": 255.81, "s": "Press play when you have finished."}, {"t": 256.71, "e": 258.03, "s": "Welcome back."}, {"t": 258.33, "e": 260.27, "s": "Now we check your table."}, {"t": 260.57, "e": 264.37, "s": "Look at what you wrote for Islam, Iman and Ihsan."}, {"t": 264.67, "e": 266.18, "s": "Think for a moment."}, {"t": 269.73, "e": 273.72, "s": "What are the three parts of religion, and what does each one cover?"}, {"t": 274.72, "e": 277.75, "s": "Compare your table with this answer."}, {"t": 278.05, "e": 280.81, "s": "Islam: worship and the pillars."}, {"t": 281.11, "e": 283.56, "s": "Iman: believing with the heart."}, {"t": 283.86, "e": 287.46, "s": "Ihsan: worshipping Allah as if you see Him."}, {"t": 288.01, "e": 291.38, "s": "If your table is different, add what is missing."}, {"t": 291.68, "e": 294.52, "s": "We look at each part again in a moment."}, {"t": 295.42, "e": 297.04, "s": "Now we Explain."}, {"t": 297.34, "e": 299.73, "s": "Here is the first main point."}, {"t": 300.03, "e": 305.9, "s": "Religion is a complete way of life, revealed by Allah, glory be to Him."}, {"t": 306.45, "e": 310.4, "s": "A way of life is how a person lives, day after day."}, {"t": 310.7, "e": 312.94, "s": "Think about the word complete."}, {"t": 313.24, "e": 314.75, "s": "Think for a moment."}, {"t": 318.3, "e": 321.27, "s": "Religion is a complete way of life."}, {"t": 321.57, "e": 322.82, "s": "What does it cover?"}, {"t": 323.82, "e": 326.04, "s": "Religion covers faith."}, {"t": 326.34, "e": 329.2, "s": "That is what we believe in our hearts."}, {"t": 329.7, "e": 331.34, "s": "It covers worship."}, {"t": 331.64, "e": 335.57, "s": "That is what we do for Allah, such as Salah and Sawm."}, {"t": 336.07, "e": 337.97, "s": "And it covers character."}, {"t": 338.27, "e": 341.26, "s": "That is how we behave with other people."}, {"t": 341.56, "e": 344.73, "s": "That is why we call religion complete."}, {"t": 345.23, "e": 346.96, "s": "Here is the verse."}, {"t": 347.26, "e": 348.78, "s": "The Qur'an says:"}, {"t": 349.08, "e": 356.71, "s": "\"Indeed, the religion in the sight of Allah is Islam.\" This is Qur'an 3:19."}, {"t": 357.61, "e": 360.09, "s": "Next, the three parts of religion."}, {"t": 360.39, "e": 364.31, "s": "They come from the Hadith of Jibril, in Muslim 8."}, {"t": 364.81, "e": 367.35, "s": "The first line is Islam."}, {"t": 367.65, "e": 373.41, "s": "Islam is the five pillars: the Shahada, Salah, Zakah, Sawm and Hajj."}, {"t": 373.71, "e": 375.78, "s": "These are outward actions."}, {"t": 376.28, "e": 378.59, "s": "The second line is Iman."}, {"t": 378.89, "e": 385.73, "s": "Iman is believing in Allah, the angels, the books, the messengers, the Last Day and Qadar."}, {"t": 386.03, "e": 387.7, "s": "It is in the heart."}, {"t": 388.2, "e": 390.61, "s": "The third line is Ihsan."}, {"t": 390.91, "e": 394.62, "s": "Ihsan is worshipping Allah as if you see Him."}, {"t": 395.17, "e": 397.28, "s": "Look at the five pillars again."}, {"t": 397.58, "e": 399.69, "s": "Now think about Ihsan."}, {"t": 399.99, "e": 401.51, "s": "Think for a moment."}, {"t": 405.06, "e": 406.6, "s": "True or false:"}, {"t": 406.9, "e": 410.44, "s": "Ihsan is one of the five pillars of Islam."}, {"t": 411.44, "e": 412.29, "s": "False."}, {"t": 412.59, "e": 417.69, "s": "The five pillars are the Shahada, Salah, Zakah, Sawm and Hajj."}, {"t": 417.99, "e": 420.27, "s": "Ihsan is not a pillar."}, {"t": 420.57, "e": 425.73, "s": "It is a separate part of religion: worshipping Allah as if you see Him."}, {"t": 426.63, "e": 429.56, "s": "Now the Hadith of Jibril itself."}, {"t": 429.86, "e": 432.27, "s": "This is what happened, in meaning."}, {"t": 432.57, "e": 435.92, "s": "A man came to the Prophet, peace be upon him."}, {"t": 436.42, "e": 439.94, "s": "He asked about Islam, Iman and Ihsan."}, {"t": 440.44, "e": 443.83, "s": "Afterwards, the Prophet, peace be upon him, said:"}, {"t": 444.13, "e": 447.8, "s": "\"This was Jibril; he came to teach you your religion.\""}, {"t": 448.35, "e": 451.01, "s": "Look at the question on the slide."}, {"t": 451.31, "e": 452.83, "s": "Think for a moment."}, {"t": 456.38, "e": 462.5, "s": "Why did the Prophet, peace be upon him, say that Jibril came to teach them their religion?"}, {"t": 463.5, "e": 469.65, "s": "Because the answers about Islam, Iman and Ihsan together are the whole religion."}, {"t": 469.95, "e": 473.91, "s": "They are the three parts, and together they make the whole."}, {"t": 474.81, "e": 480.06, "s": "Now the second verse, Qur'an 2:256."}, {"t": 480.36, "e": 481.36, "s": "It says:"}, {"t": 481.66, "e": 488.02, "s": "\"There is no compulsion in religion.\" Compulsion means forcing someone to do something."}, {"t": 488.57, "e": 491.56, "s": "So nobody can be forced to have faith."}, {"t": 491.86, "e": 494.53, "s": "Look at the question on the slide."}, {"t": 494.83, "e": 496.34, "s": "Think for a moment."}, {"t": 499.89, "e": 503.03, "s": "Why is there no compulsion in religion?"}, {"t": 504.03, "e": 507.44, "s": "Faith comes from the heart, so it cannot be forced."}, {"t": 507.94, "e": 514.3, "s": "And the religion of Islam guides personal life, family, the economy and society."}, {"t": 514.8, "e": 519.04, "s": "So religion touches the whole of life, not only Salah."}, {"t": 519.34, "e": 520.69, "s": "Remember this."}, {"t": 520.99, "e": 524.02, "s": "It helps with our guiding question at the end."}, {"t": 524.92, "e": 529.78, "s": "Before the new words, a quick check on the verses and the Hadith we met."}, {"t": 530.08, "e": 531.59, "s": "Think for a moment."}, {"t": 535.14, "e": 540.09, "s": "Which one says that the religion in the sight of Allah is Islam?"}, {"t": 540.39, "e": 544.38, "s": "Which one says that there is no compulsion in religion?"}, {"t": 544.68, "e": 547.71, "s": "And which one is the Hadith of Jibril?"}, {"t": 548.71, "e": 555.52, "s": "Qur'an 3:19 says that the religion in the sight of Allah is Islam."}, {"t": 555.82, "e": 563.03, "s": "Qur'an 2:256 says that there is no compulsion in religion."}, {"t": 563.33, "e": 566.61, "s": "And Muslim 8 is the Hadith of Jibril."}, {"t": 567.16, "e": 569.62, "s": "Now we learn five new words."}, {"t": 569.92, "e": 573.5, "s": "Say each one twice, then listen to its meaning."}, {"t": 574.0, "e": 575.15, "s": "Religion."}, {"t": 575.45, "e": 577.63, "s": "In Kiswahili, dini."}, {"t": 577.93, "e": 580.04, "s": "Say both words twice."}, {"t": 585.54, "e": 586.65, "s": "Islam."}, {"t": 586.95, "e": 589.47, "s": "It means submission to Allah."}, {"t": 589.77, "e": 591.09, "s": "Say it twice."}, {"t": 596.59, "e": 597.42, "s": "Faith."}, {"t": 597.72, "e": 600.03, "s": "In Kiswahili, imani."}, {"t": 600.33, "e": 602.44, "s": "Say both words twice."}, {"t": 607.94, "e": 609.0, "s": "Ihsan."}, {"t": 609.3, "e": 611.93, "s": "It means excellence in worship."}, {"t": 612.23, "e": 613.55, "s": "Say it twice."}, {"t": 619.05, "e": 620.14, "s": "Guidance."}, {"t": 620.44, "e": 623.0, "s": "In Kiswahili, mwongozo."}, {"t": 623.3, "e": 625.41, "s": "Say both words twice."}, {"t": 631.31, "e": 633.81, "s": "Now a check: spot the mistake."}, {"t": 634.11, "e": 636.73, "s": "Look at the statement on the slide."}, {"t": 637.03, "e": 639.78, "s": "Think about why it is true or false."}, {"t": 640.08, "e": 641.6, "s": "Think for a moment."}, {"t": 645.15, "e": 649.22, "s": "True or false: religion is only Salah and Sawm."}, {"t": 649.52, "e": 651.42, "s": "Then choose the reason."}, {"t": 652.42, "e": 653.7, "s": "It is false."}, {"t": 654.0, "e": 659.68, "s": "Religion also covers good character, the economy, family and society."}, {"t": 659.98, "e": 663.47, "s": "So religion is not only Salah and Sawm."}, {"t": 664.37, "e": 667.51, "s": "Here is a question in exam style."}, {"t": 667.81, "e": 670.29, "s": "It has two parts, a and b."}, {"t": 670.59, "e": 674.04, "s": "Write your answer in your notebook for two minutes."}, {"t": 674.34, "e": 675.86, "s": "Think for a moment."}, {"t": 679.41, "e": 682.24, "s": "Part a: what is the meaning of religion?"}, {"t": 682.54, "e": 687.96, "s": "Part b: what are the three parts of religion, according to the Hadith of Jibril?"}, {"t": 688.96, "e": 695.23, "s": "Part a: religion is a complete way of life, revealed by Allah, glory be to Him."}, {"t": 695.53, "e": 696.6, "s": "Part b:"}, {"t": 696.9, "e": 699.55, "s": "Islam, Iman and Ihsan."}, {"t": 699.85, "e": 703.64, "s": "They come from the Hadith of Jibril, Muslim 8."}, {"t": 704.54, "e": 706.21, "s": "Now we Elaborate."}, {"t": 706.51, "e": 711.67, "s": "In Round 1, you write examples of how religion guides daily life."}, {"t": 711.97, "e": 713.85, "s": "Think about your own day."}, {"t": 714.15, "e": 715.66, "s": "Think for a moment."}, {"t": 719.21, "e": 724.33, "s": "Write three examples: one at home, one at school, and one at the market."}, {"t": 725.33, "e": 727.44, "s": "Here are some examples."}, {"t": 727.74, "e": 731.52, "s": "At home: respecting parents and helping with chores."}, {"t": 732.02, "e": 735.5, "s": "At school: honesty in exams and homework."}, {"t": 736.0, "e": 739.67, "s": "At the market: fair weights and truthful trading."}, {"t": 740.22, "e": 742.86, "s": "Your examples may be different."}, {"t": 743.16, "e": 747.51, "s": "That is fine, if they show how religion guides daily life."}, {"t": 748.41, "e": 749.61, "s": "Round 2."}, {"t": 749.91, "e": 754.67, "s": "Now go back to your table, and add an everyday example for each part."}, {"t": 754.97, "e": 758.17, "s": "Think about Islam, Iman and Ihsan."}, {"t": 758.47, "e": 759.98, "s": "Think for a moment."}, {"t": 763.53, "e": 767.48, "s": "Which part of religion is each of these an example of?"}, {"t": 767.78, "e": 770.19, "s": "Praying Salah on time."}, {"t": 770.49, "e": 772.81, "s": "Being sure that Allah sees."}, {"t": 773.11, "e": 778.02, "s": "And sitting an exam honestly, even when the teacher is not there."}, {"t": 779.02, "e": 781.45, "s": "Islam is the five pillars."}, {"t": 781.75, "e": 784.99, "s": "An example is praying Salah on time."}, {"t": 785.49, "e": 790.17, "s": "Iman is believing in Allah, the angels, the books, and more."}, {"t": 790.47, "e": 794.01, "s": "An example is being sure that Allah sees."}, {"t": 794.51, "e": 798.22, "s": "Ihsan is worshipping Allah as if you see Him."}, {"t": 798.52, "e": 804.54, "s": "An example is sitting an exam honestly, even when the teacher is not there."}, {"t": 805.09, "e": 807.97, "s": "Your own examples may be different."}, {"t": 808.27, "e": 810.98, "s": "That is fine, if they fit the part."}, {"t": 811.88, "e": 815.72, "s": "Now the big question, the Ultimate Assessment Question."}, {"t": 816.02, "e": 819.81, "s": "Work on your own, and write your answer in your notebook."}, {"t": 820.11, "e": 824.17, "s": "If you have your Student's Book, use it as your evidence."}, {"t": 824.47, "e": 825.98, "s": "Think for a moment."}, {"t": 829.53, "e": 837.83, "s": "Explain the meaning of religion from the Islamic point of view, name its three parts and give one example of each part."}, {"t": 838.73, "e": 841.95, "s": "Now check your answer with the model answer."}, {"t": 842.25, "e": 846.92, "s": "Use a different colour to mark your work, and add any missing point."}, {"t": 847.42, "e": 853.29, "s": "Religion is a complete way of life, revealed by Allah, glory be to Him."}, {"t": 853.59, "e": 856.49, "s": "It covers faith, worship and character."}, {"t": 856.79, "e": 860.55, "s": "The verse is Qur'an 3:19."}, {"t": 861.05, "e": 865.89, "s": "The three parts are Islam, Iman and Ihsan, from Muslim 8."}, {"t": 866.19, "e": 870.22, "s": "For example: praying Salah on time is Islam."}, {"t": 870.52, "e": 873.61, "s": "Being sure that Allah sees is Iman."}, {"t": 873.91, "e": 877.16, "s": "Sitting an exam honestly is Ihsan."}, {"t": 877.66, "e": 884.5, "s": "And religion touches the whole of life: personal life, family, the economy and society."}, {"t": 885.4, "e": 887.26, "s": "Now we Evaluate."}, {"t": 887.56, "e": 890.03, "s": "It is time for your exit ticket."}, {"t": 890.33, "e": 892.08, "s": "You work on your own."}, {"t": 892.38, "e": 895.43, "s": "There are five questions on the slide."}, {"t": 895.73, "e": 898.79, "s": "The last one is the big question again."}, {"t": 899.09, "e": 900.6, "s": "Think for a moment."}, {"t": 904.15, "e": 907.24, "s": "Answer the five questions on your own."}, {"t": 908.14, "e": 911.34, "s": "Here are the answers to the exit ticket."}, {"t": 911.84, "e": 921.23, "s": "Question one: religion is a complete way of life, revealed by Allah, glory be to Him, covering faith, worship and character."}, {"t": 921.73, "e": 923.14, "s": "Question two:"}, {"t": 923.44, "e": 926.08, "s": "Islam, Iman and Ihsan."}, {"t": 926.58, "e": 930.4, "s": "Question three: there is no compulsion in religion."}, {"t": 930.9, "e": 932.93, "s": "Question four: false."}, {"t": 933.23, "e": 938.65, "s": "Religion also covers character, the economy, family and society."}, {"t": 939.15, "e": 944.05, "s": "Question five: the meaning, the three parts, and an example of each."}, {"t": 944.6, "e": 946.61, "s": "Check your own answers."}, {"t": 946.91, "e": 950.73, "s": "If most are right, you have reached the goals of this lesson."}, {"t": 951.63, "e": 952.76, "s": "Well done."}, {"t": 953.06, "e": 954.7, "s": "Now your homework."}, {"t": 955.0, "e": 961.59, "s": "Write three examples from your day yesterday that show Islam, Iman and Ihsan, one each."}, {"t": 962.14, "e": 966.28, "s": "Now, back to the guiding question from the start of the lesson."}, {"t": 966.58, "e": 968.33, "s": "Think about your answer."}, {"t": 968.63, "e": 970.15, "s": "Think for a moment."}, {"t": 973.7, "e": 978.13, "s": "Why does religion touch a person's whole life, not only Salah?"}, {"t": 978.43, "e": 981.33, "s": "Say your answer in one sentence."}, {"t": 982.33, "e": 987.82, "s": "Religion has faith, worship and character, and they guide all our decisions."}, {"t": 988.12, "e": 992.81, "s": "It guides personal life, family, the economy and society."}, {"t": 993.11, "e": 997.93, "s": "If your answer says this in your own words, it is a good answer."}, {"t": 998.48, "e": 1000.79, "s": "Thank you for working so well."}, {"t": 1001.09, "e": 1003.18, "s": "See you in the next lesson."}], "pauses": [{"code": "C1", "t": 125.25, "resume": 125.5}, {"code": "C2", "t": 274.17, "resume": 274.42}, {"code": "C3", "t": 323.27, "resume": 323.52}, {"code": "C4", "t": 410.89, "resume": 411.14}, {"code": "C5", "t": 462.95, "resume": 463.2}, {"code": "C6", "t": 503.48, "resume": 503.73}, {"code": "C7", "t": 548.16, "resume": 548.41}, {"code": "C8", "t": 651.87, "resume": 652.12}, {"code": "C9", "t": 688.41, "resume": 688.66}, {"code": "C10", "t": 724.78, "resume": 725.03}, {"code": "C11", "t": 778.47, "resume": 778.72}, {"code": "C12", "t": 838.28, "resume": 838.43}, {"code": "C13", "t": 907.69, "resume": 907.84}, {"code": "C14", "t": 981.78, "resume": 982.03}], "questions": {"C1": {"title": "Beyond Salah and Sawm", "fields": [{"kind": "text", "label": "Name one thing, besides Salah and Sawm, that belongs to the religion of Islam.", "m": "Any one of: Zakah, Hajj, the Shahada, good character, telling the truth."}], "gate": "any", "hint": ""}, "C2": {"title": "The three parts of religion", "fields": [{"kind": "text", "label": "Islam: what it covers", "m": "Worship and the pillars."}, {"kind": "text", "label": "Iman: what it covers", "m": "Believing with the heart."}, {"kind": "text", "label": "Ihsan: what it covers", "m": "Worshipping Allah as if you see Him."}], "gate": "any", "hint": ""}, "C3": {"title": "What a complete way of life covers", "fields": [{"kind": "choice", "label": "Religion is a complete way of life. What does it cover?", "opts": ["Faith and worship, but not character", "Faith, worship and character", "Worship and character, but not faith", "Only Salah, Sawm and Zakah"], "a": 1}], "hint": "Think about the drawing at the start of the lesson. It showed acts of worship, and it showed more than that.", "alt": [{"title": "Religion as a way of life", "fields": [{"kind": "choice", "label": "Which sentence about religion is true?", "opts": ["Religion covers faith, worship and character", "Religion covers worship only", "Religion covers faith only", "Religion covers character only"], "a": 0}]}, {"title": "What belongs to religion", "fields": [{"kind": "choice", "label": "Religion is a complete way of life. Which of these belongs to it?", "opts": ["Only what we do in the mosque", "Only the days of fasting", "Good character, such as telling the truth", "Only the five pillars"], "a": 2}]}], "gate": "check"}, "C4": {"title": "Ihsan and the five pillars", "fields": [{"kind": "choice", "label": "True or false: Ihsan is one of the five pillars of Islam.", "opts": ["True", "False"], "a": 1}], "hint": "Look at the list of the five pillars on the slide. Check the name in the question against that list.", "alt": [{"title": "Iman and the five pillars", "fields": [{"kind": "choice", "label": "True or false: Iman is one of the five pillars of Islam.", "opts": ["True", "False"], "a": 1}]}, {"title": "Which one is not a pillar", "fields": [{"kind": "choice", "label": "Which of these is NOT one of the five pillars of Islam?", "opts": ["Hajj", "Zakah", "Ihsan", "Salah"], "a": 2}]}], "gate": "check"}, "C5": {"title": "Why Jibril came", "fields": [{"kind": "choice", "label": "Why did the Prophet (S.A.W) say 'he came to teach you your religion'?", "opts": ["Because religion is only about the five pillars", "Because the man asked only about Salah", "Because the answers about Islam, Iman and Ihsan together are the whole religion", "Because religion has only one part"], "a": 2}], "hint": "Look at the second line of the Hadith: what did the man ask about? Think about what his questions covered together.", "alt": [{"title": "What Jibril came to teach", "fields": [{"kind": "choice", "label": "In the Hadith of Jibril, what did the Prophet (S.A.W) say that Jibril came to teach?", "opts": ["Only the five pillars of Islam", "Only believing with the heart", "Their religion: Islam, Iman and Ihsan together", "Only worshipping with excellence"], "a": 2}]}, {"title": "Three questions, one religion", "fields": [{"kind": "choice", "label": "The man asked about Islam, Iman and Ihsan. What do the three answers make together?", "opts": ["The whole religion", "Only the five pillars", "Only worship in the mosque", "Only good character"], "a": 0}]}], "gate": "check"}, "C6": {"title": "Why there is no compulsion", "fields": [{"kind": "choice", "label": "Why is there no compulsion in religion?", "opts": ["Because faith can be forced, but worship cannot", "Because faith comes from the heart", "Because religion covers only the heart", "Because religion is only Salah"], "a": 1}], "hint": "Think about faith. Can another person make you believe by force?", "alt": [{"title": "Why faith cannot be forced", "fields": [{"kind": "choice", "label": "Why can nobody be forced to have faith?", "opts": ["Because it is a matter of the heart", "Because worship is not important", "Because only adults have faith", "Because faith needs a mosque"], "a": 0}]}, {"title": "Complete the reason", "fields": [{"kind": "choice", "label": "There is no compulsion in religion. Complete the reason: faith ... , so it cannot be forced.", "opts": ["comes from a rule", "comes from the market", "comes from the heart", "comes from the teacher"], "a": 2}]}], "gate": "check"}, "C7": {"title": "Which source says what", "fields": [{"kind": "choice", "label": "Which one says that the religion in the sight of Allah is Islam?", "opts": ["Qur'an 2:256", "Qur'an 3:19", "Muslim 8"], "a": 1}, {"kind": "choice", "label": "Which one says that there is no compulsion in religion?", "opts": ["Muslim 8", "Qur'an 3:19", "Qur'an 2:256"], "a": 2}, {"kind": "choice", "label": "Which one is the Hadith of Jibril?", "opts": ["Muslim 8", "Qur'an 2:256", "Qur'an 3:19"], "a": 0}], "hint": "Think about the three things we met today: two verses of the Qur'an and one Hadith. What did each one say?", "alt": [{"title": "What each source says", "fields": [{"kind": "choice", "label": "Qur'an 3:19 says that ...", "opts": ["there is no compulsion in religion", "the religion in the sight of Allah is Islam", "Jibril came to teach you your religion"], "a": 1}, {"kind": "choice", "label": "Qur'an 2:256 says that ...", "opts": ["Jibril came to teach you your religion", "the religion in the sight of Allah is Islam", "there is no compulsion in religion"], "a": 2}, {"kind": "choice", "label": "The Hadith in Muslim 8 tells us about:", "opts": ["A man who asked the Prophet about Islam, Iman and Ihsan", "The verse that says there is no compulsion", "The verse about the religion in the sight of Allah"], "a": 0}]}, {"title": "Match the meaning to the source", "fields": [{"kind": "choice", "label": "Which source explains that religion has three parts?", "opts": ["Qur'an 3:19", "Muslim 8", "Qur'an 2:256"], "a": 1}, {"kind": "choice", "label": "Which source tells us that no one should be forced in religion?", "opts": ["Qur'an 2:256", "Muslim 8", "Qur'an 3:19"], "a": 0}, {"kind": "choice", "label": "Which source tells us which religion is in the sight of Allah?", "opts": ["Qur'an 2:256", "Muslim 8", "Qur'an 3:19"], "a": 2}]}], "gate": "check"}, "C8": {"title": "Spot the mistake", "fields": [{"kind": "choice", "label": "True or false: 'Religion is only Salah and Sawm.'", "opts": ["The statement is true", "The statement is false"], "a": 1}, {"kind": "choice", "label": "Why?", "opts": ["Religion also covers good character, the economy, family and society", "Religion is only about the mosque", "Salah and Sawm are not part of religion"], "a": 0}], "hint": "Look back at the drawing at the start of the lesson. Did it show only Salah and Sawm?", "alt": [{"title": "Is religion only the mosque", "fields": [{"kind": "choice", "label": "True or false: 'Religion is only worship in the mosque.'", "opts": ["The statement is true", "The statement is false"], "a": 1}, {"kind": "choice", "label": "Why?", "opts": ["Religion guides the whole of life: worship, character, the economy and society", "Worship is not part of religion", "Religion is only for one day each week"], "a": 0}]}, {"title": "Does religion cover character", "fields": [{"kind": "choice", "label": "True or false: 'Religion covers faith, worship and character.'", "opts": ["The statement is true", "The statement is false"], "a": 0}, {"kind": "choice", "label": "Why?", "opts": ["It is only a set of five actions", "It is a complete way of life revealed by Allah", "It is only a rule for adults"], "a": 1}]}], "gate": "check"}, "C9": {"title": "An exam question", "fields": [{"kind": "choice", "label": "(a) What is the meaning of religion?", "opts": ["The five pillars of Islam only", "The prayers we say in the mosque", "A complete way of life revealed by Allah", "A set of rules for adults"], "a": 2}, {"kind": "choice", "label": "(b) What are the three parts of religion, according to the Hadith of Jibril?", "opts": ["Salah, Sawm and Zakah", "Faith, worship and character", "Iman, Ihsan and Hajj", "Islam, Iman and Ihsan"], "a": 3}], "hint": "For part (a), think about the first main point of the lesson. For part (b), think about what the man asked in the Hadith of Jibril.", "alt": [{"title": "Meaning and parts, again", "fields": [{"kind": "choice", "label": "(a) Which sentence explains the meaning of religion?", "opts": ["A complete way of life that Allah revealed for human beings", "Only the way we pray in the mosque", "A list of days in the year", "A subject we study only at school"], "a": 0}, {"kind": "choice", "label": "(b) The Hadith of Jibril explains that religion has three parts. Which are they?", "opts": ["Qadar, Zakah and Hajj", "Islam, Iman and Ihsan", "Faith, Sawm and Hajj", "Salah, Iman and Zakah"], "a": 1}]}, {"title": "Meaning and parts, once more", "fields": [{"kind": "choice", "label": "(a) Religion is a complete way of life. Who revealed it?", "opts": ["A teacher", "Allah", "Our parents", "A leader"], "a": 1}, {"kind": "choice", "label": "(b) Which of these is NOT one of the three parts of religion in the Hadith of Jibril?", "opts": ["Islam", "Iman", "Sunnah", "Ihsan"], "a": 2}]}], "gate": "check"}, "C10": {"title": "Religion in daily life", "fields": [{"kind": "text", "label": "An example at home", "m": "Respecting parents and helping with chores."}, {"kind": "text", "label": "An example at school", "m": "Honesty in exams and homework."}, {"kind": "text", "label": "An example at the market", "m": "Fair weights and truthful trading."}], "gate": "any", "hint": ""}, "C11": {"title": "An example for each part", "fields": [{"kind": "choice", "label": "Praying Salah on time is an example of which part of religion?", "opts": ["Iman", "Islam", "Ihsan"], "a": 1}, {"kind": "choice", "label": "Being sure that Allah sees is an example of which part?", "opts": ["Ihsan", "Islam", "Iman"], "a": 2}, {"kind": "choice", "label": "Sitting an exam honestly, even when the teacher is not there, is an example of which part?", "opts": ["Ihsan", "Iman", "Islam"], "a": 0}], "hint": "Look at the three parts of religion again, each with its short meaning. Which meaning fits each example?", "alt": [{"title": "More examples for each part", "fields": [{"kind": "choice", "label": "Giving Zakah is an example of which part?", "opts": ["Iman", "Ihsan", "Islam"], "a": 2}, {"kind": "choice", "label": "Believing in the angels is an example of which part?", "opts": ["Ihsan", "Iman", "Islam"], "a": 1}, {"kind": "choice", "label": "Worshipping Allah as if you see Him is which part?", "opts": ["Ihsan", "Iman", "Islam"], "a": 0}]}, {"title": "Which part is it", "fields": [{"kind": "choice", "label": "Saying the Shahada is an example of which part?", "opts": ["Ihsan", "Islam", "Iman"], "a": 1}, {"kind": "choice", "label": "Believing in the Last Day is an example of which part?", "opts": ["Iman", "Ihsan", "Islam"], "a": 0}, {"kind": "choice", "label": "Doing your homework honestly, even when nobody checks it, is an example of which part?", "opts": ["Iman", "Islam", "Ihsan"], "a": 2}]}], "gate": "check"}, "C12": {"title": "The big question: meaning, parts, examples", "fields": [{"kind": "text", "label": "The meaning of religion from the Islamic point of view", "m": "A complete way of life revealed by Allah (S.W), covering faith, worship and character (Qur'an 3:19)."}, {"kind": "text", "label": "The three parts of religion", "m": "Islam, Iman and Ihsan (Muslim 8)."}, {"kind": "text", "label": "One example of each part", "m": "Islam: praying Salah on time. Iman: being sure that Allah sees. Ihsan: sitting an exam honestly."}], "uaq": true, "gate": "any", "hint": ""}, "C13": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. What is religion from the Islamic point of view?", "opts": ["The five pillars of Islam only", "A complete way of life revealed by Allah, covering faith, worship and character", "Salah and Sawm", "Rules for the mosque only"], "a": 1}, {"kind": "choice", "label": "2. Name the three parts of religion according to the Hadith of Jibril.", "opts": ["Islam, Iman and Ihsan", "Faith, worship and character", "Salah, Zakah and Hajj", "Iman, Sawm and Ihsan"], "a": 0}, {"kind": "choice", "label": "3. What does Qur'an 2:256 say about compelling people in religion?", "opts": ["People must be forced to believe", "Only children are compelled", "There is no compulsion in religion", "Compulsion is the way to teach faith"], "a": 2}, {"kind": "choice", "label": "4. True or false: 'Religion is only Salah and Sawm.' Explain.", "opts": ["True: religion is only Salah and Sawm", "False: religion also covers good character, the economy, family and society", "True: religion is only about the mosque", "False: religion has no Salah or Sawm"], "a": 1}, {"kind": "text", "label": "5. Explain the meaning of religion from the Islamic point of view, name its three parts and give one example of each part.", "m": "Meaning + three parts + an example of each part."}], "exit": true, "gate": "any", "hint": ""}, "C14": {"title": "The guiding question", "fields": [{"kind": "text", "label": "Why does religion touch a person's whole life, not only Salah? Answer in one sentence.", "m": "Because religion has worship, faith and character that guide all decisions: personal life, family, the economy and society."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s13_5": "shots/s13_5.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s18_0": "shots/s18_0.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s20_0": "shots/s20_0.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp", "s21_2": "shots/s21_2.webp", "s21_3": "shots/s21_3.webp", "s21_4": "shots/s21_4.webp", "s21_5": "shots/s21_5.webp", "s22_0": "shots/s22_0.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Islamic Knowledge L003';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l003-islamic-knowledge-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L003', title: 'Meaning of religion in the Qur’an and the Sunnah', subject: 'Islamic Knowledge'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Islamic Knowledge', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Islamic Knowledge  ·  L003 Meaning of religion in the Qur’an and the Sunnah', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L003 Meaning of religion in the Qur’an and the Sunnah  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L003 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L003 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
