@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is the Bible?: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Gutenberg_Bible%2C_New_York_Public_Library%2C_USA._Pic_01.jpg" target="_blank" rel="noopener">Photo: The Gutenberg Bible</a><a href="https://commons.wikimedia.org/wiki/File:Krapf_Gen1_1844_a.jpg" target="_blank" rel="noopener">Photo: Genesis 1 in Swahili, printed in 1844</a><a href="https://en.wikipedia.org/wiki/Bible" target="_blank" rel="noopener">Wikipedia: The Bible</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Bible Knowledge</div>
+  <h1>What is the Bible?</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>What the word Bible means, how many books it has, and why Christians call it the Word of God. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Bible Knowledge Student’s Book. If you have a Bible at home, keep it near you.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Gutenberg_Bible%2C_New_York_Public_Library%2C_USA._Pic_01.jpg" target="_blank" rel="noopener">Photo: The Gutenberg Bible</a><a href="https://commons.wikimedia.org/wiki/File:Krapf_Gen1_1844_a.jpg" target="_blank" rel="noopener">Photo: Genesis 1 in Swahili, printed in 1844</a><a href="https://en.wikipedia.org/wiki/Bible" target="_blank" rel="noopener">Wikipedia: The Bible</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 952.84, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 25.42, "k": "s2_0"}, {"t": 52.74, "k": "s3_0"}, {"t": 75.56, "k": "s4_0"}, {"t": 95.11, "k": "s4_1"}, {"t": 105.45, "k": "s4_2"}, {"t": 132.7, "k": "s5_0"}, {"t": 167.74, "k": "s5_1"}, {"t": 180.3, "k": "s5_2"}, {"t": 186.62, "k": "s6_0"}, {"t": 328.8, "k": "s7_0"}, {"t": 352.05, "k": "s8_0"}, {"t": 367.33, "k": "s8_1"}, {"t": 379.66, "k": "s9_0"}, {"t": 410.16, "k": "s9_1"}, {"t": 425.99, "k": "s10_0"}, {"t": 462.59, "k": "s10_1"}, {"t": 464.88, "k": "s10_2"}, {"t": 467.81, "k": "s10_3"}, {"t": 477.69, "k": "s11_0"}, {"t": 501.38, "k": "s11_1"}, {"t": 506.77, "k": "s11_2"}, {"t": 508.64, "k": "s11_3"}, {"t": 510.76, "k": "s11_4"}, {"t": 513.71, "k": "s11_5"}, {"t": 517.3, "k": "s11_6"}, {"t": 535.72, "k": "s12_0"}, {"t": 551.78, "k": "s12_1"}, {"t": 560.01, "k": "s12_2"}, {"t": 570.54, "k": "s12_3"}, {"t": 577.16, "k": "s12_4"}, {"t": 584.19, "k": "s12_5"}, {"t": 591.13, "k": "s13_0"}, {"t": 613.29, "k": "s13_1"}, {"t": 621.31, "k": "s14_0"}, {"t": 644.82, "k": "s14_1"}, {"t": 665.06, "k": "s15_0"}, {"t": 685.52, "k": "s15_1"}, {"t": 694.13, "k": "s16_0"}, {"t": 719.49, "k": "s16_1"}, {"t": 734.39, "k": "s17_0"}, {"t": 752.21, "k": "s17_1"}, {"t": 764.63, "k": "s18_0"}, {"t": 805.34, "k": "s19_0"}, {"t": 811.43, "k": "s19_1"}, {"t": 854.21, "k": "s20_0"}, {"t": 873.37, "k": "s21_0"}, {"t": 876.03, "k": "s21_1"}, {"t": 879.58, "k": "s21_2"}, {"t": 886.5, "k": "s21_3"}, {"t": 892.27, "k": "s21_4"}, {"t": 901.94, "k": "s21_5"}, {"t": 913.38, "k": "s22_0"}], "captions": [{"t": 0.6, "e": 4.27, "s": "Hello, and welcome to Form One Bible Knowledge."}, {"t": 4.82, "e": 7.46, "s": "I will guide you through this lesson."}, {"t": 8.01, "e": 14.73, "s": "Today we ask a big question: what is the Bible, and why do Christians call it the Word of God?"}, {"t": 15.28, "e": 19.96, "s": "You will need your exercise book, a pencil and your Student’s Book."}, {"t": 20.51, "e": 23.41, "s": "When the video stops, it is your turn."}, {"t": 23.71, "e": 24.97, "s": "Let’s begin."}, {"t": 25.87, "e": 27.45, "s": "We have five steps:"}, {"t": 27.75, "e": 32.1, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 32.65, "e": 35.98, "s": "First you will think about what you already know."}, {"t": 36.28, "e": 39.65, "s": "Then you will read your book, and sort eight statements."}, {"t": 40.2, "e": 44.12, "s": "Next you will learn how the Bible is built, and who wrote it."}, {"t": 44.42, "e": 48.22, "s": "At the end you will practise, and take an exit ticket."}, {"t": 48.77, "e": 52.29, "s": "Keep our guiding question in mind all lesson."}, {"t": 53.19, "e": 59.1, "s": "By the end, you will know where the word Bible comes from, and how many books the Bible has."}, {"t": 59.65, "e": 67.56, "s": "You will read 2 Timothy 3:16, and explain in your own words what inspired means."}, {"t": 68.11, "e": 72.68, "s": "At the end you will answer a friend who asks, what is the Bible?"}, {"t": 72.98, "e": 75.11, "s": "You will write three sentences."}, {"t": 76.01, "e": 77.72, "s": "Now we Engage."}, {"t": 78.02, "e": 80.86, "s": "Look at the shelf of books on your screen."}, {"t": 81.16, "e": 83.29, "s": "There are two rows of books."}, {"t": 83.84, "e": 85.91, "s": "Now think about the Bible."}, {"t": 86.21, "e": 87.72, "s": "Think for a moment."}, {"t": 91.27, "e": 94.26, "s": "Is the Bible one book, or many books?"}, {"t": 95.26, "e": 97.52, "s": "The Bible is many books."}, {"t": 97.82, "e": 100.36, "s": "Look at the words under the shelf."}, {"t": 100.66, "e": 105.1, "s": "The word Bible comes from the Greek word biblia, which means books."}, {"t": 105.6, "e": 109.24, "s": "One of the first books ever printed was a Bible."}, {"t": 109.54, "e": 117.08, "s": "It is called the Gutenberg Bible, and it was printed in Germany about 570 years ago."}, {"t": 117.63, "e": 124.05, "s": "Today the Bible is printed in Swahili, English and more than 700 languages."}, {"t": 124.6, "e": 127.43, "s": "Now, what do you already know about the Bible?"}, {"t": 127.73, "e": 129.25, "s": "Think for a moment."}, {"t": 133.15, "e": 136.48, "s": "Here is a sentence frame to use today:"}, {"t": 136.78, "e": 140.68, "s": "The Bible is a collection of, blank, written by, blank."}, {"t": 141.23, "e": 142.49, "s": "For example:"}, {"t": 142.79, "e": 147.08, "s": "The Bible is a collection of books written by many authors."}, {"t": 147.38, "e": 150.0, "s": "Now say the frame aloud, twice."}, {"t": 155.55, "e": 158.03, "s": "Then think about what you know."}, {"t": 158.33, "e": 159.84, "s": "Think for a moment."}, {"t": 163.39, "e": 166.89, "s": "Write one thing you already know about the Bible."}, {"t": 167.89, "e": 170.04, "s": "Any correct fact is good."}, {"t": 170.34, "e": 174.99, "s": "For example, the Bible has an Old Testament and a New Testament."}, {"t": 175.29, "e": 178.0, "s": "It contains the book of Genesis."}, {"t": 178.3, "e": 179.95, "s": "Christians read it."}, {"t": 180.45, "e": 183.28, "s": "Now keep our guiding question in mind."}, {"t": 183.58, "e": 186.17, "s": "You will answer it again at the end."}, {"t": 187.07, "e": 188.64, "s": "Now we Explore."}, {"t": 188.94, "e": 192.49, "s": "On your screen are eight statements about the Bible."}, {"t": 192.79, "e": 195.32, "s": "Some are true, and some are false."}, {"t": 195.62, "e": 199.42, "s": "But first, let us find some facts in your Student’s Book."}, {"t": 199.97, "e": 205.39, "s": "Open your Student’s Book at page 1, at the start of the first topic."}, {"t": 205.69, "e": 209.85, "s": "Find the part called Meaning of the Bible, and read it slowly."}, {"t": 210.15, "e": 216.76, "s": "Look for the Greek word that Bible comes from, and for what the book says the Bible is a collection of."}, {"t": 217.31, "e": 220.85, "s": "Then turn to page 4, and read the whole page."}, {"t": 221.15, "e": 224.4, "s": "Look for how many books the Catholic Bible has."}, {"t": 224.95, "e": 227.49, "s": "Pause the video now, and read."}, {"t": 227.79, "e": 230.13, "s": "Then press play, and answer."}, {"t": 230.68, "e": 231.86, "s": "Your turn."}, {"t": 232.16, "e": 237.08, "s": "Read pages 1 and 4, then answer the questions on your screen."}, {"t": 238.08, "e": 244.42, "s": "On page 1, the Greek word biblion means a book, and its plural, biblia, means books."}, {"t": 244.97, "e": 249.17, "s": "The book calls the Bible a collection of Sacred Writings."}, {"t": 249.47, "e": 255.36, "s": "They are the Christian scriptures, in two parts: the Old Testament and the New Testament."}, {"t": 255.91, "e": 263.55, "s": "On page 4, the Catholic Bible counts 73 books, while the Protestant Churches count 66."}, {"t": 264.1, "e": 267.26, "s": "Keep these facts in mind for the next task."}, {"t": 267.81, "e": 271.88, "s": "Now read the eight statements on your screen, one by one."}, {"t": 272.18, "e": 275.23, "s": "Decide which are true and which are false."}, {"t": 275.53, "e": 278.3, "s": "Use your Student’s Book if you are stuck."}, {"t": 278.85, "e": 284.19, "s": "Pause the video now, and write T or F for each one in your exercise book."}, {"t": 284.49, "e": 286.83, "s": "Then press play, and answer."}, {"t": 287.38, "e": 288.56, "s": "Your turn."}, {"t": 288.86, "e": 292.48, "s": "For each of the eight statements, choose true or false."}, {"t": 293.48, "e": 296.9, "s": "Statements one, three, five and seven are true."}, {"t": 297.45, "e": 302.95, "s": "Two is false: the Bible is a collection of books, by about 40 authors."}, {"t": 303.5, "e": 307.6, "s": "Four is false: the two numbers are the wrong way round."}, {"t": 307.9, "e": 310.31, "s": "You will see why in a moment."}, {"t": 310.86, "e": 321.1, "s": "Six is false: it was first written in Hebrew, Aramaic and Greek, and later translated into Swahili, English and many other languages."}, {"t": 321.65, "e": 328.35, "s": "Eight is false: we study the Bible as a text, and nobody is asked to say that they believe it."}, {"t": 329.25, "e": 333.6, "s": "Under the video, if you have the internet, you will find two links."}, {"t": 334.15, "e": 341.25, "s": "The first is a picture of Genesis chapter one, printed in Swahili in eighteen forty-four."}, {"t": 341.55, "e": 346.78, "s": "It shows that the Bible was translated into Swahili long ago."}, {"t": 347.33, "e": 351.6, "s": "The second is a page about the Bible, for fast readers."}, {"t": 352.5, "e": 355.89, "s": "Now a quick check on the two parts of the Bible."}, {"t": 356.19, "e": 357.7, "s": "Think for a moment."}, {"t": 361.25, "e": 366.48, "s": "How many books are in the Old Testament, and how many in the New Testament?"}, {"t": 367.48, "e": 373.52, "s": "The Old Testament has 39 books, and the New Testament has 27 books."}, {"t": 373.82, "e": 379.21, "s": "That is why statement four was false: its numbers were the wrong way round."}, {"t": 380.11, "e": 381.74, "s": "Now we Explain."}, {"t": 382.04, "e": 383.59, "s": "Look at the bookshelf."}, {"t": 383.89, "e": 386.24, "s": "Remember, biblia means books."}, {"t": 386.54, "e": 389.14, "s": "So the Bible is not one book."}, {"t": 389.44, "e": 391.55, "s": "It is a library of books."}, {"t": 392.1, "e": 396.41, "s": "The top shelf is the Old Testament, with 39 books."}, {"t": 396.71, "e": 401.26, "s": "Twelve are history books, and seventeen are books of the prophets."}, {"t": 401.81, "e": 406.27, "s": "The bottom shelf is the New Testament, with 27 books."}, {"t": 406.57, "e": 409.81, "s": "Twenty-one are letters, called epistles."}, {"t": 410.31, "e": 411.52, "s": "Add them up:"}, {"t": 411.82, "e": 415.71, "s": "39 + 27 = 66."}, {"t": 416.01, "e": 418.76, "s": "Most Bibles have 66 books."}, {"t": 419.06, "e": 425.54, "s": "Catholic Bibles have 73, because they include seven more books in the Old Testament."}, {"t": 426.44, "e": 430.24, "s": "Now, why do Christians call the Bible the Word of God?"}, {"t": 430.54, "e": 436.58, "s": "Listen to 2 Timothy 3:16, in the King James Version:"}, {"t": 436.88, "e": 446.86, "s": "All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness."}, {"t": 447.41, "e": 449.82, "s": "Some of these words are old."}, {"t": 450.12, "e": 454.92, "s": "Doctrine means teaching, and righteousness means doing what is right."}, {"t": 455.47, "e": 462.24, "s": "Inspired means that God guided the writers, so the words are God’s message through people."}, {"t": 462.74, "e": 464.53, "s": "First, God guides."}, {"t": 465.03, "e": 467.46, "s": "He guides the human writers."}, {"t": 467.96, "e": 470.35, "s": "And the result is the Bible:"}, {"t": 470.65, "e": 473.53, "s": "God’s message, written through people."}, {"t": 473.83, "e": 477.24, "s": "That is why Christians call it the Word of God."}, {"t": 478.14, "e": 480.11, "s": "Now, who wrote the Bible?"}, {"t": 480.41, "e": 486.7, "s": "Your screen says about 40 authors, over about 1,500 years."}, {"t": 487.0, "e": 491.14, "s": "Think about the kinds of people who could write in those years."}, {"t": 491.44, "e": 492.95, "s": "Think for a moment."}, {"t": 496.5, "e": 500.53, "s": "Name one kind of person who you think wrote part of the Bible."}, {"t": 501.53, "e": 503.45, "s": "They were very different people."}, {"t": 503.75, "e": 506.42, "s": "Some were shepherds, who look after sheep."}, {"t": 506.92, "e": 508.29, "s": "Some were kings."}, {"t": 508.79, "e": 510.41, "s": "Some were fishermen."}, {"t": 510.91, "e": 513.36, "s": "One was a doctor, called Luke."}, {"t": 513.86, "e": 516.95, "s": "One was a tax collector, called Matthew."}, {"t": 517.45, "e": 519.27, "s": "And some were prophets."}, {"t": 519.82, "e": 525.79, "s": "In Bible Knowledge we study the Bible as a text, with respect for every belief."}, {"t": 526.09, "e": 531.62, "s": "You do not have to profess a faith, which means to say in public that you believe."}, {"t": 531.92, "e": 535.27, "s": "But you must be able to explain what the Bible says."}, {"t": 536.17, "e": 538.53, "s": "Here are five new words."}, {"t": 538.83, "e": 544.19, "s": "For each word, say it twice, listen to the meaning, then hear the Kiswahili."}, {"t": 544.49, "e": 546.43, "s": "Say each word twice."}, {"t": 551.93, "e": 552.93, "s": "Bible."}, {"t": 553.23, "e": 555.58, "s": "In Kiswahili, Biblia."}, {"t": 555.88, "e": 559.66, "s": "The holy book, or collection of books, of Christians."}, {"t": 560.16, "e": 561.22, "s": "Scripture."}, {"t": 561.52, "e": 564.04, "s": "In Kiswahili, Maandiko."}, {"t": 564.34, "e": 566.54, "s": "Another name for the Bible."}, {"t": 566.84, "e": 570.19, "s": "It comes from a Latin word meaning writings."}, {"t": 570.69, "e": 571.6, "s": "Author."}, {"t": 571.9, "e": 574.44, "s": "In Kiswahili, Mwandishi."}, {"t": 574.74, "e": 576.81, "s": "A person who writes a book."}, {"t": 577.31, "e": 578.53, "s": "Inspired."}, {"t": 578.83, "e": 581.88, "s": "In Kiswahili, Kuongozwa na Mungu."}, {"t": 582.18, "e": 583.84, "s": "Guided by God."}, {"t": 584.34, "e": 585.47, "s": "Library."}, {"t": 585.77, "e": 588.27, "s": "In Kiswahili, Maktaba."}, {"t": 588.57, "e": 590.68, "s": "A place with many books."}, {"t": 591.58, "e": 593.31, "s": "Now check yourself."}, {"t": 593.61, "e": 596.19, "s": "There is a statement on your screen."}, {"t": 596.49, "e": 598.56, "s": "Is it true or false?"}, {"t": 598.86, "e": 600.37, "s": "Think for a moment."}, {"t": 603.92, "e": 608.57, "s": "True or false: the Bible is one book written by one person."}, {"t": 608.87, "e": 612.44, "s": "If it is false, choose the answer that says why."}, {"t": 613.44, "e": 614.72, "s": "It is false."}, {"t": 615.02, "e": 620.86, "s": "The Bible is a library of 66 books, written by about 40 authors."}, {"t": 621.76, "e": 625.88, "s": "Here is an exam-style question, worth three marks."}, {"t": 626.18, "e": 630.87, "s": "Read it on your screen, and write your answer in your exercise book."}, {"t": 631.42, "e": 633.9, "s": "Pause the video now, and write."}, {"t": 634.2, "e": 636.54, "s": "Then press play, and answer."}, {"t": 637.09, "e": 639.65, "s": "Part a: what does the word Bible mean?"}, {"t": 639.95, "e": 643.97, "s": "Part b: state two facts about how the Bible was written."}, {"t": 644.97, "e": 649.25, "s": "Part a is worth one mark: books, from the Greek word biblia."}, {"t": 649.8, "e": 652.06, "s": "Part b is worth two marks."}, {"t": 652.36, "e": 662.14, "s": "Any two of these: about 40 authors; about 1,500 years; Hebrew, Aramaic and Greek; inspired by God."}, {"t": 662.69, "e": 664.61, "s": "Tick each point you wrote."}, {"t": 665.51, "e": 666.87, "s": "One more check."}, {"t": 667.17, "e": 673.7, "s": "Think back to the verse from 2 Timothy 3:16, and the three boxes."}, {"t": 674.0, "e": 675.51, "s": "Think for a moment."}, {"t": 679.06, "e": 684.67, "s": "What does the word inspired mean in 2 Timothy 3:16?"}, {"t": 685.67, "e": 689.66, "s": "Inspired means that God guided the people who wrote."}, {"t": 689.96, "e": 693.68, "s": "So the words are God’s message, written through people."}, {"t": 694.58, "e": 696.24, "s": "Now we Elaborate."}, {"t": 696.54, "e": 697.71, "s": "Round one."}, {"t": 698.01, "e": 700.98, "s": "Look at the five numbers on your screen."}, {"t": 701.28, "e": 704.58, "s": "Each number goes with a fact about the Bible."}, {"t": 705.13, "e": 711.07, "s": "Pause the video now, and write three facts in your exercise book, using the numbers."}, {"t": 711.37, "e": 713.71, "s": "Then press play, and answer."}, {"t": 714.26, "e": 715.44, "s": "Your turn."}, {"t": 715.74, "e": 718.64, "s": "Choose the fact that goes with each number."}, {"t": 719.64, "e": 721.36, "s": "Here are the facts."}, {"t": 721.66, "e": 722.75, "s": "Two parts."}, {"t": 723.05, "e": 726.12, "s": "39 books in the Old Testament."}, {"t": 726.42, "e": 729.09, "s": "27 in the New Testament."}, {"t": 729.39, "e": 731.7, "s": "66 books in all."}, {"t": 732.0, "e": 733.94, "s": "And about 40 authors."}, {"t": 734.84, "e": 736.03, "s": "Round two."}, {"t": 736.33, "e": 738.64, "s": "Now explain your thinking."}, {"t": 738.94, "e": 742.43, "s": "Write two sentences in your exercise book."}, {"t": 742.98, "e": 745.46, "s": "Pause the video now, and write."}, {"t": 745.76, "e": 748.11, "s": "Then press play, and answer."}, {"t": 748.66, "e": 751.36, "s": "Why do we call the Bible a library?"}, {"t": 752.36, "e": 760.36, "s": "We call the Bible a library because it holds many books of different kinds, such as history, poetry and letters."}, {"t": 760.66, "e": 764.18, "s": "They were written by different authors, at different times."}, {"t": 765.08, "e": 770.46, "s": "Now the most important question of the lesson, the Ultimate Assessment Question."}, {"t": 770.76, "e": 774.79, "s": "Work alone, and write your answer in your exercise book."}, {"t": 775.09, "e": 778.23, "s": "You may use your notes and your Student’s Book."}, {"t": 778.78, "e": 781.25, "s": "Pause the video now, and write."}, {"t": 781.55, "e": 783.9, "s": "Then press play, and answer."}, {"t": 784.45, "e": 787.42, "s": "A friend asks you: what is the Bible?"}, {"t": 787.72, "e": 789.59, "s": "Write three sentences."}, {"t": 789.89, "e": 792.3, "s": "First, what the word Bible means."}, {"t": 792.6, "e": 796.4, "s": "Second, how many books it has, and in how many parts."}, {"t": 796.7, "e": 800.01, "s": "Third, why Christians call it the Word of God."}, {"t": 801.01, "e": 804.89, "s": "Next you will see the model answer, so you can check your own."}, {"t": 805.79, "e": 808.86, "s": "Check your answer against the model answer."}, {"t": 809.16, "e": 811.08, "s": "Tick each point you wrote."}, {"t": 811.58, "e": 816.15, "s": "Part a: the word Bible comes from the Greek biblia, which means books."}, {"t": 816.7, "e": 821.11, "s": "Part b: most Bibles have 66 books, in two parts:"}, {"t": 821.41, "e": 826.62, "s": "39 in the Old Testament, and 27 in the New Testament."}, {"t": 827.17, "e": 828.26, "s": "Part c:"}, {"t": 828.56, "e": 841.44, "s": "Christians call it the Word of God because, according to 2 Timothy 3:16, all Scripture is inspired, which means that God guided the people who wrote it."}, {"t": 841.99, "e": 843.61, "s": "Missing a point?"}, {"t": 843.91, "e": 845.98, "s": "Add it in a different colour."}, {"t": 846.53, "e": 849.37, "s": "How many of the three parts did you write?"}, {"t": 850.37, "e": 853.76, "s": "If you missed a part, you have it now for next time."}, {"t": 854.66, "e": 856.6, "s": "Now the exit ticket."}, {"t": 856.9, "e": 860.1, "s": "Answer all five questions on your own."}, {"t": 860.4, "e": 862.54, "s": "Then you will see the answers."}, {"t": 863.09, "e": 866.29, "s": "Answer all five questions on your own."}, {"t": 867.29, "e": 868.42, "s": "Well done."}, {"t": 868.72, "e": 872.92, "s": "Next, mark your own answers, and count how many you got right."}, {"t": 873.82, "e": 875.68, "s": "Here are the answers."}, {"t": 876.18, "e": 879.23, "s": "Question one: books, from the Greek biblia."}, {"t": 879.73, "e": 881.13, "s": "Question two:"}, {"t": 881.43, "e": 886.15, "s": "66 books, in two parts, the Old and the New Testament."}, {"t": 886.65, "e": 888.06, "s": "Question three:"}, {"t": 888.36, "e": 891.92, "s": "2 Timothy 3:16."}, {"t": 892.42, "e": 901.59, "s": "Question four: it is a library of 66 books, by about 40 authors, over about 1,500 years."}, {"t": 902.09, "e": 906.64, "s": "Question five: inspired means that God guided the writers."}, {"t": 906.94, "e": 912.93, "s": "It matters because Christians trust the Bible as God’s message to guide life."}, {"t": 913.83, "e": 914.96, "s": "Well done."}, {"t": 915.26, "e": 922.39, "s": "For homework, open your Student’s Book at page 1, and write three sentences on what the Bible is."}, {"t": 922.69, "e": 925.89, "s": "If you have a Bible, bring it to the next lesson."}, {"t": 926.19, "e": 928.64, "s": "Any translation is fine."}, {"t": 929.19, "e": 931.94, "s": "Now go back to the guiding question."}, {"t": 932.24, "e": 936.34, "s": "Say your answer aloud in one sentence, then write it."}, {"t": 936.64, "e": 938.15, "s": "Think for a moment."}, {"t": 941.7, "e": 946.14, "s": "What is the Bible, and why do Christians call it the Word of God?"}, {"t": 947.14, "e": 949.45, "s": "Thank you for working so well."}, {"t": 949.75, "e": 951.84, "s": "See you in the next lesson."}], "pauses": [{"code": "C1", "t": 94.71, "resume": 94.96}, {"code": "C2", "t": 167.34, "resume": 167.59}, {"code": "C3", "t": 237.53, "resume": 237.78}, {"code": "C4", "t": 292.93, "resume": 293.18}, {"code": "C5", "t": 366.93, "resume": 367.18}, {"code": "C6", "t": 500.98, "resume": 501.23}, {"code": "C7", "t": 612.89, "resume": 613.14}, {"code": "C8", "t": 644.42, "resume": 644.67}, {"code": "C9", "t": 685.12, "resume": 685.37}, {"code": "C10", "t": 719.09, "resume": 719.34}, {"code": "C11", "t": 751.81, "resume": 752.06}, {"code": "C12", "t": 800.46, "resume": 800.71}, {"code": "C13", "t": 849.82, "resume": 850.07}, {"code": "C14", "t": 866.74, "resume": 866.99}, {"code": "C15", "t": 946.59, "resume": 946.84}], "questions": {"C1": {"title": "One book or many?", "fields": [{"kind": "choice", "label": "Look at the shelf. Is the Bible one book, or many books?", "opts": ["One book", "Many books", "I am not sure"]}], "gate": "any", "hint": ""}, "C2": {"title": "One thing you already know", "fields": [{"kind": "text", "label": "Write one thing you already know about the Bible.", "m": "Any correct fact is fine, for example: the Bible has an Old Testament and a New Testament; it contains Genesis; Christians read it."}], "gate": "any", "hint": ""}, "C3": {"title": "Textbook: pages 1 and 4", "read": {"book": "Bible Knowledge Student’s Book Form One", "pages": "1 and 4", "look": "On page 1, read the part called Meaning of the Bible: look for the Greek word that Bible comes from, and for what the book says the Bible is a collection of. On page 4, read the whole page: look for how many books the Catholic Bible has."}, "fields": [{"kind": "choice", "label": "On page 1, which Greek word means one book?", "opts": ["biblia", "biblion", "bible"], "a": 1}, {"kind": "choice", "label": "What does your book say the Bible is a collection of?", "opts": ["Old Greek stories", "Church songs", "Sacred Writings"], "a": 2}, {"kind": "choice", "label": "How many books does the Catholic Bible have, according to page 4?", "opts": ["66", "73", "39"], "a": 1}], "hint": "Look again at the part called Meaning of the Bible on page 1, and at the part called The Canon of the Bible on page 4.", "alt": [{"title": "Textbook: languages and parts", "fields": [{"kind": "choice", "label": "Which two languages were used first for the Old Testament, according to page 4?", "opts": ["Greek and Latin", "Hebrew and Aramaic", "Swahili and English"], "a": 1}, {"kind": "choice", "label": "Which language did the writers of the New Testament use, according to page 4?", "opts": ["Hebrew", "Latin", "Greek"], "a": 2}, {"kind": "choice", "label": "Into how many broad parts does page 4 say the Bible is divided?", "opts": ["Three", "Two", "Four"], "a": 1}]}, {"title": "Textbook: authors and translations", "fields": [{"kind": "choice", "label": "According to page 4, who inspired the people who wrote the Bible?", "opts": ["The Roman emperor", "The Holy Spirit", "The Greek translators"], "a": 1}, {"kind": "choice", "label": "What is the Latin version of the Bible called, according to page 4?", "opts": ["Septuagint", "Canon", "Vulgate"], "a": 2}, {"kind": "choice", "label": "Page 4 places the Old Testament in the time before whose birth?", "opts": ["Moses", "Abraham", "Jesus Christ"], "a": 2}]}], "gate": "check"}, "C4": {"title": "True or false: eight statements", "fields": [{"kind": "choice", "label": "1. The word Bible comes from the Greek word biblia, which means books.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "2. The Bible is one book that was written by one person.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "3. Most Bibles have 66 books.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "4. The Old Testament has 27 books and the New Testament has 39 books.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "5. The Bible was written over about 1,500 years.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "6. The Bible was written in Swahili and English only.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "7. Christians believe the Bible is inspired by God.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "8. In Bible Knowledge every learner must say that they believe the Bible.", "opts": ["T: true", "F: false"], "a": 1}], "hint": "Read each card again slowly. The facts you need are in your Student’s Book, on pages 1 and 4.", "alt": [{"title": "True or false: more statements", "fields": [{"kind": "choice", "label": "1. The Bible has two main parts, the Old Testament and the New Testament.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "2. The New Testament has more books than the Old Testament.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "3. The Old Testament and the New Testament together make 66 books in most Bibles.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "4. The Bible was written by one person in one year.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "5. Christians call the Bible the Word of God.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "6. The Old Testament was first written in Greek.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "7. Catholic Bibles have fewer books than most other Bibles.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "8. In Bible Knowledge we study the Bible as a text, with respect for every learner’s belief.", "opts": ["T: true", "F: false"], "a": 0}]}, {"title": "True or false: another eight", "fields": [{"kind": "choice", "label": "1. The Old Testament comes before the New Testament in the Bible.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "2. The Bible was written over about 150 years.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "3. The word Bible comes from a Greek word that means books.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "4. The Bible has been translated into more than 700 languages.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "5. The Bible has been printed only in English.", "opts": ["T: true", "F: false"], "a": 1}, {"kind": "choice", "label": "6. Inspired means that God guided the people who wrote.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "7. Most Bibles have 39 books in the Old Testament.", "opts": ["T: true", "F: false"], "a": 0}, {"kind": "choice", "label": "8. Only learners who say they believe the Bible may study Bible Knowledge.", "opts": ["T: true", "F: false"], "a": 1}]}], "gate": "check"}, "C5": {"title": "Books in each part of the Bible", "fields": [{"kind": "choice", "label": "How many books are in the Old Testament, and how many in the New Testament?", "opts": ["27 and 39", "39 and 27", "66 and 27"], "a": 1}], "hint": "Think about the two shelves of the library, and about page 4 of your Student’s Book.", "alt": [{"title": "Books in the two parts", "fields": [{"kind": "choice", "label": "In most Bibles, how many books are in the New Testament, and how many in the Old Testament? Give the New Testament first.", "opts": ["39 and 27", "27 and 39", "27 and 66"], "a": 1}]}, {"title": "Adding the two parts", "fields": [{"kind": "choice", "label": "The Old Testament and the New Testament together make how many books in most Bibles?", "opts": ["27", "66", "39"], "a": 1}]}], "gate": "check"}, "C6": {"title": "Who wrote the Bible?", "fields": [{"kind": "text", "label": "Name one kind of person who you think wrote part of the Bible.", "m": "Any real answer is fine. The lesson names shepherds, kings, fishermen, a doctor, a tax collector and prophets."}], "gate": "any", "hint": ""}, "C7": {"title": "Spot the mistake", "fields": [{"kind": "choice", "label": "True or false: the Bible is one book written by one person. Which answer is right?", "opts": ["True", "False: it is many books by many authors", "False: it is one book by many authors"], "a": 1}], "hint": "Think about the shelf of books at the start of the lesson.", "alt": [{"title": "Which Testament comes first?", "fields": [{"kind": "choice", "label": "True or false: the New Testament comes first in the Bible, and it has more books. Which answer is right?", "opts": ["False: the Old Testament comes first and has more books", "True", "False: the Old Testament comes first and has fewer books"], "a": 0}]}, {"title": "Do all Bibles have the same books?", "fields": [{"kind": "choice", "label": "True or false: every Bible has exactly 66 books. Which answer is right?", "opts": ["False: Catholic Bibles have 39 books", "True: every Bible has the same 66 books", "False: Catholic Bibles have 73 books"], "a": 2}]}], "gate": "check"}, "C8": {"title": "Exam style: three marks", "fields": [{"kind": "choice", "label": "(a) What does the word Bible mean? (1 mark)", "opts": ["Prayers", "Books", "Songs"], "a": 1}, {"kind": "choice", "label": "(b) Fact one about how the Bible was written (1 mark)", "opts": ["It was written by about 40 authors", "It was written by one person", "It was written by about 400 authors"], "a": 0}, {"kind": "choice", "label": "(b) Fact two about how the Bible was written (1 mark)", "opts": ["It was written in one year", "It was written in one week", "It was written over about 1,500 years"], "a": 2}], "hint": "Think back to the shelf at the start, and to the part of the lesson about who wrote the Bible.", "alt": [{"title": "Exam style: another three marks", "fields": [{"kind": "choice", "label": "(a) The word Bible comes from the Greek word biblia. What does biblia mean? (1 mark)", "opts": ["Books", "Kings", "Letters"], "a": 0}, {"kind": "choice", "label": "(b) Fact one about how the Bible was written (1 mark)", "opts": ["It was written by only one king", "It was first written in Hebrew, Aramaic and Greek", "It was first written in Swahili"], "a": 1}, {"kind": "choice", "label": "(b) Fact two about how the Bible was written (1 mark)", "opts": ["The writers all lived in the same village", "The writers all lived at the same time", "Christians believe God guided the writers"], "a": 2}]}, {"title": "Exam style: facts about the Bible", "fields": [{"kind": "choice", "label": "(a) Choose the best meaning of the word Bible. (1 mark)", "opts": ["One book by one author", "A collection of books", "A single long letter"], "a": 1}, {"kind": "choice", "label": "(b) Fact one about how the Bible was written (1 mark)", "opts": ["It took about 1,500 years to write", "It took about 15 years to write", "It took about 150 years to write"], "a": 0}, {"kind": "choice", "label": "(b) Fact two about how the Bible was written (1 mark)", "opts": ["It was written by one author called Moses", "It was written by two authors", "It was written by many different authors"], "a": 2}]}], "gate": "check"}, "C9": {"title": "The word inspired", "fields": [{"kind": "choice", "label": "What does the word inspired mean in 2 Timothy 3:16?", "opts": ["Written down by hand", "God guided the people who wrote", "Translated into Swahili"], "a": 1}], "hint": "Look again at the three boxes on the slide about 2 Timothy 3:16.", "alt": [{"title": "Inspired by God", "fields": [{"kind": "choice", "label": "Christians say the Bible is inspired. What do they mean?", "opts": ["The Bible is the oldest book", "God guided the writers", "The Bible is the longest book"], "a": 1}]}, {"title": "Complete the sentence", "fields": [{"kind": "choice", "label": "Inspired means that God ___ the people who wrote the Bible.", "opts": ["followed", "copied", "guided"], "a": 2}]}], "gate": "check"}, "C10": {"title": "Numbers and facts", "fields": [{"kind": "choice", "label": "Which fact goes with the number 2?", "opts": ["The Bible was written in two days", "The Bible has two main parts", "The Bible has two authors"], "a": 1}, {"kind": "choice", "label": "Which fact goes with the number 39?", "opts": ["The Old Testament has 39 books", "The New Testament has 39 books", "The Bible was written in 39 years"], "a": 0}, {"kind": "choice", "label": "Which fact goes with the number 40?", "opts": ["The Bible has about 40 languages", "The Bible was written in 40 days", "The Bible was written by about 40 authors"], "a": 2}], "hint": "Think back to the slide called A library of 66 books.", "alt": [{"title": "Numbers and facts: set two", "fields": [{"kind": "choice", "label": "Which fact goes with the number 27?", "opts": ["The Old Testament has 27 books", "The New Testament has 27 books", "The Bible has 27 authors"], "a": 1}, {"kind": "choice", "label": "Which fact goes with the number 66?", "opts": ["Most Bibles have 66 books", "Most Bibles have 66 parts", "The Bible was written in 66 languages"], "a": 0}, {"kind": "choice", "label": "Which fact goes with the number 1,500?", "opts": ["The Bible has 1,500 books", "The Bible was written over about 1,500 years", "The Bible was printed 1,500 years ago"], "a": 1}]}, {"title": "Numbers and facts: set three", "fields": [{"kind": "choice", "label": "Which fact goes with the number 73?", "opts": ["Most Bibles have 73 books", "The New Testament has 73 books", "Catholic Bibles have 73 books"], "a": 2}, {"kind": "choice", "label": "Which fact goes with the number 7?", "opts": ["The Bible has seven parts", "Catholic Bibles have seven more books in the Old Testament", "The New Testament has seven authors"], "a": 1}, {"kind": "choice", "label": "Which fact goes with the number 700?", "opts": ["The Bible has been printed in more than 700 languages", "The Bible has more than 700 books", "The Bible was written over 700 years"], "a": 0}]}], "gate": "check"}, "C11": {"title": "Why a library?", "fields": [{"kind": "choice", "label": "Why do we call the Bible a library?", "opts": ["It is kept in a library", "It holds many different books by different authors", "One author wrote all of it"], "a": 1}], "hint": "Think about the shelf of books at the start of the lesson, and what is on it.", "alt": [{"title": "Like a library", "fields": [{"kind": "choice", "label": "Which sentence best explains why the Bible is like a library?", "opts": ["It tells one long story written by one person", "It has history, poetry and letters, written by different people", "It has only the writings of one king"], "a": 1}]}, {"title": "What a library has", "fields": [{"kind": "choice", "label": "A library has many books. How is the Bible like a library?", "opts": ["It is stored on one very large shelf", "It is a single letter from one person", "It is a collection of many books by many authors"], "a": 2}]}], "gate": "check"}, "C12": {"title": "The big question: what is the Bible?", "fields": [{"kind": "text", "label": "(a) What does the word Bible mean?", "m": "The word Bible comes from the Greek biblia, which means books."}, {"kind": "text", "label": "(b) How many books does it have, and in how many parts?", "m": "Most Bibles have 66 books in two parts: 39 in the Old Testament and 27 in the New Testament."}, {"kind": "text", "label": "(c) Why do Christians call it the Word of God?", "m": "Christians call it the Word of God because, according to 2 Timothy 3:16, all Scripture is inspired, which means that God guided the people who wrote it."}], "uaq": true, "gate": "any", "hint": ""}, "C13": {"title": "Mark your own answer to the big question", "fields": [{"kind": "choice", "label": "How many of the three parts did you write?", "opts": ["All three", "Two of them", "One, or none yet"]}], "gate": "any", "hint": ""}, "C14": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. What does the word Bible mean?", "opts": ["A kind of prayer", "A kind of song", "A set of books"], "a": 2}, {"kind": "choice", "label": "2. How many books do most Bibles have, and how many parts?", "opts": ["66 books in three parts", "66 books in two parts", "39 books in two parts"], "a": 1}, {"kind": "choice", "label": "3. Which verse says that all Scripture is inspired by God?", "opts": ["2 Timothy 3:16", "John 3:16", "Genesis 1:1"], "a": 0}, {"kind": "choice", "label": "4. Mary says the Bible is one book written by Moses. Why is she not correct?", "opts": ["Moses wrote it in Greek", "It has only one part", "It is a library of 66 books, by about 40 authors"], "a": 2}, {"kind": "text", "label": "5. In two sentences, say what inspired means and why it matters to Christians.", "m": "Inspired means God guided the writers. It matters because Christians trust the Bible as God’s message to guide life."}], "exit": true, "gate": "any", "hint": ""}, "C15": {"title": "What is the Bible, and why the Word of God?", "fields": [{"kind": "text", "label": "What is the Bible, and why do Christians call it the Word of God?", "m": "The Bible is a collection of 66 books in most Bibles, written by about 40 authors over about 1,500 years. Christians call it the Word of God because God guided (inspired) the writers."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s6_0": "shots/s6_0.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s11_6": "shots/s11_6.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s18_0": "shots/s18_0.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s20_0": "shots/s20_0.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp", "s21_2": "shots/s21_2.webp", "s21_3": "shots/s21_3.webp", "s21_4": "shots/s21_4.webp", "s21_5": "shots/s21_5.webp", "s22_0": "shots/s22_0.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Bible Knowledge L001';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l001-bible-knowledge-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L001', title: 'What is the Bible?', subject: 'Bible Knowledge'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Bible Knowledge', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Bible Knowledge  ·  L001 What is the Bible?', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L001 What is the Bible?  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L001 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L001 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
