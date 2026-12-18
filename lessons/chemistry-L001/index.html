@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is Chemistry? The chemistry in materials around us: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=aAyifZDDffc" target="_blank" rel="noopener">▶ What is Chemistry? Branches of Chemistry Explained (GS Academy)</a><a href="https://commons.wikimedia.org/wiki/File:Handmade_soap_cropped_and_simplified.jpg" target="_blank" rel="noopener">Picture: bars of handmade soap</a><a href="https://en.wikipedia.org/wiki/Household_chemicals" target="_blank" rel="noopener">Household chemicals (Wikipedia)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Chemistry</div>
+  <h1>What is Chemistry? The chemistry in materials around us</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>What Chemistry is, and how raw materials become the products around us. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Chemistry Student’s Book: you will read pages 1 and 8. The links under the video need the internet.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=aAyifZDDffc" target="_blank" rel="noopener">▶ What is Chemistry? Branches of Chemistry Explained (GS Academy)</a><a href="https://commons.wikimedia.org/wiki/File:Handmade_soap_cropped_and_simplified.jpg" target="_blank" rel="noopener">Picture: bars of handmade soap</a><a href="https://en.wikipedia.org/wiki/Household_chemicals" target="_blank" rel="noopener">Household chemicals (Wikipedia)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 857.03, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 26.04, "k": "s2_0"}, {"t": 47.3, "k": "s3_0"}, {"t": 75.18, "k": "s4_0"}, {"t": 106.1, "k": "s4_1"}, {"t": 130.86, "k": "s5_0"}, {"t": 137.4, "k": "s5_1"}, {"t": 145.05, "k": "s5_2"}, {"t": 153.55, "k": "s6_0"}, {"t": 169.56, "k": "s6_1"}, {"t": 178.84, "k": "s7_0"}, {"t": 223.01, "k": "s7_1"}, {"t": 231.04, "k": "s7_2"}, {"t": 238.12, "k": "s7_3"}, {"t": 245.32, "k": "s7_4"}, {"t": 254.18, "k": "s7_5"}, {"t": 261.95, "k": "s8_0"}, {"t": 283.76, "k": "s9_0"}, {"t": 297.36, "k": "s9_1"}, {"t": 305.17, "k": "s10_0"}, {"t": 404.64, "k": "s10_1"}, {"t": 410.17, "k": "s10_2"}, {"t": 420.9, "k": "s10_3"}, {"t": 427.71, "k": "s11_0"}, {"t": 447.75, "k": "s11_1"}, {"t": 453.33, "k": "s11_2"}, {"t": 458.84, "k": "s11_3"}, {"t": 464.38, "k": "s11_4"}, {"t": 470.15, "k": "s11_5"}, {"t": 483.49, "k": "s12_0"}, {"t": 491.1, "k": "s12_1"}, {"t": 497.85, "k": "s12_2"}, {"t": 502.57, "k": "s12_3"}, {"t": 508.68, "k": "s12_4"}, {"t": 515.52, "k": "s13_0"}, {"t": 533.57, "k": "s13_1"}, {"t": 544.12, "k": "s14_0"}, {"t": 559.84, "k": "s14_1"}, {"t": 577.57, "k": "s15_0"}, {"t": 603.14, "k": "s15_1"}, {"t": 608.91, "k": "s15_2"}, {"t": 614.89, "k": "s15_3"}, {"t": 620.89, "k": "s16_0"}, {"t": 659.48, "k": "s16_1"}, {"t": 672.96, "k": "s16_2"}, {"t": 680.53, "k": "s17_0"}, {"t": 693.11, "k": "s17_1"}, {"t": 696.04, "k": "s17_2"}, {"t": 704.21, "k": "s17_3"}, {"t": 721.28, "k": "s18_0"}, {"t": 723.67, "k": "s18_1"}, {"t": 757.37, "k": "s19_0"}, {"t": 771.4, "k": "s19_1"}, {"t": 778.45, "k": "s19_2"}, {"t": 783.28, "k": "s19_3"}, {"t": 786.09, "k": "s19_4"}, {"t": 792.05, "k": "s19_5"}, {"t": 824.07, "k": "s20_0"}, {"t": 843.23, "k": "s20_1"}], "captions": [{"t": 0.6, "e": 4.03, "s": "Hello, and welcome to Form One Chemistry."}, {"t": 4.58, "e": 7.23, "s": "I will guide you through this lesson."}, {"t": 7.78, "e": 11.43, "s": "Today we ask a big question: what is Chemistry?"}, {"t": 11.73, "e": 14.76, "s": "In Kiswahili, Chemistry is kemia."}, {"t": 15.31, "e": 20.58, "s": "You need your exercise book, a pencil, and your Chemistry Student’s Book."}, {"t": 21.13, "e": 24.03, "s": "When the video stops, it is your turn."}, {"t": 24.33, "e": 25.59, "s": "Let’s begin."}, {"t": 26.49, "e": 29.28, "s": "Every lesson has five stages:"}, {"t": 29.58, "e": 33.93, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 34.48, "e": 40.31, "s": "Today you will sort ten things, read your book, practise, and take an exit ticket."}, {"t": 40.86, "e": 43.29, "s": "Keep one question in mind."}, {"t": 43.59, "e": 46.85, "s": "What is Chemistry, and where do we see it around us?"}, {"t": 47.75, "e": 56.56, "s": "By the end, you will know that everything around us is made of matter, and that a raw material is changed into a product."}, {"t": 56.86, "e": 61.0, "s": "You will know that Chemistry also keeps things from spoiling."}, {"t": 61.55, "e": 70.94, "s": "You will draw a chain from a raw material to a product, and explain why Chemistry is everywhere, with three examples from Tanzania."}, {"t": 71.49, "e": 74.73, "s": "At the end, you will answer one big question."}, {"t": 75.63, "e": 77.34, "s": "Now we Engage."}, {"t": 77.64, "e": 87.6, "s": "Imagine a table with ten things on it: soap, salt, chalk, a plastic bottle, cooking oil, paper, a mango, sugar, cement and a stone."}, {"t": 88.15, "e": 90.35, "s": "Some come straight from nature."}, {"t": 90.65, "e": 94.32, "s": "Others were changed by people, using Chemistry."}, {"t": 94.87, "e": 96.38, "s": "Think for a moment."}, {"t": 99.93, "e": 103.54, "s": "Which of the ten things did Chemistry help to make?"}, {"t": 103.84, "e": 105.25, "s": "Write your list."}, {"t": 106.25, "e": 109.06, "s": "Here is the answer, on your screen."}, {"t": 109.36, "e": 112.78, "s": "Eight of the ten were made using Chemistry."}, {"t": 113.08, "e": 116.94, "s": "Only the mango and the stone come straight from nature."}, {"t": 117.49, "e": 124.57, "s": "In Kiswahili, soap is sabuni, salt is chumvi, sugar is sukari, and cement is saruji."}, {"t": 125.12, "e": 127.06, "s": "Salt may surprise you."}, {"t": 127.36, "e": 130.41, "s": "It is taken from sea water, and cleaned."}, {"t": 131.31, "e": 133.49, "s": "Here is our guiding question."}, {"t": 133.79, "e": 137.05, "s": "What is Chemistry, and where do we see it around us?"}, {"t": 137.55, "e": 141.11, "s": "Here is a sentence frame to help you answer it:"}, {"t": 141.41, "e": 144.7, "s": "Chemistry helped to make, blank, from, blank."}, {"t": 145.2, "e": 148.1, "s": "Now say the whole frame aloud, twice."}, {"t": 154.0, "e": 155.52, "s": "Now a quick check."}, {"t": 155.82, "e": 158.97, "s": "Look back at the ten things on the table."}, {"t": 159.27, "e": 160.79, "s": "Think for a moment."}, {"t": 164.34, "e": 168.71, "s": "Name one thing on the table that Chemistry helped to make."}, {"t": 169.71, "e": 174.92, "s": "Soap and salt are good answers, and so are the other six made things."}, {"t": 175.22, "e": 178.39, "s": "The mango and the stone grew naturally."}, {"t": 179.29, "e": 180.87, "s": "Now we Explore."}, {"t": 181.17, "e": 186.89, "s": "For each of the ten things, decide: is it natural, or made through Chemistry?"}, {"t": 187.19, "e": 190.6, "s": "If it was made, think about its raw material."}, {"t": 191.15, "e": 196.53, "s": "A raw material is the natural material that a product is made from."}, {"t": 196.83, "e": 202.38, "s": "In Kiswahili, a raw material is malighafi, and a product is bidhaa."}, {"t": 202.93, "e": 211.72, "s": "Here is a word bank: oil and an alkali, sea water, limestone, clay, crude oil, seeds, wood, sugarcane and gypsum."}, {"t": 212.27, "e": 216.3, "s": "Pause the video now, and sort the ten things in your book."}, {"t": 216.6, "e": 218.16, "s": "Then press play."}, {"t": 218.71, "e": 222.16, "s": "Which raw material is each of these made from?"}, {"t": 223.16, "e": 224.33, "s": "Let us check."}, {"t": 224.63, "e": 227.83, "s": "Soap is made from oil and an alkali."}, {"t": 228.13, "e": 230.69, "s": "Salt is taken from sea water."}, {"t": 231.19, "e": 234.33, "s": "Chalk comes from limestone or gypsum."}, {"t": 234.63, "e": 237.77, "s": "A plastic bottle comes from crude oil."}, {"t": 238.27, "e": 242.15, "s": "Cooking oil is pressed from sunflower or palm seeds."}, {"t": 242.45, "e": 244.97, "s": "Paper is made from wood pulp."}, {"t": 245.47, "e": 247.75, "s": "The mango is natural."}, {"t": 248.05, "e": 253.83, "s": "Sugar comes from sugarcane: the juice is boiled, and the sugar forms crystals."}, {"t": 254.33, "e": 258.98, "s": "Cement is made from limestone and clay, heated in a kiln."}, {"t": 259.28, "e": 261.5, "s": "The stone is natural."}, {"t": 262.4, "e": 269.8, "s": "Under the video there are three extra links: a video from GS Academy, called, What is Chemistry?"}, {"t": 270.1, "e": 278.64, "s": "Branches of Chemistry Explained; a picture of handmade soap; and a Wikipedia page about household chemicals."}, {"t": 278.94, "e": 283.31, "s": "You need the internet for them, so look at them after the lesson."}, {"t": 284.21, "e": 286.13, "s": "Now another quick check."}, {"t": 286.43, "e": 288.14, "s": "Think back to the soap."}, {"t": 288.44, "e": 289.95, "s": "Think for a moment."}, {"t": 293.5, "e": 296.51, "s": "Which raw materials are used to make soap?"}, {"t": 297.51, "e": 301.37, "s": "Soap is made from oils or fats, and an alkali."}, {"t": 301.67, "e": 304.72, "s": "A common alkali is caustic soda."}, {"t": 305.62, "e": 307.24, "s": "Now we Explain."}, {"t": 307.54, "e": 309.91, "s": "First, we use your Student’s Book."}, {"t": 310.46, "e": 313.55, "s": "Open your Student’s Book at page one."}, {"t": 313.85, "e": 317.74, "s": "Chapter One is called, Introduction to Chemistry."}, {"t": 318.04, "e": 321.92, "s": "Find what the book says Chemistry is, and what matter is."}, {"t": 322.47, "e": 324.73, "s": "Then turn to page eight."}, {"t": 325.03, "e": 330.38, "s": "Read about the manufacturing industries, and the food and beverage industries."}, {"t": 330.68, "e": 336.66, "s": "Find products made from raw materials, and chemicals that keep food from spoiling."}, {"t": 337.21, "e": 338.38, "s": "Your turn."}, {"t": 338.68, "e": 343.72, "s": "Read pages one and eight, then answer the questions on your screen."}, {"t": 344.72, "e": 348.62, "s": "Matter is anything that has mass and takes up space."}, {"t": 348.92, "e": 351.14, "s": "Chemistry studies matter."}, {"t": 351.69, "e": 361.67, "s": "Page eight says that raw materials are processed chemically into products, such as cement, plastic containers, fabrics, rubber and paper."}, {"t": 361.97, "e": 368.5, "s": "It also says that chemicals such as common salt preserve food, so that it lasts longer."}, {"t": 369.05, "e": 370.42, "s": "Key point one."}, {"t": 370.72, "e": 376.69, "s": "Chemistry studies what materials are made of, what they are like, and how they change."}, {"t": 377.24, "e": 378.65, "s": "Key point two."}, {"t": 378.95, "e": 384.11, "s": "Every product has a raw material, a process, and a useful product."}, {"t": 384.66, "e": 386.13, "s": "Think about sugar."}, {"t": 386.43, "e": 389.85, "s": "A farmer in Morogoro grows sugarcane."}, {"t": 390.15, "e": 392.66, "s": "How does the cane become sugar?"}, {"t": 392.96, "e": 394.48, "s": "Think for a moment."}, {"t": 398.03, "e": 401.53, "s": "What happens to sugarcane before it becomes sugar?"}, {"t": 401.83, "e": 403.79, "s": "Write the steps you think of."}, {"t": 404.79, "e": 406.56, "s": "Here is the chain."}, {"t": 406.86, "e": 409.82, "s": "First, the raw material: sugarcane."}, {"t": 410.32, "e": 411.88, "s": "Then the process."}, {"t": 412.18, "e": 417.07, "s": "The cane is crushed, the juice is boiled, and the sugar is crystallised."}, {"t": 417.37, "e": 420.55, "s": "That means it forms small, hard crystals."}, {"t": 421.05, "e": 422.92, "s": "And the product: sugar."}, {"t": 423.22, "e": 427.26, "s": "Kilombero Sugar, in Morogoro, does exactly this."}, {"t": 428.16, "e": 431.25, "s": "Here are more chains from Tanzania."}, {"t": 431.55, "e": 437.61, "s": "Think about three raw materials: limestone with clay, sand, and sunflower seeds."}, {"t": 437.91, "e": 439.42, "s": "Think for a moment."}, {"t": 442.97, "e": 446.9, "s": "Which useful product does each raw material become?"}, {"t": 447.9, "e": 451.23, "s": "Limestone is heated with clay, and ground."}, {"t": 451.53, "e": 452.98, "s": "That makes cement."}, {"t": 453.48, "e": 456.85, "s": "Oil and an alkali are mixed and heated."}, {"t": 457.15, "e": 458.49, "s": "That makes soap."}, {"t": 458.99, "e": 462.28, "s": "Sand is melted at a very high heat."}, {"t": 462.58, "e": 464.03, "s": "That makes glass."}, {"t": 464.53, "e": 467.71, "s": "Sunflower seeds are pressed and refined."}, {"t": 468.01, "e": 469.8, "s": "That makes cooking oil."}, {"t": 470.3, "e": 475.67, "s": "The steps are always the same: raw material, change, useful product."}, {"t": 475.97, "e": 478.04, "s": "Say them aloud, twice."}, {"t": 483.94, "e": 490.75, "s": "Chemistry also keeps things from spoiling: fish, food, and timber, which is wood for building."}, {"t": 491.25, "e": 493.77, "s": "Fish is salted and dried."}, {"t": 494.07, "e": 497.5, "s": "This takes away the water that germs need."}, {"t": 498.0, "e": 502.22, "s": "Food is sealed in cans, so that germs cannot spoil it."}, {"t": 502.72, "e": 508.33, "s": "Timber is treated with a preservative, so that rot and insects cannot spoil it."}, {"t": 508.83, "e": 512.78, "s": "So Chemistry makes things, and it makes them last longer."}, {"t": 513.08, "e": 515.07, "s": "That is key point three."}, {"t": 515.97, "e": 517.86, "s": "Now spot the mistake."}, {"t": 518.16, "e": 520.98, "s": "Think about the mango on the table."}, {"t": 521.28, "e": 522.79, "s": "Think for a moment."}, {"t": 526.34, "e": 530.93, "s": "A mango from a tree is a chemical product made in a factory."}, {"t": 531.23, "e": 532.72, "s": "True or false?"}, {"t": 533.72, "e": 535.0, "s": "It is false."}, {"t": 535.3, "e": 538.95, "s": "The mango grew naturally, and no factory made it."}, {"t": 539.25, "e": 543.67, "s": "Chemistry studies the mango, but Chemistry did not make it."}, {"t": 544.57, "e": 546.74, "s": "Now an exam question."}, {"t": 547.04, "e": 550.27, "s": "Write your answer in your exercise book."}, {"t": 550.82, "e": 557.51, "s": "Name two products made through Chemistry in Tanzania, and give the raw material of each."}, {"t": 557.81, "e": 558.99, "s": "Four marks."}, {"t": 559.99, "e": 564.68, "s": "For example: sugar from sugarcane, and cement from limestone."}, {"t": 564.98, "e": 571.21, "s": "Cooking oil from sunflower seeds, and soap from oil and an alkali, are also right."}, {"t": 571.76, "e": 577.12, "s": "Give yourself one mark for each product, and one for each raw material."}, {"t": 578.02, "e": 579.68, "s": "Now we Elaborate."}, {"t": 579.98, "e": 582.52, "s": "Round one has three questions."}, {"t": 582.82, "e": 586.08, "s": "Each asks for a raw material and a use."}, {"t": 586.38, "e": 588.92, "s": "In class you work with a partner."}, {"t": 589.22, "e": 591.27, "s": "Today you work alone."}, {"t": 591.57, "e": 593.08, "s": "Think for a moment."}, {"t": 596.63, "e": 602.29, "s": "Choose the raw material and the use for paper, for cement, and for cooking oil."}, {"t": 603.29, "e": 605.4, "s": "Paper is made from wood."}, {"t": 605.7, "e": 608.56, "s": "We use it for writing and packaging."}, {"t": 609.06, "e": 612.47, "s": "Cement is made from limestone and clay."}, {"t": 612.77, "e": 614.54, "s": "We use it for building."}, {"t": 615.04, "e": 618.33, "s": "Cooking oil is made from sunflower seeds."}, {"t": 618.63, "e": 620.44, "s": "We use it for cooking."}, {"t": 621.34, "e": 622.53, "s": "Round two."}, {"t": 622.83, "e": 625.74, "s": "Choose one product from Tanzania."}, {"t": 626.04, "e": 632.05, "s": "In your exercise book, draw its chain: raw material, process, product, use."}, {"t": 632.6, "e": 635.14, "s": "Pause the video now, and draw it."}, {"t": 635.44, "e": 637.0, "s": "Then press play."}, {"t": 637.55, "e": 642.73, "s": "Write your chain: the raw material, the process, the product, and its use."}, {"t": 643.73, "e": 644.86, "s": "Well done."}, {"t": 645.16, "e": 649.49, "s": "Now think about food that must stay fresh for a long time."}, {"t": 649.79, "e": 651.31, "s": "Think for a moment."}, {"t": 654.86, "e": 658.63, "s": "Give one way that Chemistry helps food last longer."}, {"t": 659.63, "e": 662.26, "s": "Here is one example chain."}, {"t": 662.56, "e": 668.81, "s": "Sea water is dried by the sun in salt pans at Bagamoyo, and salt is left."}, {"t": 669.11, "e": 672.61, "s": "People use salt in food, and to preserve it."}, {"t": 673.11, "e": 680.08, "s": "And to keep food fresh, people use salting, drying, smoking, canning, or adding preservatives."}, {"t": 680.98, "e": 684.91, "s": "Now the Ultimate Assessment Question, the big question."}, {"t": 685.21, "e": 689.24, "s": "Work alone, and write your answer in your exercise book."}, {"t": 689.54, "e": 692.76, "s": "These codes show what a good answer needs."}, {"t": 693.26, "e": 695.69, "s": "A tick means all correct."}, {"t": 696.19, "e": 698.58, "s": "S means you need support."}, {"t": 698.88, "e": 700.27, "s": "Use the frame:"}, {"t": 700.57, "e": 703.86, "s": "Chemistry helped to make, blank, from, blank."}, {"t": 704.36, "e": 706.08, "s": "R means redo it."}, {"t": 706.63, "e": 709.68, "s": "Pause the video now, and write your answer."}, {"t": 709.98, "e": 711.54, "s": "Then press play."}, {"t": 712.09, "e": 715.23, "s": "Pick one product made in Tanzania."}, {"t": 715.53, "e": 720.63, "s": "Name its raw material, the change it goes through, and why people need it."}, {"t": 721.53, "e": 723.32, "s": "Let’s check your answer."}, {"t": 723.82, "e": 725.97, "s": "Here is a model answer."}, {"t": 726.27, "e": 730.71, "s": "Sugar from Kilombero: its raw material is sugarcane."}, {"t": 731.01, "e": 735.21, "s": "The cane is crushed, and the juice is boiled and crystallised."}, {"t": 735.51, "e": 739.42, "s": "People need sugar for energy, and for drinks and sweets."}, {"t": 739.97, "e": 742.14, "s": "Your product may be different."}, {"t": 742.44, "e": 748.76, "s": "A good answer has three points: the raw material, the change, and why people need it."}, {"t": 749.31, "e": 752.27, "s": "How many of the three points did you write?"}, {"t": 753.27, "e": 756.92, "s": "If you missed a point, add it now, in a different colour."}, {"t": 757.82, "e": 760.96, "s": "Now we Evaluate, with your exit ticket."}, {"t": 761.26, "e": 764.35, "s": "Answer the five questions on your own."}, {"t": 764.65, "e": 766.8, "s": "Then you will hear the answers."}, {"t": 767.35, "e": 770.55, "s": "Answer all five questions on your own."}, {"t": 771.55, "e": 778.1, "s": "Question one: any two things such as soap, sugar, cooking oil, plastic, paint or medicine."}, {"t": 778.6, "e": 782.93, "s": "Question two: a natural material used to make a product."}, {"t": 783.43, "e": 785.74, "s": "Question three: sugarcane."}, {"t": 786.24, "e": 791.7, "s": "Question four: salting or drying fish, canning, or adding preservatives."}, {"t": 792.2, "e": 799.43, "s": "Question five: all things are made of matter, and Chemistry makes, changes or preserves many of them."}, {"t": 799.73, "e": 808.82, "s": "Then give three local examples, such as sugar from Kilombero, cement from Tanga, dried fish, or salt from Bagamoyo."}, {"t": 809.12, "e": 813.02, "s": "One mark for the idea, and one for each example."}, {"t": 813.57, "e": 815.58, "s": "Count your correct answers."}, {"t": 815.88, "e": 819.14, "s": "Four or five: you are ready for the next lesson."}, {"t": 819.44, "e": 823.62, "s": "Fewer: go over the Explain part again, or ask your teacher."}, {"t": 824.52, "e": 829.18, "s": "For homework, read pages one and eight of your Student’s Book again."}, {"t": 829.48, "e": 835.19, "s": "At home, list five things made using Chemistry, and the raw material of each."}, {"t": 835.49, "e": 838.56, "s": "Last of all, answer our guiding question."}, {"t": 839.11, "e": 842.38, "s": "What is Chemistry, and where do we see it around us?"}, {"t": 843.38, "e": 848.9, "s": "Chemistry is the science of what materials are made of, and how they change."}, {"t": 849.2, "e": 853.36, "s": "We see it in soap, sugar, cement and preserved food."}, {"t": 853.91, "e": 856.03, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 105.7, "resume": 105.95}, {"code": "C2", "t": 169.16, "resume": 169.41}, {"code": "C3", "t": 222.61, "resume": 222.86}, {"code": "C4", "t": 296.96, "resume": 297.21}, {"code": "C5", "t": 344.17, "resume": 344.42}, {"code": "C6", "t": 404.24, "resume": 404.49}, {"code": "C7", "t": 447.35, "resume": 447.6}, {"code": "C8", "t": 533.17, "resume": 533.42}, {"code": "C9", "t": 559.44, "resume": 559.69}, {"code": "C10", "t": 602.74, "resume": 602.99}, {"code": "C11", "t": 643.18, "resume": 643.43}, {"code": "C12", "t": 659.08, "resume": 659.33}, {"code": "C13", "t": 721.08, "resume": 721.23}, {"code": "C14", "t": 752.72, "resume": 752.97}, {"code": "C15", "t": 771.0, "resume": 771.25}, {"code": "C16", "t": 842.83, "resume": 843.08}], "questions": {"C1": {"title": "Which of the ten things did Chemistry help to make?", "fields": [{"kind": "text", "label": "The things that you think Chemistry helped to make", "m": "Eight of the ten: soap, salt, chalk, a plastic bottle, cooking oil, paper, sugar and cement. The mango and the stone come straight from nature."}], "gate": "any", "hint": ""}, "C2": {"title": "Name one thing that Chemistry helped to make", "fields": [{"kind": "text", "label": "One thing from the table", "a": "soap|salt|chalk|plastic|bottle|oil|paper|sugar|cement", "eg": "soap", "m": "Soap, salt, chalk, a plastic bottle, cooking oil, paper, sugar or cement."}], "hint": "Think about the ten things on the table. Which ones were changed by people, and which come straight from nature?", "alt": [{"title": "Which thing on the table is natural?", "fields": [{"kind": "text", "label": "On the table: soap, salt, chalk, a plastic bottle, cooking oil, paper, a mango, sugar, cement and a stone. Name one that comes straight from nature", "a": "mango|stone", "eg": "the mango", "m": "The mango or the stone."}]}], "gate": "check"}, "C3": {"title": "Raw materials: match each product", "fields": [{"kind": "choice", "label": "A plastic bottle is made from", "opts": ["sea water", "crude oil", "sugarcane"], "a": 1}, {"kind": "choice", "label": "Paper is made from", "opts": ["limestone", "sand", "wood from trees"], "a": 2}, {"kind": "choice", "label": "Cement is made from", "opts": ["limestone and clay", "wood from trees", "sunflower seeds"], "a": 0}], "hint": "Use the word bank. Think about what each product looks like and where it comes from.", "alt": [{"title": "Raw materials: match three more products", "fields": [{"kind": "choice", "label": "Salt is taken from", "opts": ["wood from trees", "crude oil", "sea water"], "a": 2}, {"kind": "choice", "label": "Chalk comes from", "opts": ["limestone or gypsum", "sugarcane", "sunflower seeds"], "a": 0}, {"kind": "choice", "label": "Soap is made from", "opts": ["limestone and clay", "oil and an alkali", "wood from trees"], "a": 1}]}], "gate": "check"}, "C4": {"title": "Which raw materials make soap?", "fields": [{"kind": "text", "label": "Soap is made from", "a": "(oil|fat).*(alkali|caustic|soda|lye|hydroxide|potash)|(alkali|caustic|soda|lye|hydroxide|potash).*(oil|fat)", "eg": "oil and an alkali", "m": "Oil or fat, and an alkali such as caustic soda."}], "hint": "Look back at the table you sorted in Explore. The answer has two parts.", "alt": [{"title": "Which raw materials make cement?", "fields": [{"kind": "text", "label": "Cement is made from", "a": "lime.*clay|clay.*lime", "eg": "limestone and clay", "m": "Limestone and clay, heated in a kiln."}]}], "gate": "check"}, "C5": {"title": "Textbook: what do pages 1 and 8 say?", "read": {"book": "Chemistry Student’s Book Form One", "pages": "1, 8", "look": "Page 1: find what the book says Chemistry is, and what matter is. Page 8: read the parts on manufacturing industries and on food and beverage industries."}, "fields": [{"kind": "choice", "label": "On page 1, matter is", "opts": ["anything that is alive", "anything that has mass and takes up space", "anything that can be seen"], "a": 1}, {"kind": "choice", "label": "Which of these does page 8 name as a product made from raw materials?", "opts": ["rubber", "mangoes", "stones"], "a": 0}, {"kind": "choice", "label": "Which of these does page 8 name as a chemical that preserves food?", "opts": ["sand", "chalk", "common salt"], "a": 2}], "hint": "Read the pages again. Page 1 is about what Chemistry and matter are. Page 8 has two parts: one on products, one on food.", "alt": [{"title": "Textbook pages 1 and 8: new questions", "fields": [{"kind": "choice", "label": "On page 1, Chemistry is a branch of science that deals with", "opts": ["only the stars and planets", "the structure and properties of matter, and the changes it goes through", "only the animals and plants on a farm"], "a": 1}, {"kind": "choice", "label": "Which of these does page 8 name as a product made from raw materials?", "opts": ["Fabrics", "Wild fruits", "River sand"], "a": 0}, {"kind": "choice", "label": "What does page 8 say about food that is preserved with chemicals?", "opts": ["It always tastes sweet", "It spoils faster than other food", "It lasts longer than food that is not preserved"], "a": 2}]}], "gate": "check"}, "C6": {"title": "From sugarcane to sugar", "fields": [{"kind": "text", "label": "What happens to sugarcane before it becomes sugar?", "m": "The cane is crushed to get its juice. The juice is boiled, and the sugar forms crystals."}], "gate": "any", "hint": ""}, "C7": {"title": "What does each raw material become?", "fields": [{"kind": "choice", "label": "Limestone and clay become", "opts": ["glass", "cement", "soap"], "a": 1}, {"kind": "choice", "label": "Sand becomes", "opts": ["sugar", "paper", "glass"], "a": 2}, {"kind": "choice", "label": "Sunflower seeds become", "opts": ["cooking oil", "chalk", "salt"], "a": 0}], "hint": "Think about where each raw material comes from, and what people make from it.", "alt": [{"title": "Raw materials: what do these become?", "fields": [{"kind": "choice", "label": "Sugarcane becomes", "opts": ["cement", "glass", "sugar"], "a": 2}, {"kind": "choice", "label": "Sea water becomes", "opts": ["soap", "salt", "paper"], "a": 1}, {"kind": "choice", "label": "Crude oil becomes", "opts": ["plastic", "chalk", "cooking oil"], "a": 0}]}], "gate": "check"}, "C8": {"title": "True or false: the mango", "fields": [{"kind": "choice", "label": "A mango from a tree is a chemical product made in a factory.", "opts": ["It is true", "It is false"], "a": 1}], "hint": "Think about whether it grew in nature, or was changed by people using Chemistry.", "alt": [{"title": "Cement: true or false?", "fields": [{"kind": "choice", "label": "Cement is a chemical product made in a factory.", "opts": ["It is true", "It is false"], "a": 0}]}], "gate": "check"}, "C9": {"title": "Two products and their raw materials", "fields": [{"kind": "text", "label": "First product and its raw material"}, {"kind": "text", "label": "Second product and its raw material", "m": "For example: sugar from sugarcane, and cement from limestone. Also right: cooking oil from sunflower seeds, or soap from oil and an alkali."}], "gate": "any", "hint": ""}, "C10": {"title": "Round 1: raw material and use", "fields": [{"kind": "choice", "label": "Paper is made from, and used for", "opts": ["sand, for making windows", "wood from trees, for writing and packaging", "sea water, for flavouring food"], "a": 1}, {"kind": "choice", "label": "Cement is made from, and used for", "opts": ["limestone and clay, for building", "sugarcane, for sweetening tea", "crude oil, for making bottles"], "a": 0}, {"kind": "choice", "label": "Cooking oil is made from, and used for", "opts": ["wood, for making furniture", "limestone, for building", "sunflower seeds, for cooking"], "a": 2}], "hint": "Think back to the table in Explore, and to the chains in Explain.", "alt": [{"title": "Round 1 again: raw material and use", "fields": [{"kind": "choice", "label": "Salt is taken from, and used for", "opts": ["crude oil, for making bottles", "sea water, for flavouring and preserving food", "limestone, for building"], "a": 1}, {"kind": "choice", "label": "Sugar is made from, and used for", "opts": ["sunflower seeds, for cooking", "wood, for making furniture", "sugarcane, for sweetening tea and drinks"], "a": 2}, {"kind": "choice", "label": "A plastic bottle is made from, and used for", "opts": ["crude oil, for holding drinks", "sea water, for flavouring food", "sand, for making windows"], "a": 0}]}], "gate": "check"}, "C11": {"title": "Your own chain from Tanzania", "fields": [{"kind": "text", "label": "Raw material"}, {"kind": "text", "label": "Process"}, {"kind": "text", "label": "Product"}, {"kind": "text", "label": "Use", "m": "For example: sea water; drying in the sun in salt pans at Bagamoyo; salt; food, and preserving food."}], "gate": "any", "hint": ""}, "C12": {"title": "One way to keep food fresh", "fields": [{"kind": "text", "label": "One way that Chemistry helps food last longer", "a": "salt|\\bdr(y|ied|ying)\\b|smok|\\bcan(s|ned|ning)?\\b|\\btins?\\b|preserv", "eg": "salting it", "m": "Salting, drying, smoking, canning or adding preservatives."}], "hint": "Think back to key point three, and the things that Chemistry keeps from spoiling.", "alt": [{"title": "One way to protect timber", "fields": [{"kind": "text", "label": "One way that Chemistry stops timber (wood for building) from rotting or being eaten by insects", "a": "preserv|treat|chemical|paint|varnish|coat|creosote|spray|soak", "eg": "treating it with a preservative", "m": "Treat the timber with a preservative, so that rot and insects cannot spoil it."}]}], "gate": "check"}, "C13": {"title": "The big question: a product made in Tanzania", "fields": [{"kind": "text", "label": "A product made in Tanzania"}, {"kind": "text", "label": "Its raw material"}, {"kind": "text", "label": "The change it goes through"}, {"kind": "text", "label": "Why people need it", "m": "For example, sugar from Kilombero: its raw material is sugarcane; the cane is crushed, and the juice is boiled and crystallised to give sugar; people need it for energy, and for drinks and sweets."}], "uaq": true, "gate": "any", "hint": ""}, "C14": {"title": "Mark your own answer to the big question", "fields": [{"kind": "choice", "label": "How many of the three points did you write?", "opts": ["All three points", "Two points", "One point or none yet"]}], "gate": "any", "hint": ""}, "C15": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. Two things at home that were made through Chemistry", "opts": ["A mango and a stone", "Soap and cooking oil", "Rainwater and sand"], "a": 1}, {"kind": "choice", "label": "2. A raw material is", "opts": ["a natural material used to make a product", "a product that is ready to sell", "a machine in a factory"], "a": 0}, {"kind": "text", "label": "3. The raw material for sugar", "a": "cane", "eg": "sugarcane", "m": "Sugarcane"}, {"kind": "choice", "label": "4. One way that Chemistry keeps food fresh", "opts": ["Cutting it into small pieces", "Washing it in plain water", "Salting it or sealing it in cans"], "a": 2}, {"kind": "text", "label": "5. Why is Chemistry everywhere? Give three examples from Tanzania", "m": "All things are made of matter, and Chemistry makes, changes or preserves many of them. For example: sugar from sugarcane at Kilombero, cement from limestone at Tanga, dried fish from Lake Victoria, and salt from sea water at Bagamoyo."}], "exit": true, "gate": "any", "hint": ""}, "C16": {"title": "What is Chemistry, and where do we see it?", "fields": [{"kind": "text", "label": "What is Chemistry, and where do we see it around us?", "m": "Chemistry is the science of what materials are made of and how they change. We see it in soap, sugar, cement and preserved food."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s7_5": "shots/s7_5.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Chemistry L001';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l001-chemistry-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L001', title: 'What is Chemistry? The chemistry in materials around us', subject: 'Chemistry'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Chemistry', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Chemistry  ·  L001 What is Chemistry? The chemistry in materials around us', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L001 What is Chemistry? The chemistry in materials around us  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L001 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L001 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
