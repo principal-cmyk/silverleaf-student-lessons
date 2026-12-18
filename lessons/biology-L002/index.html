@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basic biological terminologies: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://ed.ted.com/lessons/making-sense-of-how-life-fits-together-bobbi-seleski" target="_blank" rel="noopener">▶ TED-Ed: Making sense of how life fits together</a><a href="https://en.wikipedia.org/wiki/Tilapia" target="_blank" rel="noopener">Tilapia and fish farming (Wikipedia)</a><a href="https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG" target="_blank" rel="noopener">Photo: Nile tilapia (Wikimedia Commons)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Biology</div>
+  <h1>Basic biological terminologies</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Five key words: organism, cell, species, habitat and environment. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Biology Student’s Book. You need the internet to open the links under the video.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://ed.ted.com/lessons/making-sense-of-how-life-fits-together-bobbi-seleski" target="_blank" rel="noopener">▶ TED-Ed: Making sense of how life fits together</a><a href="https://en.wikipedia.org/wiki/Tilapia" target="_blank" rel="noopener">Tilapia and fish farming (Wikipedia)</a><a href="https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG" target="_blank" rel="noopener">Photo: Nile tilapia (Wikimedia Commons)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 904.92, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 29.17, "k": "s2_0"}, {"t": 51.56, "k": "s3_0"}, {"t": 72.15, "k": "s4_0"}, {"t": 88.73, "k": "s4_1"}, {"t": 99.7, "k": "s4_2"}, {"t": 125.28, "k": "s4_3"}, {"t": 146.38, "k": "s5_0"}, {"t": 172.47, "k": "s5_1"}, {"t": 179.42, "k": "s5_2"}, {"t": 188.02, "k": "s5_3"}, {"t": 201.28, "k": "s5_4"}, {"t": 209.4, "k": "s5_5"}, {"t": 220.11, "k": "s6_0"}, {"t": 240.66, "k": "s7_0"}, {"t": 252.75, "k": "s7_1"}, {"t": 259.71, "k": "s7_2"}, {"t": 264.01, "k": "s7_3"}, {"t": 278.9, "k": "s8_0"}, {"t": 359.0, "k": "s8_1"}, {"t": 366.44, "k": "s8_2"}, {"t": 385.6, "k": "s8_3"}, {"t": 396.09, "k": "s8_4"}, {"t": 405.17, "k": "s8_5"}, {"t": 418.52, "k": "s9_0"}, {"t": 431.68, "k": "s9_1"}, {"t": 436.36, "k": "s9_2"}, {"t": 459.92, "k": "s9_3"}, {"t": 467.94, "k": "s10_0"}, {"t": 478.94, "k": "s10_1"}, {"t": 488.85, "k": "s10_2"}, {"t": 497.18, "k": "s10_3"}, {"t": 507.04, "k": "s11_0"}, {"t": 525.89, "k": "s11_1"}, {"t": 537.07, "k": "s12_0"}, {"t": 551.49, "k": "s12_1"}, {"t": 555.9, "k": "s12_2"}, {"t": 563.93, "k": "s12_3"}, {"t": 572.39, "k": "s13_0"}, {"t": 586.25, "k": "s13_1"}, {"t": 598.01, "k": "s14_0"}, {"t": 627.21, "k": "s14_1"}, {"t": 647.23, "k": "s15_0"}, {"t": 673.88, "k": "s15_1"}, {"t": 688.64, "k": "s16_0"}, {"t": 704.02, "k": "s16_1"}, {"t": 711.58, "k": "s16_2"}, {"t": 715.32, "k": "s16_3"}, {"t": 719.81, "k": "s16_4"}, {"t": 765.49, "k": "s17_0"}, {"t": 771.86, "k": "s17_1"}, {"t": 816.32, "k": "s18_0"}, {"t": 830.31, "k": "s18_1"}, {"t": 834.16, "k": "s18_2"}, {"t": 836.75, "k": "s18_3"}, {"t": 845.61, "k": "s18_4"}, {"t": 855.88, "k": "s18_5"}, {"t": 869.62, "k": "s19_0"}, {"t": 892.5, "k": "s19_1"}], "captions": [{"t": 0.6, "e": 4.29, "s": "Hello, and welcome to Form One Biology."}, {"t": 4.84, "e": 7.49, "s": "I will guide you through this lesson."}, {"t": 8.04, "e": 14.93, "s": "Today we ask a big question: which words do biologists use to describe living things?"}, {"t": 15.48, "e": 20.15, "s": "You will need your exercise book, a pencil and your Student’s Book."}, {"t": 20.7, "e": 23.71, "s": "You will also read a section of your book."}, {"t": 24.26, "e": 27.16, "s": "When the video stops, it is your turn."}, {"t": 27.46, "e": 28.72, "s": "Let’s begin."}, {"t": 29.62, "e": 31.2, "s": "We have five steps:"}, {"t": 31.5, "e": 35.85, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 36.4, "e": 43.52, "s": "You will look at a fish, match five new words, read your book, and practise with a goat and a mango tree."}, {"t": 44.07, "e": 46.5, "s": "Keep one question in mind."}, {"t": 46.8, "e": 51.11, "s": "Which words do biologists use to describe living things?"}, {"t": 52.01, "e": 59.03, "s": "By the end, you will know five key words: organism, cell, species, habitat and environment."}, {"t": 59.58, "e": 65.6, "s": "You will give an example of each one, and say whether two organisms are the same species."}, {"t": 66.15, "e": 71.7, "s": "At the end, you will write four sentences about a tilapia caught at Musoma."}, {"t": 72.6, "e": 74.0, "s": "Look at this fish."}, {"t": 74.3, "e": 78.59, "s": "It is a Nile tilapia, a farmed fish in East Africa."}, {"t": 79.14, "e": 80.66, "s": "Think for a moment."}, {"t": 84.21, "e": 87.88, "s": "Where in Tanzania could this tilapia live?"}, {"t": 88.88, "e": 91.67, "s": "A tilapia lives in water."}, {"t": 91.97, "e": 99.35, "s": "In Tanzania, that means lakes and rivers, such as Lake Victoria, and also fish ponds on farms."}, {"t": 99.85, "e": 104.57, "s": "Now think about the world around this fish, and about the fish itself."}, {"t": 104.87, "e": 106.38, "s": "Think for a moment."}, {"t": 109.93, "e": 112.85, "s": "What else lives there with the tilapia?"}, {"t": 113.15, "e": 115.18, "s": "And what is its body made of?"}, {"t": 116.18, "e": 121.04, "s": "Other fish, water plants and birds share the water with a tilapia."}, {"t": 121.34, "e": 124.93, "s": "And its body is made of tiny parts called cells."}, {"t": 125.43, "e": 128.37, "s": "Here is a sentence frame for today:"}, {"t": 128.67, "e": 132.19, "s": "A blank is the blank where a tilapia lives."}, {"t": 132.74, "e": 134.0, "s": "For example:"}, {"t": 134.3, "e": 138.01, "s": "A lake is the habitat where a tilapia lives."}, {"t": 138.56, "e": 140.93, "s": "Say the frame aloud, twice."}, {"t": 146.83, "e": 148.41, "s": "Now we Explore."}, {"t": 148.71, "e": 156.24, "s": "Here are five words that biologists use: organism, cell, species, habitat and environment."}, {"t": 156.79, "e": 160.01, "s": "Each word has a meaning, and you will match them."}, {"t": 160.31, "e": 163.51, "s": "If you are stuck, use the hint on the slide."}, {"t": 164.06, "e": 165.58, "s": "Think for a moment."}, {"t": 169.13, "e": 171.62, "s": "Match each word to its meaning."}, {"t": 172.62, "e": 176.53, "s": "An organism is any individual living thing."}, {"t": 176.83, "e": 179.07, "s": "A goat is an organism."}, {"t": 179.57, "e": 184.92, "s": "A cell is the basic unit of structure and function of living things."}, {"t": 185.22, "e": 187.67, "s": "A cheek cell is an example."}, {"t": 188.17, "e": 193.55, "s": "A species is a group of organisms that look alike and can interbreed."}, {"t": 193.85, "e": 198.35, "s": "That means they breed together, and their young can have young too."}, {"t": 198.65, "e": 200.93, "s": "Maize is one species."}, {"t": 201.43, "e": 205.83, "s": "A habitat is the natural place where an organism lives."}, {"t": 206.13, "e": 209.05, "s": "A pond is the habitat of a frog."}, {"t": 209.55, "e": 215.29, "s": "The environment is all the living and non-living surroundings of an organism."}, {"t": 215.59, "e": 219.66, "s": "It includes water, air, soil and other organisms."}, {"t": 220.56, "e": 224.32, "s": "Here are two resources, with links under the video."}, {"t": 224.62, "e": 230.23, "s": "First, a short TED-Ed video called Making sense of how life fits together."}, {"t": 230.53, "e": 234.54, "s": "If you have the internet, watch the first minute and a half."}, {"t": 235.09, "e": 240.21, "s": "Second, a page about tilapia and fish farming, if you want to learn more."}, {"t": 241.11, "e": 247.81, "s": "Now read this short passage about tilapia, slowly, and think about the three questions below it."}, {"t": 248.36, "e": 251.9, "s": "Read the passage, then answer the three questions."}, {"t": 252.9, "e": 259.36, "s": "One: tilapia live in Lake Victoria and Lake Tanganyika, so either lake is correct."}, {"t": 259.86, "e": 263.66, "s": "Two: tilapia eat water plants and tiny algae."}, {"t": 264.16, "e": 272.8, "s": "Three: any two parts of the environment, such as water, temperature, oxygen, plants, other fish, birds or fishermen."}, {"t": 273.35, "e": 278.45, "s": "Notice that its environment has living parts and non-living parts."}, {"t": 279.35, "e": 280.97, "s": "Now we Explain."}, {"t": 281.27, "e": 286.11, "s": "Here are the five words again, with their names in Kiswahili."}, {"t": 286.66, "e": 288.67, "s": "Organism, Kiumbe."}, {"t": 288.97, "e": 290.31, "s": "Cell, Seli."}, {"t": 290.61, "e": 292.45, "s": "Species, Spishi."}, {"t": 292.75, "e": 294.8, "s": "Habitat, Makazi."}, {"t": 295.1, "e": 297.44, "s": "Environment, Mazingira."}, {"t": 297.99, "e": 299.93, "s": "Say each word twice."}, {"t": 305.48, "e": 311.39, "s": "Now open your Biology Student’s Book at page 1, the start of Chapter One."}, {"t": 311.69, "e": 317.11, "s": "Read the part called Basic concepts and terminologies in Biology."}, {"t": 317.41, "e": 320.29, "s": "It runs over pages 1 and 2."}, {"t": 320.84, "e": 326.28, "s": "Look for the kinds of living things, the signs of life, and how we can see cells."}, {"t": 326.83, "e": 328.01, "s": "Your turn."}, {"t": 328.31, "e": 333.79, "s": "Read pages 1 and 2 of your book, then answer the questions on your screen."}, {"t": 334.79, "e": 338.59, "s": "The book names bacteria as micro-organisms."}, {"t": 338.89, "e": 343.37, "s": "They are living things that are too small to see with the naked eye."}, {"t": 343.92, "e": 348.27, "s": "Cells are also too small to see, so we use a microscope."}, {"t": 348.57, "e": 354.24, "s": "And living things show signs of life, such as feeding, moving and having young."}, {"t": 354.79, "e": 358.65, "s": "Now follow the chain, from the smallest to the biggest."}, {"t": 359.15, "e": 362.95, "s": "Start with the cell, the basic unit of living things."}, {"t": 363.25, "e": 366.09, "s": "Our example is a fish skin cell."}, {"t": 366.59, "e": 373.05, "s": "Many cells work together to make an organism, which is any individual living thing."}, {"t": 373.35, "e": 375.59, "s": "Here it is one tilapia."}, {"t": 376.14, "e": 380.09, "s": "A mango tree and a goat are organisms too."}, {"t": 380.39, "e": 385.25, "s": "Even a bacterium is an organism, and it is only one cell."}, {"t": 385.75, "e": 390.4, "s": "Organisms that look alike and can breed together make a species."}, {"t": 390.7, "e": 395.74, "s": "Our tilapia belongs to the species Oreochromis niloticus."}, {"t": 396.24, "e": 399.23, "s": "A species lives in a habitat."}, {"t": 399.53, "e": 404.82, "s": "For this tilapia, the habitat is the shallow water of Lake Victoria."}, {"t": 405.32, "e": 412.31, "s": "And around the habitat is the environment: everything around the tilapia, living and non-living."}, {"t": 412.61, "e": 418.07, "s": "Here it is water, temperature, oxygen, plants, other fish and fishermen."}, {"t": 418.97, "e": 420.6, "s": "Now species."}, {"t": 420.9, "e": 428.0, "s": "Organisms of one species look alike, and they breed together to give young that can also have young."}, {"t": 428.3, "e": 431.33, "s": "We say that these young are fertile."}, {"t": 431.83, "e": 436.01, "s": "A horse and a donkey can mate, and their young is a mule."}, {"t": 436.51, "e": 439.39, "s": "But a mule cannot have young of its own."}, {"t": 439.69, "e": 443.27, "s": "So the horse and the donkey are different species."}, {"t": 443.82, "e": 448.86, "s": "Now think about two goats, one in Dodoma and one in Arusha."}, {"t": 449.16, "e": 450.67, "s": "Think for a moment."}, {"t": 454.22, "e": 459.07, "s": "Are a goat in Dodoma and a goat in Arusha the same species?"}, {"t": 460.07, "e": 462.54, "s": "Yes, they are the same species."}, {"t": 462.84, "e": 467.49, "s": "Goats can breed with other goats, and their kids can also breed."}, {"t": 468.39, "e": 473.75, "s": "Now two words that learners often mix up: habitat and environment."}, {"t": 474.05, "e": 475.73, "s": "One is a place."}, {"t": 476.03, "e": 478.59, "s": "The other is everything around it."}, {"t": 479.09, "e": 483.49, "s": "A habitat is the natural place where an organism lives."}, {"t": 483.79, "e": 488.5, "s": "The environment is all the living and non-living things around it."}, {"t": 489.0, "e": 491.92, "s": "A pond is the habitat of a frog."}, {"t": 492.22, "e": 496.83, "s": "Plants and other animals are the living things in its environment."}, {"t": 497.33, "e": 501.09, "s": "Shallow water is the habitat of a tilapia."}, {"t": 501.39, "e": 506.59, "s": "Water, light and temperature are non-living things in its environment."}, {"t": 507.49, "e": 511.57, "s": "Now check yourself with a statement about these two words."}, {"t": 511.87, "e": 513.13, "s": "Think about it."}, {"t": 516.68, "e": 518.4, "s": "Here is a statement."}, {"t": 518.7, "e": 523.25, "s": "A habitat and an environment mean exactly the same thing."}, {"t": 523.55, "e": 525.04, "s": "True or false?"}, {"t": 526.04, "e": 527.32, "s": "It is false."}, {"t": 527.62, "e": 531.61, "s": "The habitat is the place where the organism lives."}, {"t": 531.91, "e": 536.62, "s": "The environment is all the living and non-living things around it."}, {"t": 537.52, "e": 541.64, "s": "Here is an exam-style question, worth three marks."}, {"t": 541.94, "e": 545.65, "s": "Write your answers in your exercise book first."}, {"t": 546.2, "e": 550.64, "s": "Define three words: organism, species and habitat."}, {"t": 551.64, "e": 555.55, "s": "An organism is any individual living thing."}, {"t": 556.05, "e": 563.58, "s": "A species is a group of organisms that look alike and can interbreed to produce fertile offspring."}, {"t": 564.08, "e": 568.47, "s": "A habitat is the natural place where an organism lives."}, {"t": 569.02, "e": 571.94, "s": "Tick each one that you wrote correctly."}, {"t": 572.84, "e": 575.42, "s": "One more quick check, about the fish."}, {"t": 575.72, "e": 577.24, "s": "Think for a moment."}, {"t": 580.79, "e": 585.4, "s": "Which of these is a non-living part of a fish’s environment?"}, {"t": 586.4, "e": 589.53, "s": "Oxygen in the water is non-living."}, {"t": 589.83, "e": 594.04, "s": "Water, temperature, light and mud are non-living too."}, {"t": 594.34, "e": 597.56, "s": "Plants, other fish and fishermen are living."}, {"t": 598.46, "e": 600.12, "s": "Now we Elaborate."}, {"t": 600.42, "e": 604.26, "s": "Round one is about a goat on a farm in Dodoma."}, {"t": 604.81, "e": 611.98, "s": "In your exercise book, make a table with five rows, one for each word, and fill it in for the goat."}, {"t": 612.53, "e": 614.04, "s": "Think for a moment."}, {"t": 617.59, "e": 621.41, "s": "Choose the right answer for each row of the goat table."}, {"t": 621.71, "e": 626.36, "s": "Then write one living and one non-living part of its environment."}, {"t": 627.36, "e": 629.97, "s": "The organism is one goat."}, {"t": 630.27, "e": 633.55, "s": "Its cell may be a skin cell or a blood cell."}, {"t": 633.85, "e": 637.88, "s": "Its species is the domestic goat, Capra hircus."}, {"t": 638.18, "e": 641.21, "s": "Its habitat is the farm grassland."}, {"t": 641.51, "e": 646.78, "s": "And its environment is the grass, water, heat, other goats and the farmer."}, {"t": 647.68, "e": 651.24, "s": "Round two is about a mango tree in Tanga."}, {"t": 651.79, "e": 659.15, "s": "In your exercise book, draw the chain from the cell to the environment, with one example under each word."}, {"t": 659.7, "e": 661.22, "s": "Think for a moment."}, {"t": 664.77, "e": 667.86, "s": "Choose the correct chain for the mango tree."}, {"t": 668.16, "e": 673.03, "s": "Then answer the two questions about its habitat and its environment."}, {"t": 674.03, "e": 676.86, "s": "The chain goes from small to big."}, {"t": 677.16, "e": 688.19, "s": "A leaf cell, one mango tree, the species Mangifera indica, a farm or compound, and then the environment: soil, rain, sun, insects and people."}, {"t": 689.09, "e": 693.68, "s": "Now the most important question, the Ultimate Assessment Question."}, {"t": 693.98, "e": 698.01, "s": "Work alone, and write your answer in your exercise book."}, {"t": 698.31, "e": 700.23, "s": "You have about five minutes."}, {"t": 700.53, "e": 703.67, "s": "You may use your notes and your Student’s Book."}, {"t": 704.17, "e": 708.22, "s": "Afterwards, you will mark your own answer with these codes."}, {"t": 708.52, "e": 711.23, "s": "A tick means that it is correct."}, {"t": 711.73, "e": 714.97, "s": "The code S means a step is missing."}, {"t": 715.47, "e": 719.46, "s": "The code R means ask your teacher to reteach you."}, {"t": 719.96, "e": 723.53, "s": "If you need help, use these four sentence starters."}, {"t": 723.83, "e": 727.88, "s": "One, the tilapia is an organism because, blank."}, {"t": 728.18, "e": 733.9, "s": "Two, it belongs to the species, blank, because Nile tilapia can, blank."}, {"t": 734.2, "e": 736.82, "s": "Three, its habitat is, blank."}, {"t": 737.12, "e": 741.47, "s": "Four, its environment includes, blank, blank and blank."}, {"t": 742.02, "e": 746.86, "s": "A fisherman at Musoma catches a tilapia in Lake Victoria."}, {"t": 747.16, "e": 755.27, "s": "Write four sentences about it, using the words organism, species, habitat and environment correctly."}, {"t": 755.57, "e": 760.16, "s": "Then explain the difference between its habitat and its environment."}, {"t": 761.16, "e": 765.04, "s": "Next you will see the model answer, so you can check your own."}, {"t": 765.94, "e": 769.01, "s": "Check your answer against the model answer."}, {"t": 769.31, "e": 771.51, "s": "Tick each part that you wrote."}, {"t": 772.01, "e": 778.45, "s": "Part one: the tilapia is an organism, because it is one individual living fish."}, {"t": 779.0, "e": 789.09, "s": "Part two: it belongs to the species Oreochromis niloticus, because Nile tilapia breed together to give young that can also breed."}, {"t": 789.64, "e": 794.61, "s": "Part three: its habitat is the shallow water of Lake Victoria."}, {"t": 795.16, "e": 798.81, "s": "Part four: its environment is everything around it."}, {"t": 799.11, "e": 804.55, "s": "The habitat is only the place, and the environment is all the surroundings."}, {"t": 805.1, "e": 808.75, "s": "If you missed a part, add it now, in a different colour."}, {"t": 809.3, "e": 812.09, "s": "How many of the four parts did you write?"}, {"t": 813.09, "e": 815.87, "s": "Well done for checking your own work."}, {"t": 816.77, "e": 819.9, "s": "Now we Evaluate, with your exit ticket."}, {"t": 820.2, "e": 822.21, "s": "Do not look at your notes."}, {"t": 822.51, "e": 825.71, "s": "Answer all five questions on your own."}, {"t": 826.26, "e": 829.46, "s": "Answer all five questions on your own."}, {"t": 830.46, "e": 833.81, "s": "Question one: any individual living thing."}, {"t": 834.31, "e": 836.4, "s": "Question two: the cell."}, {"t": 836.9, "e": 845.26, "s": "Question three: the habitat is the swamp, and the non-living parts are any two of water, temperature, light or mud."}, {"t": 845.76, "e": 855.53, "s": "Question four: one living part, such as water plants or other fish, and one non-living part, such as water, oxygen or temperature."}, {"t": 856.03, "e": 861.56, "s": "Question five: they are the same species, because their offspring are fertile."}, {"t": 862.11, "e": 865.88, "s": "With four or five correct, you are ready for the next lesson."}, {"t": 866.18, "e": 869.17, "s": "With fewer, go over the Explain part again."}, {"t": 870.07, "e": 871.2, "s": "Well done."}, {"t": 871.5, "e": 877.03, "s": "For homework, open your Student’s Book at Chapter One, Task 1.1."}, {"t": 877.33, "e": 883.49, "s": "Write the meaning of each of the five words, and give one example of each from your home area."}, {"t": 884.04, "e": 886.79, "s": "Now go back to the guiding question."}, {"t": 887.34, "e": 891.65, "s": "Which words do biologists use to describe living things?"}, {"t": 892.65, "e": 895.11, "s": "Cells make up an organism."}, {"t": 895.41, "e": 901.51, "s": "Organisms of one species live in a habitat, inside a larger environment."}, {"t": 901.81, "e": 903.92, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 88.33, "resume": 88.58}, {"code": "C2", "t": 115.63, "resume": 115.88}, {"code": "C3", "t": 172.07, "resume": 172.32}, {"code": "C4", "t": 252.35, "resume": 252.6}, {"code": "C5", "t": 334.24, "resume": 334.49}, {"code": "C6", "t": 459.52, "resume": 459.77}, {"code": "C7", "t": 525.49, "resume": 525.74}, {"code": "C8", "t": 551.09, "resume": 551.34}, {"code": "C9", "t": 585.85, "resume": 586.1}, {"code": "C10", "t": 626.81, "resume": 627.06}, {"code": "C11", "t": 673.48, "resume": 673.73}, {"code": "C12", "t": 760.61, "resume": 760.86}, {"code": "C13", "t": 812.54, "resume": 812.79}, {"code": "C14", "t": 829.91, "resume": 830.16}, {"code": "C15", "t": 892.1, "resume": 892.35}], "questions": {"C1": {"title": "Where could this tilapia live?", "fields": [{"kind": "text", "label": "Where in Tanzania could this tilapia live?", "a": "lake|river|pond|water|dam|stream|swamp|sea|ocean|victoria|tanganyika|nyasa", "eg": "In a lake, a river or a fish pond", "m": "In lakes and rivers, such as Lake Victoria, and in fish ponds."}], "hint": "Think about the place where this kind of living thing finds food and shelter in Tanzania.", "alt": [{"title": "Where could a goat live?", "fields": [{"kind": "text", "label": "Where in Tanzania could a goat live?", "a": "farm|village|home|house|compound|grass|field|pasture|shed|boma|kraal|bush|savann|hill|yard|ranch|garden|plain|forest|mountain|town|dodoma|arusha", "eg": "On a farm, in a village or on grassland", "m": "On a farm or in a village, on grassland where it can eat grass."}]}], "gate": "check"}, "C2": {"title": "What lives with it? What is it made of?", "fields": [{"kind": "text", "label": "One other living thing that lives with a tilapia"}, {"kind": "text", "label": "What is the body of a tilapia made of?", "m": "Any sensible answer. In biology, its body is made of tiny cells."}], "gate": "any", "hint": ""}, "C3": {"title": "Match each word to its meaning", "fields": [{"kind": "choice", "label": "Organism", "opts": ["the natural place where an organism lives", "any individual living thing", "the basic unit of structure and function of living things"], "a": 1}, {"kind": "choice", "label": "Cell", "opts": ["any individual living thing", "all the living and non-living surroundings of an organism", "the basic unit of structure and function of living things"], "a": 2}, {"kind": "choice", "label": "Species", "opts": ["organisms that look alike and can interbreed to give fertile young", "the natural place where an organism lives", "any individual living thing"], "a": 0}, {"kind": "choice", "label": "Habitat", "opts": ["organisms that look alike and can interbreed to give fertile young", "all the living and non-living surroundings of an organism", "the natural place where an organism lives"], "a": 2}, {"kind": "choice", "label": "Environment", "opts": ["the natural place where an organism lives", "all the living and non-living surroundings of an organism", "the basic unit of structure and function of living things"], "a": 1}], "hint": "For each one, ask: is it a thing, a place, or everything around it?", "alt": [{"title": "Match each meaning to its word", "fields": [{"kind": "choice", "label": "The place in nature where an organism lives", "opts": ["Species", "Habitat", "Cell"], "a": 1}, {"kind": "choice", "label": "One single living thing, such as one goat or one tree", "opts": ["Organism", "Environment", "Habitat"], "a": 0}, {"kind": "choice", "label": "Everything around an organism, both living and non-living", "opts": ["Cell", "Organism", "Environment"], "a": 2}, {"kind": "choice", "label": "The basic building block of all living things", "opts": ["Species", "Organism", "Cell"], "a": 2}, {"kind": "choice", "label": "A group of organisms that look alike and can breed together to give young that can also breed", "opts": ["Habitat", "Species", "Cell"], "a": 1}]}], "gate": "check"}, "C4": {"title": "Reading check: tilapia", "fields": [{"kind": "text", "label": "1. Name one lake where tilapia live", "m": "Lake Victoria or Lake Tanganyika."}, {"kind": "choice", "label": "2. What do tilapia eat?", "opts": ["Smaller fish and insects", "Plants that grow in the water, and tiny algae", "Birds and the fishermen"], "a": 1}, {"kind": "text", "label": "3. Name two parts of a tilapia’s environment", "m": "Any two of: water, temperature, oxygen, plants, other fish, birds or fishermen."}], "hint": "Read the passage again, slowly. What does it say about the food of tilapia?", "alt": [{"title": "Reading check: fish and their world", "fields": [{"kind": "text", "label": "1. Name one lake or river in Tanzania where fish live", "m": "Lake Victoria, Lake Tanganyika, Lake Nyasa, or a river such as the Rufiji."}, {"kind": "choice", "label": "2. What does a tilapia find to eat in the water?", "opts": ["Meat and bones", "Tiny algae and plants from the water", "Maize and groundnuts"], "a": 1}, {"kind": "text", "label": "3. Name two things around a tilapia in its lake", "m": "Any two of: water, temperature, oxygen, plants, other fish, birds or fishermen."}]}], "gate": "check"}, "C5": {"title": "Textbook: pages 1 and 2", "read": {"book": "Biology Student’s Book Form One", "pages": "1–2", "look": "Chapter One, Introduction to Biology. Read the part called Basic concepts and terminologies in Biology. Look for the kinds of living things, the signs of life, and how we can see cells."}, "fields": [{"kind": "choice", "label": "Which of these is a micro-organism, according to page 1?", "opts": ["A tree", "A whale", "Bacteria"], "a": 2}, {"kind": "choice", "label": "According to page 2, how can we see cells?", "opts": ["With the naked eye", "With a microscope", "With a ruler"], "a": 1}, {"kind": "text", "label": "Write two signs of life that page 2 lists", "m": "Any two signs of life from page 2, for example nutrition, movement or reproduction."}], "hint": "Look again at the paragraph about living things on page 1, and at the paragraph called Life on page 2.", "alt": [{"title": "Textbook: more from pages 1 and 2", "fields": [{"kind": "choice", "label": "According to page 1, what is special about micro-organisms?", "opts": ["They are bigger than a whale", "They live only in the sea", "They are too small to see with the naked eye"], "a": 2}, {"kind": "choice", "label": "According to page 2, a microscope helps us to see…", "opts": ["the stars at night", "cells, which are too small to see with the naked eye", "the bones inside the body"], "a": 1}, {"kind": "text", "label": "Write two things that show a goat is alive, using signs of life from page 2", "m": "Any two signs of life from page 2, for example: it feeds, it moves, it grows or it has young."}]}], "gate": "check"}, "C6": {"title": "Are the two goats one species?", "fields": [{"kind": "choice", "label": "A goat in Dodoma and a goat in Arusha are", "opts": ["No, different species", "Yes, the same species"], "a": 1}, {"kind": "choice", "label": "Why?", "opts": ["They have the same colour", "They live in the same town", "They can breed, and their young can also breed"], "a": 2}], "hint": "Think about the horse and the donkey. What was different about their young?", "alt": [{"title": "Are the cow and the goat one species?", "fields": [{"kind": "choice", "label": "A cow and a goat live on the same farm in Dodoma. Are they the same species?", "opts": ["Yes, the same species", "No, different species"], "a": 1}, {"kind": "choice", "label": "Why?", "opts": ["They live on the same farm", "They each have four legs", "They cannot breed together to give young that can also breed"], "a": 2}]}], "gate": "check"}, "C7": {"title": "True or false?", "fields": [{"kind": "choice", "label": "A habitat and an environment mean exactly the same thing", "opts": ["True", "False"], "a": 1}], "hint": "Think of a frog in a pond. The pond is the place. What else is around the frog?", "alt": [{"title": "Habitat or environment?", "fields": [{"kind": "choice", "label": "A chameleon lives on a branch of a tree. The branch, the leaves, the insects, the sun and the rain around it are together called its…", "opts": ["species", "environment", "habitat"], "a": 1}]}], "gate": "check"}, "C8": {"title": "Three definitions", "fields": [{"kind": "choice", "label": "(a) An organism is", "opts": ["a group of living things", "any individual living thing", "the place where it lives"], "a": 1}, {"kind": "choice", "label": "(b) A species is", "opts": ["organisms that look alike and can interbreed to produce fertile offspring", "any animal", "all the organisms in one habitat"], "a": 0}, {"kind": "choice", "label": "(c) A habitat is", "opts": ["all the surroundings of an organism", "the basic unit of life", "the natural place where an organism lives"], "a": 2}], "hint": "Look back at the meanings you matched earlier. Say each word in your own words first.", "alt": [{"title": "Three more definitions", "fields": [{"kind": "choice", "label": "(a) A cell is", "opts": ["a group of organisms that look alike", "the natural place where an organism lives", "the basic unit of structure and function of living things"], "a": 2}, {"kind": "choice", "label": "(b) The environment of an organism is", "opts": ["only the place where it lives", "all the living and non-living surroundings of the organism", "the smallest part of the organism"], "a": 1}, {"kind": "choice", "label": "(c) A micro-organism is", "opts": ["a living thing that is too small to see with the naked eye", "a tool for looking at cells", "a very large animal"], "a": 0}]}], "gate": "check"}, "C9": {"title": "A non-living part of the environment", "fields": [{"kind": "choice", "label": "Which of these is a non-living part of a fish’s environment?", "opts": ["Other fish", "Water plants", "Oxygen in the water", "The fishermen"], "a": 2}], "hint": "Living things grow and feed. Which of these does not?", "alt": [{"title": "Find the non-living part", "fields": [{"kind": "choice", "label": "Which of these is a non-living part of the environment of a bird in a baobab tree?", "opts": ["Insects", "Other birds", "Sunlight", "The baobab tree"], "a": 2}]}], "gate": "check"}, "C10": {"title": "Round one: a goat in Dodoma", "fields": [{"kind": "choice", "label": "Organism", "opts": ["A skin cell", "One goat", "The farm"], "a": 1}, {"kind": "choice", "label": "Cell", "opts": ["A skin or blood cell", "One goat", "The farm grassland"], "a": 0}, {"kind": "choice", "label": "Species", "opts": ["All goats and sheep", "Farm grassland", "The domestic goat (Capra hircus)"], "a": 2}, {"kind": "choice", "label": "Habitat", "opts": ["Grass, water, heat, other goats and the farmer", "One goat", "Farm grassland"], "a": 2}, {"kind": "text", "label": "Environment: write one living and one non-living part", "m": "Living: grass, other goats or the farmer. Non-living: water or heat."}], "hint": "Go from the whole organism, to its tiny parts, to its kind, to its place.", "alt": [{"title": "Round one: a baobab tree in Dodoma", "fields": [{"kind": "choice", "label": "The organism is", "opts": ["A leaf cell", "The dry grassland", "One baobab tree"], "a": 2}, {"kind": "choice", "label": "One of its cells is", "opts": ["One baobab tree", "A cell from its leaf or bark", "The dry grassland"], "a": 1}, {"kind": "choice", "label": "Its species is", "opts": ["All African baobab trees (Adansonia digitata)", "The dry grassland", "One baobab tree"], "a": 0}, {"kind": "choice", "label": "Its habitat is", "opts": ["Soil, rain, sun, insects, birds and people", "One baobab tree", "The dry grassland where it grows"], "a": 2}, {"kind": "text", "label": "Its environment: write one living and one non-living part", "m": "Living: insects, birds or people. Non-living: soil, rain or sun."}]}], "gate": "check"}, "C11": {"title": "Round two: a mango tree in Tanga", "fields": [{"kind": "choice", "label": "Which chain is in the right order, from small to big?", "opts": ["one mango tree → leaf cell → farm or compound → Mangifera indica → soil, rain, sun, insects, people", "leaf cell → one mango tree → Mangifera indica → farm or compound → soil, rain, sun, insects, people", "Mangifera indica → one mango tree → leaf cell → soil, rain, sun, insects, people → farm or compound"], "a": 1}, {"kind": "choice", "label": "The habitat of the mango tree is", "opts": ["soil, rain, sun, insects and people", "a leaf cell", "a farm or compound"], "a": 2}, {"kind": "text", "label": "Write one living and one non-living part of its environment", "m": "Living: insects or people. Non-living: soil, rain or sun."}], "hint": "Start with the smallest part, a cell, and end with everything around the organism.", "alt": [{"title": "Round two: a maize plant in Morogoro", "fields": [{"kind": "choice", "label": "Which chain is in the right order, from small to big?", "opts": ["one maize plant → a leaf cell → a maize field → maize (the species) → soil, rain, sun, insects, people", "a leaf cell → one maize plant → maize (the species) → a maize field → soil, rain, sun, insects, people", "a leaf cell → one maize plant → a maize field → maize (the species) → soil, rain, sun, insects, people"], "a": 1}, {"kind": "choice", "label": "The habitat of the maize plant is", "opts": ["a leaf cell", "soil, rain, sun, insects and people", "a maize field"], "a": 2}, {"kind": "text", "label": "Write one living and one non-living part of its environment", "m": "Living: insects or the farmer. Non-living: soil, rain or sun."}]}], "gate": "check"}, "C12": {"title": "The big question: the tilapia at Musoma", "fields": [{"kind": "text", "label": "Your four sentences about the tilapia, using organism, species, habitat and environment"}, {"kind": "text", "label": "The difference between its habitat and its environment, in your own words", "m": "(a) The tilapia is an organism because it is one individual living fish. (b) It belongs to the species Oreochromis niloticus: Nile tilapia breed with other Nile tilapia to give young that can also breed. (c) Its habitat is the shallow water of Lake Victoria, the place where it lives. (d) Its environment is everything around it: water, temperature, oxygen, water plants, other fish and fishermen. Habitat is only the place; environment is all the surroundings."}], "uaq": true, "gate": "any", "hint": ""}, "C13": {"title": "Mark your own answer to the big question", "fields": [{"kind": "choice", "label": "How many of the four parts did you write?", "opts": ["All four", "Two or three", "One, or none yet"]}], "gate": "any", "hint": ""}, "C14": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. What is an organism?", "opts": ["A group of living things that can breed together", "Any individual living thing", "The place where a living thing lives"], "a": 1}, {"kind": "choice", "label": "2. What is the basic unit of structure and function of living things?", "opts": ["The species", "The habitat", "The cell"], "a": 2}, {"kind": "choice", "label": "3. A frog lives in a swamp near Morogoro. Which answer is correct?", "opts": ["Habitat: the swamp. Non-living: water and mud", "Habitat: the frog. Non-living: water and mud", "Habitat: the swamp. Non-living: plants and insects"], "a": 0}, {"kind": "choice", "label": "4. Baraka keeps tilapia in a fish pond at school. Which pair is one living and one non-living part of the fish’s environment?", "opts": ["Oxygen and temperature", "Water plants (living) and oxygen (non-living)", "Water plants and other fish"], "a": 1}, {"kind": "text", "label": "5. A farmer in Kilimanjaro crosses a cow with a zebu bull, and the calves later have their own calves. Explain what this shows about the parents’ species.", "m": "They are the same species, because their offspring are fertile."}], "exit": true, "gate": "any", "hint": ""}, "C15": {"title": "Which words describe living things?", "fields": [{"kind": "text", "label": "My answer", "m": "A cell, an organism, a species, a habitat and an environment."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s5_4": "shots/s5_4.webp", "s5_5": "shots/s5_5.webp", "s6_0": "shots/s6_0.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s8_5": "shots/s8_5.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s16_4": "shots/s16_4.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s18_4": "shots/s18_4.webp", "s18_5": "shots/s18_5.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Biology L002';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l002-biology-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L002', title: 'Basic biological terminologies', subject: 'Biology'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Biology', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Biology  ·  L002 Basic biological terminologies', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L002 Basic biological terminologies  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L002 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L002 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>

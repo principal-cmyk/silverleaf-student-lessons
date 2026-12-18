@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is Biology?: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg" target="_blank" rel="noopener">Photo: Chickens (birds: class Aves)</a><a href="https://commons.wikimedia.org/wiki/File:GreenCorn.JPG" target="_blank" rel="noopener">Photo: Green maize plants (a monocot)</a><a href="https://en.wikipedia.org/wiki/Life" target="_blank" rel="noopener">Wikipedia: Life and the characteristics of living things</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Biology</div>
+  <h1>What is Biology?</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Life, and the characteristics that all living things show. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Biology Student’s Book.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg" target="_blank" rel="noopener">Photo: Chickens (birds: class Aves)</a><a href="https://commons.wikimedia.org/wiki/File:GreenCorn.JPG" target="_blank" rel="noopener">Photo: Green maize plants (a monocot)</a><a href="https://en.wikipedia.org/wiki/Life" target="_blank" rel="noopener">Wikipedia: Life and the characteristics of living things</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 990.82, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 23.67, "k": "s2_0"}, {"t": 36.94, "k": "s3_0"}, {"t": 54.08, "k": "s4_0"}, {"t": 79.39, "k": "s4_1"}, {"t": 87.06, "k": "s4_2"}, {"t": 99.89, "k": "s4_3"}, {"t": 112.61, "k": "s5_0"}, {"t": 119.02, "k": "s5_1"}, {"t": 124.62, "k": "s5_2"}, {"t": 148.28, "k": "s6_0"}, {"t": 181.34, "k": "s6_1"}, {"t": 189.65, "k": "s6_2"}, {"t": 194.91, "k": "s6_3"}, {"t": 202.93, "k": "s7_0"}, {"t": 225.81, "k": "s7_1"}, {"t": 238.56, "k": "s7_2"}, {"t": 249.92, "k": "s8_0"}, {"t": 272.88, "k": "s9_0"}, {"t": 296.28, "k": "s9_1"}, {"t": 303.21, "k": "s9_2"}, {"t": 308.78, "k": "s9_3"}, {"t": 314.38, "k": "s10_0"}, {"t": 359.97, "k": "s10_1"}, {"t": 367.15, "k": "s10_2"}, {"t": 370.55, "k": "s10_3"}, {"t": 453.62, "k": "s11_0"}, {"t": 476.44, "k": "s11_1"}, {"t": 487.7, "k": "s11_2"}, {"t": 500.95, "k": "s11_3"}, {"t": 515.07, "k": "s11_4"}, {"t": 526.85, "k": "s12_0"}, {"t": 534.67, "k": "s12_1"}, {"t": 543.25, "k": "s12_2"}, {"t": 551.26, "k": "s12_3"}, {"t": 560.29, "k": "s13_0"}, {"t": 568.73, "k": "s13_1"}, {"t": 578.75, "k": "s13_2"}, {"t": 585.95, "k": "s13_3"}, {"t": 612.05, "k": "s13_4"}, {"t": 620.48, "k": "s14_0"}, {"t": 629.79, "k": "s14_1"}, {"t": 640.53, "k": "s15_0"}, {"t": 654.54, "k": "s15_1"}, {"t": 669.65, "k": "s16_0"}, {"t": 684.98, "k": "s16_1"}, {"t": 692.09, "k": "s17_0"}, {"t": 722.09, "k": "s17_1"}, {"t": 743.96, "k": "s18_0"}, {"t": 763.14, "k": "s18_1"}, {"t": 769.91, "k": "s18_2"}, {"t": 775.74, "k": "s18_3"}, {"t": 778.31, "k": "s18_4"}, {"t": 781.73, "k": "s19_0"}, {"t": 794.26, "k": "s19_1"}, {"t": 798.01, "k": "s19_2"}, {"t": 801.86, "k": "s19_3"}, {"t": 806.64, "k": "s19_4"}, {"t": 833.36, "k": "s20_0"}, {"t": 837.29, "k": "s20_1"}, {"t": 851.51, "k": "s20_2"}, {"t": 878.84, "k": "s21_0"}, {"t": 917.46, "k": "s21_1"}, {"t": 925.03, "k": "s21_2"}, {"t": 933.76, "k": "s21_3"}, {"t": 936.18, "k": "s21_4"}, {"t": 942.99, "k": "s21_5"}, {"t": 960.08, "k": "s22_0"}, {"t": 978.21, "k": "s22_1"}], "captions": [{"t": 0.6, "e": 4.29, "s": "Hello, and welcome to Form One Biology."}, {"t": 4.84, "e": 7.49, "s": "I will guide you through this lesson."}, {"t": 8.04, "e": 12.15, "s": "Today we ask a big question: what makes something alive?"}, {"t": 12.7, "e": 18.21, "s": "You will need your exercise book, a pencil and your Biology Student’s Book."}, {"t": 18.76, "e": 21.66, "s": "When the video stops, it is your turn."}, {"t": 21.96, "e": 23.22, "s": "Let’s begin."}, {"t": 24.12, "e": 25.7, "s": "We have five steps:"}, {"t": 26.0, "e": 30.35, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 30.9, "e": 36.49, "s": "You will look, sort, read, learn and practise, and then take a short exit ticket."}, {"t": 37.39, "e": 43.21, "s": "By the end, you will know what Biology is, and what all living things have in common."}, {"t": 43.76, "e": 48.41, "s": "You will also sort things into living, non-living and once-living."}, {"t": 48.96, "e": 53.63, "s": "At the end, you will answer a question about a fire in Dodoma."}, {"t": 54.53, "e": 56.24, "s": "Now we Engage."}, {"t": 56.54, "e": 57.93, "s": "Look at the hen."}, {"t": 58.23, "e": 61.13, "s": "In Kiswahili, a hen is kuku."}, {"t": 61.68, "e": 65.77, "s": "Next to it is a stone, which is jiwe in Kiswahili."}, {"t": 66.32, "e": 68.65, "s": "Think about how they are different."}, {"t": 68.95, "e": 70.46, "s": "Think for a moment."}, {"t": 74.01, "e": 78.54, "s": "Name two things that the hen does, which show that it is alive."}, {"t": 79.54, "e": 84.72, "s": "A hen eats, walks, grows, lays eggs, and runs away from danger."}, {"t": 85.02, "e": 86.71, "s": "Any two are right."}, {"t": 87.21, "e": 89.85, "s": "Now a second question appears."}, {"t": 90.15, "e": 93.16, "s": "Think about the hen and the stone together."}, {"t": 93.71, "e": 96.87, "s": "What can the hen do that the stone cannot?"}, {"t": 97.17, "e": 99.04, "s": "Choose the best answer."}, {"t": 100.04, "e": 104.18, "s": "A hen can feed, breathe, grow, reproduce and respond."}, {"t": 104.48, "e": 107.0, "s": "A stone does none of these things."}, {"t": 107.55, "e": 112.16, "s": "That is the difference between a living thing and a non-living thing."}, {"t": 113.06, "e": 115.32, "s": "Here is a sentence frame."}, {"t": 115.62, "e": 118.67, "s": "It helps you say why something is living."}, {"t": 119.17, "e": 124.27, "s": "For example: a hen is living because it can feed and reproduce."}, {"t": 124.77, "e": 127.56, "s": "Now say the example aloud, twice."}, {"t": 133.11, "e": 135.42, "s": "Now make your own sentence."}, {"t": 135.72, "e": 139.6, "s": "Choose a living thing that you know, and complete the frame."}, {"t": 140.6, "e": 143.1, "s": "Many sentences are right."}, {"t": 143.4, "e": 147.83, "s": "For example: a goat is living because it can eat and grow."}, {"t": 148.73, "e": 150.31, "s": "Now we Explore."}, {"t": 150.61, "e": 160.02, "s": "Here are eight things: a hen, a maize seedling, a mushroom, a stone, a toy car, a jiko fire, a bean seed and a dry stick."}, {"t": 160.32, "e": 162.84, "s": "A jiko is a charcoal stove."}, {"t": 163.39, "e": 165.71, "s": "Which are living, and which are not?"}, {"t": 166.01, "e": 168.0, "s": "Give a reason for each."}, {"t": 168.55, "e": 171.06, "s": "Pause the video now, and sort them."}, {"t": 171.36, "e": 173.71, "s": "Then press play, and answer."}, {"t": 174.26, "e": 176.82, "s": "How many of the eight things are living?"}, {"t": 177.12, "e": 180.49, "s": "And which one was alive once, but is dead now?"}, {"t": 181.49, "e": 186.74, "s": "Four are living: the hen, the maize seedling, the mushroom, and the bean seed."}, {"t": 187.04, "e": 189.3, "s": "The bean seed is resting."}, {"t": 189.8, "e": 194.56, "s": "Three are non-living: the stone, the toy car, and the jiko fire."}, {"t": 195.06, "e": 197.83, "s": "One is once-living: the dry stick."}, {"t": 198.13, "e": 202.48, "s": "It was alive once, as part of a tree, but it is dead now."}, {"t": 203.38, "e": 207.67, "s": "Two cards are tricky: the jiko fire and the bean seed."}, {"t": 207.97, "e": 210.04, "s": "Read the hint for each one."}, {"t": 210.34, "e": 211.86, "s": "Think for a moment."}, {"t": 215.41, "e": 219.86, "s": "First, does a jiko fire show all the characteristics of life?"}, {"t": 220.16, "e": 224.96, "s": "Second, the bean seed: is it living, non-living or once-living?"}, {"t": 225.96, "e": 229.1, "s": "A fire spreads and uses oxygen."}, {"t": 229.4, "e": 233.84, "s": "But it does not reproduce, excrete or respond to danger."}, {"t": 234.14, "e": 238.21, "s": "It shows only some characteristics, so it is non-living."}, {"t": 238.71, "e": 244.58, "s": "A bean seed looks dead, but it respires very slowly, and it grows when planted."}, {"t": 244.88, "e": 247.2, "s": "So it is living, but resting."}, {"t": 247.5, "e": 249.47, "s": "We say it is dormant."}, {"t": 250.37, "e": 256.98, "s": "Under the video there are links: a photo of green maize plants, and a reading page about life."}, {"t": 257.53, "e": 261.86, "s": "Maize plants cannot walk, so how do we know that they are alive?"}, {"t": 262.16, "e": 263.42, "s": "Think about it."}, {"t": 266.97, "e": 272.43, "s": "They grow, they make their own food, they turn towards light, and they make seeds."}, {"t": 273.33, "e": 275.04, "s": "Now a reading check."}, {"t": 275.34, "e": 278.03, "s": "Read the passage on the screen."}, {"t": 278.33, "e": 281.29, "s": "Pause the video if you need more time."}, {"t": 281.59, "e": 283.94, "s": "Then press play, and answer."}, {"t": 284.49, "e": 287.86, "s": "Question one: which of these do living things do?"}, {"t": 288.16, "e": 291.29, "s": "Question two: why is fire not alive?"}, {"t": 291.59, "e": 295.43, "s": "Question three: why is a resting seed still alive?"}, {"t": 296.43, "e": 302.86, "s": "One: living things feed, respire, excrete, grow, reproduce, move, respond, and die."}, {"t": 303.36, "e": 308.43, "s": "Two: fire has no cells, and it does not reproduce like an organism."}, {"t": 308.93, "e": 313.93, "s": "Three: a resting seed respires slowly, and it grows when planted."}, {"t": 314.83, "e": 316.45, "s": "Now we Explain."}, {"t": 316.75, "e": 319.41, "s": "Our first word is Biology."}, {"t": 319.71, "e": 322.4, "s": "Let us look in your textbook first."}, {"t": 322.95, "e": 327.79, "s": "Open your Biology Student’s Book at page 1, in Chapter One."}, {"t": 328.34, "e": 333.76, "s": "Read the part called Basic concepts and terminologies in Biology."}, {"t": 334.06, "e": 337.8, "s": "Then turn to page 2, and read the part called Life."}, {"t": 338.35, "e": 343.32, "s": "Look for where the word Biology comes from, and what your book says life is."}, {"t": 343.87, "e": 346.41, "s": "Pause the video now, and read."}, {"t": 346.71, "e": 349.05, "s": "Then press play, and answer."}, {"t": 349.6, "e": 350.78, "s": "Your turn."}, {"t": 351.08, "e": 353.78, "s": "What does the Greek word bios mean?"}, {"t": 354.08, "e": 356.6, "s": "What does your book call living things?"}, {"t": 356.9, "e": 359.12, "s": "And what does your book say life is?"}, {"t": 360.12, "e": 363.06, "s": "The word Biology has two parts."}, {"t": 363.36, "e": 366.8, "s": "First, bios, a Greek word that means life."}, {"t": 367.3, "e": 370.2, "s": "Second, logos, which means study."}, {"t": 370.7, "e": 373.86, "s": "So Biology is the study of life."}, {"t": 374.16, "e": 377.34, "s": "In this lesson, we say it a little more fully:"}, {"t": 377.64, "e": 383.5, "s": "Biology is the study of living things and their interaction with the environment."}, {"t": 383.8, "e": 386.73, "s": "In Kiswahili, it is Biolojia."}, {"t": 387.28, "e": 393.7, "s": "Your book also says that life is what separates living things from non-living things."}, {"t": 394.0, "e": 397.2, "s": "And living things are called organisms."}, {"t": 397.75, "e": 401.89, "s": "Here are five new words, with their Kiswahili meaning."}, {"t": 402.19, "e": 404.38, "s": "Say each one two times."}, {"t": 404.93, "e": 407.47, "s": "Biology is Biolojia."}, {"t": 407.77, "e": 409.09, "s": "Say it twice."}, {"t": 414.64, "e": 416.95, "s": "Organism is Kiumbe."}, {"t": 417.25, "e": 418.57, "s": "Say it twice."}, {"t": 424.12, "e": 426.92, "s": "Respiration is Upumuaji."}, {"t": 427.22, "e": 428.54, "s": "Say it twice."}, {"t": 434.09, "e": 436.95, "s": "Excretion is Utoaji taka."}, {"t": 437.25, "e": 438.57, "s": "Say it twice."}, {"t": 444.12, "e": 446.55, "s": "Reproduction is Uzazi."}, {"t": 446.85, "e": 448.17, "s": "Say it twice."}, {"t": 454.07, "e": 456.31, "s": "Now, what do living things do?"}, {"t": 456.61, "e": 460.09, "s": "Your book lists seven characteristics of life."}, {"t": 460.39, "e": 463.19, "s": "We remember them with a memory aid:"}, {"t": 463.49, "e": 466.09, "s": "MRS GREND."}, {"t": 466.39, "e": 469.87, "s": "It adds one more, death, so it has eight letters."}, {"t": 470.42, "e": 473.6, "s": "Each letter stands for one characteristic."}, {"t": 473.9, "e": 476.09, "s": "Our example is a hen."}, {"t": 476.59, "e": 480.16, "s": "The letter M is for Movement: the hen walks."}, {"t": 480.46, "e": 487.35, "s": "The first R is for Respiration: the hen releases energy from grain, inside its cells."}, {"t": 487.85, "e": 496.29, "s": "The letter S is for Sensitivity, which means responding to changes around you: the hen runs away from a dog."}, {"t": 496.59, "e": 500.6, "s": "The letter G is for Growth: a chick becomes a hen."}, {"t": 501.1, "e": 505.37, "s": "The second R is for Reproduction: the hen lays eggs."}, {"t": 505.67, "e": 514.72, "s": "The letter E is for Excretion, which means getting rid of waste: the hen produces droppings, and gives out carbon dioxide."}, {"t": 515.22, "e": 521.47, "s": "The letter N is for Nutrition, which means taking in food: the hen eats grains."}, {"t": 521.77, "e": 526.4, "s": "The last letter, D, is for Death: the hen dies when it is old."}, {"t": 527.3, "e": 531.29, "s": "Now a common mix-up: respiration and breathing."}, {"t": 531.59, "e": 534.32, "s": "Many students think they are the same."}, {"t": 534.82, "e": 538.96, "s": "First, respiration releases energy from food."}, {"t": 539.26, "e": 542.9, "s": "Breathing only moves air in and out of the lungs."}, {"t": 543.4, "e": 547.52, "s": "Second, respiration happens in every living cell."}, {"t": 547.82, "e": 550.91, "s": "Breathing happens in the chest and lungs."}, {"t": 551.41, "e": 556.64, "s": "Third, respiration needs oxygen, and gives out carbon dioxide."}, {"t": 556.94, "e": 559.84, "s": "Breathing brings oxygen to the body."}, {"t": 560.74, "e": 562.73, "s": "Now we can make a rule."}, {"t": 563.03, "e": 568.38, "s": "A thing is living only if it shows all the characteristics during its life."}, {"t": 568.88, "e": 572.38, "s": "The jiko fire spreads and uses oxygen."}, {"t": 572.68, "e": 576.33, "s": "But it does not reproduce, excrete or respond."}, {"t": 576.63, "e": 578.4, "s": "So it is non-living."}, {"t": 578.9, "e": 583.42, "s": "The dry stick was part of a living tree, but it is dead now."}, {"t": 583.72, "e": 585.6, "s": "We call it once-living."}, {"t": 586.1, "e": 592.43, "s": "A seed in a tin looks dead, but it respires very slowly, and it grows when planted."}, {"t": 592.73, "e": 595.08, "s": "So it is living, but dormant."}, {"t": 595.63, "e": 597.91, "s": "Now think about a mushroom."}, {"t": 598.21, "e": 601.71, "s": "It is not green, and it cannot make its own food."}, {"t": 602.01, "e": 603.53, "s": "Think for a moment."}, {"t": 607.08, "e": 609.02, "s": "Is a mushroom living?"}, {"t": 609.32, "e": 611.2, "s": "Choose the best answer."}, {"t": 612.2, "e": 614.69, "s": "Yes, a mushroom is living."}, {"t": 614.99, "e": 620.03, "s": "It is not green, but it feeds, grows, and reproduces by spores."}, {"t": 620.93, "e": 623.46, "s": "Now a true or false question."}, {"t": 624.01, "e": 627.15, "s": "Respiration is the same as breathing."}, {"t": 627.45, "e": 628.94, "s": "True or false?"}, {"t": 629.94, "e": 631.22, "s": "It is false."}, {"t": 631.52, "e": 636.13, "s": "Respiration releases energy from food, in every cell."}, {"t": 636.43, "e": 640.08, "s": "Breathing only moves air in and out of the lungs."}, {"t": 640.98, "e": 643.48, "s": "Now an exam-style question."}, {"t": 643.78, "e": 647.0, "s": "Write your answer in your exercise book."}, {"t": 647.3, "e": 649.41, "s": "It is worth five marks."}, {"t": 649.96, "e": 653.69, "s": "Mention five characteristics of living things."}, {"t": 654.69, "e": 663.35, "s": "Any five of these: nutrition, respiration, excretion, growth, reproduction, movement, sensitivity, and death."}, {"t": 663.65, "e": 666.56, "s": "Each correct answer earns one mark."}, {"t": 666.86, "e": 669.2, "s": "Tick the ones you got right."}, {"t": 670.1, "e": 672.66, "s": "Now think about a dry stick."}, {"t": 672.96, "e": 674.48, "s": "Think for a moment."}, {"t": 678.03, "e": 682.02, "s": "Is a dry stick living, non-living or once-living?"}, {"t": 682.32, "e": 684.13, "s": "Choose the best reason."}, {"t": 685.13, "e": 687.75, "s": "A dry stick is once-living."}, {"t": 688.05, "e": 691.64, "s": "It was part of a living tree, but it is now dead."}, {"t": 692.54, "e": 694.2, "s": "Now we Elaborate."}, {"t": 694.5, "e": 700.52, "s": "Here is a maize seedling, a young maize plant: mmea wa mahindi in Kiswahili."}, {"t": 701.07, "e": 707.23, "s": "For the seedling, write one example for each letter of MRS GREND."}, {"t": 707.78, "e": 712.01, "s": "Pause the video now, and write them in your exercise book."}, {"t": 712.31, "e": 714.65, "s": "Then press play, and answer."}, {"t": 715.2, "e": 717.4, "s": "Write your examples here."}, {"t": 717.7, "e": 721.24, "s": "Then choose how a maize seedling gets its food."}, {"t": 722.24, "e": 724.35, "s": "Here are some examples."}, {"t": 724.65, "e": 728.94, "s": "The leaves turn towards light, and the shoot grows towards light."}, {"t": 729.24, "e": 731.99, "s": "It releases energy in its cells."}, {"t": 732.29, "e": 734.9, "s": "It gets taller, and it makes seeds."}, {"t": 735.45, "e": 737.28, "s": "It gives out oxygen."}, {"t": 737.58, "e": 740.55, "s": "It makes food by photosynthesis."}, {"t": 740.85, "e": 743.51, "s": "In the end, it dries and dies."}, {"t": 744.41, "e": 745.93, "s": "Now round two."}, {"t": 746.23, "e": 750.73, "s": "Sort the eight things again, using the full list of characteristics."}, {"t": 751.03, "e": 754.55, "s": "Correct any card that you put in the wrong group."}, {"t": 755.1, "e": 756.81, "s": "Pause the video now."}, {"t": 757.11, "e": 759.45, "s": "Then press play, and answer."}, {"t": 760.0, "e": 762.29, "s": "Which card did you move, if any?"}, {"t": 763.29, "e": 764.95, "s": "The hen is living."}, {"t": 765.25, "e": 769.56, "s": "The stone, the toy car, and the jiko fire are non-living."}, {"t": 770.06, "e": 772.49, "s": "The maize seedling is living."}, {"t": 772.79, "e": 775.39, "s": "The dry stick is once-living."}, {"t": 775.89, "e": 777.96, "s": "The mushroom is living."}, {"t": 778.46, "e": 781.28, "s": "And the bean seed is living, but dormant."}, {"t": 782.18, "e": 786.87, "s": "Now the most important question: the Ultimate Assessment Question."}, {"t": 787.17, "e": 790.39, "s": "Write your answer in your exercise book."}, {"t": 790.69, "e": 793.91, "s": "These codes show what a good answer needs."}, {"t": 794.41, "e": 797.66, "s": "A tick means that everything is correct."}, {"t": 798.16, "e": 801.51, "s": "The code S means that a step is missing."}, {"t": 802.01, "e": 806.29, "s": "The code R means go back and review that part of the lesson."}, {"t": 806.79, "e": 813.62, "s": "If you need help, draw a table: for each characteristic, does a jiko fire show it, yes or no?"}, {"t": 814.17, "e": 817.88, "s": "Mama Juma lights a charcoal jiko in Dodoma."}, {"t": 818.18, "e": 823.9, "s": "The fire grows bigger, moves along the charcoal, and needs oxygen from the air."}, {"t": 824.2, "e": 827.32, "s": "Her son says that the fire is alive."}, {"t": 827.62, "e": 832.71, "s": "Use the characteristics of living things to explain whether he is right."}, {"t": 833.61, "e": 836.94, "s": "Let us check your answer, starting with a table."}, {"t": 837.44, "e": 841.18, "s": "A fire uses fuel and oxygen, and it spreads."}, {"t": 841.48, "e": 845.98, "s": "But it does not excrete, reproduce, or respond to danger."}, {"t": 846.28, "e": 849.09, "s": "It does not die, it just goes out."}, {"t": 849.39, "e": 851.16, "s": "And it has no cells."}, {"t": 851.66, "e": 854.07, "s": "So the model answer is this."}, {"t": 854.37, "e": 857.36, "s": "A jiko fire is not a living thing."}, {"t": 857.66, "e": 863.68, "s": "It spreads and uses oxygen, but it does not show all the characteristics of life."}, {"t": 863.98, "e": 868.39, "s": "A living thing must show all of them, so fire is non-living."}, {"t": 868.94, "e": 871.23, "s": "Now mark your own answer."}, {"t": 871.53, "e": 873.79, "s": "Which code do you give yourself?"}, {"t": 874.79, "e": 878.39, "s": "If something is missing, add it to your answer now."}, {"t": 879.29, "e": 881.15, "s": "Now we Evaluate."}, {"t": 881.45, "e": 885.76, "s": "Do your exit ticket on your own, without looking at your notes."}, {"t": 886.31, "e": 888.36, "s": "One: what is Biology?"}, {"t": 888.66, "e": 891.98, "s": "Two: list four characteristics of living things."}, {"t": 892.28, "e": 893.18, "s": "Three:"}, {"t": 893.48, "e": 898.04, "s": "Bibi Amina has a goat, and it runs away when a dog barks."}, {"t": 898.34, "e": 901.2, "s": "Which characteristic of life is this?"}, {"t": 901.5, "e": 904.19, "s": "Four: a maize plant does not walk."}, {"t": 904.49, "e": 906.5, "s": "How does it still show movement?"}, {"t": 906.8, "e": 910.89, "s": "Five: a car moves, uses fuel and gives out smoke."}, {"t": 911.19, "e": 912.45, "s": "Is it living?"}, {"t": 912.75, "e": 916.61, "s": "Use two characteristics to justify your answer."}, {"t": 917.61, "e": 918.51, "s": "One:"}, {"t": 918.81, "e": 924.68, "s": "Biology is the study of living things and their interaction with the environment."}, {"t": 925.18, "e": 933.41, "s": "Two: any four of nutrition, respiration, excretion, growth, reproduction, movement, sensitivity and death."}, {"t": 933.91, "e": 935.83, "s": "Three: sensitivity."}, {"t": 936.33, "e": 942.64, "s": "Four: its leaves and shoots turn and grow towards light, and its roots grow towards water."}, {"t": 943.14, "e": 944.57, "s": "Five: no."}, {"t": 944.87, "e": 949.25, "s": "A car does not grow or reproduce, and it has no cells."}, {"t": 949.8, "e": 954.19, "s": "If most of your answers are right, you are ready for the next lesson."}, {"t": 954.49, "e": 959.63, "s": "Otherwise, go over the Explain part again, or ask your teacher for help."}, {"t": 960.53, "e": 965.78, "s": "For homework, read the part called Life, on page 2 of your Student’s Book."}, {"t": 966.08, "e": 971.82, "s": "List the characteristics of living things, and give one example of each for a goat."}, {"t": 972.37, "e": 974.93, "s": "Last of all, our guiding question."}, {"t": 975.48, "e": 977.36, "s": "What makes something alive?"}, {"t": 978.36, "e": 983.99, "s": "A living thing shows all of MRS GREND during its life."}, {"t": 984.29, "e": 987.4, "s": "A fire or a car shows only some."}, {"t": 987.7, "e": 989.82, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 78.99, "resume": 79.24}, {"code": "C2", "t": 99.49, "resume": 99.74}, {"code": "C3", "t": 140.05, "resume": 140.3}, {"code": "C4", "t": 180.94, "resume": 181.19}, {"code": "C5", "t": 225.41, "resume": 225.66}, {"code": "C6", "t": 295.88, "resume": 296.13}, {"code": "C7", "t": 359.57, "resume": 359.82}, {"code": "C8", "t": 611.65, "resume": 611.9}, {"code": "C9", "t": 629.39, "resume": 629.64}, {"code": "C10", "t": 654.14, "resume": 654.39}, {"code": "C11", "t": 684.58, "resume": 684.83}, {"code": "C12", "t": 721.69, "resume": 721.94}, {"code": "C13", "t": 762.74, "resume": 762.99}, {"code": "C14", "t": 833.16, "resume": 833.31}, {"code": "C15", "t": 874.24, "resume": 874.49}, {"code": "C16", "t": 917.06, "resume": 917.31}, {"code": "C17", "t": 977.81, "resume": 978.06}], "questions": {"C1": {"title": "Two things a hen does", "fields": [{"kind": "text", "label": "Two things the hen does that show it is alive", "m": "Any two: it eats, walks, grows, lays eggs, runs from danger."}], "gate": "any", "hint": ""}, "C2": {"title": "What a hen can do and a stone cannot", "fields": [{"kind": "choice", "opts": ["Lie on the ground", "Feed and grow", "Be warm in the sun"], "a": 1, "label": ""}], "hint": "Think about what a living animal does every day, and what a stone does.", "alt": [{"title": "A goat and a stone", "fields": [{"kind": "choice", "label": "A goat and a stone are in the same field. What can the goat do that the stone cannot?", "opts": ["Stand in the field", "Reproduce and respond to danger", "Be seen from far away"], "a": 1}]}], "gate": "check"}, "C3": {"title": "Your own sentence about a living thing", "fields": [{"kind": "text", "label": "A ___ is living because it can ___ and ___.", "m": "Any sensible answer, such as: A goat is living because it can eat and grow."}], "gate": "any", "hint": ""}, "C4": {"title": "Sort the eight things", "fields": [{"kind": "choice", "label": "How many of the eight things are living?", "opts": ["Five", "Three", "Four"], "a": 2}, {"kind": "choice", "label": "Which one was alive once, but is dead now?", "opts": ["The dry stick", "The stone", "The toy car"], "a": 0}], "hint": "Test each thing for the characteristics of life, one by one. Then think about which thing used to be alive.", "alt": [{"title": "Sort six things", "fields": [{"kind": "choice", "label": "Here are six things: a goat, a maize plant, a mushroom, a metal spoon, a candle flame and a dry leaf. How many of them are living?", "opts": ["Two", "Four", "Three"], "a": 2}, {"kind": "choice", "label": "One of the six things was part of a living plant, but it is dead now. Which one?", "opts": ["The candle flame", "The dry leaf", "The metal spoon"], "a": 1}]}], "gate": "check"}, "C5": {"title": "The jiko fire and the bean seed", "fields": [{"kind": "choice", "label": "Does a jiko fire show all the characteristics of life?", "opts": ["Yes, it shows all of them", "No, it shows only some of them"], "a": 1}, {"kind": "choice", "label": "A bean seed lies still in a tin. Is it living, non-living or once-living?", "opts": ["Living, but resting", "Non-living, because it does not move", "Once-living, because it is dead"], "a": 0}], "hint": "For the first part, check each characteristic of life one by one. For the second part, ask what happens when a seed is planted.", "alt": [{"title": "The baobab tree and the maize grains", "fields": [{"kind": "choice", "label": "A baobab tree cannot walk. Does it show all the characteristics of life?", "opts": ["Yes: it grows, makes its own food, responds to light and makes seeds", "No, because it cannot walk", "No, because it is not an animal"], "a": 0}, {"kind": "choice", "label": "Dry maize grains lie still in a sack for months. They do not move, feed or grow. Are they living, non-living or once-living?", "opts": ["Non-living, because they never grow", "Living, but dormant (resting)", "Once-living, because they came from a plant"], "a": 1}]}], "gate": "check"}, "C6": {"title": "Reading check: life", "fields": [{"kind": "choice", "label": "1. Which of these do living things do?", "opts": ["Rust, melt and burn", "Grow, reproduce and respond", "Roll, shine and break"], "a": 1}, {"kind": "text", "label": "2. Why is fire not alive?", "m": "It has no cells and does not reproduce like an organism, so it does not show all the characteristics."}, {"kind": "text", "label": "3. Why is a resting seed still alive?", "m": "It respires slowly, and it grows when it is planted."}], "hint": "Look again at the passage on the slide.", "alt": [{"title": "Reading check: more about life", "fields": [{"kind": "choice", "label": "1. Which sentence is true of living things?", "opts": ["They rust, melt and burn", "They feed, respire and excrete", "They roll, shine and break"], "a": 1}, {"kind": "text", "label": "2. Why is a toy car not alive?", "m": "It does not feed, grow or reproduce. It moves only when somebody pushes it, so it does not show all the characteristics of life."}, {"kind": "text", "label": "3. A maize plant cannot walk. Why is it still alive?", "m": "It grows, makes its own food, turns towards light and makes seeds, so it shows the characteristics of life."}]}], "gate": "check"}, "C7": {"title": "Textbook: what does your book say?", "read": {"book": "Biology Student’s Book Form One", "pages": "1–2", "look": "On page 1, read the part called Basic concepts and terminologies in Biology. On page 2, read the part called Life. Look for what the Greek word bios means, what living things are also called, and what your book says life is."}, "fields": [{"kind": "choice", "label": "The word Biology comes from two Greek words. What does bios mean?", "opts": ["Study", "Life", "Animal"], "a": 1}, {"kind": "choice", "label": "What does your book say living things are also called?", "opts": ["Biologists", "Microscopes", "Organisms"], "a": 2}, {"kind": "text", "label": "In your own words, what is life, according to your book?", "m": "Life is the state that separates living things from non-living things. Answers will differ: look for this idea in the learner’s own words, and for some of the characteristics of life that the page lists."}], "hint": "Look again at page 1, in the part called Basic concepts and terminologies in Biology, and at the part called Life on page 2.", "alt": [{"title": "Textbook: more from your book", "fields": [{"kind": "choice", "label": "Biology comes from two Greek words. Which of these words means life?", "opts": ["logos", "bios", "biologist"], "a": 1}, {"kind": "choice", "label": "Which sentence is correct? An organism is…", "opts": ["any living thing", "a tool for looking at small things", "a person who studies Biology"], "a": 0}, {"kind": "text", "label": "In your own words, how is a living thing different from a non-living thing?", "m": "A living thing has life. Life is what separates living things from non-living things, so a living thing shows signs of life such as feeding, growing and reproducing. Answers will differ: look for this idea in the learner’s own words."}]}], "gate": "check"}, "C8": {"title": "Is a mushroom living?", "fields": [{"kind": "choice", "opts": ["No, because it is not green", "No, because it does not move", "Yes, because it feeds, grows and reproduces by spores"], "a": 2, "label": ""}], "hint": "Check the characteristics of life one by one. Do not decide only by colour or by movement.", "alt": [{"title": "Is a cloud living?", "fields": [{"kind": "choice", "label": "A cloud moves across the sky and gets bigger. Is it living? Choose the best answer.", "opts": ["Yes, because it moves and gets bigger", "No, because it does not show all the characteristics of life", "Yes, because it gives us rain"], "a": 1}]}], "gate": "check"}, "C9": {"title": "True or false: respiration and breathing", "fields": [{"kind": "choice", "label": "Respiration is the same as breathing.", "opts": ["True: they are the same thing", "False: they are different things"], "a": 1}], "hint": "Where does respiration happen? What does breathing move?", "alt": [{"title": "About respiration", "fields": [{"kind": "choice", "label": "Which sentence about respiration is correct?", "opts": ["It moves air in and out of the lungs", "It happens only in the chest", "It releases energy from food in every living cell"], "a": 2}]}], "gate": "check"}, "C10": {"title": "Mention five characteristics", "fields": [{"kind": "text", "label": "Five characteristics of living things", "m": "Any five of: nutrition, respiration, excretion, growth, reproduction, movement, sensitivity (irritability), death."}], "gate": "any", "hint": ""}, "C11": {"title": "The dry stick", "fields": [{"kind": "choice", "label": "Is a dry stick living, non-living or once-living? Choose the best reason.", "opts": ["It is living, because it came from a tree", "It is once-living: it was part of a living tree, but it is now dead", "It is non-living, because it was never alive"], "a": 1}], "hint": "Was it ever part of something living? Is it living now?", "alt": [{"title": "A dry bone in the grass", "fields": [{"kind": "choice", "label": "A dry bone lies in the grass. Is it living, non-living or once-living? Choose the best reason.", "opts": ["Living, because bones are hard and strong", "Non-living, because it is not a plant", "Once-living, because it was part of a living animal that is now dead"], "a": 2}]}], "gate": "check"}, "C12": {"title": "Maize seedling: one example for each letter", "fields": [{"kind": "text", "label": "One example for each letter of MRS GREND", "m": "M: leaves turn to light. R: releases energy in cells. S: shoot grows to light. G: gets taller. R: makes seeds. E: gives out oxygen or carbon dioxide. N: makes food by photosynthesis. D: dries and dies."}, {"kind": "choice", "label": "How does a maize seedling get its food?", "opts": ["It does not need any food", "It eats grain, like a hen", "It makes its own food in its leaves, using light"], "a": 2}], "hint": "Think about how a plant gets its food when it has no mouth.", "alt": [{"title": "A goat: one example for each letter", "fields": [{"kind": "text", "label": "One example for each letter of MRS GREND, for a goat", "m": "M: it walks. R: it releases energy from food in its cells. S: it runs away from a dog. G: a kid grows into a goat. R: it gives birth to kids. E: it passes droppings, and gives out carbon dioxide. N: it eats grass. D: it dies when it is old."}, {"kind": "choice", "label": "A mango tree has no mouth. How does it get its food?", "opts": ["It eats small animals, like a hen", "Its green leaves make food for the whole plant", "Its roots eat the soil, like a mouth"], "a": 1}]}], "gate": "check"}, "C13": {"title": "Which card did you move?", "fields": [{"kind": "choice", "label": "Which card did you move after using the full list?", "opts": ["None: my first sort was right", "The mushroom", "The bean seed", "The dry stick", "The jiko fire", "Another card"]}], "gate": "any", "hint": ""}, "C14": {"title": "The big question (UAQ): Mama Juma and the fire", "fields": [{"kind": "choice", "label": "Is Mama Juma’s son right when he says that the fire is alive?", "opts": ["No: the fire is not alive", "Yes: the fire is alive", "We cannot say"], "a": 0}, {"kind": "text", "label": "Use the characteristics of living things to explain your answer.", "m": "A jiko fire is not a living thing. It grows (spreads) and uses oxygen, but it does not show ALL the characteristics of life: it does not reproduce by itself like an organism, it does not excrete waste from cells, it does not respond to danger, and it has no cells. Because a living thing must show all the characteristics, fire is non-living."}], "uaq": true, "gate": "any", "hint": ""}, "C15": {"title": "Mark your own answer to the big question", "fields": [{"kind": "choice", "label": "Which code do you give yourself?", "opts": ["✔ everything is correct", "S a step is missing", "R go back and review"]}], "gate": "any", "hint": ""}, "C16": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. What is Biology?", "opts": ["The study of rocks and minerals", "The study of living things and their interaction with the environment", "The study of numbers and shapes"], "a": 1}, {"kind": "text", "label": "2. List four characteristics of living things.", "m": "Any four of: nutrition, respiration, excretion, growth, reproduction, movement, sensitivity, death."}, {"kind": "choice", "label": "3. Bibi Amina’s goat runs away when a dog barks. Which characteristic of life is this?", "opts": ["Excretion", "Nutrition", "Sensitivity"], "a": 2}, {"kind": "choice", "label": "4. A maize plant does not walk. How does it still show movement?", "opts": ["Its leaves and shoots turn towards light", "It runs when it hears a noise", "It moves from one field to another"], "a": 0}, {"kind": "choice", "label": "5. A car moves, uses fuel and gives out smoke. Is it living?", "opts": ["Yes, it is living", "No, it is not living"], "a": 1}, {"kind": "choice", "label": "5. Which two characteristics does the car NOT show?", "opts": ["Movement and nutrition", "Growth and reproduction", "Nutrition and excretion"], "a": 1}], "exit": true, "gate": "any", "hint": ""}, "C17": {"title": "What makes something alive?", "fields": [{"kind": "text", "label": "My answer", "m": "A living thing shows all the characteristics of life (MRS GREND) during its life: it feeds, respires, excretes, grows, reproduces, moves, responds and dies. A fire or a car shows only some of them."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s18_4": "shots/s18_4.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s20_2": "shots/s20_2.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp", "s21_2": "shots/s21_2.webp", "s21_3": "shots/s21_3.webp", "s21_4": "shots/s21_4.webp", "s21_5": "shots/s21_5.webp", "s22_0": "shots/s22_0.webp", "s22_1": "shots/s22_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Biology L001';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l001-biology-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L001', title: 'What is Biology?', subject: 'Biology'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Biology', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Biology  ·  L001 What is Biology?', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L001 What is Biology?  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L001 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L001 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
