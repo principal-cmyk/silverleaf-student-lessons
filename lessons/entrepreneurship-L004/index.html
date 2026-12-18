@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problems worth solving: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Drinking_water.jpg" target="_blank" rel="noopener">Photo: Drinking water (Wikimedia Commons)</a><a href="https://commons.wikimedia.org/wiki/Category:Markets_in_Tanzania" target="_blank" rel="noopener">Photos: Markets in Tanzania (Wikimedia Commons)</a><a href="https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/" target="_blank" rel="noopener">Reading: Why startups fail, according to their founders (Fortune, 2014)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Entrepreneurship</div>
+  <h1>Problems worth solving</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Four questions that score a problem, so you can tell which problem is worth solving first. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book and a pencil. The links under the video (two photo pages and a reading) need the internet.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Drinking_water.jpg" target="_blank" rel="noopener">Photo: Drinking water (Wikimedia Commons)</a><a href="https://commons.wikimedia.org/wiki/Category:Markets_in_Tanzania" target="_blank" rel="noopener">Photos: Markets in Tanzania (Wikimedia Commons)</a><a href="https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/" target="_blank" rel="noopener">Reading: Why startups fail, according to their founders (Fortune, 2014)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 954.51, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 31.06, "k": "s2_0"}, {"t": 54.31, "k": "s3_0"}, {"t": 73.1, "k": "s4_0"}, {"t": 110.8, "k": "s5_0"}, {"t": 136.04, "k": "s5_1"}, {"t": 157.71, "k": "s6_0"}, {"t": 260.03, "k": "s8_0"}, {"t": 268.0, "k": "s8_1"}, {"t": 336.77, "k": "s8_2"}, {"t": 376.94, "k": "s9_0"}, {"t": 402.64, "k": "s10_0"}, {"t": 407.24, "k": "s10_1"}, {"t": 433.94, "k": "s10_2"}, {"t": 455.98, "k": "s10_3"}, {"t": 469.41, "k": "s10_4"}, {"t": 476.5, "k": "s11_0"}, {"t": 482.72, "k": "s11_1"}, {"t": 495.56, "k": "s11_2"}, {"t": 509.9, "k": "s11_3"}, {"t": 523.23, "k": "s11_4"}, {"t": 537.03, "k": "s11_5"}, {"t": 552.3, "k": "s12_0"}, {"t": 566.61, "k": "s12_1"}, {"t": 574.89, "k": "s12_2"}, {"t": 588.28, "k": "s12_3"}, {"t": 601.99, "k": "s13_0"}, {"t": 621.01, "k": "s13_1"}, {"t": 632.68, "k": "s14_0"}, {"t": 654.24, "k": "s14_1"}, {"t": 666.38, "k": "s15_0"}, {"t": 718.1, "k": "s16_0"}, {"t": 759.77, "k": "s17_0"}, {"t": 785.58, "k": "s17_1"}, {"t": 792.23, "k": "s17_2"}, {"t": 795.95, "k": "s17_3"}, {"t": 802.82, "k": "s18_0"}, {"t": 851.59, "k": "s19_0"}, {"t": 872.16, "k": "s19_1"}, {"t": 879.72, "k": "s19_2"}, {"t": 888.11, "k": "s19_3"}, {"t": 894.42, "k": "s19_4"}, {"t": 903.95, "k": "s19_5"}, {"t": 910.9, "k": "s20_0"}, {"t": 924.08, "k": "s20_1"}], "captions": [{"t": 0.6, "e": 4.57, "s": "Hello, and welcome to Form One Entrepreneurship."}, {"t": 5.12, "e": 7.76, "s": "I will guide you through this lesson."}, {"t": 8.31, "e": 12.0, "s": "Today’s lesson is called Problems worth solving."}, {"t": 12.3, "e": 16.36, "s": "Every business starts with a problem that real people have."}, {"t": 16.66, "e": 22.08, "s": "You will learn four questions that help you choose which problem to solve first."}, {"t": 22.63, "e": 25.85, "s": "You need your exercise book and a pencil."}, {"t": 26.15, "e": 29.05, "s": "When the video stops, it is your turn."}, {"t": 29.35, "e": 30.61, "s": "Let’s begin."}, {"t": 31.51, "e": 33.09, "s": "We have five steps:"}, {"t": 33.39, "e": 37.74, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 38.29, "e": 47.29, "s": "You will think about two problems, score three problem cards, learn four questions, practise on your own, and finish with an exit ticket."}, {"t": 47.84, "e": 53.86, "s": "Keep the guiding question in mind: how can we tell which problem is worth solving first?"}, {"t": 54.76, "e": 62.93, "s": "By the end, you will know four questions for judging a problem, and how to add their scores to get a total out of 12."}, {"t": 63.48, "e": 66.91, "s": "You will know the top reason that start-ups fail."}, {"t": 67.21, "e": 72.65, "s": "And you will be able to score five problems, rank them, and explain your top problem."}, {"t": 73.55, "e": 75.26, "s": "Now we Engage."}, {"t": 75.56, "e": 77.44, "s": "Here are two problems."}, {"t": 77.99, "e": 81.02, "s": "Problem 1: a pupil loses a pen."}, {"t": 81.57, "e": 85.49, "s": "Problem 2: a village has no clean drinking water."}, {"t": 85.79, "e": 90.31, "s": "There is a photo of drinking water in the links under the video."}, {"t": 90.86, "e": 92.59, "s": "Picture each problem."}, {"t": 92.89, "e": 94.41, "s": "Think for a moment."}, {"t": 97.96, "e": 101.45, "s": "Which of these two problems is worth solving first?"}, {"t": 102.45, "e": 104.82, "s": "There is no wrong answer yet."}, {"t": 105.12, "e": 107.09, "s": "Remember your choice."}, {"t": 107.39, "e": 110.35, "s": "By the end, you will have a way to test it."}, {"t": 111.25, "e": 113.87, "s": "Look at the question on your screen."}, {"t": 114.17, "e": 117.67, "s": "It is about a whole village, not just one pupil."}, {"t": 118.22, "e": 121.32, "s": "Say your answer out loud, and say why."}, {"t": 121.62, "e": 123.13, "s": "Think for a moment."}, {"t": 126.68, "e": 129.28, "s": "Lost pens, or no clean water?"}, {"t": 129.58, "e": 135.19, "s": "Which sentence best explains why one is the bigger problem for a whole village?"}, {"t": 136.19, "e": 139.2, "s": "The best answer is no clean water."}, {"t": 139.5, "e": 146.65, "s": "More people are affected, it happens every day, it hurts, and people would pay or work hard to fix it."}, {"t": 147.2, "e": 152.85, "s": "A lost pen happens to one pupil, now and then, and nobody would pay much to fix it."}, {"t": 153.4, "e": 157.26, "s": "Today you will learn how to compare problems like this."}, {"t": 158.16, "e": 159.74, "s": "Now we Explore."}, {"t": 160.04, "e": 162.52, "s": "Here are three problem cards."}, {"t": 163.07, "e": 169.0, "s": "Card 1: about 300 pupils queue for 15 minutes at one tap, every break."}, {"t": 169.55, "e": 174.35, "s": "Card 2: one pupil in Form 1 often forgets to carry a pen."}, {"t": 174.9, "e": 176.14, "s": "Card 3:"}, {"t": 176.44, "e": 180.0, "s": "Mama Rehema sells tomatoes in the market."}, {"t": 180.3, "e": 184.29, "s": "About one box in every five rots before it sells."}, {"t": 184.59, "e": 188.56, "s": "She says she would pay a transporter to deliver sooner."}, {"t": 189.11, "e": 197.36, "s": "Score each card from one to three on four questions: who has the problem, how often, how painful, and would they pay."}, {"t": 197.66, "e": 199.86, "s": "Then add the four scores."}, {"t": 200.41, "e": 201.94, "s": "Take five minutes."}, {"t": 202.24, "e": 206.79, "s": "When the video stops, score the three cards in your exercise book."}, {"t": 207.34, "e": 210.86, "s": "What total out of 12 did you give each card?"}, {"t": 211.86, "e": 214.82, "s": "Here are the scores in the answer key."}, {"t": 215.37, "e": 216.59, "s": "Card 1:"}, {"t": 216.89, "e": 218.87, "s": "3, 3, 2, 2."}, {"t": 219.17, "e": 221.22, "s": "The total is 10."}, {"t": 221.52, "e": 224.19, "s": "Many pupils have it, every day."}, {"t": 224.49, "e": 228.41, "s": "It wastes break time, and the school may pay for more taps."}, {"t": 228.96, "e": 230.2, "s": "Card 2:"}, {"t": 230.5, "e": 232.7, "s": "1, 2, 1, 1."}, {"t": 233.0, "e": 235.09, "s": "The total is 5."}, {"t": 235.39, "e": 239.17, "s": "Only one pupil has it, and it is a small nuisance."}, {"t": 239.72, "e": 240.95, "s": "Card 3:"}, {"t": 241.25, "e": 243.45, "s": "2, 3, 3, 3."}, {"t": 243.75, "e": 245.93, "s": "The total is 11."}, {"t": 246.23, "e": 251.07, "s": "Many sellers lose money, and Mama Rehema would pay for delivery."}, {"t": 251.62, "e": 255.76, "s": "So the order is Card 3, Card 1, then Card 2."}, {"t": 256.06, "e": 259.58, "s": "Your scores may differ by one, if you have a reason."}, {"t": 260.48, "e": 262.1, "s": "Now we Explain."}, {"t": 262.4, "e": 266.15, "s": "Entrepreneurs do not guess which problem to solve."}, {"t": 266.45, "e": 267.65, "s": "They score it."}, {"t": 268.15, "e": 270.54, "s": "The reading gives four questions."}, {"t": 270.84, "e": 272.69, "s": "One: who has the problem?"}, {"t": 272.99, "e": 274.57, "s": "Two: how often?"}, {"t": 274.87, "e": 276.58, "s": "Three: how painful?"}, {"t": 276.88, "e": 280.42, "s": "And four: would they pay, with money or with time?"}, {"t": 280.97, "e": 285.73, "s": "Each gets a score of one, two or three, so the total is out of 12."}, {"t": 286.03, "e": 291.4, "s": "A high total means many people, often, painfully, with money to spend."}, {"t": 291.95, "e": 293.72, "s": "Let us practise adding."}, {"t": 294.02, "e": 295.54, "s": "Think for a moment."}, {"t": 299.09, "e": 302.16, "s": "A problem scores 3, 2, 3 and 2."}, {"t": 302.46, "e": 303.91, "s": "What is its total?"}, {"t": 304.91, "e": 307.47, "s": "3 + 2 = 5."}, {"t": 307.77, "e": 310.46, "s": "5 + 3 = 8."}, {"t": 310.76, "e": 313.17, "s": "8 + 2 = 10."}, {"t": 313.47, "e": 315.52, "s": "The total is 10."}, {"t": 316.07, "e": 317.84, "s": "Why does this matter?"}, {"t": 318.14, "e": 327.16, "s": "A company called CB Insights read what the founders of 101 failed start-ups wrote about why they failed."}, {"t": 327.46, "e": 328.98, "s": "Think for a moment."}, {"t": 332.53, "e": 335.92, "s": "Which reason did founders give most often?"}, {"t": 336.92, "e": 339.99, "s": "The top reason was no market need."}, {"t": 340.29, "e": 347.14, "s": "42% of the founders said the product solved a problem that too few people cared about."}, {"t": 347.69, "e": 358.42, "s": "The next reasons were running out of money, at 29%, the wrong team, at 23%, and strong competitors, at 19%."}, {"t": 358.72, "e": 364.5, "s": "Some founders gave more than one reason, so these add up to more than 100."}, {"t": 365.05, "e": 370.94, "s": "So a business can fail even when the owner works hard, if nobody needs what it sells."}, {"t": 371.24, "e": 376.49, "s": "You can read about this study after the lesson, with the link under the video."}, {"t": 377.39, "e": 379.05, "s": "Now read closely."}, {"t": 379.35, "e": 382.53, "s": "The reading explains what each score means."}, {"t": 382.83, "e": 385.33, "s": "One is low, and three is high."}, {"t": 385.88, "e": 387.69, "s": "Add the four scores."}, {"t": 387.99, "e": 391.59, "s": "A total from nine to twelve is worth testing."}, {"t": 391.89, "e": 394.58, "s": "A total below six is weak."}, {"t": 395.13, "e": 402.19, "s": "The reading also says that a problem is easier to sell when people already pay something to deal with it."}, {"t": 403.09, "e": 406.89, "s": "Now copy the key points into your exercise book."}, {"t": 407.39, "e": 410.72, "s": "First, score each question from one to three."}, {"t": 411.27, "e": 412.98, "s": "Now a quick question."}, {"t": 413.28, "e": 414.79, "s": "Think for a moment."}, {"t": 418.34, "e": 423.93, "s": "Mama Rehema says she would pay a transporter to deliver her tomatoes sooner."}, {"t": 424.23, "e": 427.69, "s": "Which of the four questions does this help to answer?"}, {"t": 428.69, "e": 433.59, "s": "She is ready to pay, so this answers the fourth question: would they pay?"}, {"t": 434.09, "e": 439.92, "s": "Here, the four questions are shortened to four words: who, often, pain and pay."}, {"t": 440.47, "e": 441.96, "s": "Next, the total."}, {"t": 442.26, "e": 444.97, "s": "The reading gave us a rule for it."}, {"t": 445.27, "e": 446.78, "s": "Think for a moment."}, {"t": 450.33, "e": 455.13, "s": "Which totals out of 12 are worth testing as a business idea?"}, {"t": 456.13, "e": 459.65, "s": "A total from nine to twelve means test it."}, {"t": 459.95, "e": 462.64, "s": "A total below six is weak."}, {"t": 462.94, "e": 469.06, "s": "A total from six to eight is in the middle, so look for more evidence before you decide."}, {"t": 469.56, "e": 476.05, "s": "And remember the top reason that start-ups fail: no market need, at 42%."}, {"t": 476.95, "e": 479.32, "s": "Here are five new words."}, {"t": 479.62, "e": 482.37, "s": "Say each one out loud after me."}, {"t": 482.87, "e": 483.72, "s": "Score."}, {"t": 484.02, "e": 486.37, "s": "In Kiswahili, alama."}, {"t": 486.67, "e": 488.59, "s": "A score is a number."}, {"t": 488.89, "e": 490.21, "s": "Say it twice."}, {"t": 495.71, "e": 496.76, "s": "Painful."}, {"t": 497.06, "e": 500.66, "s": "In Kiswahili, inauma, or inasumbua."}, {"t": 500.96, "e": 502.93, "s": "Something painful hurts."}, {"t": 503.23, "e": 504.55, "s": "Say it twice."}, {"t": 510.05, "e": 511.18, "s": "Frequency."}, {"t": 511.48, "e": 514.08, "s": "In Kiswahili, mara ngapi."}, {"t": 514.38, "e": 516.26, "s": "It means how often."}, {"t": 516.56, "e": 517.88, "s": "Say it twice."}, {"t": 523.38, "e": 524.45, "s": "Customer."}, {"t": 524.75, "e": 527.14, "s": "In Kiswahili, mteja."}, {"t": 527.44, "e": 530.06, "s": "A customer buys from a business."}, {"t": 530.36, "e": 531.68, "s": "Say it twice."}, {"t": 537.18, "e": 538.23, "s": "Evidence."}, {"t": 538.53, "e": 541.03, "s": "In Kiswahili, ushahidi."}, {"t": 541.33, "e": 545.23, "s": "It is a fact, such as a count, a price or a quote."}, {"t": 545.53, "e": 546.85, "s": "Say it twice."}, {"t": 552.75, "e": 554.82, "s": "Now, some common mistakes."}, {"t": 555.12, "e": 557.79, "s": "Look at the first one on your screen."}, {"t": 558.09, "e": 559.6, "s": "Think for a moment."}, {"t": 563.15, "e": 565.76, "s": "Why is the first mistake wrong?"}, {"t": 566.76, "e": 571.17, "s": "A big problem with nobody willing to pay is a weak business."}, {"t": 571.47, "e": 574.54, "s": "All four scores matter, not just one."}, {"t": 575.04, "e": 578.27, "s": "The second mistake says scoring is guessing."}, {"t": 578.57, "e": 579.74, "s": "Not true."}, {"t": 580.04, "e": 584.41, "s": "Scores need evidence, such as counts, prices and quotes."}, {"t": 584.71, "e": 587.93, "s": "You can change a score when you learn new facts."}, {"t": 588.43, "e": 593.17, "s": "The third mistake says that if I would pay to fix it, everyone will."}, {"t": 593.47, "e": 594.79, "s": "Not always."}, {"t": 595.09, "e": 596.73, "s": "Check with other people."}, {"t": 597.03, "e": 601.54, "s": "After this lesson, you can ask a few people at home or at school."}, {"t": 602.44, "e": 604.16, "s": "Here is a statement."}, {"t": 604.46, "e": 607.56, "s": "Read it carefully, and think about the total."}, {"t": 607.86, "e": 609.37, "s": "Think for a moment."}, {"t": 612.92, "e": 618.36, "s": "A problem with a total of 5 out of 12 should be our first business idea."}, {"t": 618.66, "e": 620.16, "s": "True or false?"}, {"t": 621.16, "e": 622.01, "s": "False."}, {"t": 622.31, "e": 628.94, "s": "A low total means few people have it, it is rare, it is mild, or nobody would pay."}, {"t": 629.24, "e": 632.23, "s": "Choose a problem with a higher total."}, {"t": 633.13, "e": 639.12, "s": "Here is an exam-style question, in the style of NECTA, the national exams."}, {"t": 639.42, "e": 642.62, "s": "It is worth two marks, so you need two points."}, {"t": 642.92, "e": 644.44, "s": "Think for a moment."}, {"t": 647.99, "e": 653.39, "s": "State two reasons why a business can fail even when the owner works hard."}, {"t": 654.39, "e": 661.17, "s": "Good answers are no market need, because no customers want the product, and running out of capital."}, {"t": 661.47, "e": 665.93, "s": "The wrong team and strong competition also earn a mark."}, {"t": 666.83, "e": 668.49, "s": "Now we Elaborate."}, {"t": 668.79, "e": 670.54, "s": "This is Round 1."}, {"t": 671.09, "e": 676.08, "s": "A Problem Bank is a list of real problems that people around you have."}, {"t": 676.38, "e": 678.3, "s": "Take five from yours."}, {"t": 678.6, "e": 685.11, "s": "If you have no list yet, write five problems you have seen at school, at home or in a market."}, {"t": 685.66, "e": 689.82, "s": "Score each one on the four questions, and write its total."}, {"t": 690.12, "e": 694.39, "s": "Then put them in order, from the highest total to the lowest."}, {"t": 694.69, "e": 697.16, "s": "The top one is your favourite."}, {"t": 697.71, "e": 699.14, "s": "Take six minutes."}, {"t": 699.44, "e": 703.32, "s": "When the video stops, do this in your exercise book."}, {"t": 703.87, "e": 707.91, "s": "Which problem is at the top of your list, and what is its total?"}, {"t": 708.91, "e": 714.41, "s": "Check that each total is added correctly, and that no score is higher than three."}, {"t": 714.71, "e": 717.65, "s": "The top problem should have a high total."}, {"t": 718.55, "e": 719.75, "s": "Round 2."}, {"t": 720.05, "e": 722.91, "s": "Say it out loud, for 30 seconds."}, {"t": 723.21, "e": 727.2, "s": "Say your top problem, who has it, and two of your scores."}, {"t": 727.75, "e": 732.1, "s": "Then ask yourself one question that could challenge a score."}, {"t": 732.4, "e": 736.67, "s": "For example: how do I know that many people have this problem?"}, {"t": 737.22, "e": 738.73, "s": "Think for a moment."}, {"t": 742.28, "e": 745.97, "s": "Which score could someone challenge, and what would they ask?"}, {"t": 746.97, "e": 752.5, "s": "A good challenge asks for evidence, such as a count, a price or a quote."}, {"t": 752.8, "e": 759.32, "s": "After this lesson, you can ask a few people if they have your problem, and if they would pay to fix it."}, {"t": 760.22, "e": 762.93, "s": "Now the big question, the UAQ."}, {"t": 763.23, "e": 765.75, "s": "It shows what you have learned today."}, {"t": 766.3, "e": 771.02, "s": "Write your answer in your exercise book, and show every step."}, {"t": 771.32, "e": 772.77, "s": "Take four minutes."}, {"t": 773.07, "e": 775.71, "s": "When the video stops, give your answer."}, {"t": 776.26, "e": 784.73, "s": "Pick one problem, score it on the four questions, and write one sentence about why it is, or is not, worth solving."}, {"t": 785.73, "e": 789.14, "s": "When you mark an answer, you can use three codes."}, {"t": 789.44, "e": 791.88, "s": "A tick means all correct."}, {"t": 792.38, "e": 795.6, "s": "The letter S means a step is missing."}, {"t": 796.1, "e": 799.28, "s": "And the letter R means go back and review."}, {"t": 799.83, "e": 802.37, "s": "Next, you will see a model answer."}, {"t": 803.27, "e": 806.79, "s": "Here is a model answer, using Card 1."}, {"t": 807.34, "e": 812.22, "s": "The problem: pupils queue for 15 minutes at one tap, every break."}, {"t": 812.52, "e": 813.72, "s": "Who has it:"}, {"t": 814.02, "e": 816.53, "s": "3, about 300 pupils."}, {"t": 816.83, "e": 818.09, "s": "How often:"}, {"t": 818.39, "e": 820.06, "s": "3, every break."}, {"t": 820.36, "e": 821.68, "s": "How painful:"}, {"t": 821.98, "e": 824.07, "s": "2, it wastes break time."}, {"t": 824.37, "e": 825.71, "s": "Would they pay:"}, {"t": 826.01, "e": 828.64, "s": "2, the school may pay for more taps."}, {"t": 829.19, "e": 832.41, "s": "The total is 10, so it is worth testing."}, {"t": 832.96, "e": 838.44, "s": "Now mark your own answer in a different colour, and add anything that is missing."}, {"t": 838.74, "e": 840.26, "s": "Think for a moment."}, {"t": 843.81, "e": 846.6, "s": "Which code do you give your own answer?"}, {"t": 847.6, "e": 851.14, "s": "If a step is missing, add it to your answer now."}, {"t": 852.04, "e": 855.24, "s": "Now we Evaluate, with the exit ticket."}, {"t": 855.54, "e": 857.01, "s": "Close your books."}, {"t": 857.31, "e": 860.28, "s": "There are five questions on your screen."}, {"t": 860.58, "e": 862.07, "s": "Take three minutes."}, {"t": 862.37, "e": 865.12, "s": "When the video stops, give your answers."}, {"t": 865.42, "e": 867.56, "s": "Then you will see the answers."}, {"t": 868.11, "e": 871.31, "s": "Answer all five questions on your own."}, {"t": 872.31, "e": 873.63, "s": "Question one."}, {"t": 873.93, "e": 879.37, "s": "The four questions are: who has it, how often, how painful, and would they pay."}, {"t": 879.87, "e": 881.28, "s": "Question two."}, {"t": 881.58, "e": 887.76, "s": "The highest total is 12, because there are four questions and each is scored up to three."}, {"t": 888.26, "e": 889.72, "s": "Question three."}, {"t": 890.02, "e": 894.07, "s": "3 + 3 + 2 + 3 = 11."}, {"t": 894.57, "e": 895.96, "s": "Question four."}, {"t": 896.26, "e": 900.61, "s": "A business needs customers who will pay money or give time."}, {"t": 900.91, "e": 903.6, "s": "Without that, there is no income."}, {"t": 904.1, "e": 905.55, "s": "Question five."}, {"t": 905.85, "e": 910.45, "s": "The top reason was no market need, at 42%."}, {"t": 911.35, "e": 914.19, "s": "Let us go back to the guiding question."}, {"t": 914.49, "e": 916.01, "s": "Think for a moment."}, {"t": 919.56, "e": 923.23, "s": "How can we tell which problem is worth solving first?"}, {"t": 924.23, "e": 927.75, "s": "Say your answer in one sentence, out loud."}, {"t": 928.05, "e": 934.96, "s": "We score each problem on four questions: who has it, how often, how painful, and would they pay."}, {"t": 935.26, "e": 936.92, "s": "We add the scores."}, {"t": 937.22, "e": 941.85, "s": "The problem with the highest total is the best one to test first."}, {"t": 942.4, "e": 945.62, "s": "For the next lesson, think about what you enjoy."}, {"t": 945.92, "e": 948.27, "s": "You will write an Interest Log."}, {"t": 948.82, "e": 951.12, "s": "Thank you for working so well."}, {"t": 951.42, "e": 953.51, "s": "See you in the next lesson."}], "pauses": [{"code": "C1", "t": 101.9, "resume": 102.15}, {"code": "C2", "t": 135.64, "resume": 135.89}, {"code": "C3", "t": 211.31, "resume": 211.56}, {"code": "C4", "t": 304.36, "resume": 304.61}, {"code": "C5", "t": 336.37, "resume": 336.62}, {"code": "C6", "t": 428.14, "resume": 428.39}, {"code": "C7", "t": 455.58, "resume": 455.83}, {"code": "C8", "t": 566.21, "resume": 566.46}, {"code": "C9", "t": 620.61, "resume": 620.86}, {"code": "C10", "t": 653.84, "resume": 654.09}, {"code": "C11", "t": 708.36, "resume": 708.61}, {"code": "C12", "t": 746.42, "resume": 746.67}, {"code": "C13", "t": 785.18, "resume": 785.43}, {"code": "C14", "t": 847.05, "resume": 847.3}, {"code": "C15", "t": 871.76, "resume": 872.01}, {"code": "C16", "t": 923.68, "resume": 923.93}], "questions": {"C1": {"title": "Which problem first?", "fields": [{"kind": "choice", "opts": ["Problem 1: a pupil loses a pen", "Problem 2: a village has no clean drinking water"], "label": "Which of these two problems is worth solving first?"}], "gate": "any", "hint": ""}, "C2": {"title": "Why is one problem bigger?", "fields": [{"kind": "choice", "opts": ["Lost pens: every pupil loses a pen sometimes, and pens cost money, so it is the bigger problem", "No clean water: more people are affected, it happens every day, it hurts, and people would pay or work to fix it", "They are the same size, because both are problems for somebody, and every problem matters equally"], "label": "Lost pens, or no clean water? Which sentence best explains why one is the bigger problem for a whole village?", "a": 1}], "hint": "Think about the whole village, not one pupil. Which problem would matter most to everyone there?", "alt": [{"title": "Which problem is bigger for a town?", "fields": [{"kind": "choice", "opts": ["The flooded bridge: thousands of people are affected, it hurts their work, and they would pay or give time to fix it", "The squeaky door: it happens every day and it annoys the shop owner, so it is the bigger problem", "They are the same size, because both are problems for somebody, and every problem matters equally"], "label": "A town has two problems. Problem A: the only bridge floods in every rainy season, so 5,000 people cannot reach the market. Problem B: one shop has a door that squeaks. Which sentence best explains which problem is bigger?", "a": 0}]}, {"title": "Which problem is bigger for a school?", "fields": [{"kind": "choice", "opts": ["The old pencil case: it is old and it may break soon, so it is the bigger problem", "They are the same size, because both are problems for somebody, and every problem matters equally", "The toilet queue: hundreds of pupils are affected, it happens every day, it is hard on them, and the school would pay to fix it"], "label": "A school has two problems. Problem A: one pupil has an old pencil case. Problem B: 400 pupils share two toilets and queue every day. Which sentence best explains which problem is bigger?", "a": 2}]}], "gate": "check"}, "C3": {"title": "Your three totals", "fields": [{"kind": "text", "label": "Card 1 (the tap queue): my total out of 12"}, {"kind": "text", "label": "Card 2 (the forgotten pen): my total out of 12"}, {"kind": "text", "label": "Card 3 (the tomatoes): my total out of 12", "m": "Card 1: 10 (3, 3, 2, 2). Card 2: 5 (1, 2, 1, 1). Card 3: 11 (2, 3, 3, 3). Your scores may be one higher or lower on a question, if you have a reason."}], "gate": "any", "hint": ""}, "C4": {"title": "Add the four scores", "fields": [{"kind": "text", "a": "^\\s*(?:the (?:highest )?total is |total |= )?(10|ten)(?: out of (?:12|twelve)| ?/ ?12)?\\s*\\.?\\s*$", "eg": "10", "label": "A problem scores 3, 2, 3 and 2. What is its total?", "m": "3 + 2 + 3 + 2 = 10"}], "hint": "Add the four scores one at a time, from left to right.", "alt": [{"title": "Add these four scores", "fields": [{"kind": "text", "a": "^\\s*(?:the (?:highest )?total is |total |= )?(7|seven)(?: out of (?:12|twelve)| ?/ ?12)?\\s*\\.?\\s*$", "eg": "7", "label": "A problem scores 1, 2, 3 and 1. What is its total?"}]}, {"title": "Find the total of four scores", "fields": [{"kind": "text", "a": "^\\s*(?:the (?:highest )?total is |total |= )?(9|nine)(?: out of (?:12|twelve)| ?/ ?12)?\\s*\\.?\\s*$", "eg": "9", "label": "A problem scores 3, 3, 2 and 1. What is its total?"}]}], "gate": "check"}, "C5": {"title": "Why start-ups fail", "fields": [{"kind": "choice", "opts": ["They ran out of money", "Nobody needed what they made", "They had the wrong team", "Strong competitors beat them"], "label": "A study looked at 101 start-ups that failed. Which reason did their founders give most often?"}], "gate": "any", "hint": ""}, "C6": {"title": "Which question does it answer?", "fields": [{"kind": "choice", "opts": ["Who has the problem?", "How often does it happen?", "How painful is it?", "Would they pay?"], "label": "Mama Rehema says she would pay a transporter to deliver her tomatoes sooner. Which of the four questions does this help to answer?", "a": 3}], "hint": "Read the sentence again. What is Mama Rehema ready to do?", "alt": [{"title": "Match the clue to a question", "fields": [{"kind": "choice", "opts": ["How often does it happen?", "Who has the problem?", "Would they pay?", "How painful is it?"], "label": "At a school, about 300 pupils queue at one tap at every single break. Which of the four questions do the words ‘every single break’ help to answer?", "a": 0}]}, {"title": "Which question fits this clue?", "fields": [{"kind": "choice", "opts": ["Would they pay?", "How often does it happen?", "How painful is it?", "Who has the problem?"], "label": "A tomato seller says the rotting tomatoes cost her a whole day of money. Which of the four questions does this help to answer?", "a": 2}]}], "gate": "check"}, "C7": {"title": "Which totals are worth testing?", "fields": [{"kind": "choice", "opts": ["Totals from 9 to 12", "Only a total of 12", "Totals from 3 to 5"], "label": "Which totals out of 12 are worth testing as a business idea?", "a": 0}], "hint": "Think about the rule in the reading. Which end of the scale shows a strong problem?", "alt": [{"title": "What should the entrepreneur do?", "fields": [{"kind": "choice", "opts": ["Drop it, because the total is too low", "Wait until the total is exactly 12", "Test it with real customers"], "label": "A problem scores 10 out of 12. What is the best next step?", "a": 2}]}, {"title": "Which total counts as weak?", "fields": [{"kind": "choice", "opts": ["A total below 6", "A total of 9 or more", "A total of 11"], "label": "Which of these totals out of 12 counts as weak?", "a": 0}]}], "gate": "check"}, "C8": {"title": "Is the biggest problem always best?", "fields": [{"kind": "choice", "opts": ["Big problems are always too hard for a young entrepreneur", "Big problems never happen often enough to count", "Even a big problem is a weak business if nobody is willing to pay"], "label": "The first mistake says: the biggest problem is always the best business idea. Why is that wrong?", "a": 2}], "hint": "Read the mistake again. Then think about all four questions, not only one.", "alt": [{"title": "What is wrong with this idea?", "fields": [{"kind": "choice", "opts": ["Other people may not have the problem or may not pay, so we must check with several people", "Nobody ever pays to fix a problem, so a business can never earn money", "Only the owner of a business ever pays for anything, so other people do not matter"], "label": "Someone says: ‘If I would pay to fix a problem, everyone will.’ Why is that a mistake?", "a": 0}]}, {"title": "How should we reply?", "fields": [{"kind": "choice", "opts": ["Yes, so ignore the scores and choose the problem that you like best", "Scores can use evidence, such as counts, prices and quotes, and change when we learn new facts", "Scores only work when the total is exactly 12, so most scores are useless"], "label": "Someone says: ‘Scoring is only guessing, so it is not useful.’ What is the best reply?", "a": 1}]}], "gate": "check"}, "C9": {"title": "A low total: first idea?", "fields": [{"kind": "choice", "opts": ["True: it is a good first idea", "False: a low total means a weak problem"], "label": "A problem with a total of 5 out of 12 should be our first business idea. True or false?", "a": 1}], "hint": "Look at the total. Is it a high total, or a low one?", "alt": [{"title": "A high total: worth testing?", "fields": [{"kind": "choice", "opts": ["True: it is worth testing", "False: it is a weak problem"], "label": "A problem with a total of 11 out of 12 is worth testing. True or false?", "a": 0}]}, {"title": "A weak problem: strong start?", "fields": [{"kind": "choice", "opts": ["True: it is a strong start for a business", "False: it is a weak start for a business"], "label": "A problem with a total of 4 out of 12 is a strong start for a business. True or false?", "a": 1}]}], "gate": "check"}, "C10": {"title": "Two reasons a business can fail", "fields": [{"kind": "choice", "opts": ["No market need, and running out of capital", "A big market, and loyal customers", "No market need, and customers who love the product", "Running out of capital, and many happy customers"], "label": "Which pair gives two reasons why a business can fail even when the owner works hard?", "a": 0}], "hint": "Think about the study of 101 failed start-ups. What did the founders say went wrong?", "alt": [{"title": "Two more reasons for failure", "fields": [{"kind": "choice", "opts": ["Many customers, and a strong team", "Enough capital, and a clear market need", "The wrong team, and strong competition", "A loyal team, and strong sales"], "label": "Which pair gives two reasons why a business can fail even when the owner works hard?", "a": 2}]}, {"title": "Which pair explains a failure?", "fields": [{"kind": "choice", "opts": ["A loyal team, and a clear market need", "No market need, and the wrong team", "Plenty of capital, and no competitors", "Many customers, and a growing market"], "label": "Which pair gives two reasons why a business can fail even when the owner works hard?", "a": 1}]}], "gate": "check"}, "C11": {"title": "Your top problem", "fields": [{"kind": "text", "label": "The problem at the top of my list"}, {"kind": "text", "label": "Its total out of 12", "m": "Any real problem is fine. For example: pupils queue 15 minutes at one tap every break, total 10 out of 12."}], "gate": "any", "hint": ""}, "C12": {"title": "Challenge one score", "fields": [{"kind": "text", "label": "One question that could challenge one of my scores", "m": "For example: How do I know that many people have this problem? I could count them, or ask a few people."}], "gate": "any", "hint": ""}, "C13": {"title": "The big question: score one problem", "fields": [{"kind": "text", "label": "The problem I chose"}, {"kind": "text", "label": "My four scores and the total, for example 3, 1, 2, 2 = 8"}, {"kind": "text", "label": "One sentence: why it is, or is not, worth solving", "m": "For example: Pupils queue 15 minutes at one tap every break. Who 3, often 3, pain 2, pay 2: total 10. It is worth testing, because about 300 pupils have it every day, and the school may pay for more taps."}], "uaq": true, "gate": "any", "hint": ""}, "C14": {"title": "Mark your own answer", "fields": [{"kind": "choice", "opts": ["✔ Correct", "S: a step is missing", "R: go back and review"], "label": "Which code do you give your own answer?"}], "gate": "any", "hint": ""}, "C15": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["Who made it; how big; how old; would they sell it", "Who has it; how far; how loud; would they share", "Who has it; how often; how painful; would they pay"], "label": "1. Which four questions are used to score a problem?", "a": 2}, {"kind": "text", "a": "^\\s*(?:the (?:highest )?total is |total |= )?(12|twelve)(?: points?)?\\s*\\.?\\s*$", "eg": "12", "label": "2. What is the highest total a problem can score?"}, {"kind": "text", "a": "^\\s*(?:the (?:highest )?total is |total |= )?(11|eleven)(?: out of (?:12|twelve)| ?/ ?12)?\\s*\\.?\\s*$", "eg": "11", "label": "3. A problem scores 3, 3, 2 and 3. What is its total?"}, {"kind": "text", "label": "4. Why does ‘would they pay’ matter for a business?", "m": "A business needs customers who will pay money or give time. Without that there is no income."}, {"kind": "choice", "opts": ["Strong competitors", "No market need", "Running out of money"], "label": "5. What was the top reason for start-up failure in the CB Insights study?", "a": 1}], "exit": true, "gate": "any", "hint": ""}, "C16": {"title": "Back to the guiding question", "fields": [{"kind": "text", "label": "My answer in one sentence", "m": "Score each problem on four questions: who has it, how often, how painful and would they pay. Add the scores. The problem with the highest total is the best one to test first."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s9_0": "shots/s9_0.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s16_0": "shots/s16_0.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s18_0": "shots/s18_0.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Entrepreneurship L004';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l004-entrepreneurship-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L004', title: 'Problems worth solving', subject: 'Entrepreneurship'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Entrepreneurship', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Entrepreneurship  ·  L004 Problems worth solving', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L004 Problems worth solving  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L004 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L004 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
