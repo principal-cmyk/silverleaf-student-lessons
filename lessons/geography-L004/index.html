@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branches of Geography: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:BranchesOfGeography.png" target="_blank" rel="noopener">Diagram: the branches of Geography (Wikimedia)</a><a href="https://commons.wikimedia.org/wiki/File:Theatrum_Orbis_Terrarum,_by_Abraham_Ortelius,_World,_1572.jpg" target="_blank" rel="noopener">Map: Ortelius world map of 1572, one of the first atlases (Wikimedia)</a><a href="https://en.wikipedia.org/wiki/Physical_geography" target="_blank" rel="noopener">Reading: Physical geography (Wikipedia)</a><a href="https://en.wikipedia.org/wiki/Human_geography" target="_blank" rel="noopener">Reading: Human geography (Wikipedia)</a><a href="https://en.wikipedia.org/wiki/Cartography" target="_blank" rel="noopener">Reading: Cartography, the science of map making (Wikipedia)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Geography</div>
+  <h1>Branches of Geography</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>The branches of Geography: physical, human and practical, and what each one studies. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Geography Student’s Book (you will read pages two and three). The links under the video need the internet.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:BranchesOfGeography.png" target="_blank" rel="noopener">Diagram: the branches of Geography (Wikimedia)</a><a href="https://commons.wikimedia.org/wiki/File:Theatrum_Orbis_Terrarum,_by_Abraham_Ortelius,_World,_1572.jpg" target="_blank" rel="noopener">Map: Ortelius world map of 1572, one of the first atlases (Wikimedia)</a><a href="https://en.wikipedia.org/wiki/Physical_geography" target="_blank" rel="noopener">Reading: Physical geography (Wikipedia)</a><a href="https://en.wikipedia.org/wiki/Human_geography" target="_blank" rel="noopener">Reading: Human geography (Wikipedia)</a><a href="https://en.wikipedia.org/wiki/Cartography" target="_blank" rel="noopener">Reading: Cartography, the science of map making (Wikipedia)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 1003.05, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 24.26, "k": "s2_0"}, {"t": 37.36, "k": "s3_0"}, {"t": 55.62, "k": "s4_0"}, {"t": 91.21, "k": "s4_1"}, {"t": 118.05, "k": "s5_0"}, {"t": 124.01, "k": "s5_1"}, {"t": 130.8, "k": "s6_0"}, {"t": 263.08, "k": "s7_0"}, {"t": 287.42, "k": "s8_0"}, {"t": 302.62, "k": "s8_1"}, {"t": 317.12, "k": "s9_0"}, {"t": 325.86, "k": "s9_1"}, {"t": 336.18, "k": "s9_2"}, {"t": 345.79, "k": "s9_3"}, {"t": 355.61, "k": "s9_4"}, {"t": 364.52, "k": "s9_5"}, {"t": 372.51, "k": "s10_0"}, {"t": 378.73, "k": "s10_1"}, {"t": 389.06, "k": "s10_2"}, {"t": 397.86, "k": "s10_3"}, {"t": 406.91, "k": "s11_0"}, {"t": 411.47, "k": "s11_1"}, {"t": 465.43, "k": "s12_0"}, {"t": 480.02, "k": "s12_1"}, {"t": 492.38, "k": "s12_2"}, {"t": 505.07, "k": "s12_3"}, {"t": 578.48, "k": "s13_0"}, {"t": 601.21, "k": "s13_1"}, {"t": 614.26, "k": "s14_0"}, {"t": 637.57, "k": "s14_1"}, {"t": 664.02, "k": "s15_0"}, {"t": 685.22, "k": "s15_1"}, {"t": 698.95, "k": "s16_0"}, {"t": 733.92, "k": "s16_1"}, {"t": 765.0, "k": "s17_0"}, {"t": 784.87, "k": "s17_1"}, {"t": 804.64, "k": "s18_0"}, {"t": 822.17, "k": "s18_1"}, {"t": 825.1, "k": "s18_2"}, {"t": 828.8, "k": "s18_3"}, {"t": 845.89, "k": "s19_0"}, {"t": 848.29, "k": "s19_1"}, {"t": 876.25, "k": "s20_0"}, {"t": 912.92, "k": "s21_0"}, {"t": 915.69, "k": "s21_1"}, {"t": 922.85, "k": "s21_2"}, {"t": 927.36, "k": "s21_3"}, {"t": 931.23, "k": "s21_4"}, {"t": 937.62, "k": "s21_5"}, {"t": 961.96, "k": "s22_0"}, {"t": 983.77, "k": "s22_1"}], "captions": [{"t": 0.6, "e": 4.31, "s": "Hello, and welcome to Form One Geography."}, {"t": 4.86, "e": 7.51, "s": "I will guide you through this lesson."}, {"t": 8.06, "e": 13.58, "s": "Today we ask a big question: how do geographers divide their subject?"}, {"t": 14.13, "e": 18.8, "s": "You will need your exercise book, a pencil and your Student’s Book."}, {"t": 19.35, "e": 22.26, "s": "When the video stops, it is your turn."}, {"t": 22.56, "e": 23.81, "s": "Let’s begin."}, {"t": 24.71, "e": 26.51, "s": "We have five stages:"}, {"t": 26.81, "e": 31.16, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 31.71, "e": 36.91, "s": "You will guess, read, learn, practise, and then take a short exit ticket."}, {"t": 37.81, "e": 43.06, "s": "By the end, you will know the branches of Geography, and what each one studies."}, {"t": 43.61, "e": 48.48, "s": "You will draw the Geography tree, and sort topics into the right branch."}, {"t": 49.03, "e": 55.17, "s": "You will also explain which branches are needed to study floods in the Rufiji valley."}, {"t": 56.07, "e": 57.78, "s": "Now we Engage."}, {"t": 58.08, "e": 60.3, "s": "Look closely at the diagram."}, {"t": 60.6, "e": 65.1, "s": "Geography is in the middle, and three boxes are joined to it."}, {"t": 65.65, "e": 71.49, "s": "The boxes say: rocks and rivers, farms and markets, and maps and photographs."}, {"t": 72.04, "e": 75.2, "s": "Imagine that Geography is a tree."}, {"t": 75.5, "e": 77.5, "s": "A tree has branches."}, {"t": 77.8, "e": 80.98, "s": "What might the branches of Geography be?"}, {"t": 81.28, "e": 82.8, "s": "Think for a moment."}, {"t": 86.35, "e": 90.36, "s": "Which branch of Geography do you think studies mountains?"}, {"t": 91.36, "e": 94.6, "s": "That branch is called physical geography."}, {"t": 94.9, "e": 99.49, "s": "It studies natural things, such as mountains, rivers and rain."}, {"t": 100.04, "e": 105.99, "s": "Here is a sentence frame to use all lesson: blank geography studies blank."}, {"t": 106.54, "e": 110.44, "s": "For example: physical geography studies mountains."}, {"t": 110.74, "e": 112.6, "s": "Say it aloud, twice."}, {"t": 118.5, "e": 123.66, "s": "Here is our guiding question: how do geographers divide their subject?"}, {"t": 124.16, "e": 127.6, "s": "By the end of the lesson, you will be able to answer it."}, {"t": 127.9, "e": 130.35, "s": "Keep it in mind all lesson."}, {"t": 131.25, "e": 132.83, "s": "Now we Explore."}, {"t": 133.13, "e": 138.89, "s": "Open your Student’s Book at page two, and find the heading Branches of Geography."}, {"t": 139.19, "e": 142.75, "s": "Read from that heading to the top of page three."}, {"t": 143.3, "e": 145.2, "s": "Read slowly, once."}, {"t": 145.5, "e": 149.15, "s": "Then look at Figure one point one, on page three."}, {"t": 149.7, "e": 154.11, "s": "Look for the names of the branches, and for what each one studies."}, {"t": 154.41, "e": 158.4, "s": "Notice what the figure shows where its two circles meet."}, {"t": 158.95, "e": 161.49, "s": "Pause the video now, and read."}, {"t": 161.79, "e": 164.14, "s": "Then press play, and answer."}, {"t": 164.69, "e": 165.86, "s": "Your turn."}, {"t": 166.16, "e": 171.69, "s": "Answer the questions on your screen, from what you read on pages two and three."}, {"t": 172.69, "e": 179.66, "s": "The book says that Geography has two major branches: physical geography and human geography."}, {"t": 180.21, "e": 183.26, "s": "Both of them need skills and techniques."}, {"t": 183.56, "e": 186.96, "s": "The book calls these skills practical geography."}, {"t": 187.51, "e": 191.52, "s": "In Figure one point one, the two circles overlap."}, {"t": 191.82, "e": 196.68, "s": "The overlap is about how people and the environment affect each other."}, {"t": 197.23, "e": 202.67, "s": "Now sort twelve topics into three columns: physical, human and practical."}, {"t": 202.97, "e": 205.04, "s": "Use what you have just read."}, {"t": 205.34, "e": 208.22, "s": "If you are not sure, make your best guess."}, {"t": 208.77, "e": 219.31, "s": "The topics are: soils, climate, population, fishing, map reading, rivers, towns, surveying, vegetation, mining, transport and photographs."}, {"t": 219.86, "e": 221.37, "s": "Think for a moment."}, {"t": 224.92, "e": 228.1, "s": "Choose a branch for each of the twelve topics."}, {"t": 229.1, "e": 234.01, "s": "Physical geography has soils, climate, rivers and vegetation."}, {"t": 234.31, "e": 236.06, "s": "These are natural."}, {"t": 236.61, "e": 241.62, "s": "Human geography has population, fishing, towns and transport."}, {"t": 241.92, "e": 244.89, "s": "These are about people, and what people do."}, {"t": 245.44, "e": 250.34, "s": "Practical geography has map reading, surveying and photographs."}, {"t": 250.64, "e": 255.17, "s": "These are skills that geographers use to study the other two."}, {"t": 255.72, "e": 259.66, "s": "One topic is left out of those columns: mining."}, {"t": 259.96, "e": 262.63, "s": "We will look at it again in a moment."}, {"t": 263.53, "e": 274.26, "s": "Under the video there are links: a diagram of the branches of Geography, a world map from fifteen seventy-two, and some Wikipedia pages to read."}, {"t": 274.81, "e": 277.73, "s": "The map was made by Ortelius."}, {"t": 278.03, "e": 281.94, "s": "Making maps is a skill of practical geography."}, {"t": 282.49, "e": 286.97, "s": "You need the internet for the links, so look at them after the lesson."}, {"t": 287.87, "e": 291.11, "s": "Now a quick check, on one of the twelve topics."}, {"t": 291.41, "e": 292.92, "s": "Think about mining."}, {"t": 293.22, "e": 294.74, "s": "Think for a moment."}, {"t": 298.29, "e": 301.77, "s": "Which branch does mining belong to, and why?"}, {"t": 302.77, "e": 308.38, "s": "Mining belongs to human geography, because it is an economic activity."}, {"t": 308.68, "e": 311.69, "s": "People dig out the minerals to earn a living."}, {"t": 312.24, "e": 316.67, "s": "The minerals come from nature, but the mining is done by people."}, {"t": 317.57, "e": 319.19, "s": "Now we Explain."}, {"t": 319.49, "e": 321.65, "s": "First, five new words."}, {"t": 321.95, "e": 325.51, "s": "Say each word aloud, then listen to its meaning."}, {"t": 326.01, "e": 327.85, "s": "Physical geography."}, {"t": 328.15, "e": 331.45, "s": "In Kiswahili, jiografia asilia."}, {"t": 331.75, "e": 335.83, "s": "It is the study of natural features and processes."}, {"t": 336.33, "e": 338.01, "s": "Human geography."}, {"t": 338.31, "e": 341.7, "s": "In Kiswahili, jiografia ya binadamu."}, {"t": 342.0, "e": 345.44, "s": "It is the study of people and their activities."}, {"t": 345.94, "e": 347.73, "s": "Practical geography."}, {"t": 348.03, "e": 351.4, "s": "In Kiswahili, jiografia ya vitendo."}, {"t": 351.7, "e": 355.26, "s": "It is the set of skills that geographers use."}, {"t": 355.76, "e": 357.28, "s": "Climatology."}, {"t": 357.58, "e": 360.78, "s": "In Kiswahili, elimu ya hali ya hewa."}, {"t": 361.08, "e": 364.17, "s": "It is the study of weather and climate."}, {"t": 364.67, "e": 366.06, "s": "Cartography."}, {"t": 366.36, "e": 369.39, "s": "In Kiswahili, uchoraji ramani."}, {"t": 369.69, "e": 372.06, "s": "It is the making of maps."}, {"t": 372.96, "e": 375.82, "s": "Now we build the tree of Geography."}, {"t": 376.12, "e": 378.38, "s": "Geography is at the top."}, {"t": 378.88, "e": 382.42, "s": "The first main branch is physical geography."}, {"t": 382.72, "e": 388.71, "s": "It studies natural features and processes, such as mountains, rivers and weather."}, {"t": 389.21, "e": 392.46, "s": "The second main branch is human geography."}, {"t": 392.76, "e": 397.51, "s": "It studies people and their activities, such as where people live."}, {"t": 398.01, "e": 401.15, "s": "The third part is practical geography."}, {"t": 401.45, "e": 406.46, "s": "It is the set of skills that geographers use to study the other two."}, {"t": 407.36, "e": 411.12, "s": "Each branch has smaller parts, called sub-branches."}, {"t": 411.62, "e": 415.09, "s": "Physical geography has five sub-branches."}, {"t": 415.39, "e": 420.43, "s": "Geomorphology studies landforms, such as mountains and valleys."}, {"t": 420.73, "e": 424.01, "s": "Climatology studies weather and climate."}, {"t": 424.31, "e": 426.81, "s": "Hydrology studies water."}, {"t": 427.11, "e": 429.37, "s": "Pedology studies soils."}, {"t": 429.67, "e": 434.43, "s": "And biogeography studies plants and animals, and where they live."}, {"t": 434.98, "e": 442.36, "s": "Human geography includes population, settlement, agriculture, industry, transport and trade."}, {"t": 442.91, "e": 452.4, "s": "Practical geography includes map reading, map making, which is called cartography, surveying, reading photographs, and fieldwork."}, {"t": 452.95, "e": 456.07, "s": "Geographers use all three together."}, {"t": 456.62, "e": 461.72, "s": "Now copy the tree, with its sub-branches, into your exercise book."}, {"t": 462.02, "e": 464.98, "s": "Pause the video if you need more time."}, {"t": 465.88, "e": 469.25, "s": "Now let us use all three branches together."}, {"t": 469.55, "e": 473.18, "s": "The Rufiji is a great river in Tanzania."}, {"t": 473.48, "e": 476.66, "s": "In the rainy season, it can flood the valley."}, {"t": 476.96, "e": 479.67, "s": "A team wants to study these floods."}, {"t": 480.17, "e": 482.66, "s": "First, the river and the rain."}, {"t": 482.96, "e": 487.83, "s": "Rain falls, the river rises, and the water spreads over the land."}, {"t": 488.13, "e": 492.03, "s": "These are natural, so this is physical geography."}, {"t": 492.53, "e": 495.09, "s": "Next, the farms and villages."}, {"t": 495.39, "e": 499.68, "s": "People live and farm in the valley, and floods can harm them."}, {"t": 499.98, "e": 504.72, "s": "People and their activities are studied in human geography."}, {"t": 505.22, "e": 507.92, "s": "Last, the maps of the flood area."}, {"t": 508.22, "e": 510.87, "s": "Maps show how far the water reaches."}, {"t": 511.17, "e": 516.46, "s": "Making and reading maps are skills, so this is practical geography."}, {"t": 517.01, "e": 520.77, "s": "A good study of floods needs all three branches."}, {"t": 521.07, "e": 524.09, "s": "You will meet this example again at the end."}, {"t": 524.64, "e": 526.67, "s": "Now try a different case."}, {"t": 526.97, "e": 533.33, "s": "Dodoma is a dry part of Tanzania, and many people get their water from boreholes."}, {"t": 533.63, "e": 537.26, "s": "A planner must choose where to drill a new borehole."}, {"t": 537.81, "e": 542.5, "s": "Think about what the planner has to study, and which skills the planner needs."}, {"t": 542.8, "e": 544.31, "s": "Think for a moment."}, {"t": 547.86, "e": 554.78, "s": "Which two branches of Geography would the planner use most, to find where water lies under the ground?"}, {"t": 555.78, "e": 559.81, "s": "The planner studies the rocks and the water under the ground."}, {"t": 560.11, "e": 562.48, "s": "That is physical geography."}, {"t": 562.78, "e": 568.11, "s": "Then the planner uses maps and surveying to find the best place to drill."}, {"t": 568.41, "e": 570.71, "s": "That is practical geography."}, {"t": 571.26, "e": 578.03, "s": "Human geography helps to decide where people need water, but it cannot show where the water is."}, {"t": 578.93, "e": 580.82, "s": "Now spot the mistake."}, {"t": 581.12, "e": 584.84, "s": "Some statements sound right, but they hide a mistake."}, {"t": 585.14, "e": 586.65, "s": "Think for a moment."}, {"t": 590.2, "e": 595.06, "s": "Map reading is part of human geography, because people read maps."}, {"t": 595.36, "e": 597.54, "s": "Is that true or false?"}, {"t": 597.84, "e": 600.36, "s": "And where does map reading belong?"}, {"t": 601.36, "e": 602.64, "s": "It is false."}, {"t": 602.94, "e": 608.48, "s": "People do read maps, but that does not make map reading human geography."}, {"t": 609.03, "e": 613.81, "s": "Map reading is a skill, so it belongs to practical geography."}, {"t": 614.71, "e": 618.38, "s": "Now an exam-style question, worth six marks."}, {"t": 618.68, "e": 622.39, "s": "Write your answer in your exercise book first."}, {"t": 622.94, "e": 626.4, "s": "Say what each branch studies, and give an example."}, {"t": 626.7, "e": 628.22, "s": "Think for a moment."}, {"t": 631.77, "e": 635.2, "s": "Outline the major branches of Geography."}, {"t": 635.5, "e": 636.72, "s": "Six marks."}, {"t": 637.72, "e": 643.09, "s": "A full answer names all three branches, and says what each one studies."}, {"t": 643.64, "e": 650.49, "s": "Physical geography studies natural features and processes, for example climatology."}, {"t": 650.79, "e": 656.55, "s": "Human geography studies people and their activities, for example population."}, {"t": 656.85, "e": 663.57, "s": "And practical geography is the skills, for example map work, surveying and photographs."}, {"t": 664.47, "e": 667.33, "s": "Now a quick check on the sub-branches."}, {"t": 667.63, "e": 671.0, "s": "Think back to the list you copied into your book."}, {"t": 671.3, "e": 672.81, "s": "Think for a moment."}, {"t": 676.36, "e": 681.61, "s": "Which of the choices on your screen is a sub-branch of physical geography?"}, {"t": 681.91, "e": 684.37, "s": "And which sub-branch studies soils?"}, {"t": 685.37, "e": 694.84, "s": "Physical geography has five sub-branches: geomorphology, climatology, hydrology, pedology and biogeography."}, {"t": 695.39, "e": 698.5, "s": "Pedology is the one that studies soils."}, {"t": 699.4, "e": 701.07, "s": "Now we Elaborate."}, {"t": 701.37, "e": 703.93, "s": "Round one is a sorting task."}, {"t": 704.23, "e": 709.35, "s": "Choose a branch for each of eight topics: physical, human or practical."}, {"t": 709.9, "e": 722.63, "s": "The eight topics are: earthquakes, tourism, drawing a sketch map, wind, Kariakoo market, measuring rainfall with a rain gauge, migration of people to towns, and Lake Rukwa."}, {"t": 723.18, "e": 724.68, "s": "Take your time."}, {"t": 724.98, "e": 726.49, "s": "Think for a moment."}, {"t": 730.04, "e": 733.07, "s": "Choose a branch for each of the eight topics."}, {"t": 734.07, "e": 738.49, "s": "Physical geography has earthquakes, wind and Lake Rukwa."}, {"t": 738.79, "e": 740.53, "s": "These are natural."}, {"t": 741.08, "e": 747.98, "s": "Human geography has tourism, Kariakoo market, and the migration of people to towns."}, {"t": 748.28, "e": 750.05, "s": "These are about people."}, {"t": 750.6, "e": 756.93, "s": "Practical geography has drawing a sketch map, and measuring rainfall with a rain gauge."}, {"t": 757.23, "e": 758.85, "s": "Both are skills."}, {"t": 759.15, "e": 764.55, "s": "Rainfall itself is natural, but measuring it with a gauge is a skill."}, {"t": 765.45, "e": 768.14, "s": "Round two is about your own school."}, {"t": 768.44, "e": 772.66, "s": "Plan a mini-study of it, and think about the three branches."}, {"t": 773.21, "e": 774.73, "s": "Think for a moment."}, {"t": 778.28, "e": 784.02, "s": "Write one question about your school for each branch: physical, human and practical."}, {"t": 785.02, "e": 787.13, "s": "Here are some examples."}, {"t": 787.43, "e": 791.52, "s": "A physical question: what type of soil is in the school farm?"}, {"t": 791.82, "e": 795.15, "s": "A human question: where do our learners come from?"}, {"t": 795.45, "e": 800.04, "s": "And a practical question: can we draw a map of the school compound?"}, {"t": 800.59, "e": 804.19, "s": "Check that each of your questions matches its branch."}, {"t": 805.09, "e": 810.53, "s": "Now the most important question of the lesson: the Ultimate Assessment Question."}, {"t": 810.83, "e": 815.27, "s": "Work on your own, and write your answer in your exercise book."}, {"t": 815.57, "e": 818.05, "s": "A labelled diagram can help."}, {"t": 818.6, "e": 821.82, "s": "These codes show what a good answer needs."}, {"t": 822.32, "e": 824.75, "s": "A tick means all correct."}, {"t": 825.25, "e": 828.45, "s": "The letter S means a step is missing."}, {"t": 828.95, "e": 832.09, "s": "The letter R means go back and review."}, {"t": 832.64, "e": 836.45, "s": "A team is studying floods in the Rufiji valley."}, {"t": 836.75, "e": 845.24, "s": "Name the branch of Geography that would study the river and rain, the farms and villages, and the maps of the flood area."}, {"t": 846.14, "e": 847.94, "s": "Let’s check your answer."}, {"t": 848.44, "e": 853.81, "s": "The river and the rain are natural, so the branch is physical geography."}, {"t": 854.11, "e": 859.62, "s": "The farms and villages are about people, so the branch is human geography."}, {"t": 859.92, "e": 865.8, "s": "And the maps of the flood area are a skill, so the branch is practical geography."}, {"t": 866.35, "e": 868.64, "s": "Now mark your own answer."}, {"t": 868.94, "e": 871.2, "s": "Which code do you give yourself?"}, {"t": 872.2, "e": 875.8, "s": "If something is missing, add it to your answer now."}, {"t": 876.7, "e": 879.84, "s": "Now we Evaluate, with your exit ticket."}, {"t": 880.14, "e": 882.44, "s": "Do not look back at your notes."}, {"t": 882.74, "e": 885.94, "s": "Answer all five questions on your own."}, {"t": 886.49, "e": 889.74, "s": "One: name the three branches of Geography."}, {"t": 890.29, "e": 893.0, "s": "Two: which branch studies population?"}, {"t": 893.55, "e": 896.0, "s": "Three: which branch studies climate?"}, {"t": 896.55, "e": 898.7, "s": "Four: what is cartography?"}, {"t": 899.25, "e": 903.48, "s": "Five: a team is studying floods in the Rufiji valley."}, {"t": 903.78, "e": 912.27, "s": "Name the branch of Geography that would study the river and rain, the farms and villages, and the maps of the flood area."}, {"t": 913.17, "e": 915.34, "s": "Let’s check your exit ticket."}, {"t": 915.84, "e": 922.5, "s": "One: the three branches are physical geography, human geography and practical geography."}, {"t": 923.0, "e": 927.01, "s": "Two: population is studied in human geography."}, {"t": 927.51, "e": 930.88, "s": "Three: climate belongs to physical geography."}, {"t": 931.38, "e": 934.26, "s": "Four: cartography is map making."}, {"t": 934.56, "e": 937.27, "s": "It is part of practical geography."}, {"t": 937.77, "e": 947.46, "s": "Five: the river and rain are physical geography, the farms and villages are human geography, and the maps are practical geography."}, {"t": 948.01, "e": 950.72, "s": "Each question is worth one mark."}, {"t": 951.02, "e": 954.79, "s": "With four or five marks, you are ready for the next lesson."}, {"t": 955.09, "e": 958.55, "s": "With two or three, go over the Explain part again."}, {"t": 958.85, "e": 961.51, "s": "With fewer, ask your teacher for help."}, {"t": 962.41, "e": 965.93, "s": "For homework, read page three of your Student’s Book."}, {"t": 966.23, "e": 970.69, "s": "Then list two ways that rain affects farming in your home area."}, {"t": 971.24, "e": 974.32, "s": "Last of all, answer our guiding question."}, {"t": 974.62, "e": 976.13, "s": "Think for a moment."}, {"t": 979.68, "e": 982.92, "s": "How do geographers divide their subject?"}, {"t": 983.92, "e": 987.25, "s": "Say your answer aloud, in one sentence."}, {"t": 987.55, "e": 993.57, "s": "Geography has two main branches, physical geography and human geography."}, {"t": 993.87, "e": 999.39, "s": "Practical geography is a third part: the skills that geographers use."}, {"t": 999.94, "e": 1002.05, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 90.81, "resume": 91.06}, {"code": "C2", "t": 172.14, "resume": 172.39}, {"code": "C3", "t": 228.55, "resume": 228.8}, {"code": "C4", "t": 302.22, "resume": 302.47}, {"code": "C5", "t": 555.23, "resume": 555.48}, {"code": "C6", "t": 600.81, "resume": 601.06}, {"code": "C7", "t": 637.17, "resume": 637.42}, {"code": "C8", "t": 684.82, "resume": 685.07}, {"code": "C9", "t": 733.52, "resume": 733.77}, {"code": "C10", "t": 784.47, "resume": 784.72}, {"code": "C11", "t": 845.69, "resume": 845.84}, {"code": "C12", "t": 871.65, "resume": 871.9}, {"code": "C13", "t": 912.72, "resume": 912.87}, {"code": "C14", "t": 983.37, "resume": 983.62}], "questions": {"C1": {"title": "Which branch studies mountains?", "fields": [{"kind": "text", "label": "Which branch of Geography do you think studies mountains? Write your best guess.", "m": "Physical geography, the branch that studies natural features such as mountains"}], "gate": "any", "hint": ""}, "C2": {"title": "Textbook: the branches of Geography", "read": {"book": "Geography Student’s Book Form One", "pages": "2–3", "look": "Read from the heading Branches of Geography on page two to the top of page three, then look at Figure 1.1 on page three. Look for the names of the branches, what each one studies, and what the figure shows where its two circles meet."}, "fields": [{"kind": "choice", "label": "According to your book, Geography has two major branches. Which two?", "opts": ["Physical geography and practical geography", "Physical geography and human geography", "Human geography and practical geography"], "a": 1}, {"kind": "choice", "label": "The book says both major branches need skills and techniques. Which part of Geography covers these?", "opts": ["Human geography", "Physical geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "In Figure 1.1 the two circles overlap. What is the overlap about?", "opts": ["How people and the environment affect each other", "Where the oldest maps are kept", "Which rocks are the oldest"], "a": 0}], "hint": "Look again at the part called Branches of Geography on page two, and at Figure 1.1 on page three.", "alt": [{"title": "Textbook: more from pages 2 and 3", "fields": [{"kind": "choice", "label": "According to your book, physical geography studies which kind of features of the Earth?", "opts": ["Natural features", "Features made by people", "Features found only in cities"], "a": 0}, {"kind": "choice", "label": "Which of these does Figure 1.1 list under physical geography?", "opts": ["How people trade", "Plants and animals", "Where people live and work"], "a": 1}, {"kind": "choice", "label": "According to your book, which of these is a skill or technique that geographers use?", "opts": ["Fishing", "Building roads", "Surveying"], "a": 2}]}, {"title": "Textbook: pages 2 and 3 again", "fields": [{"kind": "choice", "label": "According to your book, human geography is concerned with which kind of features on the Earth’s surface?", "opts": ["Natural features only", "Features found only under the sea", "Features made by people"], "a": 2}, {"kind": "choice", "label": "Which of these does Figure 1.1 list under human geography?", "opts": ["Where people live and work", "Landforms", "Water features"], "a": 0}, {"kind": "choice", "label": "Which of these does your book name as a technique that geographers use?", "opts": ["Mining", "Photography", "Farming"], "a": 1}]}], "gate": "check"}, "C3": {"title": "Sort twelve topics into three branches", "fields": [{"kind": "choice", "label": "Soils", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Climate", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Population", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Fishing", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Map reading", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Rivers", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Towns", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Surveying", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Vegetation", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Mining", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Transport", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Photographs", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}], "gate": "any", "hint": ""}, "C4": {"title": "Where does mining go?", "fields": [{"kind": "choice", "label": "Which branch of Geography studies mining?", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Why does mining belong there?", "opts": ["Mining needs a map to find the minerals", "Minerals come from nature", "Mining is an economic activity done by people"], "a": 2}], "hint": "Ask yourself who does the work in mining. Then look again at what each branch studies.", "alt": [{"title": "Where does fishing go?", "fields": [{"kind": "choice", "label": "Which branch of Geography studies fishing?", "opts": ["Practical geography", "Physical geography", "Human geography"], "a": 2}, {"kind": "choice", "label": "Why does fishing belong there?", "opts": ["Fish live in water, which is natural", "People catch fish to earn a living", "Fishing is a skill used to read maps"], "a": 1}]}, {"title": "Where does rainfall go?", "fields": [{"kind": "choice", "label": "Which branch of Geography studies rainfall?", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Why does rainfall belong there?", "opts": ["People decide when the rain falls", "Rain is a skill that geographers learn", "Rain is a natural process"], "a": 2}]}], "gate": "check"}, "C5": {"title": "A borehole in Dodoma", "fields": [{"kind": "choice", "label": "A planner in Dodoma must choose where to drill a borehole. Which two branches would the planner use most, to find where water lies under the ground?", "opts": ["Human geography and practical geography", "Physical geography and practical geography", "Physical geography and human geography"], "a": 1}], "hint": "Think about what the planner must study under the ground, and which skills help to find the best place.", "alt": [{"title": "A hillside farm plot", "fields": [{"kind": "choice", "label": "A farmer wants to know which crops will grow well on a hillside plot, and where to sell them. Which two branches would help most?", "opts": ["Physical geography and human geography", "Physical geography and practical geography", "Human geography and practical geography"], "a": 0}]}, {"title": "A map of a village", "fields": [{"kind": "choice", "label": "Town officials want a map of a village, and the number of people who live in it. Which two branches would they use most?", "opts": ["Physical geography and practical geography", "Physical geography and human geography", "Human geography and practical geography"], "a": 2}]}], "gate": "check"}, "C6": {"title": "Spot the mistake: map reading", "fields": [{"kind": "choice", "label": "Map reading is part of human geography, because people read maps. Is this true or false?", "opts": ["True", "False"], "a": 1}, {"kind": "choice", "label": "Where does map reading belong?", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}], "hint": "People do read maps. But look again at the three parts of the tree, and decide which part map reading fits.", "alt": [{"title": "Spot the mistake: the human body", "fields": [{"kind": "choice", "label": "Human geography is the study of the human body, because the word human is in its name. Is this true or false?", "opts": ["False", "True"], "a": 0}, {"kind": "choice", "label": "What does human geography study?", "opts": ["The parts of the body", "People and their activities", "Rocks and soils"], "a": 1}]}, {"title": "Surveying: true or false?", "fields": [{"kind": "choice", "label": "Surveying is a skill that helps geographers study both physical and human geography. Is this true or false?", "opts": ["True", "False"], "a": 0}, {"kind": "choice", "label": "Which branch of Geography does surveying belong to?", "opts": ["Practical geography", "Physical geography", "Human geography"], "a": 0}]}], "gate": "check"}, "C7": {"title": "Exam style: the major branches", "fields": [{"kind": "choice", "label": "Physical geography studies …", "opts": ["people and their activities", "natural features and processes", "skills such as map work"], "a": 1}, {"kind": "choice", "label": "Human geography studies …", "opts": ["natural features and processes", "skills such as map work", "people and their activities"], "a": 2}, {"kind": "choice", "label": "Practical geography is …", "opts": ["the study of the weather only", "the skills geographers use, such as map work and surveying", "the study of towns only"], "a": 1}], "hint": "Look again at the tree you copied into your book. Each branch has its own short description beside it.", "alt": [{"title": "Exam style: which branch?", "fields": [{"kind": "choice", "label": "Which branch studies where people live and work?", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Which branch gives the skills of map reading and surveying?", "opts": ["Human geography", "Physical geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Which branch studies soils and rivers?", "opts": ["Physical geography", "Practical geography", "Human geography"], "a": 0}]}, {"title": "Exam style: three more", "fields": [{"kind": "choice", "label": "Population and settlement are studied in which branch?", "opts": ["Practical geography", "Human geography", "Physical geography"], "a": 1}, {"kind": "choice", "label": "Climatology and hydrology belong to which branch?", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Cartography, the making of maps, belongs to which branch?", "opts": ["Human geography", "Physical geography", "Practical geography"], "a": 2}]}], "gate": "check"}, "C8": {"title": "Sub-branches of physical geography", "fields": [{"kind": "choice", "label": "Which one of these is a sub-branch of physical geography?", "opts": ["Settlement", "Hydrology", "Surveying"], "a": 1}, {"kind": "choice", "label": "Which sub-branch studies soils?", "opts": ["Pedology", "Climatology", "Biogeography"], "a": 0}], "hint": "Look again at the list you copied for physical geography, and at what each name studies.", "alt": [{"title": "Physical sub-branches: another check", "fields": [{"kind": "choice", "label": "Which one of these is a sub-branch of physical geography?", "opts": ["Biogeography", "Trade", "Fieldwork"], "a": 0}, {"kind": "choice", "label": "Which sub-branch studies weather and climate?", "opts": ["Hydrology", "Climatology", "Geomorphology"], "a": 1}]}, {"title": "Physical sub-branches: one more", "fields": [{"kind": "choice", "label": "Which one of these is a sub-branch of physical geography?", "opts": ["Agriculture", "Geomorphology", "Map reading"], "a": 1}, {"kind": "choice", "label": "Which sub-branch studies water, such as rivers and lakes?", "opts": ["Pedology", "Biogeography", "Hydrology"], "a": 2}]}], "gate": "check"}, "C9": {"title": "Round 1: eight topics", "fields": [{"kind": "choice", "label": "Earthquakes", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Tourism", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Drawing a sketch map", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Wind", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Kariakoo market", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Measuring rainfall with a rain gauge", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Migration of people to towns", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Lake Rukwa", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}], "hint": "Take the topics one at a time. Ask: is it a natural feature or event, an activity of people, or a skill for studying the Earth?", "alt": [{"title": "Round 1: another eight topics", "fields": [{"kind": "choice", "label": "Mount Kilimanjaro", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Building a railway", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Using a compass to find north", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "A thunderstorm", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Dar es Salaam port", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Reading an aerial photograph", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Growing coffee", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "The Great Rift Valley", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}]}, {"title": "Round 1: eight more topics", "fields": [{"kind": "choice", "label": "Floods after heavy rain", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Population growth", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Making a map of a village", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "River Ruaha", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "A busy bus stand", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "Surveying a farm boundary", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 2}, {"kind": "choice", "label": "Hot, dry weather", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 0}, {"kind": "choice", "label": "Building a bridge", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}]}], "gate": "check"}, "C10": {"title": "Round 2: a mini-study of your school", "fields": [{"kind": "text", "label": "A physical geography question about your school", "m": "For example: what type of soil is in the school farm?"}, {"kind": "text", "label": "A human geography question about your school", "m": "For example: where do our learners come from?"}, {"kind": "text", "label": "A practical geography question about your school", "m": "For example: can we draw a map of the school compound?"}], "gate": "any", "hint": ""}, "C11": {"title": "The big question (UAQ): Rufiji floods", "fields": [{"kind": "text", "label": "(a) Which branch of Geography would study the river and rain?", "a": "\\bphysical\\b", "eg": "Physical geography", "m": "Physical geography"}, {"kind": "text", "label": "(b) Which branch would study the farms and villages?", "a": "\\bhuman\\b", "eg": "Human geography", "m": "Human geography"}, {"kind": "text", "label": "(c) Which branch would study the maps of the flood area?", "a": "\\bpractical\\b", "eg": "Practical geography", "m": "Practical geography"}], "uaq": true, "gate": "any", "hint": ""}, "C12": {"title": "Mark your own answer to the big question", "fields": [{"kind": "choice", "label": "Which code do you give yourself?", "opts": ["✔ all correct", "S a step is missing", "R go back and review"]}], "gate": "any", "hint": ""}, "C13": {"title": "Exit ticket", "fields": [{"kind": "text", "label": "1. Name the three branches of Geography.", "a": "^(?=[\\s\\S]*\\bphysical)(?=[\\s\\S]*\\bhuman)(?=[\\s\\S]*\\bpractical)[\\s\\S]*$", "eg": "Physical, human and practical geography", "m": "Physical, human and practical geography"}, {"kind": "choice", "label": "2. Which branch studies population?", "opts": ["Physical geography", "Human geography", "Practical geography"], "a": 1}, {"kind": "choice", "label": "3. Which branch studies climate?", "opts": ["Human geography", "Practical geography", "Physical geography"], "a": 2}, {"kind": "choice", "label": "4. What is cartography?", "opts": ["Map making", "The study of towns and trade", "The study of rivers and lakes"], "a": 0}, {"kind": "text", "label": "5. A team is studying floods in the Rufiji valley. Name the branch of Geography that would study (a) the river and rain, (b) the farms and villages, (c) the maps of the flood area.", "a": "physical[\\s\\S]*human[\\s\\S]*practical", "eg": "(a) physical, (b) human, (c) practical", "m": "(a) physical geography, (b) human geography, (c) practical geography"}], "exit": true, "gate": "any", "hint": ""}, "C14": {"title": "How do geographers divide their subject?", "fields": [{"kind": "text", "label": "My answer", "m": "Geography has two main branches, physical geography and human geography. Practical geography is a third part: the skills that geographers use."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s20_0": "shots/s20_0.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp", "s21_2": "shots/s21_2.webp", "s21_3": "shots/s21_3.webp", "s21_4": "shots/s21_4.webp", "s21_5": "shots/s21_5.webp", "s22_0": "shots/s22_0.webp", "s22_1": "shots/s22_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Geography L004';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l004-geography-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L004', title: 'Branches of Geography', subject: 'Geography'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Geography', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Geography  ·  L004 Branches of Geography', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L004 Branches of Geography  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L004 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L004 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
