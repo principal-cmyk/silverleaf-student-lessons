@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiswahili kama kielelezo cha utaifa na utambulisho wa Mtanzania: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Kanga_memorialising_Julius_Nyerere.jpg" target="_blank" rel="noopener">Picha: Kanga yenye picha ya Mwalimu Nyerere</a><a href="https://commons.wikimedia.org/wiki/File:Julius_Nyerere.jpg" target="_blank" rel="noopener">Picha: Mwalimu Julius Nyerere</a><a href="https://www.youtube.com/watch?v=BW-qGikLSJo" target="_blank" rel="noopener">▶ Hadhi ya lugha: lugha ya taifa, sifa na majukumu yake</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Kiswahili</div>
+  <h1>Kiswahili kama kielelezo cha utaifa na utambulisho wa Mtanzania</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Maana ya utaifa na utambulisho, na jinsi Kiswahili kinavyounganisha Watanzania wa makabila mengi na kinavyotambulika nje ya nchi. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Uwe na daftari, kalamu na Kitabu chako cha Mwanafunzi cha Kiswahili Kidato cha Kwanza. Utasoma mahojiano yaliyo kwenye ukurasa wa tisa hadi wa kumi na moja.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:Kanga_memorialising_Julius_Nyerere.jpg" target="_blank" rel="noopener">Picha: Kanga yenye picha ya Mwalimu Nyerere</a><a href="https://commons.wikimedia.org/wiki/File:Julius_Nyerere.jpg" target="_blank" rel="noopener">Picha: Mwalimu Julius Nyerere</a><a href="https://www.youtube.com/watch?v=BW-qGikLSJo" target="_blank" rel="noopener">▶ Hadhi ya lugha: lugha ya taifa, sifa na majukumu yake</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 1052.33, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 26.64, "k": "s2_0"}, {"t": 59.16, "k": "s3_0"}, {"t": 101.86, "k": "s4_0"}, {"t": 118.23, "k": "s4_1"}, {"t": 139.7, "k": "s4_2"}, {"t": 155.98, "k": "s5_0"}, {"t": 170.04, "k": "s5_1"}, {"t": 177.45, "k": "s6_0"}, {"t": 185.7, "k": "s6_1"}, {"t": 189.65, "k": "s7_0"}, {"t": 298.73, "k": "s7_1"}, {"t": 316.62, "k": "s7_2"}, {"t": 327.83, "k": "s7_3"}, {"t": 337.18, "k": "s7_4"}, {"t": 350.56, "k": "s8_0"}, {"t": 373.92, "k": "s9_0"}, {"t": 383.14, "k": "s9_1"}, {"t": 392.96, "k": "s9_2"}, {"t": 402.96, "k": "s9_3"}, {"t": 412.73, "k": "s9_4"}, {"t": 422.64, "k": "s9_5"}, {"t": 436.79, "k": "s10_0"}, {"t": 455.11, "k": "s10_1"}, {"t": 468.79, "k": "s10_2"}, {"t": 496.95, "k": "s11_0"}, {"t": 507.93, "k": "s11_1"}, {"t": 520.76, "k": "s11_2"}, {"t": 528.81, "k": "s11_3"}, {"t": 536.84, "k": "s11_4"}, {"t": 543.61, "k": "s12_0"}, {"t": 567.92, "k": "s12_1"}, {"t": 574.05, "k": "s12_2"}, {"t": 580.01, "k": "s12_3"}, {"t": 587.89, "k": "s13_0"}, {"t": 604.43, "k": "s13_1"}, {"t": 616.29, "k": "s14_0"}, {"t": 634.44, "k": "s14_1"}, {"t": 644.47, "k": "s15_0"}, {"t": 664.98, "k": "s15_1"}, {"t": 681.84, "k": "s16_0"}, {"t": 721.63, "k": "s17_0"}, {"t": 731.23, "k": "s17_1"}, {"t": 739.34, "k": "s17_2"}, {"t": 746.76, "k": "s17_3"}, {"t": 795.31, "k": "s18_0"}, {"t": 818.52, "k": "s18_1"}, {"t": 826.04, "k": "s18_2"}, {"t": 828.78, "k": "s18_3"}, {"t": 881.47, "k": "s19_0"}, {"t": 939.74, "k": "s20_0"}, {"t": 953.98, "k": "s21_0"}, {"t": 957.1, "k": "s21_1"}, {"t": 965.13, "k": "s21_2"}, {"t": 974.1, "k": "s21_3"}, {"t": 985.06, "k": "s21_4"}, {"t": 991.83, "k": "s21_5"}, {"t": 1003.21, "k": "s22_0"}, {"t": 1017.66, "k": "s22_1"}], "captions": [{"t": 0.6, "e": 4.87, "s": "Karibu kwenye somo la Kiswahili Kidato cha Kwanza."}, {"t": 5.42, "e": 12.88, "s": "Leo tunajifunza jinsi Kiswahili kinavyoonyesha utaifa na utambulisho wa Mtanzania."}, {"t": 13.43, "e": 19.94, "s": "Utahitaji daftari, kalamu, na Kitabu chako cha Mwanafunzi cha Kiswahili."}, {"t": 20.49, "e": 24.8, "s": "Video itakaposimama, ni zamu yako kujibu."}, {"t": 25.1, "e": 26.19, "s": "Tuanze."}, {"t": 27.09, "e": 29.9, "s": "Somo hili lina hatua tano:"}, {"t": 30.2, "e": 35.24, "s": "Kuvutia, Kuchunguza, Kufafanua, Kupanua na Kutathmini."}, {"t": 35.79, "e": 43.23, "s": "Kwanza utafikiri kuhusu maandishi ya kanga, kisha utasoma mahojiano kwenye kitabu chako."}, {"t": 43.78, "e": 52.04, "s": "Baadaye utajifunza maana ya utaifa na utambulisho, utapanga hoja, na utajibu tiketi ya kutoka."}, {"t": 52.59, "e": 56.15, "s": "Kwenye skrini kuna swali elekezi la leo."}, {"t": 56.45, "e": 58.71, "s": "Tutalirudia mwishoni."}, {"t": 59.61, "e": 65.05, "s": "Mwisho wa somo hili, utajua maana ya utaifa na ya utambulisho."}, {"t": 65.6, "e": 73.5, "s": "Utajua kwa nini Kiswahili kinaunganisha Watanzania wote bila kupendelea kabila lolote."}, {"t": 74.05, "e": 81.39, "s": "Utajua pia alama nyingine za utaifa, na siku ambayo dunia huadhimisha Kiswahili."}, {"t": 81.94, "e": 92.73, "s": "Utaweza kueleza tofauti kati ya utaifa na utambulisho, na kutaja njia nne ambazo Kiswahili kinaunganisha Watanzania."}, {"t": 93.28, "e": 97.78, "s": "Utaweza pia kuandika hoja tatu zenye ushahidi."}, {"t": 98.08, "e": 101.41, "s": "Swali kuu la mwisho liko kwenye skrini."}, {"t": 102.31, "e": 104.63, "s": "Tuanze kwa kufikiri."}, {"t": 104.93, "e": 110.52, "s": "Kanga ni vazi tunalolijua sote, na mara nyingi lina maandishi."}, {"t": 111.07, "e": 114.74, "s": "Kwenye skrini kuna maandishi ya kanga moja:"}, {"t": 115.04, "e": 117.88, "s": "Mama ni nguzo ya familia."}, {"t": 118.38, "e": 122.37, "s": "Maandishi haya yameandikwa kwa Kiswahili."}, {"t": 122.67, "e": 126.38, "s": "Hayakuandikwa kwa lugha ya kabila lolote."}, {"t": 126.68, "e": 128.52, "s": "Fikiri kidogo."}, {"t": 132.07, "e": 138.85, "s": "Kwa nini maandishi ya kanga huandikwa kwa Kiswahili, na si kwa lugha ya kabila moja?"}, {"t": 139.85, "e": 145.76, "s": "Kiswahili ni lugha ya taifa inayoeleweka na Watanzania wote."}, {"t": 146.06, "e": 151.16, "s": "Lugha ya kabila moja ingeeleweka na watu wachache tu."}, {"t": 151.71, "e": 155.53, "s": "Wazo hili ndilo tutakalolichunguza leo."}, {"t": 156.43, "e": 161.21, "s": "Sasa swali la haraka kuhusu neno muhimu la somo hili."}, {"t": 161.51, "e": 163.34, "s": "Fikiri kidogo."}, {"t": 166.89, "e": 169.19, "s": "Utambulisho ni nini?"}, {"t": 170.19, "e": 177.0, "s": "Utambulisho ni kile kinachoonyesha sisi ni akina nani, kama jina, bendera na lugha."}, {"t": 177.9, "e": 181.06, "s": "Hili ndilo swali elekezi la leo:"}, {"t": 181.36, "e": 185.35, "s": "Kiswahili kinatufanyaje kuwa taifa moja?"}, {"t": 185.85, "e": 189.2, "s": "Mwisho wa somo utaweza kulijibu."}, {"t": 190.1, "e": 192.23, "s": "Sasa tunachunguza."}, {"t": 192.53, "e": 197.12, "s": "Fungua Kitabu chako cha Mwanafunzi cha Kiswahili."}, {"t": 197.42, "e": 206.5, "s": "Soma mahojiano ya mwandishi wa habari na mwalimu wa Kiswahili, yanayoitwa Umuhimu wa kujifunza Kiswahili."}, {"t": 207.05, "e": 214.03, "s": "Yanaanzia chini ya ukurasa wa tisa, na kuendelea hadi ukurasa wa kumi na moja."}, {"t": 214.58, "e": 223.18, "s": "Unaposoma, jaza daftarini jedwali lenye safu mbili: hoja, na ushahidi wake kutoka kwenye mahojiano."}, {"t": 223.73, "e": 226.2, "s": "Simamisha video, usome."}, {"t": 226.5, "e": 229.49, "s": "Ukimaliza, endelea na ujibu."}, {"t": 230.04, "e": 235.07, "s": "Jibu maswali matatu kwa kutumia kurasa ulizosoma."}, {"t": 235.37, "e": 239.87, "s": "Kwanza, Tanzania ina watu zaidi ya milioni ngapi?"}, {"t": 240.17, "e": 245.34, "s": "Pili, Kiswahili kilitumikaje wakati wa kupigania uhuru?"}, {"t": 245.64, "e": 253.15, "s": "Tatu, ni nchi zipi zimekuwa zikihitaji wataalamu wa Kiswahili kwenda kukifundisha?"}, {"t": 254.15, "e": 261.53, "s": "Mwalimu alisema Tanzania ina watu zaidi ya milioni sitini, wenye makabila tofauti."}, {"t": 262.08, "e": 269.42, "s": "Wakati wa kupigania uhuru, Kiswahili kilikuwa chombo muhimu cha umoja na mawasiliano."}, {"t": 269.97, "e": 280.04, "s": "Nchi za Afrika Kusini, Nigeria na Sudani Kusini zimekuwa zikihitaji wataalamu wa Kiswahili kwenda kukifundisha."}, {"t": 280.59, "e": 284.62, "s": "Sasa tutumie ulichosoma kujaza jedwali."}, {"t": 284.92, "e": 286.75, "s": "Fikiri kidogo."}, {"t": 290.3, "e": 297.88, "s": "Andika hoja moja kuhusu umuhimu wa Kiswahili, na ushahidi wake kutoka kwenye mahojiano."}, {"t": 298.88, "e": 302.59, "s": "Linganisha jibu lako na jedwali hili."}, {"t": 302.89, "e": 304.59, "s": "Hoja ya kwanza:"}, {"t": 304.89, "e": 309.74, "s": "Kiswahili kinaunganisha Watanzania wenye lugha nyingi."}, {"t": 310.04, "e": 316.27, "s": "Ushahidi ni kwamba wanafunzi wa makabila tofauti wanaelewana darasani."}, {"t": 316.77, "e": 321.2, "s": "Hoja ya pili: ni lugha ya kufundishia shule za msingi."}, {"t": 321.5, "e": 327.48, "s": "Ushahidi ni kwamba watoto wote wa msingi wanafundishwa kwa Kiswahili."}, {"t": 327.98, "e": 331.71, "s": "Hoja ya tatu: kinafundishwa nje ya nchi."}, {"t": 332.01, "e": 336.83, "s": "Ushahidi ni kwamba vyuo vya nje vinafundisha Kiswahili."}, {"t": 337.33, "e": 342.52, "s": "Hoja ya nne: ni lugha rasmi ya SADC na ya Umoja wa Afrika."}, {"t": 342.82, "e": 350.11, "s": "Ushahidi ni kwamba mikutano ya SADC na ya Umoja wa Afrika hutumia Kiswahili."}, {"t": 351.01, "e": 361.12, "s": "Hapa kuna vyanzo vya ziada: kanga yenye picha ya Mwalimu Nyerere, picha ya Mwalimu Julius Nyerere, na mahojiano ya kitabu chako."}, {"t": 361.67, "e": 370.19, "s": "Mwalimu Nyerere alitafsiri tamthilia za Shakespeare kwa Kiswahili, na alikitumia kuunganisha taifa."}, {"t": 370.74, "e": 373.47, "s": "Viungo viko chini ya video."}, {"t": 374.37, "e": 376.61, "s": "Sasa tunafafanua."}, {"t": 376.91, "e": 382.79, "s": "Haya ni maneno mapya, na tafsiri yake ya Kiingereza kwenye mabano."}, {"t": 383.29, "e": 384.53, "s": "Utaifa."}, {"t": 384.83, "e": 387.61, "s": "Sema kwa sauti mara mbili."}, {"t": 393.11, "e": 394.53, "s": "Utambulisho."}, {"t": 394.83, "e": 397.61, "s": "Sema kwa sauti mara mbili."}, {"t": 403.11, "e": 404.3, "s": "Umoja."}, {"t": 404.6, "e": 407.38, "s": "Sema kwa sauti mara mbili."}, {"t": 412.88, "e": 414.22, "s": "Kielelezo."}, {"t": 414.52, "e": 417.29, "s": "Sema kwa sauti mara mbili."}, {"t": 422.79, "e": 424.33, "s": "Lugha rasmi."}, {"t": 424.63, "e": 427.4, "s": "Sema kwa sauti mara mbili."}, {"t": 432.95, "e": 436.34, "s": "Maana ya maneno haya tutaiona sasa."}, {"t": 437.24, "e": 443.0, "s": "Maneno mawili yanafanana, lakini si sawa: utaifa na utambulisho."}, {"t": 443.3, "e": 445.14, "s": "Fikiri kidogo."}, {"t": 448.69, "e": 454.26, "s": "Eleza kwa maneno yako tofauti kati ya utaifa na utambulisho."}, {"t": 455.26, "e": 460.85, "s": "Utaifa ni hali ya watu wa nchi moja kujiona kuwa kitu kimoja."}, {"t": 461.15, "e": 468.44, "s": "Utambulisho ni kile kinachoonyesha sisi ni akina nani, kama jina, bendera, wimbo na lugha."}, {"t": 468.94, "e": 473.87, "s": "Lugha ni sehemu ya utambulisho wetu, kama jina na bendera."}, {"t": 474.42, "e": 481.76, "s": "Alama nyingine za utaifa ni bendera, wimbo wa taifa, Mwenge wa Uhuru na nembo ya taifa."}, {"t": 482.06, "e": 486.41, "s": "Kiswahili ni alama hai, inayotumika kila siku."}, {"t": 486.96, "e": 489.88, "s": "Kielelezo ni alama au mfano."}, {"t": 490.18, "e": 496.5, "s": "Kwa hiyo Kiswahili ni kielelezo cha utaifa na utambulisho wa Mtanzania."}, {"t": 497.4, "e": 501.22, "s": "Sasa tuone kwa nini Kiswahili ni muhimu."}, {"t": 501.52, "e": 507.58, "s": "Sababu ziko za aina mbili: za ndani ya Tanzania, na za kimataifa."}, {"t": 508.08, "e": 516.72, "s": "Ndani ya Tanzania, Kiswahili kinaunganisha Watanzania wa makabila zaidi ya mia moja na ishirini."}, {"t": 517.02, "e": 520.41, "s": "Kimataifa, kinafundishwa nje ya nchi."}, {"t": 520.91, "e": 524.56, "s": "Ni lugha ya kufundishia shule za msingi."}, {"t": 524.86, "e": 528.46, "s": "Kimataifa, ni lugha rasmi ya SADC."}, {"t": 528.96, "e": 531.97, "s": "Ni lugha ya Bunge na serikali."}, {"t": 532.27, "e": 536.49, "s": "Kimataifa, kinatumika katika Umoja wa Afrika."}, {"t": 536.99, "e": 543.16, "s": "Mwisho, tarehe saba Julai ni Siku ya Kiswahili Duniani, kwa uamuzi wa UNESCO."}, {"t": 544.06, "e": 546.87, "s": "Sasa tufikirie swali hili."}, {"t": 547.17, "e": 552.49, "s": "Tanzania ina makabila mengi, na kila kabila lina lugha yake."}, {"t": 552.79, "e": 554.62, "s": "Fikiri kidogo."}, {"t": 558.17, "e": 567.07, "s": "Kama Tanzania ingechagua lugha ya kabila moja kuwa lugha ya taifa, makabila mengine yangejisikiaje?"}, {"t": 568.07, "e": 573.7, "s": "Wengine wangejiona wametengwa, kwa sababu lugha yao ingeachwa nje."}, {"t": 574.2, "e": 579.66, "s": "Kiswahili hakipendelei kabila lolote, kwa hiyo ni lugha ya wote."}, {"t": 580.16, "e": 587.44, "s": "Na hili ni muhimu, kwa sababu Tanzania ina makabila zaidi ya mia moja na ishirini."}, {"t": 588.34, "e": 592.03, "s": "Sasa swali la kwanza la kuhakiki uelewa."}, {"t": 592.33, "e": 594.16, "s": "Fikiri kidogo."}, {"t": 597.71, "e": 603.58, "s": "Taja njia mbili ambazo Kiswahili kinatumika rasmi Tanzania."}, {"t": 604.58, "e": 615.84, "s": "Kiswahili kinatumika rasmi Bungeni, kama lugha ya kufundishia shule za msingi, kwenye mahakama za mwanzo, na kwenye matangazo ya serikali."}, {"t": 616.74, "e": 618.68, "s": "Sasa dai moja."}, {"t": 618.98, "e": 621.76, "s": "Soma kwa makini, kisha uamue."}, {"t": 622.06, "e": 623.89, "s": "Fikiri kidogo."}, {"t": 627.44, "e": 630.64, "s": "Je, dai lililo kwenye skrini ni sahihi?"}, {"t": 630.94, "e": 633.59, "s": "Na sababu yake ni ipi?"}, {"t": 634.59, "e": 636.8, "s": "Dai hili si sahihi."}, {"t": 637.1, "e": 644.02, "s": "Mtu anaweza kudumisha lugha ya nyumbani, na kutumia Kiswahili kama lugha ya pamoja."}, {"t": 644.92, "e": 649.08, "s": "Hili ni swali la mtindo wa mtihani wa taifa."}, {"t": 649.38, "e": 651.21, "s": "Fikiri kidogo."}, {"t": 654.76, "e": 664.13, "s": "Chagua mambo mawili yanayothibitisha kuwa Kiswahili ni kielelezo cha utambulisho wa Mtanzania kimataifa."}, {"t": 665.13, "e": 672.25, "s": "Kiswahili ni lugha rasmi ya SADC, na kinatumika katika Umoja wa Afrika."}, {"t": 672.55, "e": 678.29, "s": "Pia kuna Siku ya Kiswahili Duniani ya UNESCO, tarehe saba Julai."}, {"t": 678.59, "e": 681.39, "s": "Na kinafundishwa vyuo vya nje."}, {"t": 682.29, "e": 684.25, "s": "Sasa tunapanua."}, {"t": 684.55, "e": 687.3, "s": "Kwenye skrini kuna hoja nne."}, {"t": 687.6, "e": 689.75, "s": "Zisome kwa makini."}, {"t": 690.05, "e": 691.89, "s": "Fikiri kidogo."}, {"t": 695.44, "e": 700.52, "s": "Panga kila hoja: ni ya ndani ya Tanzania, au ya kimataifa?"}, {"t": 701.52, "e": 705.87, "s": "Kutumika Bungeni ni jambo la ndani ya Tanzania."}, {"t": 706.17, "e": 711.12, "s": "Kuwa lugha rasmi ya SADC ni jambo la kimataifa."}, {"t": 711.67, "e": 716.75, "s": "Kuunganisha makabila mengi ni jambo la ndani ya Tanzania."}, {"t": 717.05, "e": 721.18, "s": "Na Siku ya Kiswahili Duniani ni ya kimataifa."}, {"t": 722.08, "e": 724.54, "s": "Sasa mzunguko wa pili."}, {"t": 724.84, "e": 728.87, "s": "Hoja nzuri inahitaji ushahidi wenye nguvu."}, {"t": 729.17, "e": 730.88, "s": "Tazama mfano."}, {"t": 731.38, "e": 732.95, "s": "Hoja ni hii:"}, {"t": 733.25, "e": 738.99, "s": "Kiswahili kinaunganisha makabila zaidi ya mia moja na ishirini."}, {"t": 739.49, "e": 746.41, "s": "Ushahidi ni kwamba wanafunzi wa makabila tofauti darasani mwetu wanaelewana."}, {"t": 746.91, "e": 748.89, "s": "Kwa nini una nguvu?"}, {"t": 749.19, "e": 755.33, "s": "Kwa sababu ushahidi unaonekana na kila mtu, na unahusu maisha yetu."}, {"t": 755.88, "e": 760.34, "s": "Sasa chagua ushahidi wenye nguvu kwa hoja nyingine."}, {"t": 760.64, "e": 762.48, "s": "Fikiri kidogo."}, {"t": 766.03, "e": 770.66, "s": "Hoja ni kwamba Kiswahili ni lugha ya Bunge na serikali."}, {"t": 770.96, "e": 774.18, "s": "Ni ushahidi upi una nguvu zaidi?"}, {"t": 775.18, "e": 782.96, "s": "Ushahidi wenye nguvu ni kwamba sheria na matangazo ya serikali hutolewa kwa Kiswahili."}, {"t": 783.51, "e": 787.95, "s": "Kila mtu anaweza kuuona, na unahusu maisha yetu."}, {"t": 788.25, "e": 794.86, "s": "Maoni ya mtu mmoja hayana nguvu, kwa sababu wengine hawawezi kuyathibitisha."}, {"t": 795.76, "e": 798.54, "s": "Sasa swali kuu la somo la leo."}, {"t": 798.84, "e": 801.85, "s": "Soma kauli iliyo kwenye skrini."}, {"t": 802.15, "e": 805.18, "s": "Unaweza kutumia kitabu chako."}, {"t": 805.48, "e": 807.31, "s": "Fikiri kidogo."}, {"t": 810.86, "e": 814.34, "s": "Je, unakubali au unakataa kauli hii?"}, {"t": 814.64, "e": 817.67, "s": "Toa hoja tatu zenye ushahidi."}, {"t": 818.67, "e": 821.25, "s": "Sasa hakiki jibu lako."}, {"t": 821.55, "e": 825.69, "s": "Je, ulisema wazi kama unakubali au unakataa?"}, {"t": 826.19, "e": 828.43, "s": "Je, ulitoa hoja tatu?"}, {"t": 828.93, "e": 831.64, "s": "Je, kila hoja ina ushahidi?"}, {"t": 832.19, "e": 834.66, "s": "Tazama jibu la mfano."}, {"t": 834.96, "e": 838.65, "s": "Ninakubali kauli hii, kwa sababu tatu."}, {"t": 839.2, "e": 845.64, "s": "Kwanza, Kiswahili kinaunganisha makabila zaidi ya mia moja na ishirini."}, {"t": 845.94, "e": 852.07, "s": "Kwa mfano, wanafunzi wa makabila tofauti darasani mwetu wanaelewana."}, {"t": 852.62, "e": 855.82, "s": "Pili, ni lugha ya Bunge na serikali."}, {"t": 856.12, "e": 860.28, "s": "Sheria na matangazo hutolewa kwa Kiswahili."}, {"t": 860.83, "e": 863.69, "s": "Tatu, kinatutambulisha duniani."}, {"t": 863.99, "e": 869.77, "s": "UNESCO imetenga tarehe saba Julai kuwa Siku ya Kiswahili Duniani."}, {"t": 870.32, "e": 875.63, "s": "Jibu lako lilikuwa na mambo mangapi kati ya hayo matatu?"}, {"t": 876.63, "e": 881.02, "s": "Kama ulikosa jambo, sasa unalo kwa wakati ujao."}, {"t": 881.92, "e": 885.14, "s": "Sasa mazoezi ya kujitegemea."}, {"t": 885.44, "e": 888.28, "s": "Hoja nane ziko kwenye skrini."}, {"t": 888.58, "e": 891.59, "s": "Nne za kwanza ulishazipanga."}, {"t": 891.89, "e": 896.54, "s": "Sasa soma nne za mwisho, kuanzia ya tano hadi ya nane."}, {"t": 896.84, "e": 898.68, "s": "Fikiri kidogo."}, {"t": 902.23, "e": 910.42, "s": "Panga hoja ya tano, ya sita, ya saba na ya nane: kila moja ni ya ndani ya Tanzania, au ya kimataifa?"}, {"t": 911.42, "e": 917.63, "s": "Kuwa lugha ya kufundishia shule za msingi ni jambo la ndani ya Tanzania."}, {"t": 917.93, "e": 922.45, "s": "Kufundishwa vyuo vikuu vya nje ni jambo la kimataifa."}, {"t": 923.0, "e": 928.95, "s": "Matangazo ya serikali na redio ya taifa ni ya ndani ya Tanzania."}, {"t": 929.25, "e": 934.65, "s": "Na kutumika katika Umoja wa Afrika ni jambo la kimataifa."}, {"t": 935.2, "e": 939.29, "s": "Ukipata muda, panga hoja zote nane daftarini."}, {"t": 940.19, "e": 942.77, "s": "Sasa tiketi ya kutoka."}, {"t": 943.07, "e": 946.27, "s": "Jibu maswali matano peke yako."}, {"t": 946.57, "e": 949.09, "s": "Kisha utaona majibu."}, {"t": 949.64, "e": 953.33, "s": "Jibu maswali matano yaliyo kwenye skrini."}, {"t": 954.23, "e": 956.75, "s": "Hakiki majibu yako."}, {"t": 957.25, "e": 958.89, "s": "Swali la kwanza."}, {"t": 959.19, "e": 964.78, "s": "Utaifa ni hali ya watu wa nchi moja kujiona kuwa kitu kimoja."}, {"t": 965.28, "e": 966.8, "s": "Swali la pili."}, {"t": 967.1, "e": 973.75, "s": "Kiswahili si lugha ya kabila moja, na kila mtu anakijua kama lugha ya pamoja."}, {"t": 974.25, "e": 975.98, "s": "Swali la tatu."}, {"t": 976.28, "e": 984.71, "s": "Jumuiya yoyote kati ya SADC, Umoja wa Afrika au Jumuiya ya Afrika Mashariki inakubalika."}, {"t": 985.21, "e": 986.74, "s": "Swali la nne."}, {"t": 987.04, "e": 991.48, "s": "Siku ya Kiswahili Duniani ni tarehe saba Julai."}, {"t": 991.98, "e": 993.6, "s": "Swali la tano."}, {"t": 993.9, "e": 1002.76, "s": "Hoja mbili zenye ushahidi zinakubalika, kama kinatumika Bungeni na shuleni, au kinaunganisha makabila mengi."}, {"t": 1003.66, "e": 1004.85, "s": "Hongera."}, {"t": 1005.15, "e": 1012.96, "s": "Kazi ya nyumbani ni hii: muulize mtu mzima mmoja jinsi Kiswahili kilivyomsaidia maishani."}, {"t": 1013.26, "e": 1017.31, "s": "Kisha andika jibu lake kwa sentensi tatu."}, {"t": 1017.81, "e": 1021.01, "s": "Sasa turudi kwenye swali elekezi."}, {"t": 1021.31, "e": 1023.15, "s": "Fikiri kidogo."}, {"t": 1026.7, "e": 1030.69, "s": "Kiswahili kinatufanyaje kuwa taifa moja?"}, {"t": 1030.99, "e": 1033.52, "s": "Jibu kwa sentensi moja."}, {"t": 1034.52, "e": 1045.08, "s": "Kiswahili kinaunganisha Watanzania wa makabila mengi, hakipendelei kabila lolote, na kinatutambulisha ndani na nje ya nchi."}, {"t": 1045.63, "e": 1048.07, "s": "Asante kwa kujifunza."}, {"t": 1048.37, "e": 1051.33, "s": "Tutaonana kwenye somo lijalo."}], "pauses": [{"code": "C1", "t": 139.3, "resume": 139.55}, {"code": "C2", "t": 169.64, "resume": 169.89}, {"code": "C3", "t": 253.6, "resume": 253.85}, {"code": "C4", "t": 298.33, "resume": 298.58}, {"code": "C5", "t": 454.71, "resume": 454.96}, {"code": "C6", "t": 567.52, "resume": 567.77}, {"code": "C7", "t": 604.03, "resume": 604.28}, {"code": "C8", "t": 634.04, "resume": 634.29}, {"code": "C9", "t": 664.58, "resume": 664.83}, {"code": "C10", "t": 700.97, "resume": 701.22}, {"code": "C11", "t": 774.63, "resume": 774.88}, {"code": "C12", "t": 818.12, "resume": 818.37}, {"code": "C13", "t": 876.08, "resume": 876.33}, {"code": "C14", "t": 910.87, "resume": 911.12}, {"code": "C15", "t": 953.78, "resume": 953.93}, {"code": "C16", "t": 1033.97, "resume": 1034.22}], "questions": {"C1": {"title": "Maandishi ya kanga na lugha", "fields": [{"kind": "text", "label": "Kwa nini maandishi ya kanga huandikwa kwa Kiswahili, si kwa lugha ya kabila moja?", "m": "Kiswahili ni lugha ya taifa inayoeleweka na Watanzania wote; lugha ya kabila moja ingeeleweka na watu wachache tu."}], "gate": "any", "hint": ""}, "C2": {"title": "Maana ya utambulisho", "fields": [{"kind": "choice", "opts": ["Hali ya watu wa nchi moja kujiona kitu kimoja", "Kile kinachoonyesha sisi ni akina nani", "Lugha ya kabila moja pekee", "Mkutano wa viongozi wa nchi"], "label": "Utambulisho ni nini?", "a": 1}], "hint": "Fikiri kwa nini kila mtu ana jina na kila nchi ina bendera. Vinatusaidia kufanya nini?", "alt": [{"title": "Neno utambulisho lina maana gani?", "fields": [{"kind": "choice", "opts": ["Idadi ya watu wanaoishi nchini", "Vitu vinavyotutambulisha, kama jina, bendera na lugha", "Mipaka ya nchi kwenye ramani", "Fedha ambazo nchi inazo"], "label": "Ni kipi kati ya hivi kinaeleza maana ya utambulisho wa mtu au wa taifa?", "a": 1}]}, {"title": "Mfano wa utambulisho wa Mtanzania", "fields": [{"kind": "choice", "opts": ["Bei ya mkate", "Hali ya hewa ya jana", "Umbali wa shule", "Lugha ya Kiswahili"], "label": "Ni mfano upi unaonyesha utambulisho wa Mtanzania?", "a": 3}]}], "gate": "check"}, "C3": {"title": "Kitabu: mahojiano ya Kiswahili", "read": {"book": "Kiswahili, Kitabu cha Mwanafunzi, Kidato cha Kwanza", "pages": "9–11", "look": "Soma mahojiano ya mwandishi wa habari na mwalimu wa Kiswahili, yenye kichwa Umuhimu wa kujifunza Kiswahili. Yanaanzia chini ya ukurasa wa 9 na kuendelea hadi ukurasa wa 11. Unaposoma, jaza daftarini jedwali lenye safu mbili: hoja, na ushahidi wake kutoka kwenye mahojiano."}, "fields": [{"kind": "choice", "opts": ["Zaidi ya milioni arobaini", "Zaidi ya milioni hamsini", "Zaidi ya milioni sitini", "Zaidi ya milioni themanini"], "label": "Kulingana na mwalimu, Tanzania ina watu zaidi ya milioni ngapi?", "a": 2}, {"kind": "choice", "opts": ["Kama lugha ya mahakama tu", "Kama chombo muhimu cha umoja na mawasiliano", "Hakikutumika kabisa", "Kama lugha ya biashara ya nje tu"], "label": "Kulingana na mwalimu, Kiswahili kilitumikaje wakati wa kupigania uhuru?", "a": 1}, {"kind": "choice", "opts": ["Kenya, Uganda na Rwanda", "Misri, Libya na Algeria", "Ghana, Mali na Senegal", "Afrika Kusini, Nigeria na Sudani Kusini"], "label": "Kulingana na mwalimu, ni nchi zipi zimekuwa zikihitaji wataalamu wa Kiswahili kwenda kukifundisha?", "a": 3}], "hint": "Rudi kwenye ukurasa wa kumi na wa kumi na moja wa kitabu. Tafuta sehemu inayotaja idadi ya watu, sehemu inayozungumzia kupigania uhuru, na sehemu inayotaja nchi za nje.", "alt": [{"title": "Kitabu: faida za Kiswahili", "fields": [{"kind": "choice", "opts": ["Michezo na burudani tu", "Uchumi, amani na utulivu", "Kilimo cha mazao ya biashara tu", "Idadi ya watu pekee"], "label": "Kulingana na mwalimu, Kiswahili kinachangia kukuza nini nchini Tanzania na katika nchi za jirani?", "a": 1}, {"kind": "choice", "opts": ["Shirika la Afya Duniani", "Benki ya Dunia", "UNESCO", "Shirika la Chakula Duniani"], "label": "Mwalimu anasema Kiswahili kilitambuliwa na shirika gani la Umoja wa Mataifa na kupewa siku maalumu ya kila mwaka?", "a": 2}, {"kind": "choice", "opts": ["Shule za msingi", "Shule za sekondari", "Shule za kimataifa pekee", "Vyuo vikuu pekee"], "label": "Kulingana na mwalimu, masomo yote hufundishwa kwa Kiswahili katika shule za aina gani?", "a": 0}]}, {"title": "Kitabu: matumizi rasmi na fursa", "fields": [{"kind": "choice", "opts": ["Mahakama na bunge", "Masoko ya mitaani tu", "Viwanja vya michezo tu", "Mashamba ya wakulima tu"], "label": "Kulingana na mwalimu, Kiswahili kinatumika rasmi katika taasisi na vyombo gani vya dola?", "a": 0}, {"kind": "choice", "opts": ["Umoja wa Ulaya na NATO", "Benki ya Dunia na Shirika la Biashara Duniani", "SADC na Jumuiya ya Afrika Mashariki", "Jumuiya ya Madola na Umoja wa Ulaya"], "label": "Kulingana na mwalimu, Kiswahili ni lugha rasmi katika jumuiya zipi mbili?", "a": 2}, {"kind": "choice", "opts": ["Ujenzi na uhandisi", "Kilimo na ufugaji", "Udereva na ufundi magari", "Kufundisha, ukalimani na tafsiri"], "label": "Kulingana na mwalimu, baadhi ya Watanzania hupata ajira kupitia taaluma zipi zinazohusu Kiswahili?", "a": 3}]}], "gate": "check"}, "C4": {"title": "Hoja na ushahidi kutoka mahojiano", "fields": [{"kind": "text", "label": "Andika hoja moja kuhusu umuhimu wa Kiswahili uliyoipata kwenye mahojiano.", "m": "Mfano: Kiswahili kinaunganisha Watanzania wenye makabila tofauti."}, {"kind": "text", "label": "Andika ushahidi wa hoja hiyo kutoka kwenye mahojiano.", "m": "Mfano: Tanzania ina watu zaidi ya milioni sitini wenye makabila tofauti, lakini wanaunganishwa na Kiswahili katika mawasiliano yao."}], "gate": "any", "hint": ""}, "C5": {"title": "Tofauti ya utaifa na utambulisho", "fields": [{"kind": "text", "label": "Eleza kwa maneno yako tofauti kati ya utaifa na utambulisho.", "m": "Utaifa ni hali ya watu wa nchi moja kujiona kuwa kitu kimoja. Utambulisho ni kile kinachoonyesha sisi ni akina nani, kama jina, bendera, wimbo na lugha."}], "gate": "any", "hint": ""}, "C6": {"title": "Lugha ya kabila moja kuwa lugha ya taifa", "fields": [{"kind": "choice", "opts": ["Yangefurahi na kuungana zaidi", "Yangejiona yametengwa", "Yangehama nchi", "Yasingejali kabisa"], "label": "Kama Tanzania ingechagua lugha ya kabila moja kuwa lugha ya taifa, makabila mengine yangejisikiaje?", "a": 1}], "hint": "Fikiria darasa ambalo lugha ya mwanafunzi mmoja tu ndiyo inayotumika shuleni. Wengine wangehisije?", "alt": [{"title": "Kwa nini lugha ya taifa si ya kabila moja?", "fields": [{"kind": "choice", "opts": ["Kwa sababu serikali haitaki lugha nyingine", "Kwa sababu lugha moja haiwezi kufundishwa", "Kwa sababu kabila ambalo lugha yake haikuchaguliwa lingejisikia kuachwa nje", "Kwa sababu watu wote wanazungumza lugha moja nyumbani"], "label": "Ni sababu ipi inaeleza kwa nini lugha ya taifa haipaswi kuwa ya kabila moja tu?", "a": 2}]}, {"title": "Kiswahili ni lugha ya wote", "fields": [{"kind": "choice", "opts": ["Ni lugha ya kabila kubwa zaidi pekee", "Hakipendelei kabila lolote", "Kinazungumzwa na watu wachache tu", "Kinafundishwa nje ya nchi pekee"], "label": "Kiswahili kinaitwa lugha ya wote kwa sababu gani?", "a": 1}]}], "gate": "check"}, "C7": {"title": "Matumizi rasmi ya Kiswahili", "fields": [{"kind": "choice", "opts": ["Kwenye sherehe na michezo ya mtaani", "Kwenye simu na ujumbe wa marafiki", "Bungeni na kufundishia shule za msingi", "Kwenye nyimbo na mazungumzo ya nyumbani"], "label": "Ni njia zipi mbili Kiswahili kinatumika rasmi Tanzania?", "a": 2}], "hint": "Rasmi ni kinyume cha mazungumzo ya kawaida na marafiki. Fikiri kuhusu kazi za serikali na za elimu.", "alt": [{"title": "Jozi ya matumizi rasmi", "fields": [{"kind": "choice", "opts": ["Kwenye harusi na kwenye mpira", "Mahakamani na kwenye matangazo ya serikali", "Kwenye soga za simu na vijiweni", "Kwenye kupika na kucheza"], "label": "Ni jozi ipi inaonyesha matumizi rasmi ya Kiswahili?", "a": 1}]}, {"title": "Uthibitisho wa lugha rasmi", "fields": [{"kind": "choice", "opts": ["Watu wanapenda kuimba nyimbo za Kiswahili", "Kanga zina maandishi mazuri", "Watoto wanacheza michezo ya mtaani", "Masomo yote ya shule za msingi hufundishwa kwa Kiswahili"], "label": "Kiswahili ni lugha rasmi ya Tanzania. Ni mfano upi unathibitisha hilo?", "a": 3}]}], "gate": "check"}, "C8": {"title": "Dai kuhusu Kiswahili na lugha ya kabila", "fields": [{"kind": "choice", "opts": ["Ni sahihi, kwa sababu lugha mbili haziwezi kutumika pamoja", "Si sahihi, kwa sababu mtu anaweza kudumisha lugha ya nyumbani na kutumia Kiswahili kama lugha ya pamoja", "Ni sahihi, kwa sababu Kiswahili kinachukua nafasi ya lugha za makabila", "Si sahihi, kwa sababu Kiswahili hakitumiki shuleni"], "label": "Je, dai hili ni sahihi? Kuzungumza Kiswahili kunamaanisha kuacha lugha ya kabila lako.", "a": 1}], "hint": "Fikiria mwanafunzi anayezungumza lugha ya kabila lake nyumbani na Kiswahili shuleni. Nini kinatokea kwa lugha yake ya nyumbani?", "alt": [{"title": "Utaifa na ukabila", "fields": [{"kind": "choice", "opts": ["Ni sahihi, kwa sababu kila kabila ni taifa", "Ni sahihi, kwa sababu nchi moja haiwezi kuwa na makabila mengi", "Si sahihi, kwa sababu utaifa ni wa nchi nzima na ukabila ni wa kundi moja", "Si sahihi, kwa sababu ukabila ni wa nchi nzima na utaifa ni wa kundi moja"], "label": "Je, dai hili ni sahihi? Utaifa na ukabila ni kitu kimoja.", "a": 2}]}, {"title": "Kiswahili kinatumika wapi?", "fields": [{"kind": "choice", "opts": ["Ni sahihi, kwa sababu hakuna nchi nyingine inayokitumia", "Si sahihi, kwa sababu kinatumika pia Afrika Mashariki na Kati, SADC na Umoja wa Afrika", "Ni sahihi, kwa sababu ni lugha ya kabila moja la Tanzania", "Si sahihi, kwa sababu kinatumika Kenya pekee"], "label": "Je, dai hili ni sahihi? Kiswahili kinatumika Tanzania tu.", "a": 1}]}], "gate": "check"}, "C9": {"title": "Kiswahili kimataifa", "fields": [{"kind": "choice", "opts": ["Kinatumika Bungeni na kufundishia shule za msingi", "Kina siku yake ya dunia kila mwaka, na ni lugha rasmi ya SADC", "Kinatumika kwenye kanga na sokoni", "Kinatumika kwenye redio ya taifa na matangazo ya serikali"], "label": "Ni mambo yapi mawili yanayothibitisha kuwa Kiswahili ni kielelezo cha utambulisho wa Mtanzania kimataifa?", "a": 1}], "hint": "Kimataifa maana yake ni nje ya Tanzania. Kumbuka upande wa Kimataifa kwenye slaidi ya sababu za umuhimu wa Kiswahili.", "alt": [{"title": "Kiswahili nje ya nchi", "fields": [{"kind": "choice", "opts": ["Kinafundishwa nje ya nchi na kinatumika Umoja wa Afrika", "Kinatumika shule za msingi na mahakama za mwanzo", "Kinatumika kwenye redio ya taifa na Bunge", "Kinatumika darasani na kwenye matangazo ya serikali"], "label": "Ni jozi ipi inaonyesha Kiswahili kinavyotambulika nje ya Tanzania?", "a": 0}]}, {"title": "Kiswahili duniani", "fields": [{"kind": "choice", "opts": ["Kinaandikwa kwenye kanga na kuimbwa nyumbani", "Kinatumika kwenye matangazo ya serikali na Bungeni", "Kina Siku ya Kiswahili Duniani ya UNESCO, na ni lugha rasmi ya Jumuiya ya Afrika Mashariki", "Kinaunganisha wanafunzi darasani na kinafundishwa shule za msingi"], "label": "Ni mambo yapi mawili yanayoonyesha kuwa Kiswahili kinaheshimika duniani?", "a": 2}]}], "gate": "check"}, "C10": {"title": "Ndani ya Tanzania au kimataifa", "fields": [{"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Kinatumika Bungeni", "a": 0}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Lugha rasmi ya SADC", "a": 1}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Kinaunganisha makabila 120+", "a": 0}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Siku ya Kiswahili Duniani", "a": 1}], "hint": "Jiulize kwa kila hoja: je, linahusu Tanzania peke yake, au pia nchi nyingine na mashirika ya dunia?", "alt": [{"title": "Hoja nne: ndani au kimataifa", "fields": [{"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Wanafunzi wa makabila tofauti wanaelewana darasani", "a": 0}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Mikutano ya SADC hutumia Kiswahili", "a": 1}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Watoto wote wa msingi wanafundishwa kwa Kiswahili", "a": 0}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "UNESCO ilitenga siku ya Kiswahili duniani", "a": 1}]}, {"title": "Panga hoja nne tena", "fields": [{"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Kinaunganisha Watanzania wenye makabila tofauti", "a": 1}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Kinatumika katika vikao vya Umoja wa Afrika", "a": 0}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Redio ya taifa hutangaza kwa Kiswahili", "a": 1}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Nchi za nje zinahitaji walimu wa Kiswahili", "a": 0}]}], "gate": "check"}, "C11": {"title": "Ushahidi wenye nguvu", "fields": [{"kind": "choice", "opts": ["Nadhani Kiswahili ni lugha nzuri sana", "Watu wengi wanakipenda Kiswahili", "Sheria na matangazo ya serikali hutolewa kwa Kiswahili", "Rafiki yangu alisema ni hivyo"], "label": "Hoja: Kiswahili ni lugha ya Bunge na serikali. Ni ushahidi upi una nguvu zaidi?", "a": 2}], "hint": "Tazama sehemu ya Kwa nini ina nguvu kwenye skrini. Chagua ushahidi unaoendana nayo.", "alt": [{"title": "Ushahidi wa hoja ya kimataifa", "fields": [{"kind": "choice", "opts": ["Naamini watu wa nchi nyingine wanakipenda", "Kuna Siku ya Kiswahili Duniani kila tarehe 7 Julai", "Mtu mmoja aliniambia kimesikika nje", "Kiswahili ni kizuri kuliko lugha zote"], "label": "Hoja: Kiswahili kinatambulika duniani. Ni ushahidi upi una nguvu zaidi?", "a": 1}]}, {"title": "Ushahidi wa hoja ya shuleni", "fields": [{"kind": "choice", "opts": ["Walimu wanapenda kufundisha", "Nadhani wanafunzi wanakipenda", "Nimesikia kuwa shule zinakitumia", "Watoto wote wa msingi wanafundishwa kwa Kiswahili"], "label": "Hoja: Kiswahili ni lugha ya kufundishia shule za msingi. Ni ushahidi upi una nguvu zaidi?", "a": 3}]}], "gate": "check"}, "C12": {"title": "Swali kuu: kubali au kataa kauli", "uaq": true, "fields": [{"kind": "choice", "opts": ["Nakubali", "Nakataa"], "label": "Kauli: Bila Kiswahili, Tanzania isingekuwa taifa moja. Je, unakubali au unakataa?"}, {"kind": "text", "label": "Hoja ya kwanza na ushahidi wake"}, {"kind": "text", "label": "Hoja ya pili na ushahidi wake"}, {"kind": "text", "label": "Hoja ya tatu na ushahidi wake", "m": "Mfano: Ninakubali kauli hii. Kwanza, Kiswahili kinaunganisha makabila zaidi ya 120; wanafunzi wa makabila tofauti darasani mwetu wanaelewana. Pili, ni lugha ya Bunge na serikali; sheria na matangazo hutolewa kwa Kiswahili. Tatu, kinatutambulisha duniani; UNESCO imetenga tarehe 7 Julai kuwa Siku ya Kiswahili Duniani."}], "gate": "any", "hint": ""}, "C13": {"title": "Linganisha jibu lako na la mfano", "fields": [{"kind": "choice", "opts": ["Matatu yote", "Mawili", "Moja", "Bado hakuna"], "label": "Jibu langu lilikuwa na mambo mangapi kati ya matatu: nimesema nakubali au nakataa, nimetoa hoja tatu, na kila hoja ina ushahidi?"}], "gate": "any", "hint": ""}, "C14": {"title": "Panga hoja za mazoezi", "fields": [{"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "5. Lugha ya kufundishia shule za msingi", "a": 1}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "6. Kinafundishwa vyuo vikuu vya nje", "a": 0}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "7. Matangazo ya serikali na redio ya taifa", "a": 1}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "8. Kinatumika Umoja wa Afrika", "a": 0}], "hint": "Tumia jinsi ulivyopanga hoja nne za kwanza. Jiulize kwa kila hoja: ni ya ndani ya Tanzania tu, au pia nje ya nchi?", "alt": [{"title": "Hoja nne za mazoezi", "fields": [{"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Sheria za nchi hutolewa kwa Kiswahili", "a": 0}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Vyuo vya nje vinafundisha Kiswahili", "a": 1}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Mahakama hutumia Kiswahili", "a": 0}, {"kind": "choice", "opts": ["Hutumika ndani ya Tanzania", "Hutambuliwa kimataifa"], "label": "Kiswahili ni lugha rasmi ya Jumuiya ya Afrika Mashariki", "a": 1}]}, {"title": "Mazoezi: ndani au kimataifa", "fields": [{"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Walimu wa shule za msingi hufundisha kwa Kiswahili", "a": 1}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Kiswahili ni lugha rasmi ya SADC", "a": 0}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Wanafunzi wa makabila mengi wanaelewana kwa Kiswahili", "a": 1}, {"kind": "choice", "opts": ["Hutambuliwa kimataifa", "Hutumika ndani ya Tanzania"], "label": "Umoja wa Afrika unatumia Kiswahili", "a": 0}]}], "gate": "check"}, "C15": {"title": "Tiketi ya kutoka", "exit": true, "fields": [{"kind": "choice", "opts": ["Kile kinachoonyesha sisi ni akina nani", "Hali ya watu wa nchi moja kujiona kuwa kitu kimoja", "Lugha ya kabila moja", "Idadi ya makabila ya nchi"], "label": "1. Utaifa ni nini?", "a": 1}, {"kind": "choice", "opts": ["Ni lugha ya kabila kubwa zaidi tu", "Hakifundishwi shuleni", "Si lugha ya kabila moja; kila mtu anakijua kama lugha ya pamoja", "Kinatumika nje ya nchi tu"], "label": "2. Kwa nini Kiswahili hakipendelei kabila lolote Tanzania?", "a": 2}, {"kind": "text", "label": "3. Taja jumuiya moja ya kimataifa inayotumia Kiswahili.", "a": "\\bsadc\\b|\\beac\\b|\\bau\\b|umoja\\s+wa\\s+afri[ck]a|afri[ck]a\\s+mashariki|maendeleo\\s+(ya\\s+)?kusini", "eg": "Umoja wa Afrika", "m": "SADC, Umoja wa Afrika au Jumuiya ya Afrika Mashariki (yoyote)."}, {"kind": "choice", "opts": ["Tarehe 9 Desemba", "Tarehe 1 Mei", "Tarehe 12 Januari", "Tarehe 7 Julai"], "label": "4. Siku ya Kiswahili Duniani ni tarehe ngapi?", "a": 3}, {"kind": "text", "label": "5. Jibu Swali Kuu kwa hoja mbili: bila Kiswahili, Tanzania isingekuwa taifa moja. Unakubali au unakataa?", "m": "Hoja mbili zenye ushahidi, kwa mfano: kinatumika Bungeni na shuleni; kinaunganisha makabila zaidi ya 120."}], "gate": "any", "hint": ""}, "C16": {"title": "Swali elekezi la leo", "fields": [{"kind": "text", "label": "Kiswahili kinatufanyaje kuwa taifa moja? Jibu kwa sentensi moja.", "m": "Kiswahili kinaunganisha Watanzania wa makabila mengi, hakipendelei kabila lolote, na kinatutambulisha ndani na nje ya nchi."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s19_0": "shots/s19_0.webp", "s20_0": "shots/s20_0.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp", "s21_2": "shots/s21_2.webp", "s21_3": "shots/s21_3.webp", "s21_4": "shots/s21_4.webp", "s21_5": "shots/s21_5.webp", "s22_0": "shots/s22_0.webp", "s22_1": "shots/s22_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Kiswahili L004';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l004-kiswahili-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L004', title: 'Kiswahili kama kielelezo cha utaifa na utambulisho wa Mtanzania', subject: 'Kiswahili'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Kiswahili', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Kiswahili  ·  L004 Kiswahili kama kielelezo cha utaifa na utambulisho wa Mtanzania', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L004 Kiswahili kama kielelezo cha utaifa na utambulisho wa Mtanzania  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L004 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L004 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
