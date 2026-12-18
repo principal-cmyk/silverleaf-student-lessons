@@ -46,7 +46,28 @@ main.wrap{flex:1;margin-top:-44px;padding-bottom:40px}
 .progress .count small{font-size:14px;font-weight:600;color:var(--mute)}
 .bar{height:10px;background:var(--blue30);border-radius:99px;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--navy);border-radius:99px;transition:width .5s}
-.subject{margin-top:30px}
+.pick{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:28px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px}
+.tabs.weeks{display:flex;flex-wrap:wrap;position:relative;margin:16px 0 4px}
+.tab{font:700 14px/1.25 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy);background:#fff;border:2px solid #8190b0;border-radius:12px;padding:6px 13px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;min-width:0}
+.tab:hover{border-color:var(--navy)}
+.tab:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab .nm{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.tab .num{font-size:12px;font-weight:600;color:var(--mute)}
+.tab[aria-selected="true"] .num{color:var(--blue30)}
+.tab.wk{gap:3px;min-width:124px;padding:9px 14px}
+.wtop{display:flex;align-items:center;gap:6px}
+.ico svg{display:block;width:15px;height:15px}
+.wmeta{font-size:12px;font-weight:600;color:var(--mute)}
+.tab.wk[aria-selected="true"] .wmeta{color:var(--blue30)}
+.tab.wk.open{border-color:var(--gold)}
+.tab.wk.locked{background:#eceff6;border-style:dashed;color:var(--mute)}
+.tab.wk.locked[aria-selected="true"]{background:var(--navy);border-color:var(--blue);color:#fff}
+.jump{display:none;align-items:center;min-height:44px;margin-top:2px;font:700 13px Montserrat,system-ui,sans-serif;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer}
+.who button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+@media (pointer:coarse){.who button{min-height:44px}}
+.subject{margin-top:22px;scroll-margin-top:12px}
 .subject>header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:8px}
 .subject h2{font-size:21px;font-weight:800;color:var(--navy)}
 .subject>header span{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
@@ -80,7 +101,14 @@ a.lesson:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
   .badge{width:44px;height:44px}
   .action{grid-column:2;justify-self:start;margin-top:8px}
   .card{padding:18px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tab{padding:5px 10px}
+  .tab.wk{flex:0 0 calc(50% - 3px);min-width:0}
+  .tabs.weeks.many{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:5px;margin:11px -5px 0}      /* many weeks: one row that slides sideways */
+  .tabs.weeks.many .tab.wk{flex:0 0 auto;min-width:112px;scroll-snap-align:start}
+  .jump{display:inline-flex}
 }
+@media (max-width:340px){.tab{font-size:12px}.tab .num{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -142,6 +170,8 @@ const inOrder = subject => CFG.lessons.filter(l => l.subject === subject).sort((
 
 let me = read(sessionStorage, WHO) || read(localStorage, WHO);
 let remember = !!read(localStorage, WHO);
+let view = {subject:null, week:null, pinned:false};     // what the student is looking at; focusId keeps the keyboard where it was
+let focusId = '', byKeys = false;
 
 /* Finished lessons: what the school records say, plus what was finished on this device and may not have arrived yet.
    A record without a subject ("L001") is from before English used the same codes. */
@@ -198,28 +228,124 @@ function show(){
   const done = finished(), open = new Set(openIds(done));
   $('count').textContent = done.size + ' of ' + CFG.lessons.length;
   $('fill').style.width = 100 * done.size / CFG.lessons.length + '%';
-  $('subjects').replaceChildren(...subjects.map(subject => {
-    const lessons = inOrder(subject), next = lessons.find(l => !done.has(l.id));
-    const section = el('section', 'subject'), head = el('header');
-    head.append(el('h2', '', subject), el('span', '', `${lessons.filter(l => done.has(l.id)).length} of ${lessons.length} finished`));
-    section.append(head);
-    let week = '';
-    for(const lesson of lessons){
-      const when = lesson.term + '.' + lesson.week;
-      if(when !== week){
-        week = when;
-        const inWeek = lessons.filter(l => l.term === lesson.term && l.week === lesson.week);
-        const state = inWeek.every(l => done.has(l.id)) ? 'done' : inWeek.some(l => open.has(l.id)) ? 'open' : 'locked';
-        const row = el('div', 'weekhead');
-        row.append(el('h3', '', 'Week ' + lesson.week), el('span', 'term', 'Term ' + lesson.term),
-          el('span', 'tag ' + state, {done:'Complete', open:'Open', locked:'Locked'}[state]));
-        section.append(row);
-      }
-      const state = done.has(lesson.id) ? 'done' : open.has(lesson.id) ? 'open' : 'locked';
-      section.append(lessonCard(lesson, state, next && next.title));
+  renderSubjects(done, open);
+}
+
+/* Subjects across the top; inside a subject a tab for each week; inside a week its lessons.
+   The subject is remembered on this device. The week is the one with the student's next lesson, unless they picked another this visit. */
+const smooth = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+function weekId(l){ return l.term + '.' + l.week; }
+function weeksOf(subject){
+  const weeks = [];
+  for(const l of inOrder(subject)){
+    let w = weeks[weeks.length - 1];
+    if(!w || w.id !== weekId(l)){ w = {id: weekId(l), term: l.term, week: l.week, lessons: []}; weeks.push(w); }
+    w.lessons.push(l);
+  }
+  return weeks;
+}
+function firstSubject(done){
+  const begun = subjects.find(s => inOrder(s).some(l => !done.has(l.id) && (read(localStorage, l.key + ':' + me.code) || {}).pos > 5));
+  if(begun) return begun;                                   // a lesson they were in the middle of
+  const count = s => inOrder(s).filter(l => done.has(l.id)).length;
+  return subjects.filter(s => count(s) && count(s) < inOrder(s).length).sort((a, b) => count(b) - count(a))[0] || subjects[0];
+}
+function pickView(done){
+  if(!subjects.includes(view.subject)){
+    const saved = (read(localStorage, 'sla-view:' + me.code) || {}).subject;
+    view.subject = subjects.includes(saved) ? saved : firstSubject(done);
+    view.pinned = false;
+  }
+  const weeks = weeksOf(view.subject);
+  if(!view.pinned || !weeks.some(w => w.id === view.week)){
+    const next = inOrder(view.subject).find(l => !done.has(l.id));
+    view.week = next ? weekId(next) : weeks[weeks.length - 1].id;
+    view.pinned = false;
+  }
+}
+function choose(subject, week){
+  if(subject !== view.subject){ view.subject = subject; view.pinned = false; write(localStorage, 'sla-view:' + me.code, {subject}); }
+  if(week){ view.week = week; view.pinned = true; }
+  show();
+}
+function tabList(label, className){
+  const list = el('div', className);
+  list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', label);
+  list.addEventListener('keydown', event => {              // arrow keys, Home and End move between the tabs
+    const tabs = [...list.querySelectorAll('[role="tab"]')], n = tabs.length, at = tabs.indexOf(document.activeElement);
+    if(at < 0 || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    let to = {ArrowRight:(at + 1) % n, ArrowLeft:(at + n - 1) % n, Home:0, End:n - 1}[event.key];
+    if(to === undefined){                                   // up and down: the tab above or below, where the tabs wrap onto several rows
+      const top = t => Math.round(t.getBoundingClientRect().top), here = tabs[at].getBoundingClientRect(), x = here.left + here.width / 2;
+      const rows = [...new Set(tabs.map(top))].sort((a, b) => a - b), row = rows.indexOf(top(tabs[at])) + (event.key === 'ArrowDown' ? 1 : -1);
+      if(row < 0 || row >= rows.length) return;            // no row there: leave the key to the page
+      let gap = Infinity;
+      tabs.forEach((t, i) => { const r = t.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x); if(top(t) === rows[row] && d < gap){ gap = d; to = i; } });
     }
-    return section;
-  }));
+    event.preventDefault(); focusId = tabs[to].id; byKeys = true; tabs[to].click(); byKeys = false;
+  });
+  return list;
+}
+function tabButton(id, selected, controls){
+  const b = el('button', 'tab');
+  b.type = 'button'; b.id = id; b.tabIndex = selected ? 0 : -1;
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(selected)); b.setAttribute('aria-controls', controls);
+  return b;
+}
+function renderSubjects(done, open){
+  pickView(done);
+  const wanted = focusId || (document.activeElement && document.activeElement.getAttribute('role') === 'tab' ? document.activeElement.id : '');
+  focusId = '';
+  const index = subjects.indexOf(view.subject), lessons = inOrder(view.subject), next = lessons.find(l => !done.has(l.id));
+
+  const bar = tabList('Subjects', 'tabs');
+  subjects.forEach((subject, i) => {
+    const all = inOrder(subject), n = all.filter(l => done.has(l.id)).length;
+    const b = tabButton('tab-s' + i, i === index, 'subjectpanel');
+    b.classList.add('subj');
+    b.setAttribute('aria-label', `${subject}, ${n} of ${all.length} lessons finished`);
+    b.append(el('span', 'nm', subject), el('span', 'num', `${n}/${all.length}`));
+    b.onclick = () => {
+      focusId = b.id; choose(subject);
+      if(!byKeys && innerWidth <= 540) $('subjectpanel').scrollIntoView({block: 'start', behavior: smooth()});     // a tap on a phone: show that subject's lessons
+    };
+    bar.append(b);
+  });
+
+  const section = el('section', 'subject'), head = el('header'), jump = el('button', 'jump', '\u2191 All subjects');
+  section.id = 'subjectpanel'; section.setAttribute('role', 'tabpanel'); section.setAttribute('aria-labelledby', 'tab-s' + index);
+  head.append(el('h2', '', view.subject), el('span', '', `${lessons.filter(l => done.has(l.id)).length} of ${lessons.length} finished`));
+  jump.type = 'button'; jump.onclick = () => $('subjects').scrollIntoView({block: 'start', behavior: smooth()});    // phones only: back up to the subjects
+  section.append(head, jump);
+
+  const weekBar = tabList('Weeks in ' + view.subject, 'tabs weeks' + (weeksOf(view.subject).length > 4 ? ' many' : ''));
+  let shown, shownState, shownTab;
+  weeksOf(view.subject).forEach(w => {
+    const fin = w.lessons.filter(l => done.has(l.id)).length;
+    const state = fin === w.lessons.length ? 'done' : w.lessons.some(l => open.has(l.id)) ? 'open' : 'locked';
+    const selected = w.id === view.week, id = `tab-w${index}-${w.id.replace('.', '-')}`;
+    const b = tabButton(id, selected, 'weekpanel'), top = el('span', 'wtop'), icon = el('span', 'ico');
+    icon.innerHTML = ICONS[state]; icon.setAttribute('aria-hidden', 'true');
+    top.append(icon, 'Week ' + w.week);
+    b.classList.add('wk', state);
+    b.setAttribute('aria-label', `Week ${w.week}, Term ${w.term}: ` + (state === 'locked' ? 'locked' : `${fin} of ${w.lessons.length} finished`));
+    b.append(top, el('span', 'wmeta', `Term ${w.term} · ` + (state === 'locked' ? 'Locked' : `${fin} of ${w.lessons.length} done`)));
+    b.onclick = () => { focusId = b.id; choose(view.subject, w.id); };
+    weekBar.append(b);
+    if(selected){ shown = w; shownState = state; shownTab = id; }
+  });
+
+  const panel = el('div', 'weekpanel'), row = el('div', 'weekhead');
+  panel.id = 'weekpanel'; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', shownTab);
+  row.append(el('h3', '', 'Week ' + shown.week), el('span', 'term', 'Term ' + shown.term),
+    el('span', 'tag ' + shownState, {done:'Complete', open:'Open', locked:'Locked'}[shownState]));
+  panel.append(row, ...shown.lessons.map(l => lessonCard(l, done.has(l.id) ? 'done' : open.has(l.id) ? 'open' : 'locked', next && next.title)));
+  section.append(weekBar, panel);
+
+  $('subjects').replaceChildren(el('h2', 'pick', 'Choose a subject'), bar, section);
+  const now = weekBar.querySelector('[aria-selected="true"]');            // on a phone the weeks slide sideways: keep the chosen week in view
+  if(now && weekBar.scrollWidth > weekBar.clientWidth) weekBar.scrollLeft = now.offsetLeft - (weekBar.clientWidth - now.offsetWidth) / 2;
+  if(wanted && $(wanted)) $(wanted).focus({preventScroll: true});
 }
 
 /* Send anything a lesson could not send while there was no internet. */
@@ -249,7 +375,7 @@ async function sync(){
 }
 
 function signOut(text){
-  me = null; remember = false;
+  me = null; remember = false; view = {subject:null, week:null, pinned:false};
   drop(sessionStorage, WHO); drop(localStorage, WHO);
   showSignIn(text);
 }
@@ -274,6 +400,7 @@ addEventListener('online', sync);
 function open(){
   me = read(sessionStorage, WHO) || read(localStorage, WHO);
   if(!me) return showSignIn();
+  view.pinned = false;                               // back from a lesson: show the week with the next lesson
   keep(); show(); sync();
 }
 addEventListener('pageshow', event => { if(event.persisted) open(); });     // coming back from a lesson with the Back button
