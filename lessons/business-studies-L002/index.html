@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production and distribution: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=KokvFMKmHVg" target="_blank" rel="noopener">▶ Mufindi tea plantations tour, Tanzania</a><a href="https://commons.wikimedia.org/wiki/File:Tea_plantations_in_Luewa_District,_Njombe_Region,_Tanzania.JPG" target="_blank" rel="noopener">Photo: Tea plantations in Njombe, Tanzania (Wikimedia)</a><a href="https://www.gov.uk/research-for-development-outputs/the-political-economy-of-sunflower-in-tanzania-a-case-of-singida-region" target="_blank" rel="noopener">Reading: The sunflower business in Singida region (research summary)</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Business Studies</div>
+  <h1>Production and distribution</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Two business processes: how a product is made, and how it gets from the maker to the buyer. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Business Studies Student’s Book. The links under the video need the internet.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://www.youtube.com/watch?v=KokvFMKmHVg" target="_blank" rel="noopener">▶ Mufindi tea plantations tour, Tanzania</a><a href="https://commons.wikimedia.org/wiki/File:Tea_plantations_in_Luewa_District,_Njombe_Region,_Tanzania.JPG" target="_blank" rel="noopener">Photo: Tea plantations in Njombe, Tanzania (Wikimedia)</a><a href="https://www.gov.uk/research-for-development-outputs/the-political-economy-of-sunflower-in-tanzania-a-case-of-singida-region" target="_blank" rel="noopener">Reading: The sunflower business in Singida region (research summary)</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 1014.78, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 23.6, "k": "s2_0"}, {"t": 37.94, "k": "s3_0"}, {"t": 50.75, "k": "s4_0"}, {"t": 64.18, "k": "s4_1"}, {"t": 84.16, "k": "s4_2"}, {"t": 87.95, "k": "s4_3"}, {"t": 91.35, "k": "s4_4"}, {"t": 94.69, "k": "s4_5"}, {"t": 99.96, "k": "s5_0"}, {"t": 132.02, "k": "s5_1"}, {"t": 138.47, "k": "s6_0"}, {"t": 224.29, "k": "s7_0"}, {"t": 227.85, "k": "s7_1"}, {"t": 235.61, "k": "s7_2"}, {"t": 247.41, "k": "s8_0"}, {"t": 283.9, "k": "s9_0"}, {"t": 324.21, "k": "s9_1"}, {"t": 332.62, "k": "s10_0"}, {"t": 379.22, "k": "s10_1"}, {"t": 391.23, "k": "s11_0"}, {"t": 417.92, "k": "s11_1"}, {"t": 422.13, "k": "s11_2"}, {"t": 428.99, "k": "s11_3"}, {"t": 432.62, "k": "s11_4"}, {"t": 436.32, "k": "s11_5"}, {"t": 462.3, "k": "s12_0"}, {"t": 490.99, "k": "s12_1"}, {"t": 499.89, "k": "s12_2"}, {"t": 509.93, "k": "s12_3"}, {"t": 544.71, "k": "s13_0"}, {"t": 557.12, "k": "s13_1"}, {"t": 573.15, "k": "s13_2"}, {"t": 581.26, "k": "s13_3"}, {"t": 586.76, "k": "s13_4"}, {"t": 591.73, "k": "s14_0"}, {"t": 598.35, "k": "s14_1"}, {"t": 603.19, "k": "s14_2"}, {"t": 605.71, "k": "s14_3"}, {"t": 608.0, "k": "s14_4"}, {"t": 613.07, "k": "s14_5"}, {"t": 621.05, "k": "s15_0"}, {"t": 628.23, "k": "s15_1"}, {"t": 630.89, "k": "s15_2"}, {"t": 634.08, "k": "s15_3"}, {"t": 636.88, "k": "s15_4"}, {"t": 640.43, "k": "s15_5"}, {"t": 644.36, "k": "s16_0"}, {"t": 664.23, "k": "s16_1"}, {"t": 674.5, "k": "s17_0"}, {"t": 694.41, "k": "s17_1"}, {"t": 705.28, "k": "s18_0"}, {"t": 727.49, "k": "s18_1"}, {"t": 747.19, "k": "s19_0"}, {"t": 774.28, "k": "s19_1"}, {"t": 779.98, "k": "s19_2"}, {"t": 786.65, "k": "s19_3"}, {"t": 790.97, "k": "s19_4"}, {"t": 793.96, "k": "s19_5"}, {"t": 800.71, "k": "s20_0"}, {"t": 820.73, "k": "s20_1"}, {"t": 840.02, "k": "s21_0"}, {"t": 863.04, "k": "s21_1"}, {"t": 871.07, "k": "s21_2"}, {"t": 874.28, "k": "s21_3"}, {"t": 877.1, "k": "s22_0"}, {"t": 882.55, "k": "s22_1"}, {"t": 886.48, "k": "s22_2"}, {"t": 892.55, "k": "s22_3"}, {"t": 900.29, "k": "s22_4"}, {"t": 902.86, "k": "s22_5"}, {"t": 925.66, "k": "s23_0"}, {"t": 940.93, "k": "s23_1"}, {"t": 949.73, "k": "s23_2"}, {"t": 955.9, "k": "s23_3"}, {"t": 962.18, "k": "s23_4"}, {"t": 969.08, "k": "s23_5"}, {"t": 976.06, "k": "s24_0"}, {"t": 988.83, "k": "s24_1"}], "captions": [{"t": 0.6, "e": 4.25, "s": "Hello, and welcome to Form One Business Studies."}, {"t": 4.8, "e": 7.44, "s": "I will guide you through this lesson."}, {"t": 7.99, "e": 13.07, "s": "Today we study two business processes: production and distribution."}, {"t": 13.62, "e": 18.14, "s": "You need your exercise book, a pencil and your Student’s Book."}, {"t": 18.69, "e": 21.59, "s": "When the video stops, it is your turn."}, {"t": 21.89, "e": 23.15, "s": "Let’s begin."}, {"t": 24.05, "e": 25.85, "s": "We have five stages:"}, {"t": 26.15, "e": 30.5, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 31.05, "e": 33.48, "s": "Keep one question in mind."}, {"t": 33.78, "e": 37.49, "s": "How does a product get from where it is made to where we buy it?"}, {"t": 38.39, "e": 42.36, "s": "By the end, you will know what production and distribution are."}, {"t": 42.66, "e": 50.3, "s": "You will draw the chain that brings a product from the farm to the shop, and explain why distribution is needed."}, {"t": 51.2, "e": 52.9, "s": "Now we Engage."}, {"t": 53.2, "e": 60.54, "s": "This packet of tea began as a green leaf on a hill in Mufindi, hundreds of kilometres from here."}, {"t": 60.84, "e": 63.83, "s": "Today it is in a duka near you."}, {"t": 64.33, "e": 67.61, "s": "The tea passed through many hands on its journey."}, {"t": 67.91, "e": 69.43, "s": "Think for a moment."}, {"t": 72.98, "e": 77.59, "s": "How did this tea get from a hill in Mufindi to a duka near you?"}, {"t": 77.89, "e": 80.08, "s": "Name the people it passed through."}, {"t": 81.08, "e": 83.81, "s": "First, a picker picks the green leaves."}, {"t": 84.31, "e": 87.6, "s": "Then a factory dries and packs the tea."}, {"t": 88.1, "e": 91.0, "s": "A lorry driver carries it to town."}, {"t": 91.5, "e": 94.34, "s": "A shopkeeper sells it in a duka."}, {"t": 94.84, "e": 96.48, "s": "And then it reaches you."}, {"t": 96.78, "e": 99.51, "s": "All of these people handled the tea."}, {"t": 100.41, "e": 104.08, "s": "Here is a sentence frame to use all lesson:"}, {"t": 104.38, "e": 107.71, "s": "First it is, blank, then it is, blank."}, {"t": 108.01, "e": 109.27, "s": "For example:"}, {"t": 109.57, "e": 112.38, "s": "First it is picked, then it is dried."}, {"t": 112.68, "e": 114.54, "s": "Say it aloud, twice."}, {"t": 120.09, "e": 121.6, "s": "Now a quick check."}, {"t": 121.9, "e": 123.42, "s": "Think for a moment."}, {"t": 126.97, "e": 131.17, "s": "Which of these people handled the tea on its way to the duka?"}, {"t": 132.17, "e": 138.02, "s": "The lorry driver did, and so did the picker, the factory worker and the shopkeeper."}, {"t": 138.92, "e": 140.5, "s": "Now we Explore."}, {"t": 140.8, "e": 145.43, "s": "Six cards about maize are on your screen, in a mixed-up order."}, {"t": 145.98, "e": 150.95, "s": "Card D: a lorry carries flour from Songea to Dar es Salaam."}, {"t": 151.5, "e": 155.36, "s": "Card K: a farmer in Songea plants maize seeds."}, {"t": 155.91, "e": 161.62, "s": "Card R: the duka of Mama Rehema sells small packets of flour to families."}, {"t": 162.17, "e": 166.51, "s": "Card M: the dry maize is ground into flour at a mill."}, {"t": 167.06, "e": 172.92, "s": "Card W: a wholesaler at Kariakoo sells bags of flour to shopkeepers."}, {"t": 173.47, "e": 177.8, "s": "Card T: farmers harvest the maize cobs and dry them."}, {"t": 178.35, "e": 181.47, "s": "Think about which card has to come first."}, {"t": 181.77, "e": 183.28, "s": "Think for a moment."}, {"t": 186.83, "e": 192.59, "s": "Type the six card letters in the right order, from the first thing to the last thing."}, {"t": 193.59, "e": 200.78, "s": "The right order is K, T, M, D, W, R: plant, harvest, mill, lorry, wholesaler, duka."}, {"t": 201.33, "e": 203.98, "s": "Now look at the cards in that order."}, {"t": 204.28, "e": 207.65, "s": "Think about what happens to the maize in each one."}, {"t": 207.95, "e": 209.46, "s": "Think for a moment."}, {"t": 213.01, "e": 216.0, "s": "Some cards show the maize being made."}, {"t": 216.3, "e": 219.29, "s": "Other cards show it being moved to people."}, {"t": 219.59, "e": 223.64, "s": "Which card is the last one where the maize is being made?"}, {"t": 224.54, "e": 227.5, "s": "Here are the cards in the right order."}, {"t": 228.0, "e": 231.12, "s": "The line goes after card M, the mill."}, {"t": 231.42, "e": 235.26, "s": "That is the last card where the maize is being made."}, {"t": 235.76, "e": 239.09, "s": "Planting, harvesting and milling are making."}, {"t": 239.39, "e": 243.08, "s": "The lorry, the wholesaler and the duka are moving."}, {"t": 243.38, "e": 246.96, "s": "Both have business names, and you will meet them soon."}, {"t": 247.86, "e": 255.03, "s": "There is an extra video about tea in Mufindi, and an extra reading about sunflower in Singida."}, {"t": 255.33, "e": 257.57, "s": "They are for after the lesson."}, {"t": 257.87, "e": 261.58, "s": "The links are under the video, and you need the internet."}, {"t": 262.13, "e": 265.2, "s": "Now imagine workers on a tea hill."}, {"t": 265.5, "e": 267.02, "s": "Think for a moment."}, {"t": 270.57, "e": 274.71, "s": "Workers are picking tea leaves on a hill in Mufindi."}, {"t": 275.01, "e": 278.44, "s": "Are they making the tea, moving it, or selling it?"}, {"t": 279.44, "e": 283.45, "s": "They are making the tea, because they are growing and picking it."}, {"t": 284.35, "e": 286.29, "s": "Now a short case study."}, {"t": 286.59, "e": 289.77, "s": "Read it on your screen while I read it aloud."}, {"t": 290.07, "e": 293.76, "s": "Mzee Juma grows sunflower and sells the seed."}, {"t": 294.06, "e": 296.79, "s": "A small mill presses it into oil."}, {"t": 297.09, "e": 303.45, "s": "Trader Bi Amina takes 300 containers by lorry to a big shop in Dodoma."}, {"t": 303.75, "e": 306.31, "s": "The big shop sells to small shops."}, {"t": 306.61, "e": 309.81, "s": "Your mother buys one litre at the duka."}, {"t": 310.36, "e": 312.98, "s": "Think about the journey of the oil."}, {"t": 313.28, "e": 314.8, "s": "Think for a moment."}, {"t": 318.35, "e": 320.4, "s": "Which people produce the oil?"}, {"t": 320.7, "e": 323.36, "s": "And which people move the oil to your home?"}, {"t": 324.36, "e": 327.88, "s": "Mzee Juma and the oil mill produce the oil."}, {"t": 328.18, "e": 332.17, "s": "Bi Amina, the big shop and the duka move it to your home."}, {"t": 333.07, "e": 334.69, "s": "Now we Explain."}, {"t": 334.99, "e": 341.65, "s": "Open your Student’s Book at Chapter One, and find the heading Business processes, on page two."}, {"t": 342.2, "e": 347.83, "s": "Read the parts about production and distribution, and look at the example for each."}, {"t": 348.13, "e": 349.97, "s": "Look at the pictures too."}, {"t": 350.52, "e": 353.06, "s": "Pause the video now, and read."}, {"t": 353.36, "e": 355.7, "s": "Then press play, and answer."}, {"t": 356.25, "e": 357.43, "s": "Your turn."}, {"t": 357.73, "e": 361.89, "s": "Read page two, then answer the questions on your screen."}, {"t": 362.89, "e": 368.24, "s": "The book’s example of distribution is sugar from Mtibwa Sugar Company."}, {"t": 368.54, "e": 374.28, "s": "Its example of production is a tailor, who transforms fabric into clothes."}, {"t": 374.58, "e": 378.87, "s": "Figure 1.1 shows a fruits vendor, among others."}, {"t": 379.37, "e": 388.05, "s": "The book says that business activities involve four processes: production, distribution, exchange and consumption."}, {"t": 388.35, "e": 390.78, "s": "Today we learn the first two."}, {"t": 391.68, "e": 393.07, "s": "Now production."}, {"t": 393.37, "e": 402.14, "s": "The book says: production is transforming raw materials into finished products to satisfy human needs and wants."}, {"t": 402.44, "e": 404.63, "s": "Production, uzalishaji."}, {"t": 404.93, "e": 406.79, "s": "Say it aloud, twice."}, {"t": 412.34, "e": 415.35, "s": "Raw materials are what we start with."}, {"t": 415.65, "e": 417.57, "s": "Here, it is fabric."}, {"t": 418.07, "e": 421.78, "s": "The tailor transforms the fabric into clothing."}, {"t": 422.28, "e": 425.33, "s": "But production is not only factories."}, {"t": 425.63, "e": 428.64, "s": "A farmer growing maize is producing."}, {"t": 429.14, "e": 432.27, "s": "So is a fisherman on Lake Victoria."}, {"t": 432.77, "e": 435.97, "s": "So is a tailor sewing a school uniform."}, {"t": 436.47, "e": 439.59, "s": "And a hairdresser is producing a service."}, {"t": 440.14, "e": 443.49, "s": "Look at the question at the bottom of your screen."}, {"t": 443.79, "e": 445.3, "s": "Think for a moment."}, {"t": 448.85, "e": 452.33, "s": "Is a teacher teaching a class doing production?"}, {"t": 453.33, "e": 454.16, "s": "Yes."}, {"t": 454.46, "e": 457.94, "s": "A teacher produces a service, education."}, {"t": 458.24, "e": 461.85, "s": "Production includes services as well as goods."}, {"t": 462.75, "e": 464.54, "s": "Now distribution."}, {"t": 464.84, "e": 473.2, "s": "The book says: distribution is moving goods and services from where they are produced to where they are needed for consumption."}, {"t": 473.5, "e": 476.17, "s": "Distribution, usambazaji."}, {"t": 476.47, "e": 478.32, "s": "Say it aloud, twice."}, {"t": 483.87, "e": 490.64, "s": "The book’s example is sugar, moved from the factory to wholesalers, retailers and consumers."}, {"t": 491.14, "e": 493.95, "s": "Three kinds of people do distribution."}, {"t": 494.25, "e": 499.54, "s": "First, the transporter, such as a lorry driver or a boda boda rider."}, {"t": 500.04, "e": 509.58, "s": "Second, the wholesaler, who buys a very large amount, like 500 bags of flour, and sells large amounts to shopkeepers."}, {"t": 510.08, "e": 517.91, "s": "Third, the retailer, like the duka near your home, who sells small amounts, like one kilogram, to families."}, {"t": 518.46, "e": 521.79, "s": "Now an example that is not on the slide."}, {"t": 522.09, "e": 523.6, "s": "Think for a moment."}, {"t": 527.15, "e": 529.71, "s": "Which of these is a retailer?"}, {"t": 530.71, "e": 532.82, "s": "It is Mama Neema."}, {"t": 533.12, "e": 536.0, "s": "She sells small amounts to her neighbours."}, {"t": 536.3, "e": 544.26, "s": "The trader who sells fifty bags to each shop is a wholesaler, and the boda boda rider is a transporter."}, {"t": 545.16, "e": 548.66, "s": "Now let us see why distribution matters."}, {"t": 548.96, "e": 556.77, "s": "A farmer lives in Songea, and a family lives in Dar es Salaam, many hundreds of kilometres apart."}, {"t": 557.27, "e": 560.19, "s": "A lorry can carry goods between them."}, {"t": 560.49, "e": 562.0, "s": "Think for a moment."}, {"t": 565.55, "e": 567.73, "s": "Why do we need distribution?"}, {"t": 568.03, "e": 572.3, "s": "Write two sentences, and give an example from Tanzania."}, {"t": 573.3, "e": 578.65, "s": "The farmer cannot sell one kilogram to every family in Tanzania."}, {"t": 578.95, "e": 580.91, "s": "That is impossible!"}, {"t": 581.41, "e": 586.41, "s": "Distribution brings goods to people on time, and in small amounts."}, {"t": 586.91, "e": 591.28, "s": "Without it, goods spoil, or stay where people cannot buy them."}, {"t": 592.18, "e": 594.65, "s": "Now we put it all into one chain."}, {"t": 594.95, "e": 598.0, "s": "Say each word aloud as it appears."}, {"t": 598.5, "e": 601.0, "s": "It begins with the producer."}, {"t": 601.3, "e": 602.84, "s": "This is production."}, {"t": 603.34, "e": 605.36, "s": "Next comes transport."}, {"t": 605.86, "e": 607.65, "s": "Then the wholesaler."}, {"t": 608.15, "e": 609.9, "s": "Then the retailer."}, {"t": 610.2, "e": 612.72, "s": "These three are distribution."}, {"t": 613.22, "e": 617.06, "s": "At the end comes the consumer, who uses the product."}, {"t": 617.36, "e": 620.6, "s": "Copy the chain into your exercise book."}, {"t": 621.5, "e": 625.77, "s": "Here are five new words, in English and in Kiswahili."}, {"t": 626.07, "e": 627.88, "s": "Say each one aloud."}, {"t": 628.38, "e": 630.54, "s": "Production: uzalishaji."}, {"t": 631.04, "e": 633.73, "s": "Distribution: usambazaji."}, {"t": 634.23, "e": 636.53, "s": "Producer: mzalishaji."}, {"t": 637.03, "e": 640.08, "s": "Wholesaler: mfanyabiashara wa jumla."}, {"t": 640.58, "e": 643.91, "s": "Retailer: mfanyabiashara wa rejareja."}, {"t": 644.81, "e": 646.15, "s": "Now a check."}, {"t": 646.45, "e": 650.34, "s": "Think about the town, and about the factory far away."}, {"t": 650.64, "e": 652.15, "s": "Think for a moment."}, {"t": 655.7, "e": 663.38, "s": "What would happen to sugar prices and to the dukas in our town if lorries could not reach Kilombero for a month?"}, {"t": 664.38, "e": 668.71, "s": "Sugar would run out in the dukas, and its price would rise."}, {"t": 669.01, "e": 674.05, "s": "At the factory, the sugar would pile up, and the factory would lose money."}, {"t": 674.95, "e": 676.84, "s": "Now spot the mistake."}, {"t": 677.14, "e": 680.47, "s": "Read the statement about bread on your screen."}, {"t": 680.77, "e": 682.29, "s": "Think for a moment."}, {"t": 685.84, "e": 687.33, "s": "True or false?"}, {"t": 687.63, "e": 693.56, "s": "A shop that only sells bread but does not bake it is not part of any business process."}, {"t": 694.56, "e": 695.84, "s": "It is false."}, {"t": 696.14, "e": 702.01, "s": "The shop is a retailer, the last link that brings the bread to the people who eat it."}, {"t": 702.31, "e": 704.83, "s": "So it is part of distribution."}, {"t": 705.73, "e": 709.78, "s": "Now an exam-style question, like those in Necta."}, {"t": 710.08, "e": 712.15, "s": "It is worth four marks."}, {"t": 712.45, "e": 717.38, "s": "Write your answer in your exercise book, then type it on your screen."}, {"t": 717.68, "e": 719.19, "s": "Think for a moment."}, {"t": 722.74, "e": 726.64, "s": "Briefly explain the terms production and distribution."}, {"t": 727.64, "e": 735.03, "s": "Production is transforming raw materials into finished products to satisfy needs and wants."}, {"t": 735.33, "e": 741.92, "s": "Distribution is moving goods and services from where they are produced to where they are needed."}, {"t": 742.22, "e": 746.74, "s": "Check each part of your answer, and add any part that is missing."}, {"t": 747.64, "e": 749.3, "s": "Now we Elaborate."}, {"t": 749.6, "e": 753.44, "s": "Round one uses the sunflower oil case study."}, {"t": 753.74, "e": 759.25, "s": "Imagine a chain of five boxes from the farm in Singida to your home."}, {"t": 759.55, "e": 761.06, "s": "Think for a moment."}, {"t": 764.61, "e": 767.77, "s": "Which box comes right after the oil mill?"}, {"t": 768.07, "e": 770.33, "s": "Which boxes are production?"}, {"t": 770.63, "e": 773.43, "s": "And which boxes are distribution?"}, {"t": 774.43, "e": 779.63, "s": "The chain begins with the farmer in Singida, who grows the sunflower."}, {"t": 780.13, "e": 783.37, "s": "Then the oil mill, which presses the seeds."}, {"t": 783.67, "e": 786.3, "s": "These two boxes are production."}, {"t": 786.8, "e": 790.62, "s": "Next, Trader Bi Amina, with her lorry to Dodoma."}, {"t": 791.12, "e": 793.61, "s": "Then the big shop in Dodoma."}, {"t": 794.11, "e": 795.88, "s": "And last, the duka."}, {"t": 796.18, "e": 800.26, "s": "The trader, the big shop and the duka are distribution."}, {"t": 801.16, "e": 802.35, "s": "Round two."}, {"t": 802.65, "e": 808.11, "s": "Think about the ways goods travel around Tanzania, and where each way is used."}, {"t": 808.41, "e": 809.93, "s": "Think for a moment."}, {"t": 813.48, "e": 819.88, "s": "List three ways goods are transported in Tanzania, and say where each one is used."}, {"t": 820.88, "e": 823.87, "s": "A lorry, on roads between regions."}, {"t": 824.17, "e": 829.61, "s": "A train, on the SGR or Tazara railways, for long distances."}, {"t": 829.91, "e": 834.17, "s": "A boat or ship, on Lake Victoria and to Zanzibar."}, {"t": 834.47, "e": 839.57, "s": "A boda boda or bicycle, in villages and for short distances."}, {"t": 840.47, "e": 844.31, "s": "Now the big question, the Ultimate Assessment Question."}, {"t": 844.61, "e": 846.21, "s": "Work on your own."}, {"t": 846.51, "e": 852.76, "s": "Draw your chain in your exercise book, then type the boxes of your chain on your screen."}, {"t": 853.31, "e": 859.16, "s": "Draw the chain that brings sugar from a farm in Kilombero to a shop near your school."}, {"t": 859.46, "e": 862.19, "s": "Label production and distribution."}, {"t": 863.19, "e": 867.39, "s": "After the model answer, you will mark your own work with a code."}, {"t": 867.69, "e": 870.72, "s": "A tick means everything is correct."}, {"t": 871.22, "e": 873.93, "s": "S means a step is missing."}, {"t": 874.43, "e": 876.65, "s": "R means study this again."}, {"t": 877.55, "e": 879.79, "s": "Here is the model answer."}, {"t": 880.09, "e": 882.2, "s": "Check your chain against it."}, {"t": 882.7, "e": 886.13, "s": "A farmer in Kilombero grows sugarcane."}, {"t": 886.63, "e": 889.28, "s": "The sugar factory makes the sugar."}, {"t": 889.58, "e": 892.2, "s": "These two boxes are production."}, {"t": 892.7, "e": 895.56, "s": "A transporter carries it by lorry."}, {"t": 895.86, "e": 899.94, "s": "In the end, your family, the consumer, uses the sugar."}, {"t": 900.44, "e": 902.51, "s": "A wholesaler stores it."}, {"t": 903.01, "e": 906.59, "s": "And a retailer sells it in a shop near your school."}, {"t": 906.89, "e": 911.26, "s": "The lorry, the wholesaler and the retailer are distribution."}, {"t": 911.81, "e": 915.01, "s": "Add any missing step now, in a different colour."}, {"t": 915.56, "e": 918.87, "s": "Compare your chain with the model answer."}, {"t": 919.17, "e": 921.43, "s": "Which code do you give yourself?"}, {"t": 922.43, "e": 925.21, "s": "Well done for checking your own work."}, {"t": 926.11, "e": 927.96, "s": "Now we Evaluate."}, {"t": 928.26, "e": 930.48, "s": "This is the exit ticket."}, {"t": 930.78, "e": 933.87, "s": "Answer the five questions on your own."}, {"t": 934.17, "e": 936.33, "s": "Then you will hear the answers."}, {"t": 936.88, "e": 940.08, "s": "Answer all five questions on your own."}, {"t": 941.08, "e": 949.38, "s": "Question one: production is transforming raw materials into finished products to satisfy needs and wants."}, {"t": 949.88, "e": 955.55, "s": "Question two: distribution is moving goods and services to where they are needed."}, {"t": 956.05, "e": 961.83, "s": "Question three: any example of production, such as farming, fishing or tailoring."}, {"t": 962.33, "e": 968.73, "s": "Question four: a retailer buys from a wholesaler, and sells small amounts to consumers."}, {"t": 969.23, "e": 975.61, "s": "Question five: the tomatoes would rot, prices would fall, and farmers would lose income."}, {"t": 976.51, "e": 978.9, "s": "Now back to the guiding question."}, {"t": 979.2, "e": 980.72, "s": "Think for a moment."}, {"t": 984.27, "e": 987.98, "s": "How does a product get from where it is made to where we buy it?"}, {"t": 988.98, "e": 991.13, "s": "Production makes the product."}, {"t": 991.43, "e": 998.39, "s": "Distribution moves it through transporters, wholesalers and retailers to the people who need it."}, {"t": 998.94, "e": 1005.23, "s": "For homework, read about exchange and consumption in Chapter One of your Student’s Book."}, {"t": 1005.53, "e": 1009.01, "s": "Next lesson we learn these last two processes."}, {"t": 1009.56, "e": 1011.86, "s": "Thank you for working so well."}, {"t": 1012.16, "e": 1013.78, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 80.53, "resume": 80.78}, {"code": "C2", "t": 131.62, "resume": 131.87}, {"code": "C3", "t": 193.04, "resume": 193.29}, {"code": "C4", "t": 224.09, "resume": 224.24}, {"code": "C5", "t": 278.89, "resume": 279.14}, {"code": "C6", "t": 323.81, "resume": 324.06}, {"code": "C7", "t": 362.34, "resume": 362.59}, {"code": "C8", "t": 452.78, "resume": 453.03}, {"code": "C9", "t": 530.16, "resume": 530.41}, {"code": "C10", "t": 572.75, "resume": 573.0}, {"code": "C11", "t": 663.83, "resume": 664.08}, {"code": "C12", "t": 694.01, "resume": 694.26}, {"code": "C13", "t": 727.09, "resume": 727.34}, {"code": "C14", "t": 773.88, "resume": 774.13}, {"code": "C15", "t": 820.33, "resume": 820.58}, {"code": "C16", "t": 862.64, "resume": 862.89}, {"code": "C17", "t": 921.88, "resume": 922.13}, {"code": "C18", "t": 940.53, "resume": 940.78}, {"code": "C19", "t": 988.43, "resume": 988.68}], "questions": {"C1": {"title": "How did the tea get here?", "fields": [{"kind": "text", "label": "How did this tea get from a hill in Mufindi to a duka near you? Name the people it passed through.", "m": "A picker picked the green leaves on the hill, workers at a factory dried and packed the tea, a lorry driver carried it to town, and a shopkeeper sold it in a duka."}], "gate": "any", "hint": ""}, "C2": {"title": "Who handled the tea?", "fields": [{"kind": "choice", "opts": ["A doctor at a hospital", "A lorry driver", "A bank manager"], "a": 1, "label": "Which of these people handled the tea on its way to the duka?"}], "hint": "Think back over the journey of the tea, from the hill to the duka, one step at a time.", "alt": [{"title": "Who handled the sugar?", "fields": [{"kind": "choice", "opts": ["A worker at the sugar factory", "A pilot", "A football coach"], "a": 0, "label": "Sugar is made from sugarcane and sold in a duka. Which of these people handled the sugar on its way to the duka?"}]}, {"title": "Who handled the fish?", "fields": [{"kind": "choice", "opts": ["A hospital nurse", "A bank cashier", "A fisherman on the lake"], "a": 2, "label": "Fish caught in Lake Victoria are sold in a duka in town. Which of these people handled the fish on their way to the duka?"}]}], "gate": "check"}, "C3": {"title": "Order the six maize cards", "fields": [{"kind": "text", "label": "Type the six card letters in the right order, from the first thing to the last thing.", "a": "^\\s*k[^a-z]*t[^a-z]*m[^a-z]*d[^a-z]*w[^a-z]*r\\s*$", "eg": "K T M D W R", "m": "K, T, M, D, W, R"}], "hint": "Ask yourself what must happen before the maize can be milled, and start with that card.", "alt": [{"title": "Order the six rice steps", "fields": [{"kind": "text", "label": "Rice from Mbeya reaches a duka in Dar es Salaam. Type the six letters in the right order, first step to last step. A: A wholesaler stores the sacks and sells 20 sacks at a time to shops. B: A farmer in Mbeya plants rice in the rainy season. C: A lorry carries 100 sacks of rice to Dar es Salaam. D: Mama Zawadi’s duka sells rice by the kilogram to families. E: The rice is harvested and dried in the sun. F: The dry rice is taken to a mill and cleaned, ready to cook.", "a": "^\\s*b[^a-z]*e[^a-z]*f[^a-z]*c[^a-z]*a[^a-z]*d\\s*$", "eg": "B E F C A D", "m": "B, E, F, C, A, D"}]}, {"title": "Order the five tea steps", "fields": [{"kind": "text", "label": "Tea from Mufindi reaches a duka in town. Type the five letters in the right order, first step to last step. A: A shopkeeper sells packets of tea. B: Workers pick the green leaves on a hill. C: A lorry carries the packed tea to a town. D: A factory dries the leaves and packs the tea. E: A wholesaler buys many cartons of tea.", "a": "^\\s*b[^a-z]*d[^a-z]*c[^a-z]*e[^a-z]*a\\s*$", "eg": "B D C E A", "m": "B, D, C, E, A"}]}], "gate": "check"}, "C4": {"title": "Where does the making stop?", "fields": [{"kind": "choice", "opts": ["D, the lorry", "T, the harvest", "M, the mill"], "a": 2, "label": "Some cards show the maize being MADE. Other cards show it being MOVED to people. Which card is the last one where the maize is being made?"}], "hint": "Look at what each card does to the maize. Which is the last card that changes the maize itself?", "alt": [{"title": "Where does the making stop for eggs?", "fields": [{"kind": "choice", "opts": ["A lorry carries the eggs to town", "The farmer keeps hens and collects the eggs", "A duka sells the eggs one by one"], "a": 1, "label": "A farmer keeps hens and collects the eggs. A lorry carries the eggs to town. A wholesaler sells trays of eggs to dukas. A duka sells the eggs one by one. Which is the last step where the eggs are being MADE?"}]}, {"title": "Where does the making stop for tea?", "fields": [{"kind": "choice", "opts": ["A lorry carries the tea to a town", "A shopkeeper sells the tea", "A factory dries and packs the tea"], "a": 2, "label": "Workers pick tea leaves. A factory dries and packs the tea. A lorry carries the tea to a town. A shopkeeper sells it. Which is the last step where the tea is being MADE?"}]}], "gate": "check"}, "C5": {"title": "Picking tea leaves", "fields": [{"kind": "choice", "opts": ["Moving the tea to the shops", "Making the tea", "Selling the tea to families"], "a": 1, "label": "Workers are picking tea leaves on a hill in Mufindi. What are they doing?"}], "hint": "Think about the six maize cards. Does picking change the crop, or carry it to people?", "alt": [{"title": "Tea in sacks on a lorry", "fields": [{"kind": "choice", "opts": ["Making the tea", "Moving the tea", "Growing the tea"], "a": 1, "label": "Workers load sacks of picked tea leaves on a lorry that goes to the factory. What are they doing?"}]}, {"title": "Drying tea in a factory", "fields": [{"kind": "choice", "opts": ["Moving the tea to a duka", "Selling the tea", "Making the tea"], "a": 2, "label": "Workers in a factory dry the tea leaves and pack them in boxes. What are they doing?"}]}], "gate": "check"}, "C6": {"title": "Sunflower oil: who does what?", "fields": [{"kind": "choice", "opts": ["Bi Amina and the big shop", "Mzee Juma and the oil mill", "The big shop and the duka"], "a": 1, "label": "Which people PRODUCE the oil?"}, {"kind": "choice", "opts": ["Mzee Juma and the oil mill", "Mzee Juma and Bi Amina", "Bi Amina, the big shop and the duka"], "a": 2, "label": "Which people MOVE the oil to your home?"}], "hint": "Read the story again. For each person, ask: does this person make the oil, or only carry it or sell it on?", "alt": [{"title": "Milk: who makes it, who moves it?", "fields": [{"kind": "choice", "opts": ["The farmer and the dairy plant", "The lorry driver and the duka", "The dairy plant and the duka"], "a": 0, "label": "A farmer in Arusha keeps cows. A dairy plant packs the milk. A lorry driver takes it to Dodoma, and a duka sells it to families. Which people PRODUCE the packed milk?"}, {"kind": "choice", "opts": ["The farmer and the dairy plant", "The farmer and the lorry driver", "The lorry driver and the duka"], "a": 2, "label": "In the same story, which people MOVE the milk to families?"}]}, {"title": "Bananas: who makes, who moves?", "fields": [{"kind": "choice", "opts": ["The lorry driver", "The farmer", "The trader"], "a": 1, "label": "A farmer in Kagera grows bananas. A lorry driver carries them to Mwanza. A wholesaler sells whole bunches to traders, and a trader sells them to families. Which person PRODUCES the bananas?"}, {"kind": "choice", "opts": ["The farmer only", "The wholesaler only", "The lorry driver, the wholesaler and the trader"], "a": 2, "label": "In the same story, which people MOVE the bananas to families?"}]}], "gate": "check"}, "C7": {"title": "Your book: production and distribution", "read": {"book": "Business Studies Student’s Book Form One", "pages": "2", "look": "Find the heading Business processes. Read the parts called Production and Distribution, and notice the example the book gives for each one. Look at Figure 1.1 on the same page too."}, "fields": [{"kind": "choice", "opts": ["Kilombero Sugar Company", "Mtibwa Sugar Company", "Kagera Sugar Company"], "a": 1, "label": "Which company’s sugar does the book use as its example of distribution?"}, {"kind": "choice", "opts": ["Fabric", "Maize flour", "Sugarcane"], "a": 0, "label": "In the book’s example of production, what does a tailor transform into clothes?"}, {"kind": "choice", "opts": ["A sugar factory", "A bus station", "A fruits vendor"], "a": 2, "label": "Which of these businesses is shown in Figure 1.1?"}, {"kind": "text", "label": "In your own words: what does the book say that distribution is?", "m": "Moving goods and services from where they are produced to where they are needed for consumption."}], "hint": "Find the headings Production and Distribution on page 2. Read the example under each one, and look closely at the pictures of Figure 1.1.", "alt": [{"title": "Your book: more about page 2", "fields": [{"kind": "choice", "opts": ["Morogoro Region", "Singida Region", "Iringa Region"], "a": 0, "label": "In which region is the sugar company in the book’s distribution example?"}, {"kind": "choice", "opts": ["A school desk", "A dress", "A bag of sugar"], "a": 1, "label": "Which of these does the book list as something a tailor makes?"}, {"kind": "choice", "opts": ["A carpenter making furniture", "A tailor sewing a dress", "A farmer harvesting maize"], "a": 0, "label": "Which of these businesses is shown in Figure 1.1?"}, {"kind": "text", "label": "In your own words: what does the book say that production is?", "m": "Transforming raw materials into finished products to satisfy human needs and wants."}]}, {"title": "Your book: the sugar and the tailor", "fields": [{"kind": "choice", "opts": ["Only back to the farmers", "To wholesalers, retailers or consumers", "Only to the factory shop"], "a": 1, "label": "Where does the book say the manufactured sugar goes?"}, {"kind": "choice", "opts": ["Curtains", "Flour", "Cooking oil"], "a": 0, "label": "Which of these does the book give as a finished product made from fabric?"}, {"kind": "choice", "opts": ["A bank", "A bus", "A carpenter making furniture"], "a": 2, "label": "Figure 1.1 shows a small retail shop, a fruits vendor and a third business. Which one is the third?"}, {"kind": "text", "label": "In your own words: write one example that the book gives for distribution.", "m": "Sugar moved from Mtibwa Sugar Company in Morogoro Region to wholesalers, retailers or consumers."}]}], "gate": "check"}, "C8": {"title": "Is teaching production?", "fields": [{"kind": "choice", "opts": ["Yes: the teacher produces a service, education", "No: teachers do not make anything", "No: production is only done in factories"], "a": 0, "label": "Is a teacher teaching a class doing production?"}], "hint": "Look again at the last example on the slide: the hairdresser.", "alt": [{"title": "Is nursing production?", "fields": [{"kind": "choice", "opts": ["No: nurses do not make anything", "No: production is only done in factories", "Yes: the nurse produces a service, health care"], "a": 2, "label": "Is a nurse treating patients at a clinic doing production?"}]}, {"title": "Is photography production?", "fields": [{"kind": "choice", "opts": ["Yes: the photographer produces a service", "No: photographers do not make anything", "No: production is only farming"], "a": 0, "label": "Is a photographer taking photos at a wedding doing production?"}]}], "gate": "check"}, "C9": {"title": "Who is the retailer?", "fields": [{"kind": "choice", "opts": ["A trader who buys 500 bags of rice and sells 50 bags to each shop", "Mama Neema, who sells rice by the cup to her neighbours", "A boda boda rider who carries onions to a market"], "a": 1, "label": "Which of these is a retailer?"}], "hint": "Think about how much each person sells, and who buys from them.", "alt": [{"title": "Who is the wholesaler?", "fields": [{"kind": "choice", "opts": ["A woman who sells fried fish by the piece at the lakeside", "A man who buys 200 boxes of fish and sells 20 boxes at a time to dukas", "A lorry driver who carries fish to town"], "a": 1, "label": "Which of these is a wholesaler?"}]}, {"title": "Who is the transporter?", "fields": [{"kind": "choice", "opts": ["A shopkeeper who sells bread to children", "A trader who buys 300 bags of beans and sells them to shops", "A driver who carries bags of beans from the farm to the town"], "a": 2, "label": "Which of these is a transporter?"}]}], "gate": "check"}, "C10": {"title": "Why do we need distribution?", "fields": [{"kind": "text", "label": "Write two sentences: why do we need distribution? Give an example from Tanzania.", "m": "Producers and buyers are often far apart. For example, a farmer in Songea cannot sell one kilogram of maize to every family in Dar es Salaam. Distribution brings goods to people on time and in small amounts. Without it, goods spoil or stay where people cannot buy them."}], "gate": "any", "hint": ""}, "C11": {"title": "No lorries for a month", "fields": [{"kind": "choice", "opts": ["It would rise, because sugar would run out", "It would fall, because there would be too much sugar", "It would stay the same"], "a": 0, "label": "What would happen to the price of sugar in the dukas in town?"}, {"kind": "choice", "opts": ["The factory would sell more sugar than before", "The sugar would pile up and the factory would lose money", "The sugar would reach the dukas by another way at once"], "a": 1, "label": "What would happen to the sugar at the factory in Kilombero?"}], "hint": "Think about what happens in town when no new sugar arrives, and what happens at the factory when sugar cannot leave.", "alt": [{"title": "No lorries to the lake for a month", "fields": [{"kind": "choice", "opts": ["It would rise, because fish would run out", "It would fall, because there would be too much fish", "It would stay the same"], "a": 0, "label": "Fishermen on Lake Victoria sell their fish to traders whose lorries take it to Dodoma. Suppose no lorries could reach the lake for a month. What would happen to the price of fish in the dukas in Dodoma?"}, {"kind": "choice", "opts": ["The fishermen could sell more fish than before", "The fish would pile up and the fishermen would lose money", "The fish would reach Dodoma another way at once"], "a": 1, "label": "In the same story, what would happen to the fish at the lake?"}]}, {"title": "No lorries to the oil mill for a month", "fields": [{"kind": "choice", "opts": ["It would rise, because oil would run out", "It would fall, because there would be too much oil", "It would stay the same"], "a": 0, "label": "A mill in Singida sells cooking oil to dukas in Dodoma by lorry. Suppose no lorries could reach the mill for a month. What would happen to the price of oil in the dukas in Dodoma?"}, {"kind": "choice", "opts": ["The mill would sell more oil than before", "The oil would pile up and the mill would lose money", "The oil would reach Dodoma another way at once"], "a": 1, "label": "In the same story, what would happen to the oil at the mill?"}]}], "gate": "check"}, "C12": {"title": "The bread shop: true or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "a": 1, "label": "A shop that only sells bread but does not bake it is not part of any business process."}], "hint": "Ask yourself what the shop does to help the bread reach the people who eat it.", "alt": [{"title": "Factories only: true or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "a": 1, "label": "Production means only work done in factories."}]}, {"title": "Farmer and driver: true or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "a": 0, "label": "A farmer who grows maize and a lorry driver who carries the flour are both part of business processes."}]}], "gate": "check"}, "C13": {"title": "Explain production and distribution", "fields": [{"kind": "text", "label": "Production is...", "m": "Transforming raw materials into finished products to satisfy human needs and wants."}, {"kind": "text", "label": "Distribution is...", "m": "Moving goods and services from where they are produced to where they are needed for consumption."}], "gate": "any", "hint": ""}, "C14": {"title": "Round one: the sunflower chain", "fields": [{"kind": "choice", "opts": ["The big shop in Dodoma", "The duka near your home", "Trader Bi Amina, with her lorry to Dodoma"], "a": 2, "label": "In the chain for sunflower oil, which box comes right after the oil mill?"}, {"kind": "choice", "opts": ["The farmer and the oil mill", "The oil mill and the trader", "The big shop and the duka"], "a": 0, "label": "Which boxes are PRODUCTION?"}, {"kind": "choice", "opts": ["The farmer, the oil mill and the trader", "The trader, the big shop and the duka", "Only the trader"], "a": 1, "label": "Which boxes are DISTRIBUTION?"}], "hint": "Follow the oil through the case study, one step at a time. Ask who makes it and who only moves it.", "alt": [{"title": "Round one: a chain for rice", "fields": [{"kind": "choice", "opts": ["The wholesaler in Mwanza", "The trader with a lorry", "The duka"], "a": 1, "label": "Rice: a farmer in Mbeya grows it, a mill cleans it, a trader’s lorry carries it to Mwanza, a wholesaler sells it to dukas, and a duka sells it to families. Which box comes right after the mill?"}, {"kind": "choice", "opts": ["The farmer and the mill", "The mill and the trader", "The wholesaler and the duka"], "a": 0, "label": "In the same rice chain, which boxes are PRODUCTION?"}, {"kind": "choice", "opts": ["The farmer, the mill and the trader", "Only the duka", "The trader, the wholesaler and the duka"], "a": 2, "label": "In the same rice chain, which boxes are DISTRIBUTION?"}]}, {"title": "Round one: a chain for tea", "fields": [{"kind": "choice", "opts": ["The lorry", "The wholesaler", "The duka"], "a": 0, "label": "Tea: workers pick it in Mufindi, a factory dries and packs it, a lorry carries it to Dar es Salaam, a wholesaler sells cartons to dukas, and a duka sells packets to families. Which box comes right after the factory?"}, {"kind": "choice", "opts": ["The lorry and the wholesaler", "The pickers and the factory", "The wholesaler and the duka"], "a": 1, "label": "In the same tea chain, which boxes are PRODUCTION?"}, {"kind": "choice", "opts": ["The lorry, the wholesaler and the duka", "The pickers and the factory", "Only the lorry"], "a": 0, "label": "In the same tea chain, which boxes are DISTRIBUTION?"}]}], "gate": "check"}, "C15": {"title": "Ways to move goods", "fields": [{"kind": "text", "label": "List three ways goods are transported in Tanzania, and say where each one is used.", "m": "For example: a lorry on the roads between regions; a train on the SGR or TAZARA railway for long distances; a boat or ship on Lake Victoria or to Zanzibar; a boda boda or bicycle in villages and for short distances."}], "gate": "any", "hint": ""}, "C16": {"title": "The big question: sugar from Kilombero", "fields": [{"kind": "text", "label": "Write the chain that brings sugar from a farm in Kilombero to a shop near your school, from the first box to the last. Use arrows.", "m": "Farmer in Kilombero (sugarcane) → sugar factory → transporter (lorry) → wholesaler → retailer (shop near school). The consumer, your family, uses the sugar."}, {"kind": "text", "label": "Which boxes are production, and which are distribution?", "m": "Production: the farmer grows sugarcane and the factory makes sugar. Distribution: the lorry carries it, a wholesaler stores it, and a retailer sells it near the school."}], "uaq": true, "gate": "any", "hint": ""}, "C17": {"title": "Mark your own answer", "fields": [{"kind": "choice", "opts": ["All correct", "A step is missing", "I need to study this again"], "label": "Compare your chain with the model answer. Which code do you give yourself?"}], "gate": "any", "hint": ""}, "C18": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["Moving goods from where they are made to where they are needed", "Transforming raw materials into finished products to satisfy human needs and wants", "Buying and selling goods in a market"], "a": 1, "label": "1. What is production?"}, {"kind": "choice", "opts": ["Moving goods and services from where they are produced to where they are needed for consumption", "Making goods from raw materials", "Using goods to satisfy our needs"], "a": 0, "label": "2. What is distribution?"}, {"kind": "choice", "opts": ["A lorry carrying flour to Dar es Salaam", "A duka selling sugar", "A farmer growing maize"], "a": 2, "label": "3. Which of these is an example of production in Tanzania?"}, {"kind": "choice", "opts": ["It grows crops and sells them to the mill", "It buys from a wholesaler and sells small amounts to consumers", "It carries goods by lorry between regions"], "a": 1, "label": "4. What is the role of a retailer in distribution?"}, {"kind": "choice", "opts": ["Their tomatoes would rot, prices would fall and they would lose income", "They would earn more money for their tomatoes", "Nothing would change for them"], "a": 0, "label": "5. What would happen to tomato farmers in Iringa if lorries stopped going to Dar es Salaam?"}], "exit": true, "gate": "any", "hint": ""}, "C19": {"title": "From the maker to the buyer", "fields": [{"kind": "text", "label": "How does a product get from where it is made to where we buy it?", "m": "Production makes the product; distribution moves it through transporters, wholesalers and retailers to the people who need it."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s4_4": "shots/s4_4.webp", "s4_5": "shots/s4_5.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s14_4": "shots/s14_4.webp", "s14_5": "shots/s14_5.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s15_4": "shots/s15_4.webp", "s15_5": "shots/s15_5.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s21_0": "shots/s21_0.webp", "s21_1": "shots/s21_1.webp", "s21_2": "shots/s21_2.webp", "s21_3": "shots/s21_3.webp", "s22_0": "shots/s22_0.webp", "s22_1": "shots/s22_1.webp", "s22_2": "shots/s22_2.webp", "s22_3": "shots/s22_3.webp", "s22_4": "shots/s22_4.webp", "s22_5": "shots/s22_5.webp", "s23_0": "shots/s23_0.webp", "s23_1": "shots/s23_1.webp", "s23_2": "shots/s23_2.webp", "s23_3": "shots/s23_3.webp", "s23_4": "shots/s23_4.webp", "s23_5": "shots/s23_5.webp", "s24_0": "shots/s24_0.webp", "s24_1": "shots/s24_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Business Studies L002';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l002-business-studies-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L002', title: 'Production and distribution', subject: 'Business Studies'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Business Studies', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Business Studies  ·  L002 Production and distribution', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L002 Production and distribution  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L002 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L002 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
