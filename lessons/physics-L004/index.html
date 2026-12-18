@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field trip: Physics at work in our community: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/Category:Hydraulic_presses" target="_blank" rel="noopener">Photos: hydraulic presses (Wikimedia Commons)</a><a href="https://commons.wikimedia.org/wiki/Category:Hydraulic_jacks" target="_blank" rel="noopener">Photos: hydraulic jacks (Wikimedia Commons)</a><a href="https://en.wikipedia.org/wiki/Hydraulic_jack" target="_blank" rel="noopener">Wikipedia: Hydraulic jack</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Physics</div>
+  <h1>Field trip: Physics at work in our community</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>A field trip you make on your own: six devices from a garage, a maize mill and a health centre, and the branch of Physics behind each one. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Physics Student’s Book. The links under the video need the internet.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/Category:Hydraulic_presses" target="_blank" rel="noopener">Photos: hydraulic presses (Wikimedia Commons)</a><a href="https://commons.wikimedia.org/wiki/Category:Hydraulic_jacks" target="_blank" rel="noopener">Photos: hydraulic jacks (Wikimedia Commons)</a><a href="https://en.wikipedia.org/wiki/Hydraulic_jack" target="_blank" rel="noopener">Wikipedia: Hydraulic jack</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 885.54, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 29.02, "k": "s2_0"}, {"t": 42.27, "k": "s3_0"}, {"t": 52.72, "k": "s4_0"}, {"t": 74.11, "k": "s4_1"}, {"t": 82.65, "k": "s5_0"}, {"t": 113.95, "k": "s5_1"}, {"t": 124.08, "k": "s6_0"}, {"t": 148.18, "k": "s6_1"}, {"t": 191.58, "k": "s7_0"}, {"t": 392.23, "k": "s8_0"}, {"t": 398.83, "k": "s9_0"}, {"t": 406.16, "k": "s9_1"}, {"t": 427.37, "k": "s9_2"}, {"t": 436.98, "k": "s9_3"}, {"t": 450.77, "k": "s10_0"}, {"t": 457.93, "k": "s10_1"}, {"t": 460.95, "k": "s10_2"}, {"t": 463.15, "k": "s10_3"}, {"t": 465.87, "k": "s10_4"}, {"t": 471.06, "k": "s10_5"}, {"t": 495.74, "k": "s11_0"}, {"t": 502.71, "k": "s11_1"}, {"t": 509.16, "k": "s11_2"}, {"t": 515.7, "k": "s11_3"}, {"t": 522.03, "k": "s11_4"}, {"t": 528.29, "k": "s11_5"}, {"t": 534.77, "k": "s11_6"}, {"t": 541.05, "k": "s12_0"}, {"t": 556.29, "k": "s12_1"}, {"t": 562.61, "k": "s13_0"}, {"t": 579.73, "k": "s13_1"}, {"t": 591.85, "k": "s14_0"}, {"t": 611.83, "k": "s14_1"}, {"t": 628.63, "k": "s15_0"}, {"t": 651.32, "k": "s15_1"}, {"t": 669.26, "k": "s16_0"}, {"t": 689.09, "k": "s16_1"}, {"t": 706.48, "k": "s17_0"}, {"t": 744.86, "k": "s18_0"}, {"t": 751.07, "k": "s18_1"}, {"t": 755.32, "k": "s18_2"}, {"t": 769.86, "k": "s18_3"}, {"t": 787.55, "k": "s19_0"}, {"t": 839.64, "k": "s20_0"}], "captions": [{"t": 0.6, "e": 3.82, "s": "Hello, and welcome to Form One Physics."}, {"t": 4.37, "e": 7.02, "s": "I will guide you through this lesson."}, {"t": 7.57, "e": 12.2, "s": "Today is a field trip, with a difference: you make it on your own."}, {"t": 12.75, "e": 18.04, "s": "We look for Physics at work in garages, maize mills and health centres."}, {"t": 18.59, "e": 23.56, "s": "You need your exercise book, a pencil and your Physics Student’s Book."}, {"t": 24.11, "e": 27.01, "s": "When the video stops, it is your turn."}, {"t": 27.31, "e": 28.57, "s": "Let’s begin."}, {"t": 29.47, "e": 31.26, "s": "We have five stages:"}, {"t": 31.56, "e": 35.91, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 36.46, "e": 41.82, "s": "Keep one question in mind: where can we see Physics at work in our community?"}, {"t": 42.72, "e": 48.35, "s": "By the end, you will record devices, and link each one to a branch of Physics."}, {"t": 48.65, "e": 52.27, "s": "You will also explain how a hydraulic jack works."}, {"t": 53.17, "e": 54.88, "s": "Now we Engage."}, {"t": 55.18, "e": 56.61, "s": "Look at the picture."}, {"t": 56.91, "e": 59.28, "s": "A jack lifts a whole car."}, {"t": 59.83, "e": 61.94, "s": "Think about your own town."}, {"t": 62.24, "e": 63.76, "s": "Think for a moment."}, {"t": 67.31, "e": 71.36, "s": "Where in your town could you see machines like these working?"}, {"t": 71.66, "e": 73.26, "s": "Name two places."}, {"t": 74.26, "e": 79.17, "s": "You may have named a garage, a maize mill, a workshop or a hospital."}, {"t": 79.47, "e": 82.2, "s": "Physics is at work in all of them."}, {"t": 83.1, "e": 86.77, "s": "Here is a sentence frame to use all lesson:"}, {"t": 87.07, "e": 90.8, "s": "At the, blank, I saw a, blank, that uses, blank."}, {"t": 91.35, "e": 93.2, "s": "Say it aloud, twice."}, {"t": 98.75, "e": 101.68, "s": "Now read the question on the slide."}, {"t": 101.98, "e": 103.49, "s": "Think for a moment."}, {"t": 107.04, "e": 109.5, "s": "A jack lifts a heavy car."}, {"t": 109.8, "e": 113.1, "s": "Which branch of Physics studies forces like this?"}, {"t": 114.1, "e": 115.28, "s": "Mechanics."}, {"t": 115.58, "e": 118.69, "s": "It studies forces, motion and pressure."}, {"t": 119.24, "e": 123.63, "s": "A jack pushes a heavy car up, so it belongs to mechanics."}, {"t": 124.53, "e": 126.11, "s": "Now we Explore."}, {"t": 126.41, "e": 131.23, "s": "A field trip is a planned visit to a real place, to learn from it."}, {"t": 131.53, "e": 134.41, "s": "First, the five rules on the slide."}, {"t": 134.96, "e": 137.48, "s": "Tell an adult where you are going."}, {"t": 137.78, "e": 140.45, "s": "Listen to the owner or guide."}, {"t": 140.75, "e": 143.22, "s": "Touch nothing without permission."}, {"t": 143.52, "e": 145.19, "s": "Walk, never run."}, {"t": 145.49, "e": 147.83, "s": "And ask questions politely."}, {"t": 148.33, "e": 155.84, "s": "A field trip also has jobs: leader, recorder, questioner, timekeeper, safety monitor and sketcher."}, {"t": 156.14, "e": 158.4, "s": "On your own, you do them all."}, {"t": 158.95, "e": 162.43, "s": "Now imagine that you are at a maize mill."}, {"t": 162.73, "e": 164.25, "s": "Think for a moment."}, {"t": 167.8, "e": 171.74, "s": "At the maize mill, the owner points to a line on the floor."}, {"t": 172.04, "e": 173.43, "s": "What should you do?"}, {"t": 174.43, "e": 177.44, "s": "Stand behind the line, and touch nothing."}, {"t": 177.74, "e": 180.53, "s": "The owner knows where the danger is."}, {"t": 181.08, "e": 188.44, "s": "Copy the five rules at the top of your observation sheet, and add: stand behind the line the owner shows."}, {"t": 188.74, "e": 191.13, "s": "Tick them before every visit."}, {"t": 192.03, "e": 199.52, "s": "Before you study the devices, read what your textbook says about Physics in hospitals and in industry."}, {"t": 200.07, "e": 206.62, "s": "Open your Form One Physics Student’s Book at page 7, to the part called In hospital."}, {"t": 206.92, "e": 211.1, "s": "Then turn to page 11, to the part called Industry."}, {"t": 211.65, "e": 212.82, "s": "Your turn."}, {"t": 213.12, "e": 218.48, "s": "Read pages 7 and 11, then answer the questions on your screen."}, {"t": 219.48, "e": 225.35, "s": "The book names ultrasound machines, as well as X-ray machines, for hospitals."}, {"t": 225.65, "e": 229.08, "s": "People who work them must understand Physics."}, {"t": 229.63, "e": 233.47, "s": "For industry, it names sawmills, cranes and spanners."}, {"t": 233.77, "e": 237.25, "s": "So Physics is not only in laboratories."}, {"t": 237.8, "e": 243.3, "s": "Now we study six devices, from a garage, a maize mill and a health centre."}, {"t": 243.85, "e": 247.54, "s": "The table on the slide is your observation sheet."}, {"t": 247.84, "e": 256.57, "s": "Draw it in your exercise book, with four columns: device, what it does, the energy it uses, and its branch of Physics."}, {"t": 257.12, "e": 259.78, "s": "Fill in one row for each device."}, {"t": 260.33, "e": 264.92, "s": "Device one is a hydraulic jack, jeki ya haidroliki."}, {"t": 265.22, "e": 271.49, "s": "In a garage, a mechanic pumps the handle, and oil pushes a piston that lifts a car."}, {"t": 271.79, "e": 274.03, "s": "The mechanic’s push powers it."}, {"t": 274.58, "e": 278.53, "s": "Device two is an air compressor, pampu ya hewa."}, {"t": 278.83, "e": 283.16, "s": "It squeezes air into a tank, and blows it into tyres."}, {"t": 283.46, "e": 285.87, "s": "An electric motor powers it."}, {"t": 286.42, "e": 292.2, "s": "Device three is a maize mill motor and belt, mota ya mashine ya kusaga."}, {"t": 292.5, "e": 297.52, "s": "The motor turns a belt and pulleys, and they spin the grinding stones."}, {"t": 297.82, "e": 300.1, "s": "Electricity powers it."}, {"t": 300.65, "e": 302.16, "s": "Think for a moment."}, {"t": 305.71, "e": 309.04, "s": "Choose the branch of Physics for each device."}, {"t": 310.04, "e": 314.2, "s": "The jack is mechanics, because a push moves the piston."}, {"t": 314.5, "e": 319.56, "s": "The compressor is mechanics too: it squeezes air to a higher pressure."}, {"t": 320.11, "e": 327.77, "s": "The mill motor is electricity and magnetism, and the belt and pulleys that it turns are mechanics."}, {"t": 328.32, "e": 331.6, "s": "Device four is a weighing scale, mizani."}, {"t": 331.9, "e": 336.83, "s": "A sack of maize pulls down on a spring, and a pointer shows the mass."}, {"t": 337.13, "e": 339.6, "s": "The weight of the load powers it."}, {"t": 340.15, "e": 344.38, "s": "Device five is a clinical thermometer, kipimajoto."}, {"t": 344.68, "e": 349.69, "s": "A nurse puts it under the tongue, and it shows the temperature of the body."}, {"t": 349.99, "e": 352.51, "s": "The heat of the body powers it."}, {"t": 353.06, "e": 357.52, "s": "Device six is an X-ray machine, mashine ya eksirei."}, {"t": 357.82, "e": 362.38, "s": "It sends X-rays through the body, to make a picture of the bones."}, {"t": 362.68, "e": 364.96, "s": "Electricity powers it."}, {"t": 365.51, "e": 367.03, "s": "Think for a moment."}, {"t": 370.58, "e": 373.91, "s": "Choose the branch of Physics for each device."}, {"t": 374.91, "e": 379.2, "s": "The scale is mechanics, because the load pulls on a spring."}, {"t": 379.5, "e": 381.8, "s": "The thermometer is heat."}, {"t": 382.35, "e": 391.78, "s": "The X-ray machine is atomic physics, because X-rays are radiation, and atomic physics studies atoms and radiation."}, {"t": 392.68, "e": 396.31, "s": "Under the video are two links for after the lesson."}, {"t": 396.61, "e": 398.38, "s": "You need the internet."}, {"t": 399.28, "e": 400.9, "s": "Now we Explain."}, {"t": 401.2, "e": 405.81, "s": "The hydraulic jack has a small piston and a large piston."}, {"t": 406.31, "e": 407.48, "s": "Step one."}, {"t": 407.78, "e": 411.28, "s": "The mechanic pushes the small piston down."}, {"t": 411.58, "e": 414.54, "s": "Think about what is inside the jack."}, {"t": 414.84, "e": 416.36, "s": "Think for a moment."}, {"t": 419.91, "e": 423.41, "s": "The mechanic pushes the small piston down."}, {"t": 423.71, "e": 426.52, "s": "What does it push on, inside the jack?"}, {"t": 427.52, "e": 429.59, "s": "It pushes on the oil."}, {"t": 429.89, "e": 436.63, "s": "The oil cannot be squeezed into a smaller space, so it passes the push on to the big piston."}, {"t": 437.13, "e": 444.07, "s": "The big piston is much wider, so the oil pushes on it with a much bigger force, and the car lifts."}, {"t": 444.37, "e": 447.4, "s": "This is mechanics: force and pressure."}, {"t": 447.7, "e": 450.32, "s": "We calculate it in Term Two."}, {"t": 451.22, "e": 455.68, "s": "Now a worked example: one row of the observation sheet."}, {"t": 455.98, "e": 457.58, "s": "Follow the arrows."}, {"t": 458.08, "e": 460.6, "s": "The device is a maize mill."}, {"t": 461.1, "e": 462.8, "s": "It grinds maize."}, {"t": 463.3, "e": 465.52, "s": "It uses electricity."}, {"t": 466.02, "e": 470.71, "s": "Its branch is electricity and magnetism, with mechanics."}, {"t": 471.21, "e": 474.88, "s": "The motor is electricity and magnetism."}, {"t": 475.18, "e": 478.68, "s": "The belt turns the stones, and that is mechanics."}, {"t": 479.23, "e": 485.55, "s": "Now say it with the frame: at the maize mill, I saw a motor that uses electricity."}, {"t": 486.1, "e": 491.69, "s": "On a real visit, an expert’s time is short, so prepare your questions first."}, {"t": 491.99, "e": 495.29, "s": "For example: why is oil used in the jack?"}, {"t": 496.19, "e": 500.25, "s": "Here are six new words, with their Kiswahili names."}, {"t": 500.55, "e": 502.36, "s": "Say each one aloud."}, {"t": 502.86, "e": 504.03, "s": "Field trip."}, {"t": 504.33, "e": 506.38, "s": "Ziara ya mafunzo."}, {"t": 506.68, "e": 508.81, "s": "A planned visit, to learn."}, {"t": 509.31, "e": 510.72, "s": "Observation."}, {"t": 511.02, "e": 512.43, "s": "Uchunguzi."}, {"t": 512.73, "e": 515.35, "s": "Careful watching and recording."}, {"t": 515.85, "e": 517.2, "s": "Application."}, {"t": 517.5, "e": 518.76, "s": "Matumizi."}, {"t": 519.06, "e": 521.68, "s": "A practical use of an idea."}, {"t": 522.18, "e": 523.25, "s": "Device."}, {"t": 523.55, "e": 524.59, "s": "Kifaa."}, {"t": 524.89, "e": 527.94, "s": "A tool or machine made for a purpose."}, {"t": 528.44, "e": 529.45, "s": "Workshop."}, {"t": 529.75, "e": 530.98, "s": "Karakana."}, {"t": 531.28, "e": 534.42, "s": "A place where things are made or repaired."}, {"t": 534.92, "e": 535.9, "s": "Garage."}, {"t": 536.2, "e": 537.5, "s": "Gereji."}, {"t": 537.8, "e": 540.6, "s": "A place where vehicles are repaired."}, {"t": 541.5, "e": 543.31, "s": "Now three quick checks."}, {"t": 543.61, "e": 546.79, "s": "The first is about getting ready for a visit."}, {"t": 547.09, "e": 548.6, "s": "Think for a moment."}, {"t": 552.15, "e": 555.44, "s": "Why should you prepare questions before a visit?"}, {"t": 556.44, "e": 562.16, "s": "You prepare questions to use the expert’s time well, and to get useful information."}, {"t": 563.06, "e": 564.95, "s": "Now spot the mistake."}, {"t": 565.25, "e": 568.2, "s": "Think about the statement on the slide."}, {"t": 568.5, "e": 570.01, "s": "Think for a moment."}, {"t": 573.56, "e": 576.21, "s": "Is the statement true or false?"}, {"t": 576.51, "e": 578.88, "s": "Then choose the best reason."}, {"t": 579.88, "e": 581.16, "s": "It is false."}, {"t": 581.46, "e": 587.3, "s": "Small tools, such as a spanner, a thermometer or scissors, also use Physics."}, {"t": 587.6, "e": 591.4, "s": "It is at work everywhere, not only in big machines."}, {"t": 592.3, "e": 594.8, "s": "Now an exam-style question."}, {"t": 595.1, "e": 599.06, "s": "Write your own answer in your exercise book first."}, {"t": 599.36, "e": 602.78, "s": "Then choose the answer that earns full marks."}, {"t": 603.08, "e": 604.59, "s": "Think for a moment."}, {"t": 608.14, "e": 610.98, "s": "Which answer would earn all three marks?"}, {"t": 611.98, "e": 615.46, "s": "Each mark needs a place and a device together."}, {"t": 615.76, "e": 619.06, "s": "For example: garage, hydraulic jack."}, {"t": 619.36, "e": 621.67, "s": "Hospital, X-ray machine."}, {"t": 621.97, "e": 624.48, "s": "Maize mill, electric motor."}, {"t": 624.78, "e": 628.18, "s": "Copy this answer into your exercise book."}, {"t": 629.08, "e": 630.74, "s": "Now we Elaborate."}, {"t": 631.04, "e": 634.2, "s": "Round one: check your own observation sheet."}, {"t": 634.5, "e": 638.32, "s": "Each device needs a use, an energy and a branch."}, {"t": 638.62, "e": 642.41, "s": "Now check two rows written by another student."}, {"t": 642.71, "e": 644.23, "s": "Think for a moment."}, {"t": 647.78, "e": 650.47, "s": "Find the correct row for each device."}, {"t": 651.47, "e": 657.44, "s": "The jack lifts a car, uses the push of the mechanic, and belongs to mechanics."}, {"t": 657.74, "e": 664.46, "s": "The X-ray machine shows the bones, uses electricity, and belongs to atomic physics."}, {"t": 665.01, "e": 668.81, "s": "Correct any row on your sheet that is missing a part."}, {"t": 669.71, "e": 673.06, "s": "Round two is about a clinic in Kibaha."}, {"t": 673.36, "e": 676.04, "s": "Read the question on the slide."}, {"t": 676.34, "e": 677.86, "s": "Think for a moment."}, {"t": 681.41, "e": 683.84, "s": "Choose the branch for each device."}, {"t": 684.14, "e": 688.24, "s": "Then say which one the clinic could not work without, and why."}, {"t": 689.24, "e": 691.37, "s": "The scale is mechanics."}, {"t": 691.67, "e": 693.97, "s": "The thermometer is heat."}, {"t": 694.27, "e": 697.88, "s": "The solar fridge is electricity and heat."}, {"t": 698.43, "e": 701.25, "s": "Any choice is fine, with a reason."}, {"t": 701.55, "e": 706.03, "s": "For example, the fridge, because vaccines spoil when warm."}, {"t": 706.93, "e": 708.61, "s": "Now the big question."}, {"t": 708.91, "e": 710.51, "s": "Work on your own."}, {"t": 710.81, "e": 714.03, "s": "Write your answer in your exercise book."}, {"t": 714.33, "e": 717.17, "s": "Then give your answers on the screen."}, {"t": 717.47, "e": 718.98, "s": "Think for a moment."}, {"t": 722.53, "e": 731.71, "s": "At Baraka Garage in Arusha, a mechanic lifts a 1,200 kilogram car with a small hydraulic jack."}, {"t": 732.26, "e": 734.71, "s": "First, choose the branch of Physics."}, {"t": 735.01, "e": 740.3, "s": "Second, explain how the jack lets a small push lift a heavy car."}, {"t": 740.6, "e": 744.21, "s": "Third, write one question you would ask the mechanic."}, {"t": 745.11, "e": 747.35, "s": "Here is the model answer."}, {"t": 747.65, "e": 750.72, "s": "Add anything you missed, in a different colour."}, {"t": 751.22, "e": 752.95, "s": "First, mechanics."}, {"t": 753.25, "e": 754.97, "s": "That is one mark."}, {"t": 755.47, "e": 760.02, "s": "Second, the small push on the small piston squeezes the oil."}, {"t": 760.32, "e": 767.66, "s": "The oil passes the pressure to the big piston, which gets a much larger force, enough to lift the car."}, {"t": 767.96, "e": 769.51, "s": "That is two marks."}, {"t": 770.01, "e": 773.62, "s": "Third, any sensible question earns one mark."}, {"t": 773.92, "e": 777.55, "s": "For example, why is oil used and not water?"}, {"t": 778.1, "e": 781.42, "s": "How many of the four marks did you give yourself?"}, {"t": 782.42, "e": 784.96, "s": "If you missed a point, add it now."}, {"t": 785.26, "e": 787.1, "s": "That is how we learn."}, {"t": 788.0, "e": 791.13, "s": "Now we Evaluate, with your exit ticket."}, {"t": 791.43, "e": 793.44, "s": "Do not look at your notes."}, {"t": 793.99, "e": 798.68, "s": "Read all five questions on the slide, then answer on your own."}, {"t": 799.68, "e": 803.52, "s": "Question one: a garage and a maize mill are places."}, {"t": 803.82, "e": 807.79, "s": "A jack is a device, and mechanics is a branch."}, {"t": 808.34, "e": 811.6, "s": "Question two: touch nothing without permission."}, {"t": 812.15, "e": 814.46, "s": "Question three: mechanics."}, {"t": 814.76, "e": 819.62, "s": "A push on the long handle gives a big turning effect on the nut."}, {"t": 820.17, "e": 827.17, "s": "Question four: the motor uses electricity, and belongs to electricity and magnetism."}, {"t": 827.72, "e": 834.87, "s": "Question five: rubber does not let current pass, so the current cannot flow through the worker to the ground."}, {"t": 835.42, "e": 839.19, "s": "With four or five right, you are ready for the next lesson."}, {"t": 840.09, "e": 842.44, "s": "Now back to our guiding question."}, {"t": 842.74, "e": 844.25, "s": "Think for a moment."}, {"t": 847.8, "e": 851.17, "s": "Where can we see Physics at work in our community?"}, {"t": 851.47, "e": 856.96, "s": "Then say which two devices you will look for, at home or on your way to school."}, {"t": 857.96, "e": 865.66, "s": "Physics is at work in garages, mills, health centres and homes: in big machines, and in small tools."}, {"t": 866.21, "e": 871.54, "s": "For homework, read the applications part of Chapter One in your Student’s Book."}, {"t": 871.84, "e": 876.28, "s": "Then look for two devices at home, or on your way to school."}, {"t": 876.58, "e": 880.57, "s": "Add them to your sheet, with their use, energy and branch."}, {"t": 880.87, "e": 882.13, "s": "Stay safe."}, {"t": 882.43, "e": 884.54, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 73.71, "resume": 73.96}, {"code": "C2", "t": 113.55, "resume": 113.8}, {"code": "C3", "t": 173.88, "resume": 174.13}, {"code": "C4", "t": 218.93, "resume": 219.18}, {"code": "C5", "t": 309.49, "resume": 309.74}, {"code": "C6", "t": 374.36, "resume": 374.61}, {"code": "C7", "t": 426.97, "resume": 427.22}, {"code": "C8", "t": 555.89, "resume": 556.14}, {"code": "C9", "t": 579.33, "resume": 579.58}, {"code": "C10", "t": 611.43, "resume": 611.68}, {"code": "C11", "t": 650.92, "resume": 651.17}, {"code": "C12", "t": 688.69, "resume": 688.94}, {"code": "C13", "t": 744.66, "resume": 744.81}, {"code": "C14", "t": 781.87, "resume": 782.12}, {"code": "C15", "t": 799.13, "resume": 799.38}, {"code": "C16", "t": 857.41, "resume": 857.66}], "questions": {"C1": {"title": "Machines in our town", "fields": [{"kind": "text", "label": "Name two places in your town where you could see machines like these working.", "m": "For example: a garage, a maize mill, a carpentry workshop or a hospital."}], "gate": "any", "hint": ""}, "C2": {"title": "Which branch studies the jack?", "fields": [{"kind": "choice", "opts": ["Heat", "Light", "Mechanics", "Waves and sound", "Electricity and magnetism", "Atomic physics"], "a": 2, "label": "A jack lifts a heavy car. Which branch of Physics studies forces like this?"}], "hint": "Look at what the jack does to the car: it pushes it up. Which branch studies that kind of force?", "alt": [{"title": "Which branch studies the thermometer?", "fields": [{"kind": "choice", "opts": ["Light", "Mechanics", "Atomic physics", "Heat", "Waves and sound", "Electricity and magnetism"], "a": 3, "label": "A clinical thermometer shows a patient’s body temperature. Which branch of Physics studies this?"}]}, {"title": "Which branch studies the mill motor?", "fields": [{"kind": "choice", "opts": ["Mechanics", "Waves and sound", "Electricity and magnetism", "Heat", "Atomic physics", "Light"], "a": 2, "label": "The motor of a maize mill runs on an electric current. Which branch of Physics studies this?"}]}], "gate": "check"}, "C3": {"title": "A safe observer", "fields": [{"kind": "choice", "opts": ["Step over the line to see the belt more closely", "Touch the machine gently while the owner is busy", "Stand behind the line, and touch nothing", "Run past the line to get a better view"], "a": 2, "label": "At the maize mill, the owner points to a line on the floor. What should you do?"}], "hint": "Read the five rules on the slide again. Which rule tells you to follow what the owner shows you?", "alt": [{"title": "A safe observer at a garage", "fields": [{"kind": "choice", "opts": ["Crawl under the car to see the jack", "Press the jack handle to try it", "Ask politely, and stay where the mechanic says", "Run closer so that you do not miss anything"], "a": 2, "label": "You are at a garage. A mechanic is lifting a car with a jack. You want to see better. What should you do?"}]}, {"title": "A safe observer at a health centre", "fields": [{"kind": "choice", "opts": ["Listen, and ask your questions politely", "Press the buttons to see what happens", "Walk away to look at other rooms", "Talk loudly while the nurse is speaking"], "a": 0, "label": "At a health centre, a nurse is explaining a machine to you. What should you do?"}]}], "gate": "check"}, "C4": {"title": "Your book: hospitals and industry", "read": {"book": "Physics Student’s Book Form One", "pages": "7 and 11", "look": "On page 7, read the part called In hospital. On page 11, read the part called Industry. Notice which machines and instruments the book names, and what it says about the people who use them."}, "fields": [{"kind": "choice", "opts": ["MRI scanner", "Dialysis machine", "ECG monitor", "Ultrasound machine"], "a": 3, "label": "Which of these machines does the book name for hospitals?"}, {"kind": "choice", "opts": ["Mining", "Fishing", "Construction", "Tourism"], "a": 2, "label": "Which of these industries does the book name?"}, {"kind": "text", "label": "Choose one instrument the book names under Industry. In your own words, write what it is used for.", "m": "A sawmill cuts wood, a crane lifts heavy loads, and a spanner is used on nuts and bolts."}], "hint": "Read pages 7 and 11 again, slowly. Find the headings In hospital and Industry, then read the lines under each one.", "alt": [{"title": "Your book: pages 7 and 11 again", "fields": [{"kind": "choice", "opts": ["In a cold room", "In an incubator", "In a sterilising oven", "On a weighing scale"], "a": 1, "label": "According to the book, where are babies born too early cared for?"}, {"kind": "choice", "opts": ["Sawmill", "Spanner", "Crane", "Voltmeter"], "a": 2, "label": "Which machine does the book say is used for lifting heavy loads?"}, {"kind": "text", "label": "Choose one machine the book names for hospitals. In your own words, write what it is used for.", "m": "For example: an X-ray machine, used to find out what disease a patient has."}]}, {"title": "Your book: more from pages 7 and 11", "fields": [{"kind": "choice", "opts": ["They must be engineers", "They must be nurses", "They need no special knowledge", "They must know Physics"], "a": 3, "label": "What does the book say about the people who operate hospital machines?"}, {"kind": "choice", "opts": ["Cutting wood", "Lifting heavy loads", "Tightening and loosening nuts and bolts", "Measuring electric current"], "a": 2, "label": "What does the book say spanners are used for?"}, {"kind": "text", "label": "Name two pieces of school equipment that the book says use Physics.", "m": "For example: computers, printers, projectors, cameras or telescopes."}]}], "gate": "check"}, "C5": {"title": "Branches of devices one to three", "fields": [{"kind": "choice", "opts": ["Heat", "Mechanics", "Light", "Waves and sound", "Electricity and magnetism", "Atomic physics"], "a": 1, "label": "1. The hydraulic jack"}, {"kind": "choice", "opts": ["Atomic physics", "Waves and sound", "Heat", "Light", "Mechanics", "Electricity and magnetism"], "a": 4, "label": "2. The air compressor"}, {"kind": "choice", "opts": ["Light", "Electricity and magnetism", "Mechanics", "Atomic physics", "Heat", "Waves and sound"], "a": 1, "label": "3. The electric motor of the maize mill"}], "hint": "Think about what makes each device work. Then choose the branch that studies it.", "alt": [{"title": "Branches of three more devices", "fields": [{"kind": "choice", "opts": ["Light", "Heat", "Atomic physics", "Mechanics", "Waves and sound", "Electricity and magnetism"], "a": 3, "label": "1. A spanner: a fundi pushes on its long handle to turn a tight nut"}, {"kind": "choice", "opts": ["Mechanics", "Electricity and magnetism", "Waves and sound", "Heat", "Light", "Atomic physics"], "a": 1, "label": "2. A battery charger: a current from the mains fills a car battery again"}, {"kind": "choice", "opts": ["Atomic physics", "Mechanics", "Electricity and magnetism", "Waves and sound", "Heat", "Light"], "a": 5, "label": "3. Spectacles: the lenses help a student to see the board"}]}, {"title": "Branches of three everyday devices", "fields": [{"kind": "choice", "opts": ["Waves and sound", "Light", "Heat", "Mechanics", "Atomic physics", "Electricity and magnetism"], "a": 2, "label": "1. A thermos flask that keeps tea hot"}, {"kind": "choice", "opts": ["Heat", "Atomic physics", "Light", "Electricity and magnetism", "Mechanics", "Waves and sound"], "a": 3, "label": "2. A compass whose needle points north"}, {"kind": "choice", "opts": ["Electricity and magnetism", "Light", "Waves and sound", "Atomic physics", "Heat", "Mechanics"], "a": 5, "label": "3. A boda boda braking to a stop"}]}], "gate": "check"}, "C6": {"title": "Branches of devices four to six", "fields": [{"kind": "choice", "opts": ["Waves and sound", "Light", "Electricity and magnetism", "Mechanics", "Heat", "Atomic physics"], "a": 3, "label": "4. The weighing scale"}, {"kind": "choice", "opts": ["Mechanics", "Atomic physics", "Light", "Electricity and magnetism", "Waves and sound", "Heat"], "a": 5, "label": "5. The clinical thermometer"}, {"kind": "choice", "opts": ["Atomic physics", "Heat", "Mechanics", "Waves and sound", "Light", "Electricity and magnetism"], "a": 0, "label": "6. The X-ray machine"}], "hint": "Think about what each device measures or makes. Then choose the branch that studies it.", "alt": [{"title": "Branches of three more devices", "fields": [{"kind": "choice", "opts": ["Mechanics", "Heat", "Waves and sound", "Atomic physics", "Light", "Electricity and magnetism"], "a": 2, "label": "4. A drum: a drummer hits it, and we hear a sound"}, {"kind": "choice", "opts": ["Electricity and magnetism", "Light", "Mechanics", "Heat", "Waves and sound", "Atomic physics"], "a": 1, "label": "5. A mirror in a hair salon"}, {"kind": "choice", "opts": ["Heat", "Waves and sound", "Atomic physics", "Light", "Electricity and magnetism", "Mechanics"], "a": 5, "label": "6. Grinding stones: they crush maize with force and friction"}]}, {"title": "Branches of three everyday devices", "fields": [{"kind": "choice", "opts": ["Light", "Atomic physics", "Mechanics", "Waves and sound", "Heat", "Electricity and magnetism"], "a": 4, "label": "4. A charcoal stove heating a pot of water"}, {"kind": "choice", "opts": ["Waves and sound", "Mechanics", "Heat", "Light", "Atomic physics", "Electricity and magnetism"], "a": 3, "label": "5. A telescope that shows the Moon"}, {"kind": "choice", "opts": ["Atomic physics", "Electricity and magnetism", "Light", "Heat", "Mechanics", "Waves and sound"], "a": 1, "label": "6. A magnet picking up nails"}]}], "gate": "check"}, "C7": {"title": "Inside the jack", "fields": [{"kind": "choice", "opts": ["The car", "The big piston, directly", "The oil", "The ground"], "a": 2, "label": "The mechanic pushes the small piston down. What does it push on, inside the jack?"}], "hint": "Think about what is inside the jack, between the two pistons. What carries the push from one piston to the other?", "alt": [{"title": "Which piston gets the bigger force?", "fields": [{"kind": "choice", "opts": ["The small piston", "The mechanic’s hand", "The big piston", "The two pistons get the same force"], "a": 2, "label": "A hydraulic jack has a small piston and a big piston. Which piston gets the much bigger force?"}]}, {"title": "What does the large piston do?", "fields": [{"kind": "choice", "opts": ["It makes the handle heavier", "It measures the weight of the car", "It switches the jack on", "It pushes the car up"], "a": 3, "label": "In a hydraulic jack, what is the job of the large piston?"}]}], "gate": "check"}, "C8": {"title": "Why prepare questions?", "fields": [{"kind": "choice", "opts": ["So that the expert has less to explain", "So that you can touch the machines safely", "To use the expert’s time well and get useful information", "Because a visit is better when it is longer"], "a": 2, "label": "Why should you prepare questions before a visit?"}], "hint": "Think about what you want to learn from the visit, and how long the person you visit can stay with you.", "alt": [{"title": "Planning a short visit", "fields": [{"kind": "choice", "opts": ["Think of questions while the mechanic works", "Write a few clear questions first", "Let the mechanic choose the questions", "Do not ask anything, just watch"], "a": 1, "label": "A student has only ten minutes with a mechanic at a garage. What is the best way to prepare?"}]}, {"title": "A good prepared question", "fields": [{"kind": "choice", "opts": ["What is your name?", "Can I touch the belt while it is moving?", "Do you like maize?", "How do you keep workers safe from the machines?"], "a": 3, "label": "Which is a good question to prepare for a visit to a maize mill?"}]}], "gate": "check"}, "C9": {"title": "True or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "a": 1, "label": "Is this statement true or false? Only big machines use Physics."}, {"kind": "choice", "opts": ["Big machines are made in factories", "Small tools such as a spanner or a thermometer also use Physics", "Small tools do not use force or heat", "Physics only works in a laboratory"], "a": 1, "label": "Which is the best reason?"}], "hint": "Think about the devices on your observation sheet, from the biggest to the simplest. What does each one need to work?", "alt": [{"title": "Another statement", "fields": [{"kind": "choice", "opts": ["True", "False"], "a": 1, "label": "Is this statement true or false? Physics is only found in laboratories."}, {"kind": "choice", "opts": ["Laboratories are the only places with machines", "Garages and mills do not use any energy", "Garages, mills and health centres use Physics too", "Physics stops at the school gate"], "a": 2, "label": "Which is the best reason?"}]}, {"title": "One more statement", "fields": [{"kind": "choice", "opts": ["True", "False"], "a": 0, "label": "Is this statement true or false? A pair of scissors uses Physics, even though it is a simple tool."}, {"kind": "choice", "opts": ["Simple tools never use a force", "Only electric tools use Physics", "Scissors are too small to matter", "Pushing the handles makes a force that cuts the cloth"], "a": 3, "label": "Which is the best reason?"}]}], "gate": "check"}, "C10": {"title": "An exam-style answer", "fields": [{"kind": "choice", "opts": ["Garage, hospital, maize mill.", "Hydraulic jack, X-ray machine, electric motor.", "Garage: clinical thermometer. Hospital: grinding stones. Maize mill: X-ray machine.", "Garage: hydraulic jack. Hospital: X-ray machine. Maize mill: electric motor."], "a": 3, "label": "Mention three places in your community where Physics is applied, and give one device in each. Which answer earns all three marks?"}], "hint": "Read the question again. Each mark needs a place and the right device for that place.", "alt": [{"title": "Exam style: two places", "fields": [{"kind": "choice", "opts": ["Health centre: grinding stones. Garage: X-ray machine.", "Health centre: thermometer. Garage: hydraulic jack.", "Health centre, garage.", "Thermometer, hydraulic jack."], "a": 1, "label": "Mention two places where Physics is applied, and give one device in each (2 marks). Which answer earns both marks?"}]}, {"title": "Exam style: three more places", "fields": [{"kind": "choice", "opts": ["Clinic: hydraulic jack. Maize mill: thermometer. Workshop: X-ray machine.", "Clinic, maize mill, workshop.", "Clinic: weighing scale. Maize mill: grinding stones. Workshop: spanner.", "Weighing scale, grinding stones, spanner."], "a": 2, "label": "Mention three places where Physics is applied, and give one device in each (3 marks). Which answer earns all three marks?"}]}], "gate": "check"}, "C11": {"title": "Round one: check the rows", "fields": [{"kind": "choice", "opts": ["Lifts a car – electricity – heat", "Lifts a car – the push of the mechanic – mechanics", "Measures mass – the push of the mechanic – mechanics", "Lifts a car – heat from the body – atomic physics"], "a": 1, "label": "The hydraulic jack: which row is correct? (use, energy, branch)"}, {"kind": "choice", "opts": ["Measures body heat – electricity – heat", "Shows the bones – the push of the mechanic – mechanics", "Shows the bones – heat from the body – light", "Shows the bones – electricity – atomic physics"], "a": 3, "label": "The X-ray machine: which row is correct? (use, energy, branch)"}], "hint": "Check one part at a time: what the device does, the energy it uses, and its branch. All three parts must be right.", "alt": [{"title": "Round one: two more rows", "fields": [{"kind": "choice", "opts": ["Shows body temperature – electricity – atomic physics", "Shows body temperature – heat from the body – heat", "Lifts a car – heat from the body – heat", "Shows body temperature – the push of the mechanic – mechanics"], "a": 1, "label": "The clinical thermometer: which row is correct? (use, energy, branch)"}, {"kind": "choice", "opts": ["Shows the mass of a load – electricity – heat", "Shows body temperature – the weight of the load – mechanics", "Shows the mass of a load – the weight of the load – mechanics", "Shows the mass of a load – heat from the body – light"], "a": 2, "label": "The weighing scale: which row is correct? (use, energy, branch)"}]}, {"title": "Round one: two different rows", "fields": [{"kind": "choice", "opts": ["Blows air into tyres – heat from the body – heat", "Lifts a car – an electric motor – mechanics", "Blows air into tyres – the push of the mechanic – atomic physics", "Blows air into tyres – an electric motor – mechanics"], "a": 3, "label": "The air compressor: which row is correct? (use, energy, branch)"}, {"kind": "choice", "opts": ["Spins the grinding stones – electricity – electricity and magnetism", "Spins the grinding stones – heat from the body – heat", "Shows the bones – electricity – atomic physics", "Spins the grinding stones – the weight of the load – light"], "a": 0, "label": "The maize mill motor: which row is correct? (use, energy, branch)"}]}], "gate": "check"}, "C12": {"title": "Round two: a clinic in Kibaha", "fields": [{"kind": "choice", "opts": ["Heat", "Mechanics", "Light", "Waves and sound"], "a": 1, "label": "1. The weighing scale"}, {"kind": "choice", "opts": ["Atomic physics", "Light", "Heat", "Electricity and magnetism"], "a": 2, "label": "2. The thermometer"}, {"kind": "choice", "opts": ["Mechanics", "Waves and sound", "Electricity and heat", "Atomic physics"], "a": 2, "label": "3. The solar fridge for vaccines"}, {"kind": "text", "label": "Which one could the clinic not work without? Say why.", "m": "Any choice with a reason. For example: the fridge, because vaccines spoil when they get warm."}], "hint": "Think about what makes each device work, and what job it does.", "alt": [{"title": "Round two: a garage in Arusha", "fields": [{"kind": "choice", "opts": ["Light", "Mechanics", "Heat", "Waves and sound"], "a": 1, "label": "1. The hydraulic jack"}, {"kind": "choice", "opts": ["Light", "Mechanics", "Atomic physics", "Electricity and magnetism"], "a": 3, "label": "2. The battery charger"}, {"kind": "choice", "opts": ["Waves and sound", "Electricity and heat", "Mechanics", "Atomic physics"], "a": 1, "label": "3. The welding machine, which joins metal pieces"}, {"kind": "text", "label": "Which one could the garage not work without? Say why."}]}, {"title": "Round two: a maize mill in Singida", "fields": [{"kind": "choice", "opts": ["Heat", "Light", "Mechanics", "Atomic physics"], "a": 2, "label": "1. The weighing scale"}, {"kind": "choice", "opts": ["Mechanics", "Electricity and magnetism", "Heat", "Waves and sound"], "a": 1, "label": "2. The electric motor"}, {"kind": "choice", "opts": ["Electricity and heat", "Waves and sound", "Atomic physics", "Mechanics"], "a": 3, "label": "3. The belt and pulleys"}, {"kind": "text", "label": "Which one could the mill not work without? Say why."}]}], "gate": "check"}, "C13": {"title": "The big question: Baraka Garage", "fields": [{"kind": "choice", "opts": ["Heat", "Light", "Waves and sound", "Mechanics", "Electricity and magnetism", "Atomic physics"], "a": 3, "label": "1. Which branch of Physics explains how the jack lifts the car?"}, {"kind": "text", "label": "2. Explain how the jack lets a small push lift a heavy car.", "m": "The mechanic’s small push on the small piston squeezes the oil. The oil passes the pressure to the big piston, which gets a much larger force, enough to lift the car."}, {"kind": "text", "label": "3. Write one question you would ask the mechanic.", "m": "Any sensible question. For example: Why is oil used and not water? Or: What is the heaviest car this jack can lift?"}], "uaq": true, "gate": "any", "hint": ""}, "C14": {"title": "Mark your own answer", "fields": [{"kind": "choice", "opts": ["0 marks", "1 mark", "2 marks", "3 marks", "4 marks"], "label": "How many of the four marks did you give yourself?"}], "gate": "any", "hint": ""}, "C15": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["A hydraulic jack and a spanner", "A thermometer and an X-ray machine", "A garage and a maize mill", "Mechanics and heat"], "a": 2, "label": "1. Which pair names two places where you can see Physics at work?"}, {"kind": "choice", "opts": ["Run ahead, so that you see everything first", "Touch the machines to feel how they work", "Wander off to look at other machines", "Touch nothing without permission"], "a": 3, "label": "2. Which one is a safety rule for a field trip?"}, {"kind": "choice", "opts": ["Heat: the spanner warms the nut", "Light: the shiny spanner shows the nut", "Mechanics: a push on the long handle gives a big turning effect on the nut", "Electricity and magnetism: the spanner is a magnet that pulls the nut round"], "a": 2, "label": "3. A fundi at a Mbeya workshop uses a spanner to loosen a tight nut. Which branch explains it, and why?"}, {"kind": "choice", "opts": ["The push of a mechanic; mechanics", "Heat from the body; heat", "Sunlight; light", "Electricity; electricity and magnetism"], "a": 3, "label": "4. At a maize mill in Singida, a motor turns the grinding stones. Which energy does the motor use, and which branch explains the motor?"}, {"kind": "choice", "opts": ["Rubber is soft, so it takes the shock when the worker falls", "Rubber makes the current flow faster, so it leaves the worker quickly", "Rubber does not let current pass, so the current cannot flow through the worker to the ground", "Rubber is heavy, so the worker stays on the ground"], "a": 2, "label": "5. A TANESCO worker at a Dodoma substation wears rubber gloves and boots. How does Physics keep the worker safe?"}], "exit": true, "gate": "any", "hint": ""}, "C16": {"title": "Physics in our community", "fields": [{"kind": "text", "label": "Where can we see Physics at work in our community?", "m": "For example: garages, maize mills, health centres, workshops and homes."}, {"kind": "text", "label": "Which two devices will you look for at home, or on your way to school? Write what you think each one does.", "m": "Any two real devices, for example an electric iron or a bicycle pump, and what each one does."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s11_6": "shots/s11_6.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s17_0": "shots/s17_0.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s19_0": "shots/s19_0.webp", "s20_0": "shots/s20_0.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Physics L004';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l004-physics-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L004', title: 'Field trip: Physics at work in our community', subject: 'Physics'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Physics', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Physics  ·  L004 Field trip: Physics at work in our community', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L004 Field trip: Physics at work in our community  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L004 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L004 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>

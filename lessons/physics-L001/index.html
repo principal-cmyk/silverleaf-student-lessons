@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is Physics?: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+    <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/Category:Lightning" target="_blank" rel="noopener">Photos: Lightning</a><a href="https://commons.wikimedia.org/wiki/Category:Rainbows" target="_blank" rel="noopener">Photos: Rainbows</a><a href="https://en.wikipedia.org/wiki/Physics" target="_blank" rel="noopener">Wikipedia: Physics</a></p>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Physics</div>
+  <h1>What is Physics?</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Matter, energy, and natural and man-made phenomena. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book, a pencil and your Form One Physics Student’s Book.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/Category:Lightning" target="_blank" rel="noopener">Photos: Lightning</a><a href="https://commons.wikimedia.org/wiki/Category:Rainbows" target="_blank" rel="noopener">Photos: Rainbows</a><a href="https://en.wikipedia.org/wiki/Physics" target="_blank" rel="noopener">Wikipedia: Physics</a></p>
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 992.24, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 24.31, "k": "s2_0"}, {"t": 37.66, "k": "s3_0"}, {"t": 50.46, "k": "s4_0"}, {"t": 85.21, "k": "s4_1"}, {"t": 99.35, "k": "s5_0"}, {"t": 132.5, "k": "s5_1"}, {"t": 140.39, "k": "s6_0"}, {"t": 196.78, "k": "s6_1"}, {"t": 203.3, "k": "s6_2"}, {"t": 211.12, "k": "s6_3"}, {"t": 219.91, "k": "s7_0"}, {"t": 288.93, "k": "s8_0"}, {"t": 299.69, "k": "s8_1"}, {"t": 314.87, "k": "s8_2"}, {"t": 350.16, "k": "s9_0"}, {"t": 386.67, "k": "s9_1"}, {"t": 395.11, "k": "s9_2"}, {"t": 401.01, "k": "s9_3"}, {"t": 407.84, "k": "s10_0"}, {"t": 429.89, "k": "s10_1"}, {"t": 462.38, "k": "s10_2"}, {"t": 481.71, "k": "s11_0"}, {"t": 488.97, "k": "s11_1"}, {"t": 498.23, "k": "s11_2"}, {"t": 507.25, "k": "s11_3"}, {"t": 516.57, "k": "s11_4"}, {"t": 525.85, "k": "s11_5"}, {"t": 535.36, "k": "s11_6"}, {"t": 546.48, "k": "s12_0"}, {"t": 563.73, "k": "s12_1"}, {"t": 569.68, "k": "s13_0"}, {"t": 589.55, "k": "s13_1"}, {"t": 603.45, "k": "s14_0"}, {"t": 623.18, "k": "s14_1"}, {"t": 643.57, "k": "s15_0"}, {"t": 671.7, "k": "s15_1"}, {"t": 689.15, "k": "s16_0"}, {"t": 719.35, "k": "s16_1"}, {"t": 734.55, "k": "s17_0"}, {"t": 797.32, "k": "s18_0"}, {"t": 800.91, "k": "s18_1"}, {"t": 805.74, "k": "s18_2"}, {"t": 819.17, "k": "s18_3"}, {"t": 830.42, "k": "s18_4"}, {"t": 857.3, "k": "s19_0"}, {"t": 959.87, "k": "s20_0"}], "captions": [{"t": 0.6, "e": 3.82, "s": "Hello, and welcome to Form One Physics."}, {"t": 4.37, "e": 7.02, "s": "I will guide you through this lesson."}, {"t": 7.57, "e": 13.16, "s": "Today we ask a big question: what is Physics, and what does it explain around us?"}, {"t": 13.71, "e": 18.85, "s": "You will need your exercise book, a pencil and your Physics Student’s Book."}, {"t": 19.4, "e": 22.3, "s": "When the video stops, it is your turn."}, {"t": 22.6, "e": 23.86, "s": "Let’s begin."}, {"t": 24.76, "e": 26.34, "s": "We have five steps:"}, {"t": 26.64, "e": 30.99, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 31.54, "e": 37.21, "s": "You will think, sort, read, learn and practise, and then take a short exit ticket."}, {"t": 38.11, "e": 43.17, "s": "By the end, you will know what Physics is, and what matter and energy are."}, {"t": 43.72, "e": 50.01, "s": "You will sort events into two groups, and explain a flash of lightning over Lake Victoria."}, {"t": 50.91, "e": 52.62, "s": "Now we Engage."}, {"t": 52.92, "e": 56.5, "s": "Picture a storm over Lake Victoria, at night."}, {"t": 57.05, "e": 60.23, "s": "The sky suddenly goes white with a flash."}, {"t": 60.53, "e": 63.82, "s": "A few seconds later, you hear a loud boom."}, {"t": 64.37, "e": 68.93, "s": "Now picture a ripe mango, falling from a tree into a basket."}, {"t": 69.48, "e": 72.0, "s": "Lightning, and a falling mango."}, {"t": 72.3, "e": 74.92, "s": "Look at the question on your screen."}, {"t": 75.47, "e": 76.99, "s": "Think for a moment."}, {"t": 80.54, "e": 84.36, "s": "What do lightning and a falling mango have in common?"}, {"t": 85.36, "e": 87.28, "s": "Here are the two events."}, {"t": 87.58, "e": 90.18, "s": "Both are events in nature."}, {"t": 90.48, "e": 93.47, "s": "We can see them, and each one has a cause."}, {"t": 94.02, "e": 96.45, "s": "Nobody has to make them happen."}, {"t": 96.75, "e": 98.9, "s": "They happen by themselves."}, {"t": 99.8, "e": 103.37, "s": "Now a sentence frame, to help you give a reason."}, {"t": 103.92, "e": 107.46, "s": "A phenomenon is an event that we can observe."}, {"t": 107.76, "e": 111.21, "s": "A natural phenomenon happens without people."}, {"t": 111.76, "e": 117.5, "s": "For example: rain is a natural phenomenon, because no person makes it fall."}, {"t": 118.05, "e": 120.85, "s": "Now say the example aloud, twice."}, {"t": 126.4, "e": 129.53, "s": "Is lightning natural, or man-made?"}, {"t": 129.83, "e": 131.65, "s": "Choose the best reason."}, {"t": 132.65, "e": 134.71, "s": "Lightning is natural."}, {"t": 135.01, "e": 136.68, "s": "No person makes it."}, {"t": 136.98, "e": 139.94, "s": "It happens in the clouds, by itself."}, {"t": 140.84, "e": 142.42, "s": "Now we Explore."}, {"t": 142.72, "e": 146.75, "s": "Here are ten events, and you will sort them into two groups."}, {"t": 147.3, "e": 150.74, "s": "Natural means that it happens without people."}, {"t": 151.04, "e": 154.86, "s": "Man-made means that something people built causes it."}, {"t": 155.41, "e": 173.05, "s": "The ten events are: a rainbow after rain, rain falling, the sunrise over Kilimanjaro, a mango falling, waves on Lake Victoria, a boda boda moving, a radio playing, a bulb lighting, a mobile phone ringing, and wind turning a windmill."}, {"t": 173.6, "e": 177.82, "s": "Put the windmill on the line between the two groups, and say why."}, {"t": 178.37, "e": 182.9, "s": "Pause the video now, and sort the events in your exercise book."}, {"t": 183.2, "e": 185.54, "s": "Then press play, and answer."}, {"t": 186.09, "e": 187.27, "s": "Your turn."}, {"t": 187.57, "e": 192.26, "s": "Not counting the windmill, how many of the nine events are natural?"}, {"t": 192.56, "e": 195.93, "s": "And which one of the three choices is man-made?"}, {"t": 196.93, "e": 202.95, "s": "Five are natural: the rainbow, the rain, the sunrise, the mango and the waves."}, {"t": 203.45, "e": 209.12, "s": "Four are man-made: the boda boda, the radio, the bulb and the mobile phone."}, {"t": 209.42, "e": 210.77, "s": "People built them."}, {"t": 211.27, "e": 213.74, "s": "The windmill goes on the line."}, {"t": 214.04, "e": 219.46, "s": "The wind is natural, but people built the windmill, and it uses the wind."}, {"t": 220.36, "e": 227.16, "s": "Under the video there are links to photos of lightning and rainbows, and to a page about Physics."}, {"t": 227.71, "e": 229.34, "s": "Now we Explain."}, {"t": 229.64, "e": 232.81, "s": "First, let us see what your own textbook says."}, {"t": 233.36, "e": 237.82, "s": "Open your Physics Student’s Book at page 1, in Chapter One."}, {"t": 238.37, "e": 245.61, "s": "Read the part called Concept of Physics, on pages 1 and 2, and look at Figure 1.1."}, {"t": 246.16, "e": 255.24, "s": "Look for what the word physics means in Greek, which natural phenomena the figure shows, and what a person who studies physics is called."}, {"t": 255.79, "e": 258.33, "s": "Pause the video now, and read."}, {"t": 258.63, "e": 260.98, "s": "Then press play, and answer."}, {"t": 261.53, "e": 262.7, "s": "Your turn."}, {"t": 263.0, "e": 267.8, "s": "Read pages 1 and 2, then answer the questions on your screen."}, {"t": 268.8, "e": 273.77, "s": "The word physics comes from the Greek word Physikos, which means nature."}, {"t": 274.32, "e": 283.86, "s": "Figure 1.1 shows four natural phenomena: an eclipse, the sunrise and sunset, a rainbow, and a volcanic eruption."}, {"t": 284.41, "e": 288.48, "s": "And a person who studies physics is called a physicist."}, {"t": 289.38, "e": 295.51, "s": "Physics is the branch of science that deals with matter and energy, and how they interact."}, {"t": 296.06, "e": 299.34, "s": "A branch of science is one part of science."}, {"t": 299.84, "e": 301.33, "s": "First, matter."}, {"t": 301.63, "e": 305.54, "s": "Matter is anything that has mass and takes up space."}, {"t": 305.84, "e": 309.02, "s": "Mass means how much matter something has."}, {"t": 309.32, "e": 311.34, "s": "A stone is matter."}, {"t": 311.64, "e": 314.52, "s": "So is the air inside a balloon."}, {"t": 315.02, "e": 316.71, "s": "Second, energy."}, {"t": 317.01, "e": 320.04, "s": "Energy is the ability to do work."}, {"t": 320.34, "e": 323.18, "s": "A falling mango has energy."}, {"t": 323.48, "e": 325.93, "s": "So does a flash of lightning."}, {"t": 326.48, "e": 327.65, "s": "Your turn."}, {"t": 327.95, "e": 330.24, "s": "First, which one is matter?"}, {"t": 330.54, "e": 332.95, "s": "Then, which one is energy?"}, {"t": 333.95, "e": 336.83, "s": "Matter has mass and takes up space."}, {"t": 337.13, "e": 341.29, "s": "A coconut is matter, and so is air in a tyre."}, {"t": 341.84, "e": 345.91, "s": "You cannot hold energy in your hand, but it can do work."}, {"t": 346.21, "e": 349.71, "s": "Heat, light and electricity are energy."}, {"t": 350.61, "e": 352.1, "s": "Now, phenomena."}, {"t": 352.4, "e": 356.78, "s": "A phenomenon is an event that we can observe and explain."}, {"t": 357.08, "e": 359.38, "s": "Many events are phenomena."}, {"t": 359.93, "e": 363.09, "s": "Natural phenomena happen without people."}, {"t": 363.39, "e": 367.91, "s": "Man-made phenomena are caused by devices that people make."}, {"t": 368.46, "e": 371.08, "s": "Now see if you can tell them apart."}, {"t": 371.63, "e": 373.15, "s": "Think for a moment."}, {"t": 376.7, "e": 379.69, "s": "Which of these is a man-made phenomenon?"}, {"t": 380.69, "e": 383.39, "s": "An electric fan is man-made."}, {"t": 383.69, "e": 386.32, "s": "People built it, and they switch it on."}, {"t": 386.82, "e": 388.91, "s": "Here are more examples."}, {"t": 389.21, "e": 391.73, "s": "Rain falling is natural."}, {"t": 392.03, "e": 394.76, "s": "A radio playing is man-made."}, {"t": 395.26, "e": 397.33, "s": "Lightning is natural."}, {"t": 397.63, "e": 400.66, "s": "A boda boda moving is man-made."}, {"t": 401.16, "e": 404.44, "s": "Waves on Lake Victoria are natural."}, {"t": 404.74, "e": 407.39, "s": "A bulb lighting is man-made."}, {"t": 408.29, "e": 410.31, "s": "Now a worked example."}, {"t": 410.61, "e": 416.27, "s": "A race is about to start at Benjamin Mkapa Stadium, in Dar es Salaam."}, {"t": 416.57, "e": 419.0, "s": "A learner sits in the top seats."}, {"t": 419.55, "e": 422.64, "s": "An official fires a starter pistol."}, {"t": 422.94, "e": 426.04, "s": "A person fires it, so it is man-made."}, {"t": 426.34, "e": 429.54, "s": "The matter is the gunpowder and the air."}, {"t": 430.04, "e": 435.8, "s": "When the gunpowder burns, chemical energy changes into light, sound and heat."}, {"t": 436.1, "e": 441.19, "s": "Light travels about 300,000 kilometres in one second."}, {"t": 441.74, "e": 443.73, "s": "Now think about the sound."}, {"t": 444.28, "e": 445.79, "s": "Think for a moment."}, {"t": 449.34, "e": 454.42, "s": "Sound travels about 340 metres in one second."}, {"t": 454.72, "e": 458.75, "s": "The learner in the top seats sees the flash and hears the bang."}, {"t": 459.05, "e": 461.53, "s": "Which does the learner notice first?"}, {"t": 462.53, "e": 465.04, "s": "The learner sees the flash first."}, {"t": 465.34, "e": 472.34, "s": "Light is much faster than sound, so the flash arrives almost at once, and the bang comes later."}, {"t": 472.89, "e": 476.16, "s": "This is how Physics explains an event."}, {"t": 476.46, "e": 481.26, "s": "It observes the event, it measures it, and it explains the cause."}, {"t": 482.16, "e": 486.12, "s": "Here are six new words, with their Kiswahili meaning."}, {"t": 486.42, "e": 488.62, "s": "Say each one two times."}, {"t": 489.12, "e": 491.25, "s": "Physics is Fizikia."}, {"t": 491.55, "e": 492.88, "s": "Say it twice."}, {"t": 498.38, "e": 500.28, "s": "Matter is Maada."}, {"t": 500.58, "e": 501.9, "s": "Say it twice."}, {"t": 507.4, "e": 509.6, "s": "Energy is Nishati."}, {"t": 509.9, "e": 511.22, "s": "Say it twice."}, {"t": 516.72, "e": 518.87, "s": "Phenomenon is Tukio."}, {"t": 519.17, "e": 520.5, "s": "Say it twice."}, {"t": 526.0, "e": 528.38, "s": "Natural is Asilia."}, {"t": 528.68, "e": 530.01, "s": "Say it twice."}, {"t": 535.51, "e": 539.41, "s": "Man-made is Uliotengenezwa na binadamu."}, {"t": 539.71, "e": 541.03, "s": "Say it twice."}, {"t": 546.93, "e": 548.45, "s": "Now a quick check."}, {"t": 548.75, "e": 551.33, "s": "The question is on your screen."}, {"t": 551.88, "e": 553.39, "s": "Think for a moment."}, {"t": 556.94, "e": 559.38, "s": "Wind is turning a windmill."}, {"t": 559.68, "e": 562.88, "s": "Is this natural, man-made, or both?"}, {"t": 563.88, "e": 565.14, "s": "It is both."}, {"t": 565.44, "e": 569.23, "s": "The wind is natural, but people built the windmill."}, {"t": 570.13, "e": 572.03, "s": "Now spot the mistake."}, {"t": 572.33, "e": 575.02, "s": "Read the statement on your screen."}, {"t": 575.32, "e": 576.47, "s": "Is it right?"}, {"t": 577.02, "e": 578.54, "s": "Think for a moment."}, {"t": 582.09, "e": 586.91, "s": "Natural phenomena, like lightning, cannot be explained by science."}, {"t": 587.21, "e": 588.7, "s": "True or false?"}, {"t": 589.7, "e": 590.98, "s": "It is false."}, {"t": 591.28, "e": 594.08, "s": "Physics explains natural events."}, {"t": 594.38, "e": 599.32, "s": "Lightning is electric energy moving between a cloud and the ground."}, {"t": 599.62, "e": 603.0, "s": "A rainbow is sunlight, split by raindrops."}, {"t": 603.9, "e": 607.54, "s": "Now an exam-style question, worth 4 marks."}, {"t": 607.84, "e": 611.06, "s": "Write your answer in your exercise book."}, {"t": 611.36, "e": 613.73, "s": "Then answer on the screen."}, {"t": 614.28, "e": 616.84, "s": "For part a, define Physics."}, {"t": 617.14, "e": 622.33, "s": "For part b, give two examples each of natural and man-made phenomena."}, {"t": 623.33, "e": 628.94, "s": "For part a, Physics is the study of matter and energy, and how they interact."}, {"t": 629.49, "e": 633.58, "s": "For part b, natural examples are rain and lightning."}, {"t": 633.88, "e": 638.43, "s": "Man-made examples are a car moving, and a radio playing."}, {"t": 638.73, "e": 643.12, "s": "Your own examples are right too, if they follow the same rule."}, {"t": 644.02, "e": 645.69, "s": "Now we Elaborate."}, {"t": 645.99, "e": 647.16, "s": "Round one."}, {"t": 647.46, "e": 650.19, "s": "Look at the six events on your screen."}, {"t": 650.74, "e": 656.07, "s": "For each one, write N for natural, or M for man-made, and give a reason."}, {"t": 656.62, "e": 661.32, "s": "Pause the video now, and write your answers in your exercise book."}, {"t": 661.62, "e": 664.71, "s": "Then press play, and answer on the screen."}, {"t": 665.26, "e": 666.43, "s": "Your turn."}, {"t": 666.73, "e": 670.85, "s": "For each of the six events, choose natural or man-made."}, {"t": 671.85, "e": 677.12, "s": "These three are natural: the rainbow, the wind, and the falling coconut."}, {"t": 677.42, "e": 679.49, "s": "No person causes them."}, {"t": 680.04, "e": 684.95, "s": "These three are man-made: charging a phone, the radio, and the bulb."}, {"t": 685.25, "e": 688.7, "s": "They are devices that people made, and switch on."}, {"t": 689.6, "e": 690.8, "s": "Round two."}, {"t": 691.1, "e": 693.85, "s": "Think about your own home or village."}, {"t": 694.4, "e": 698.37, "s": "Write two natural phenomena, and two man-made phenomena."}, {"t": 698.67, "e": 701.18, "s": "For each one, name the energy."}, {"t": 701.73, "e": 705.96, "s": "Pause the video now, and write them in your exercise book."}, {"t": 706.26, "e": 708.6, "s": "Then press play, and answer."}, {"t": 709.15, "e": 715.83, "s": "Now write one natural phenomenon, and one man-made phenomenon, from your home or village."}, {"t": 716.13, "e": 718.5, "s": "Name the energy in each."}, {"t": 719.5, "e": 721.61, "s": "Here are some examples."}, {"t": 721.91, "e": 727.14, "s": "Rain falling is natural, and it has the energy of falling water."}, {"t": 727.44, "e": 730.38, "s": "A grain mill working is man-made."}, {"t": 730.68, "e": 734.1, "s": "It changes electric energy into movement."}, {"t": 735.0, "e": 739.69, "s": "Now the most important question: the Ultimate Assessment Question."}, {"t": 739.99, "e": 744.51, "s": "Work on your own, and show every step in your exercise book."}, {"t": 745.06, "e": 748.28, "s": "These codes show what a good answer needs."}, {"t": 748.58, "e": 751.83, "s": "A tick means that everything is correct."}, {"t": 752.13, "e": 755.48, "s": "The code S means that a step is missing."}, {"t": 755.78, "e": 760.06, "s": "The code R means go back and review that part of the lesson."}, {"t": 760.61, "e": 763.24, "s": "Read the question on your screen."}, {"t": 763.54, "e": 765.24, "s": "It has four parts."}, {"t": 765.79, "e": 772.88, "s": "A fisherman on Lake Victoria sees a flash of lightning, and hears the thunder 4 seconds later."}, {"t": 773.18, "e": 776.63, "s": "For part a, is this natural or man-made?"}, {"t": 776.93, "e": 778.19, "s": "Give a reason."}, {"t": 778.49, "e": 782.54, "s": "For part b, name the matter and the energy involved."}, {"t": 782.84, "e": 787.82, "s": "For part c, explain why he sees the flash before he hears the thunder."}, {"t": 788.12, "e": 796.67, "s": "For part d, explain in two sentences how a physicist would observe, measure and explain this lightning and thunder."}, {"t": 797.57, "e": 800.56, "s": "Let us check your answer, part by part."}, {"t": 801.06, "e": 805.39, "s": "For part a, it is natural, because no person caused it."}, {"t": 805.89, "e": 811.01, "s": "For part b, the matter is the cloud, the air, and the drops of water."}, {"t": 811.31, "e": 814.93, "s": "The energy is electric energy in the cloud."}, {"t": 815.23, "e": 818.82, "s": "It changes into light and sound, and some heat."}, {"t": 819.32, "e": 822.94, "s": "For part c, light travels much faster than sound."}, {"t": 823.24, "e": 830.07, "s": "So the flash reaches the fisherman almost at once, and the thunder comes about 4 seconds later."}, {"t": 830.57, "e": 835.58, "s": "For part d, a physicist observes the flash, and hears the thunder."}, {"t": 835.88, "e": 840.09, "s": "The physicist measures the 4-second gap with a watch."}, {"t": 840.39, "e": 845.72, "s": "Then the physicist explains the delay: light is much faster than sound."}, {"t": 846.27, "e": 849.68, "s": "Now mark your own answer, in a different colour."}, {"t": 849.98, "e": 852.25, "s": "Which code do you give yourself?"}, {"t": 853.25, "e": 856.85, "s": "If something is missing, add it to your answer now."}, {"t": 857.75, "e": 860.89, "s": "Now we Evaluate, with your exit ticket."}, {"t": 861.19, "e": 864.54, "s": "Do it on your own, without looking at your notes."}, {"t": 865.09, "e": 867.01, "s": "One: define Physics."}, {"t": 867.31, "e": 869.01, "s": "Two: what is matter?"}, {"t": 869.31, "e": 873.17, "s": "Three: a maize mill in Moshi is grinding maize."}, {"t": 873.47, "e": 876.23, "s": "Is this natural or man-made?"}, {"t": 876.53, "e": 877.78, "s": "Give a reason."}, {"t": 878.08, "e": 881.95, "s": "Four: dew forms on grass at dawn in Iringa."}, {"t": 882.25, "e": 885.0, "s": "Is this natural or man-made?"}, {"t": 885.3, "e": 887.67, "s": "Name the matter involved."}, {"t": 887.97, "e": 894.11, "s": "Five: at the Mwanza fish market, a puddle of water on the floor dries in the sun."}, {"t": 894.41, "e": 902.07, "s": "Use the words matter and energy to explain what happens, and say whether it is natural or man-made."}, {"t": 903.07, "e": 903.96, "s": "One:"}, {"t": 904.26, "e": 910.39, "s": "Physics is the branch of science that deals with matter and energy, and how they interact."}, {"t": 910.94, "e": 915.18, "s": "Two: matter is anything that has mass and takes up space."}, {"t": 915.73, "e": 917.38, "s": "Three: man-made."}, {"t": 917.68, "e": 922.39, "s": "A machine that people built, and switch on, is grinding the maize."}, {"t": 922.94, "e": 924.48, "s": "Four: natural."}, {"t": 924.78, "e": 926.95, "s": "No person causes dew."}, {"t": 927.25, "e": 931.11, "s": "The matter is water, from the water vapour in the air."}, {"t": 931.66, "e": 938.85, "s": "Five: the water, which is matter, takes in heat energy from the sun, and changes to water vapour."}, {"t": 939.15, "e": 942.82, "s": "It is natural, because no person makes it dry."}, {"t": 943.37, "e": 948.56, "s": "Questions three, four and five have 2 marks each, and the others have 1."}, {"t": 948.86, "e": 952.57, "s": "With seven or eight marks, you are ready for the next lesson."}, {"t": 952.87, "e": 956.45, "s": "With four to six, go over the Explain part again."}, {"t": 956.75, "e": 959.42, "s": "With fewer, ask your teacher for help."}, {"t": 960.32, "e": 966.89, "s": "For homework, read Chapter One of your Student’s Book again, the part about the meaning of Physics."}, {"t": 967.19, "e": 971.9, "s": "Then list three phenomena at home, and write N or M beside each."}, {"t": 972.45, "e": 975.01, "s": "Last of all, our guiding question."}, {"t": 975.56, "e": 978.89, "s": "What is Physics, and what does it explain around us?"}, {"t": 979.89, "e": 984.18, "s": "Physics studies matter and energy, and how they interact."}, {"t": 984.48, "e": 988.83, "s": "It helps us understand natural and man-made events."}, {"t": 989.13, "e": 991.24, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 84.81, "resume": 85.06}, {"code": "C2", "t": 132.1, "resume": 132.35}, {"code": "C3", "t": 196.38, "resume": 196.63}, {"code": "C4", "t": 268.25, "resume": 268.5}, {"code": "C5", "t": 333.4, "resume": 333.65}, {"code": "C6", "t": 380.14, "resume": 380.39}, {"code": "C7", "t": 461.98, "resume": 462.23}, {"code": "C8", "t": 563.33, "resume": 563.58}, {"code": "C9", "t": 589.15, "resume": 589.4}, {"code": "C10", "t": 622.78, "resume": 623.03}, {"code": "C11", "t": 671.3, "resume": 671.55}, {"code": "C12", "t": 718.95, "resume": 719.2}, {"code": "C13", "t": 797.12, "resume": 797.27}, {"code": "C14", "t": 852.7, "resume": 852.95}, {"code": "C15", "t": 902.52, "resume": 902.77}, {"code": "C16", "t": 979.34, "resume": 979.59}], "questions": {"C1": {"title": "Lightning and a falling mango", "fields": [{"kind": "choice", "label": "What do these two have in common?", "opts": ["They are events in nature that happen by themselves", "People make each of them happen", "They each make a loud noise"], "a": 0}], "hint": "Ask yourself: does a person have to do anything to make either one happen?", "alt": [{"title": "Rain falling and waves on a lake", "fields": [{"kind": "choice", "label": "What do these two have in common?", "opts": ["They are caused by machines", "They happen in nature, without people", "They only happen at night"], "a": 1}]}, {"title": "A rainbow and a sunrise", "fields": [{"kind": "choice", "label": "What do these two have in common?", "opts": ["They happen in nature, without people", "People switch them on", "They need electricity"], "a": 0}]}], "gate": "check"}, "C2": {"title": "Is lightning natural or man-made?", "fields": [{"kind": "choice", "label": "Choose the best reason.", "opts": ["Man-made, because it is very bright", "Man-made, because it makes a loud noise", "Natural, because no person makes it happen"], "a": 2}], "hint": "Ask yourself: does any person or machine cause it?", "alt": [{"title": "Is a rainbow natural or man-made?", "fields": [{"kind": "choice", "label": "Choose the best reason.", "opts": ["Natural, because sunlight and raindrops make it", "Man-made, because it has bright colours", "Man-made, because it is high in the sky"], "a": 0}]}, {"title": "Is a radio playing natural or man-made?", "fields": [{"kind": "choice", "label": "Choose the best reason.", "opts": ["Natural, because it works by itself", "Man-made, because people built it and switch it on", "Natural, because sound travels through the air"], "a": 1}]}], "gate": "check"}, "C3": {"title": "Sort the ten events", "fields": [{"kind": "text", "label": "Leave out the windmill. A rainbow after rain, rain falling, the sunrise over Kilimanjaro, a mango falling, waves on Lake Victoria, a boda boda moving, a radio playing, a bulb lighting, a mobile phone ringing. How many of these nine events are natural?", "a": "\\b(5|five)\\b", "eg": "5", "m": "5 (the rainbow, the rain, the sunrise, the mango and the waves)"}, {"kind": "choice", "label": "Which one of these is man-made?", "opts": ["Sunrise over Kilimanjaro", "Waves on Lake Victoria", "A mobile phone ringing"], "a": 2}], "hint": "Go through the events one by one, and ask: does it happen without people?", "alt": [{"title": "Sort six events", "fields": [{"kind": "text", "label": "Rain falling, a fan turning, a sunset, a radio playing, a river flowing, a car moving. How many of these six are natural?", "a": "\\b(3|three)\\b", "eg": "3", "m": "3 (the rain, the sunset and the river)"}, {"kind": "choice", "label": "Which one of these is man-made?", "opts": ["A river flowing", "A car moving", "A sunset"], "a": 1}]}, {"title": "Sort seven events", "fields": [{"kind": "text", "label": "A bulb lighting, a volcano erupting, wind blowing, a bus moving, an eclipse, a television playing, dew on grass. How many of these seven are natural?", "a": "\\b(4|four)\\b", "eg": "4", "m": "4 (the volcano, the wind, the eclipse and the dew)"}, {"kind": "choice", "label": "Which one of these is natural?", "opts": ["A television playing", "Wind blowing", "A bulb lighting"], "a": 1}]}], "gate": "check"}, "C4": {"title": "Textbook: what does your book say?", "read": {"book": "Physics Student’s Book Form One", "pages": "1–2", "look": "Read the part called Concept of Physics, on pages 1 and 2, and look at Figure 1.1. Look for what the word physics means in Greek, which natural phenomena the figure shows, and what a person who studies physics is called."}, "fields": [{"kind": "choice", "label": "The word physics comes from the Greek word Physikos. What does Physikos mean?", "opts": ["Study", "Nature", "Energy"], "a": 1}, {"kind": "choice", "label": "Which of these natural phenomena does Figure 1.1 show?", "opts": ["Lightning", "Waves on a lake", "A volcanic eruption"], "a": 2}, {"kind": "text", "label": "A person who studies physics is called a …", "a": "physicist", "eg": "physicist", "m": "a physicist"}], "hint": "Look again at the part called Concept of Physics, on pages 1 and 2, and at the pictures in Figure 1.1.", "alt": [{"title": "Textbook: more from pages 1 and 2", "fields": [{"kind": "choice", "label": "Physics is one of three main branches of natural science. Which two are the others?", "opts": ["Chemistry and biology", "Geography and history", "Mathematics and English"], "a": 0}, {"kind": "choice", "label": "Your book says that matter occupies space. What else must matter have?", "opts": ["Colour", "Mass", "Sound"], "a": 1}, {"kind": "text", "label": "Name one form that energy may take, according to your book.", "a": "heat|light|electric", "eg": "heat", "m": "heat, light or electricity"}]}, {"title": "Textbook: Figure 1.2 and the universe", "fields": [{"kind": "choice", "label": "Figure 1.2 shows a power generation station. Where is it?", "opts": ["Mwanza, on Lake Victoria", "Moshi, near Kilimanjaro", "Kinyerezi, in Dar es Salaam"], "a": 2}, {"kind": "choice", "label": "Which of these does your book say can be used to generate electricity?", "opts": ["Waterfalls", "Mountains", "Clouds"], "a": 0}, {"kind": "text", "label": "The universe is a totality of matter, energy, space and … (one word)", "a": "^\\s*(the\\s+)?time\\s*\\.?\\s*$", "eg": "time", "m": "time"}]}], "gate": "check"}, "C5": {"title": "Matter and energy", "fields": [{"kind": "choice", "label": "Which of these is matter?", "opts": ["The light from a bulb", "A coconut", "The sound of a radio"], "a": 1}, {"kind": "choice", "label": "Which of these is energy?", "opts": ["Heat from a charcoal stove", "A stone", "Water in a bucket"], "a": 0}], "hint": "Ask yourself: does it have mass and take up space? Look at the Matter and Energy boxes again.", "alt": [{"title": "Which is matter, and which is energy?", "fields": [{"kind": "choice", "label": "Which of these is matter?", "opts": ["Air in a tyre", "The heat of the sun", "The noise of thunder"], "a": 0}, {"kind": "choice", "label": "Which of these is energy?", "opts": ["A bucket of sand", "A wooden chair", "The light of a candle"], "a": 2}]}, {"title": "Matter or energy: two more", "fields": [{"kind": "choice", "label": "Which of these has mass and takes up space?", "opts": ["The heat of a fire", "A basket of mangoes", "The light of the moon"], "a": 1}, {"kind": "choice", "label": "Which of these is a form of energy?", "opts": ["A brick", "Electricity", "A cup of tea"], "a": 1}]}], "gate": "check"}, "C6": {"title": "Natural or man-made?", "fields": [{"kind": "choice", "label": "Which of these is a man-made phenomenon?", "opts": ["An electric fan turning", "An eclipse of the Sun", "A volcano erupting"], "a": 0}], "hint": "Ask yourself: is it caused by a device that people made?", "alt": [{"title": "Which one is natural?", "fields": [{"kind": "choice", "label": "Which of these is a natural phenomenon?", "opts": ["A sunset", "A kettle boiling on a stove", "A generator running"], "a": 0}]}, {"title": "Which one is man-made?", "fields": [{"kind": "choice", "label": "Which of these is a man-made phenomenon?", "opts": ["A river flowing", "A bus driving to Arusha", "Dew forming on grass"], "a": 1}]}], "gate": "check"}, "C7": {"title": "Light and sound at the stadium", "fields": [{"kind": "choice", "label": "Light travels about 300,000 kilometres in one second. Sound travels about 340 metres in one second. A starter pistol fires. Which does the learner in the top seats notice first?", "opts": ["The bang", "The flash", "They arrive at the same moment"], "a": 1}], "hint": "Compare how far light and sound travel in one second.", "alt": [{"title": "Lightning and thunder", "fields": [{"kind": "choice", "label": "Light travels about 300,000 kilometres in one second. Sound travels about 340 metres in one second. A flash of lightning and a clap of thunder start together, far away. Which do you notice first?", "opts": ["The thunder", "The flash", "They arrive at the same moment"], "a": 1}]}, {"title": "A drummer on a far hill", "fields": [{"kind": "choice", "label": "Light travels about 300,000 kilometres in one second. Sound travels about 340 metres in one second. You watch a drummer hit a drum on a far hill. Which comes first: seeing the hit, or hearing the sound?", "opts": ["Hearing the sound", "Seeing the hit", "They come together"], "a": 1}]}], "gate": "check"}, "C8": {"title": "Wind turning a windmill", "fields": [{"kind": "choice", "label": "Is this natural, man-made, or both?", "opts": ["Natural", "Man-made", "Part natural, part man-made"], "a": 2}], "hint": "Ask yourself which part is made by people, and which part is not.", "alt": [{"title": "A kite flying in the wind", "fields": [{"kind": "choice", "label": "Is this natural, man-made, or both?", "opts": ["Man-made", "Part natural, part man-made", "Natural"], "a": 1}]}, {"title": "A torch shining in a dark room", "fields": [{"kind": "choice", "label": "Is this natural, man-made, or both?", "opts": ["Natural", "Part natural, part man-made", "Man-made"], "a": 2}]}], "gate": "check"}, "C9": {"title": "True or false: explaining lightning", "fields": [{"kind": "choice", "label": "Natural phenomena like lightning cannot be explained by science.", "opts": ["True", "False"], "a": 1}], "hint": "Ask yourself: can we observe, measure and find the cause of a natural event?", "alt": [{"title": "True or false: what Physics explains", "fields": [{"kind": "choice", "label": "Physics can explain natural events, such as a rainbow.", "opts": ["True", "False"], "a": 0}]}, {"title": "True or false: Physics and people", "fields": [{"kind": "choice", "label": "Physics only explains things that people have made.", "opts": ["True", "False"], "a": 1}]}], "gate": "check"}, "C10": {"title": "Exam style: 4 marks", "fields": [{"kind": "text", "label": "(a) Define Physics.", "a": "^(?=[\\s\\S]*matter)(?=[\\s\\S]*energ)[\\s\\S]*$", "eg": "Physics is the branch of science that deals with matter and energy and how they interact.", "m": "Physics is the branch of science that deals with matter and energy and how they interact."}, {"kind": "choice", "label": "(b) Which answer gives two natural and two man-made phenomena?", "opts": ["Natural: a radio playing, rain. Man-made: lightning, a car moving", "Natural: rain, lightning. Man-made: a car moving, a radio playing", "Natural: a car moving, wind. Man-made: a bulb lighting, rain"], "a": 1}], "hint": "For part (a), say what Physics deals with. For part (b), natural events happen without people.", "alt": [{"title": "Exam style: another 4 marks", "fields": [{"kind": "text", "label": "(a) In one sentence, say what Physics is about.", "a": "^(?=[\\s\\S]*matter)(?=[\\s\\S]*energ)[\\s\\S]*$", "eg": "Physics is the branch of science that deals with matter and energy and how they interact.", "m": "Physics is the branch of science that deals with matter and energy and how they interact."}, {"kind": "choice", "label": "(b) Which answer gives two natural and two man-made phenomena?", "opts": ["Natural: a boda boda moving, wind. Man-made: a rainbow, a radio playing", "Natural: a bulb lighting, rain. Man-made: waves on Lake Victoria, a car moving", "Natural: a rainbow, waves on Lake Victoria. Man-made: a bulb lighting, a mobile phone ringing"], "a": 2}]}, {"title": "Exam style: a third version", "fields": [{"kind": "text", "label": "(a) Finish the sentence: Physics is the branch of science that deals with …", "a": "^(?=[\\s\\S]*matter)(?=[\\s\\S]*energ)[\\s\\S]*$", "eg": "matter and energy and how they interact", "m": "Physics is the branch of science that deals with matter and energy and how they interact."}, {"kind": "choice", "label": "(b) Which answer gives two natural and two man-made phenomena?", "opts": ["Natural: dew, a volcano erupting. Man-made: a fan turning, a bus moving", "Natural: a fan turning, dew. Man-made: a volcano erupting, a bus moving", "Natural: a bus moving, a volcano erupting. Man-made: dew, a fan turning"], "a": 0}]}], "gate": "check"}, "C11": {"title": "Round 1: natural or man-made?", "fields": [{"kind": "choice", "label": "(1) Charging a phone", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 1}, {"kind": "choice", "label": "(2) A rainbow", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 0}, {"kind": "choice", "label": "(3) Wind", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 1}, {"kind": "choice", "label": "(4) A radio playing", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 1}, {"kind": "choice", "label": "(5) A coconut falling from a tree", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 1}, {"kind": "choice", "label": "(6) A bulb lighting", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 0}], "hint": "For each one, ask: does it happen without people, or is a device that people made causing it?", "alt": [{"title": "Round 1: six more events", "fields": [{"kind": "choice", "label": "(1) A fan turning", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 1}, {"kind": "choice", "label": "(2) A sunset", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 1}, {"kind": "choice", "label": "(3) A river flowing", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 0}, {"kind": "choice", "label": "(4) A television playing", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 0}, {"kind": "choice", "label": "(5) A leaf falling from a tree", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 0}, {"kind": "choice", "label": "(6) A torch shining", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 1}]}, {"title": "Round 1: another six events", "fields": [{"kind": "choice", "label": "(1) A car engine running", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 0}, {"kind": "choice", "label": "(2) Rain falling", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 0}, {"kind": "choice", "label": "(3) A volcano erupting", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 1}, {"kind": "choice", "label": "(4) A phone ringing", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 1}, {"kind": "choice", "label": "(5) Waves on the sea", "opts": ["Natural: no person causes it", "Man-made: a device that people made causes it"], "a": 0}, {"kind": "choice", "label": "(6) A kettle boiling on a stove", "opts": ["Man-made: a device that people made causes it", "Natural: no person causes it"], "a": 0}]}], "gate": "check"}, "C12": {"title": "Round 2: examples from your own home or village", "fields": [{"kind": "text", "label": "One natural phenomenon from your home or village, and its energy", "m": "For example: rain falling (the energy of falling water), or wind blowing (the energy of moving air)."}, {"kind": "text", "label": "One man-made phenomenon from your home or village, and its energy", "m": "For example: a grain mill working (electric energy changes to movement), or a charcoal stove cooking (chemical energy changes to heat)."}], "gate": "any", "hint": ""}, "C13": {"title": "The big question (UAQ): lightning over Lake Victoria", "fields": [{"kind": "choice", "label": "(a) Is this a natural or man-made phenomenon? Give a reason.", "opts": ["Man-made, because a person is watching it", "Man-made, because it is very loud", "Natural, because no person caused it"], "a": 2}, {"kind": "text", "label": "(b) Name the matter and the energy involved.", "m": "Matter: the cloud, the air and the drops of water. Energy: electric energy in the cloud, which changes into light and sound (and some heat)."}, {"kind": "choice", "label": "(c) Why does the fisherman see the flash before he hears the thunder?", "opts": ["Sound travels much faster than light", "Light travels much faster than sound", "The flash is brighter than the thunder is loud"], "a": 1}, {"kind": "text", "label": "(d) In two sentences, explain how a physicist would observe, measure and explain this lightning and thunder.", "m": "The physicist observes the flash and hears the thunder. The physicist measures the 4-second gap with a watch. Then the physicist explains the delay: light travels much faster than sound."}], "uaq": true, "gate": "any", "hint": ""}, "C14": {"title": "Mark your own answer to the big question", "fields": [{"kind": "choice", "label": "Which code do you give yourself?", "opts": ["✔ everything is correct", "S a step is missing", "R go back and review"]}], "gate": "any", "hint": ""}, "C15": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. What is Physics?", "opts": ["The study of living things and their environment", "The branch of science that deals with matter and energy and how they interact", "The study of rocks, soil and minerals"], "a": 1}, {"kind": "choice", "label": "2. What is matter?", "opts": ["The ability to do work", "Anything that we can see", "Anything that has mass and takes up space"], "a": 2}, {"kind": "choice", "label": "3. A maize mill in Moshi is grinding maize. Natural or man-made? Give a reason.", "opts": ["Man-made: a machine that people built and switch on does it", "Natural: no person is needed", "Natural: maize grows by itself"], "a": 0}, {"kind": "choice", "label": "4. Dew forms on grass at dawn in Iringa. Is this natural or man-made?", "opts": ["Man-made: people put water on the grass", "Natural: no person causes it", "Man-made: a machine makes it"], "a": 1}, {"kind": "text", "label": "4. Name the matter involved.", "a": "water|vapou?r|moisture", "eg": "water vapour", "m": "Water (from the water vapour in the air)"}, {"kind": "text", "label": "5. At the Mwanza fish market, a puddle of water on the floor dries in the sun. Use the words matter and energy to explain what happens, and say whether it is natural or man-made.", "m": "The water (matter) takes in heat energy from the sun and changes to water vapour. It is natural, because no person makes it dry."}], "exit": true, "gate": "any", "hint": ""}, "C16": {"title": "What is Physics, and what does it explain?", "fields": [{"kind": "text", "label": "My answer", "m": "Physics is the branch of science that deals with matter and energy and how they interact. It helps us understand natural and man-made events around us, such as lightning, rain, a radio and a boda boda, by observing, measuring and explaining their causes."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s11_6": "shots/s11_6.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s17_0": "shots/s17_0.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s18_4": "shots/s18_4.webp", "s19_0": "shots/s19_0.webp", "s20_0": "shots/s20_0.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Physics L001';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'l001-physics-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'L001', title: 'What is Physics?', subject: 'Physics'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Physics', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Physics  ·  L001 What is Physics?', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`L001 What is Physics?  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'L001 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `L001 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>

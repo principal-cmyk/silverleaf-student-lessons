@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orientation to Physics and baseline check: self-study lesson</title>
+<style>
+:root{--navy:#002368;--gold:#ffc62b;--ink:#101828;--mute:#566079;--ok:#146c43;--bad:#b42318;--bg:#eef1f7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #bcc5d8;border-radius:8px;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}
+.big{background:var(--navy);border-color:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:12px 22px}
+#app{height:100%;height:100dvh;display:flex}
+#main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px}
+#view{flex:1;min-height:0;position:relative}
+#slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-height:2.9em;text-align:center;font-size:19px;font-weight:600;color:var(--navy);padding:0 8px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#track{flex:1;min-width:180px;height:16px;border-radius:8px;background:#ccd3e4;position:relative;cursor:pointer}
+#reach,#done{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0}
+#reach{background:#9aa9cf}#done{background:var(--navy)}
+.dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold)}
+.dot.done{background:#fff}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#ask{display:none;width:min(430px,42%);overflow:auto;background:#fff;border-left:6px solid var(--gold);padding:18px 20px}
+#app.asking #ask{display:block}
+#app.asking.watching #ask{width:min(760px,60%)}
+.material p{margin:0 0 10px}
+.video{aspect-ratio:16/9;width:100%;background:#000;margin:0 0 10px}
+.video iframe{display:block;width:100%;height:100%;border:0}
+#app.watching .tip{display:none}
+#bar button{white-space:nowrap}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{margin:2px 0 8px;font-size:21px;color:var(--navy)}
+.field{margin:12px 0;padding:8px 10px;border:2px solid transparent;border-radius:10px;background:#f4f6fb}
+.field.right{border-color:var(--ok)}.field.wrong{border-color:var(--bad)}
+.label{display:block;font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.coord{display:flex;align-items:center;gap:6px;font-size:22px}
+.coord input{width:3.6em;text-align:center;font-size:20px;padding:6px;border:1px solid #9aa5bd;border-radius:8px}
+textarea,.wide{width:100%;padding:8px;border:1px solid #9aa5bd;border-radius:8px}
+#feedback{font-weight:700;min-height:1.4em;margin:10px 0}
+#tryline{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}#tryline.last{color:var(--bad)}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;background:var(--navy)}
+.card{background:#fff;border-radius:14px;padding:24px 28px;width:100%;max-width:680px;margin:auto 0}
+.card h1{margin:0 0 4px;color:var(--navy)}
+#name,#cls{width:100%;margin-top:4px;padding:10px;font-size:18px;border:2px solid var(--navy);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{border-bottom:1px solid #dbe0ec;padding:6px;text-align:left;vertical-align:top}
+#zoom{position:fixed;inset:0;z-index:4;overflow:auto;background:#000}
+#zoom img{display:block;width:250vw;margin-top:56px}
+#shut{position:fixed;top:8px;right:8px;z-index:5;font-weight:700}
+.tip{display:none;font-size:14px;color:var(--mute);margin:0 0 4px}
+@media(max-width:820px){
+  .tip{display:block}
+  #app{flex-direction:column}
+  #app.asking #main{flex:0 0 46%}
+  #ask{width:100%;flex:1;min-height:0;border-left:0;border-top:6px solid var(--gold)}
+  #app.asking #caption,#app.asking #bar{display:none}
+  #app.asking.watching #main{display:none}
+  #app.asking.watching #ask{width:100%;border-top:0}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#FFC952}
+html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{flex-direction:column;justify-content:flex-start;align-items:center}
+.sheet .brand{flex:none;width:100%;max-width:680px;margin:auto 0 4px}
+.sheet .brand img{display:block;width:170px;height:auto;margin-left:-22px}
+.sheet .card{flex:none;margin:0 0 auto}
+.sheet .big{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:13px;color:var(--mute)}
+.card .links{justify-content:flex-start;margin-top:14px}
+.links a{color:var(--navy);font-weight:700;padding:3px 0}
+#main .tip{text-align:center;margin:0}
+@media(min-width:600px){#summary th:first-child{width:52%}#summary td:last-child{white-space:nowrap}}
+@media(max-width:600px){.card{padding:20px 16px}#summary{font-size:13px}#summary td:last-child{min-width:5.5em}
+  .links span{flex:1 0 100%;text-align:center}.card .links span{text-align:left}
+  #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
+@media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main">
+    <div id="view"><img id="slide" alt="Lesson slide"></div>
+    <p class="tip">Tap the slide to make it bigger, or turn your phone sideways.</p>
+    <div id="caption" aria-live="off"></div>
+    <div id="bar">
+      <button id="play">▶ Play</button>
+      <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
+      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <span id="time"></span>
+      <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
+      <button id="cc">Words: on</button>
+    </div>
+  </div>
+  <aside id="ask" aria-labelledby="qtitle">
+    <div class="kicker">Your turn</div>
+    <h2 id="qtitle"></h2>
+    <p id="tryline"></p>
+    <p class="tip">Tap the picture to make it bigger.</p>
+    <div id="material"></div>
+    <form id="qform" autocomplete="off"></form>
+    <p id="feedback" role="status"></p>
+    <button id="check" class="big" type="button">Check my answer</button>
+    <button id="go" class="big" type="button" hidden>Continue ▶</button>
+    <button id="redo" class="big" type="button" hidden>Listen to this part again ▶</button>
+    <p><button id="again10" type="button">⟲ Hear that part again</button></p>
+  </aside>
+</div>
+
+<div id="zoom" hidden><button id="shut" type="button">✕ Close</button><img id="big" alt="Lesson slide, enlarged"></div>
+
+<div id="start" class="sheet"><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <p style="margin:0 0 8px"><a href="../../" style="color:#002368;font-weight:700">← My lessons</a></p>
+  <div class="kicker">Form One Physics</div>
+  <h1>Orientation to Physics and baseline check</h1>
+  <p><b>This lesson is read by a computer voice.</b></p>
+  <p>Floating and sinking, safety rules for a Physics room, your three competences and how the baseline check works. About <span id="mins"></span> minutes of teaching, plus your working time.</p>
+  <ul>
+    <li>Have your exercise book and a pen or pencil. Bring your Physics Student’s Book if you have it. The baseline check itself is done on paper in class, so nothing from it is shown here.</li>
+    <li>The lesson stops when it is your turn. Answer to go on.</li>
+    <li>You can go back and listen again at any time.</li>
+  </ul>
+  <p>Signed in as <b id="who"></b></p>
+  <input id="name" type="hidden"><input id="cls" type="hidden">
+  <p style="font-size:14px;color:#566079;margin:6px 0">Your results are sent to your teacher.</p>
+  <p id="startmsg" style="color:var(--bad);font-weight:700;margin:6px 0"></p>
+  <p><button id="begin" class="big">Start the lesson</button> <button id="restart" hidden>Start again from the beginning</button></p>
+</div></div>
+
+<div id="end" class="sheet" hidden><div class="brand"><img src="../../logo.svg" alt="Silverleaf Academy"></div><div class="card">
+  <h1>Well done!</h1>
+  <p>You finished the lesson. You can also save a copy of your report.</p>
+  <p id="score"></p>
+  <p id="sent" role="status" style="font-weight:700"></p>
+  <table id="summary"></table>
+  <p><button id="save" class="big">Save my report (PDF)</button> <button id="review">Watch again</button></p>
+  
+  <p style="margin-top:14px"><a href="../../" style="color:#002368;font-weight:700">← Back to my lessons</a></p>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+<script type="application/json" id="data">{"duration": 774.77, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 45.51, "k": "s2_0"}, {"t": 73.88, "k": "s3_0"}, {"t": 89.37, "k": "s4_0"}, {"t": 96.55, "k": "s4_1"}, {"t": 120.86, "k": "s4_2"}, {"t": 127.05, "k": "s4_3"}, {"t": 140.82, "k": "s5_0"}, {"t": 173.22, "k": "s5_1"}, {"t": 177.13, "k": "s5_2"}, {"t": 179.72, "k": "s5_3"}, {"t": 182.4, "k": "s5_4"}, {"t": 222.19, "k": "s6_0"}, {"t": 249.62, "k": "s6_1"}, {"t": 260.98, "k": "s6_2"}, {"t": 281.6, "k": "s6_3"}, {"t": 293.72, "k": "s7_0"}, {"t": 321.35, "k": "s7_1"}, {"t": 362.24, "k": "s7_2"}, {"t": 389.25, "k": "s7_3"}, {"t": 400.48, "k": "s7_4"}, {"t": 417.13, "k": "s8_0"}, {"t": 423.52, "k": "s8_1"}, {"t": 427.39, "k": "s8_2"}, {"t": 431.17, "k": "s8_3"}, {"t": 434.38, "k": "s8_4"}, {"t": 466.75, "k": "s9_0"}, {"t": 513.89, "k": "s10_0"}, {"t": 591.84, "k": "s10_1"}, {"t": 612.22, "k": "s10_2"}, {"t": 619.72, "k": "s10_3"}, {"t": 629.99, "k": "s11_0"}, {"t": 663.09, "k": "s11_1"}], "captions": [{"t": 0.6, "e": 3.82, "s": "Hello, and welcome to Form One Physics."}, {"t": 4.37, "e": 7.02, "s": "I will guide you through this lesson."}, {"t": 7.57, "e": 10.92, "s": "In Kiswahili, Physics is fizikia."}, {"t": 11.47, "e": 14.07, "s": "This is your first Physics lesson."}, {"t": 14.37, "e": 23.78, "s": "You will think about floating and sinking, make rules for a safe Physics room, meet your three competences, and hear how the baseline check works."}, {"t": 24.33, "e": 28.42, "s": "You do the baseline check later, in class, on paper."}, {"t": 28.72, "e": 32.18, "s": "This lesson does not show you any question from it."}, {"t": 32.73, "e": 37.12, "s": "You only need your exercise book and a pen or pencil."}, {"t": 37.42, "e": 40.05, "s": "Your Physics Student’s Book helps too."}, {"t": 40.6, "e": 43.5, "s": "When the video stops, it is your turn."}, {"t": 43.8, "e": 45.06, "s": "Let’s begin."}, {"t": 45.96, "e": 49.11, "s": "Every Physics lesson has five stages:"}, {"t": 49.41, "e": 53.77, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 54.32, "e": 59.52, "s": "Today you will think about a stone and a piece of wood, and about safety rules."}, {"t": 59.82, "e": 66.88, "s": "Then you will meet your competences, see the year plan, hear how the baseline check works, and set a goal."}, {"t": 67.43, "e": 69.87, "s": "Keep one question in mind."}, {"t": 70.17, "e": 73.43, "s": "What is Physics, and how will I learn it this year?"}, {"t": 74.33, "e": 81.39, "s": "By the end, you will know that Physics explains everyday things, and that you build three competences."}, {"t": 81.94, "e": 88.92, "s": "You will be able to name safe ways of working, say how the baseline check works, and set one goal for Physics."}, {"t": 89.82, "e": 91.52, "s": "Now we Engage."}, {"t": 91.82, "e": 96.2, "s": "Here is a basin of water, and a question on the slide."}, {"t": 96.7, "e": 101.52, "s": "In class, your teacher holds up a stone and a piece of dry wood."}, {"t": 101.82, "e": 105.17, "s": "Dry wood is wood with no water in it."}, {"t": 105.47, "e": 108.58, "s": "Imagine that both go into the water."}, {"t": 108.88, "e": 110.4, "s": "Think for a moment."}, {"t": 113.95, "e": 118.49, "s": "A stone and a piece of dry wood go into a basin of water."}, {"t": 118.79, "e": 120.01, "s": "What happens?"}, {"t": 121.01, "e": 123.78, "s": "The wood floats, and the stone sinks."}, {"t": 124.08, "e": 126.7, "s": "Did your idea match what happened?"}, {"t": 127.2, "e": 130.11, "s": "Physics can explain this, and much more."}, {"t": 130.41, "e": 133.29, "s": "You will find out how, later this year."}, {"t": 133.59, "e": 140.37, "s": "Physics explains boats on Lake Victoria, boda boda motorbikes, solar panels and lightning."}, {"t": 141.27, "e": 142.85, "s": "Now we Explore."}, {"t": 143.15, "e": 147.31, "s": "A Physics room is a laboratory, a room for experiments."}, {"t": 147.61, "e": 150.45, "s": "In Kiswahili, it is maabara."}, {"t": 150.75, "e": 155.37, "s": "It has water, glass and electricity, so it needs good rules."}, {"t": 155.67, "e": 158.77, "s": "A rule, in Kiswahili, is kanuni."}, {"t": 159.32, "e": 165.12, "s": "In class, your group agrees on three rules, and the class votes for the best five."}, {"t": 165.42, "e": 167.49, "s": "Here, you do it on your own."}, {"t": 167.79, "e": 172.87, "s": "Think about water, glass, electricity, and how we listen to each other."}, {"t": 173.37, "e": 176.78, "s": "Step one: think of three rules for a Physics room."}, {"t": 177.28, "e": 179.37, "s": "Step two: say them aloud."}, {"t": 179.87, "e": 182.05, "s": "Step three: pick the best one."}, {"t": 182.55, "e": 186.28, "s": "Step four: check that two of your rules are about safety."}, {"t": 186.58, "e": 189.76, "s": "A safety rule keeps people from getting hurt."}, {"t": 190.31, "e": 192.95, "s": "Now think about your best rule."}, {"t": 193.25, "e": 194.77, "s": "Think for a moment."}, {"t": 198.32, "e": 201.84, "s": "Write one rule that you think a Physics room needs."}, {"t": 202.84, "e": 206.76, "s": "Good rules keep people safe, and help everyone to learn."}, {"t": 207.06, "e": 211.95, "s": "For example: enter the laboratory only when your teacher is there."}, {"t": 212.25, "e": 214.64, "s": "Listen when someone is speaking."}, {"t": 214.94, "e": 217.52, "s": "Clean up at the end of every lesson."}, {"t": 218.07, "e": 220.65, "s": "Is your rule like one of these?"}, {"t": 220.95, "e": 221.74, "s": "Good."}, {"t": 222.64, "e": 225.41, "s": "Now let’s make two safety rules clear."}, {"t": 225.71, "e": 231.79, "s": "Imagine that your teacher puts some apparatus, the equipment for experiments, on your desk."}, {"t": 232.09, "e": 236.89, "s": "Then imagine that a glass beaker slips from your hand, and breaks."}, {"t": 237.19, "e": 238.71, "s": "Think for a moment."}, {"t": 242.26, "e": 245.54, "s": "What do you do before you touch the apparatus?"}, {"t": 245.84, "e": 248.77, "s": "And what do you do after the beaker breaks?"}, {"t": 249.77, "e": 254.1, "s": "Touch no apparatus until your teacher tells you that you may."}, {"t": 254.4, "e": 257.0, "s": "And report a breakage at once."}, {"t": 257.3, "e": 260.63, "s": "Glass cuts, so never pick it up with bare hands."}, {"t": 261.13, "e": 268.49, "s": "Now compare a Physics room with the other rooms in your school: a classroom, the library, the staff room."}, {"t": 268.79, "e": 270.9, "s": "Think about what is different."}, {"t": 271.2, "e": 272.72, "s": "Think for a moment."}, {"t": 276.27, "e": 280.75, "s": "Why does a Physics room need more rules than some other rooms?"}, {"t": 281.75, "e": 286.44, "s": "We use water, glass, heat, electricity and moving objects."}, {"t": 286.74, "e": 289.87, "s": "Any of them can hurt someone who is careless."}, {"t": 290.17, "e": 293.27, "s": "So we follow the rules, and we stay safe."}, {"t": 294.17, "e": 295.79, "s": "Now we Explain."}, {"t": 296.09, "e": 299.5, "s": "Your Physics Student’s Book has nine chapters."}, {"t": 299.8, "e": 303.28, "s": "Open it at the contents page, and read the list."}, {"t": 303.83, "e": 306.24, "s": "Pause the video now, and look."}, {"t": 306.54, "e": 308.89, "s": "Then press play, and answer."}, {"t": 309.44, "e": 312.36, "s": "Which chapter would you like to read first?"}, {"t": 312.66, "e": 314.6, "s": "And why did you choose it?"}, {"t": 315.6, "e": 316.84, "s": "Good choice."}, {"t": 317.14, "e": 318.67, "s": "Keep your book with you."}, {"t": 318.97, "e": 321.0, "s": "You will use it all year."}, {"t": 321.5, "e": 325.26, "s": "In Form One Physics, you build three competences."}, {"t": 325.56, "e": 329.03, "s": "A competence is something that you can do well."}, {"t": 329.33, "e": 336.65, "s": "Competence one is to apply Physics in daily life, for example to explain why a boat floats."}, {"t": 337.2, "e": 342.94, "s": "There are two more: to conduct experiments, and to evaluate and use information."}, {"t": 343.24, "e": 345.88, "s": "Let’s see if you can tell them apart."}, {"t": 346.18, "e": 347.7, "s": "Think for a moment."}, {"t": 351.25, "e": 354.6, "s": "You measure and time a swinging pendulum."}, {"t": 354.9, "e": 358.5, "s": "A pendulum is a weight that swings on a string."}, {"t": 358.8, "e": 361.39, "s": "Which competence are you building?"}, {"t": 362.39, "e": 369.08, "s": "Competence two is to conduct experiments, for example measuring and timing a pendulum."}, {"t": 369.38, "e": 373.78, "s": "An experiment is a test that you do to find something out."}, {"t": 374.33, "e": 376.08, "s": "Let’s try another one."}, {"t": 376.38, "e": 377.89, "s": "Think for a moment."}, {"t": 381.44, "e": 385.52, "s": "You collect numbers in a table, and then you draw a graph."}, {"t": 385.82, "e": 388.4, "s": "Which competence are you building?"}, {"t": 389.4, "e": 397.23, "s": "Competence three is to evaluate and use information, for example collecting data and drawing graphs."}, {"t": 397.53, "e": 400.13, "s": "Data means facts and numbers."}, {"t": 400.63, "e": 408.05, "s": "In Term Two, you also build a working device in class, such as a rain gauge or a hydraulic lift."}, {"t": 408.35, "e": 412.02, "s": "A rain gauge measures how much rain falls."}, {"t": 412.32, "e": 416.68, "s": "A hydraulic lift uses a liquid to lift heavy things."}, {"t": 417.58, "e": 419.86, "s": "Now our year at a glance."}, {"t": 420.16, "e": 423.17, "s": "You have three periods of Physics every week."}, {"t": 423.67, "e": 427.04, "s": "Weeks one to ten are the first part of Term One."}, {"t": 427.54, "e": 430.82, "s": "In Week 11, there is a mid-term test."}, {"t": 431.32, "e": 434.03, "s": "Weeks twelve to nineteen come next."}, {"t": 434.53, "e": 439.33, "s": "And in Weeks 20 and 21, there is the end-of-term exam."}, {"t": 439.88, "e": 443.49, "s": "Now think about how many Physics periods you have."}, {"t": 443.79, "e": 445.3, "s": "Think for a moment."}, {"t": 448.85, "e": 451.73, "s": "You have three Physics periods every week."}, {"t": 452.03, "e": 455.17, "s": "How many periods is that in ten weeks?"}, {"t": 456.17, "e": 458.92, "s": "Three periods a week, for ten weeks."}, {"t": 459.22, "e": 461.78, "s": "Three times ten is thirty."}, {"t": 462.08, "e": 466.3, "s": "So you have thirty Physics periods before the mid-term test."}, {"t": 467.2, "e": 469.21, "s": "Now the baseline check."}, {"t": 469.51, "e": 471.94, "s": "You do it in class, on paper."}, {"t": 472.24, "e": 475.93, "s": "It has ten items, and it is out of twenty marks."}, {"t": 476.23, "e": 479.43, "s": "But it is not for marks that count in your report."}, {"t": 479.73, "e": 486.58, "s": "It tells your teacher what you already know from primary science, so that your teacher can plan for you."}, {"t": 487.13, "e": 492.83, "s": "You work alone and in silence, for 15 minutes, and you read every instruction."}, {"t": 493.38, "e": 498.5, "s": "If an item asks you to measure something, write the number and its unit."}, {"t": 498.8, "e": 503.75, "s": "A unit tells us what we measured in, for example seconds or litres."}, {"t": 504.3, "e": 508.22, "s": "If you do not know an answer, write not sure, and move on."}, {"t": 508.77, "e": 513.44, "s": "When your teacher says, Pens down, you turn your paper face down."}, {"t": 514.34, "e": 516.01, "s": "Now we Elaborate."}, {"t": 516.31, "e": 519.23, "s": "In class, this is the check itself."}, {"t": 519.53, "e": 522.75, "s": "You do it on paper, so it is not shown here."}, {"t": 523.05, "e": 526.53, "s": "First, let’s see what you remember about how it works."}, {"t": 526.83, "e": 528.34, "s": "Think for a moment."}, {"t": 531.89, "e": 534.09, "s": "What is the baseline check for?"}, {"t": 535.09, "e": 539.46, "s": "It shows your teacher what you already know from primary science."}, {"t": 539.76, "e": 541.83, "s": "So you have nothing to fear."}, {"t": 542.13, "e": 543.95, "s": "Just show what you know."}, {"t": 544.5, "e": 547.74, "s": "Now think about a very hard item."}, {"t": 548.04, "e": 549.55, "s": "Think for a moment."}, {"t": 553.1, "e": 556.0, "s": "You do not know the answer to an item."}, {"t": 556.3, "e": 557.48, "s": "What do you do?"}, {"t": 558.48, "e": 560.89, "s": "Write not sure, and move on."}, {"t": 561.19, "e": 566.52, "s": "Do not leave the space empty, and do not spend all your time on one item."}, {"t": 567.07, "e": 572.6, "s": "Now think about a learner who times a swinging pendulum, and writes the number twelve."}, {"t": 572.9, "e": 574.41, "s": "Think for a moment."}, {"t": 577.96, "e": 580.37, "s": "What is missing from this answer?"}, {"t": 581.37, "e": 583.34, "s": "The unit is missing."}, {"t": 583.64, "e": 584.77, "s": "Twelve what?"}, {"t": 585.07, "e": 586.43, "s": "Twelve seconds."}, {"t": 586.73, "e": 591.49, "s": "A number alone does not tell us enough, so always write the unit."}, {"t": 591.99, "e": 594.08, "s": "Here are the 15 minutes."}, {"t": 594.38, "e": 596.64, "s": "At 0 minutes, you begin."}, {"t": 596.94, "e": 599.63, "s": "The check ends at 15 minutes."}, {"t": 599.93, "e": 602.57, "s": "Think about the time in between."}, {"t": 602.87, "e": 604.39, "s": "Think for a moment."}, {"t": 607.94, "e": 611.37, "s": "When 10 minutes have passed, how many minutes are left?"}, {"t": 612.37, "e": 615.23, "s": "15 minus 10 leaves 5."}, {"t": 615.53, "e": 619.37, "s": "At 10 minutes, your teacher says, 5 minutes left."}, {"t": 619.87, "e": 625.01, "s": "At 15 minutes, it is pens down, and your teacher collects the papers."}, {"t": 625.31, "e": 629.54, "s": "Remember: work alone, write the unit, and show what you know."}, {"t": 630.44, "e": 632.29, "s": "Now we Evaluate."}, {"t": 632.59, "e": 635.15, "s": "A goal is something you want to reach."}, {"t": 635.45, "e": 638.31, "s": "In Kiswahili, a goal is lengo."}, {"t": 638.61, "e": 642.79, "s": "Think about what you want to learn or do in Physics this year."}, {"t": 643.34, "e": 649.36, "s": "Then pause the video, and write your goal on a piece of paper or in your exercise book."}, {"t": 649.66, "e": 653.52, "s": "Begin with the words, In Physics this year, I want to."}, {"t": 653.82, "e": 656.74, "s": "Press play when you are ready to answer."}, {"t": 657.29, "e": 658.94, "s": "Finish the sentence."}, {"t": 659.24, "e": 662.24, "s": "In Physics this year, I want to, blank."}, {"t": 663.24, "e": 668.51, "s": "Here is an example: understand how electricity reaches my home."}, {"t": 669.06, "e": 672.41, "s": "A good goal says what you want to learn or do."}, {"t": 672.71, "e": 673.99, "s": "Does yours?"}, {"t": 674.29, "e": 675.53, "s": "Keep it safe."}, {"t": 676.08, "e": 677.77, "s": "Now the big question."}, {"t": 678.07, "e": 682.35, "s": "Work alone, and write your answer in your exercise book too."}, {"t": 682.9, "e": 689.69, "s": "A good answer has two points: one about the subject itself, and one about the way you learn it."}, {"t": 690.24, "e": 693.82, "s": "What is Physics about, and how will you learn it this year?"}, {"t": 694.82, "e": 697.36, "s": "Compare your answer with this."}, {"t": 697.66, "e": 705.15, "s": "Physics explains everyday things, such as boats, boda boda motorbikes, solar panels and lightning."}, {"t": 705.45, "e": 713.81, "s": "You learn it by applying Physics in daily life, by conducting experiments, and by evaluating and using information."}, {"t": 714.36, "e": 715.98, "s": "Missing a point?"}, {"t": 716.28, "e": 717.48, "s": "Add it now."}, {"t": 718.03, "e": 720.03, "s": "Now your exit ticket."}, {"t": 720.33, "e": 723.43, "s": "Answer the five questions on your own."}, {"t": 723.73, "e": 725.88, "s": "Then you will hear the answers."}, {"t": 726.43, "e": 729.63, "s": "Answer all five questions on your own."}, {"t": 730.63, "e": 731.91, "s": "Question one:"}, {"t": 732.21, "e": 736.71, "s": "Physics explains everyday things, such as boats and lightning."}, {"t": 737.26, "e": 742.4, "s": "Question two: one of your three competences is to conduct experiments."}, {"t": 742.95, "e": 747.2, "s": "Question three: report every breakage or spill at once."}, {"t": 747.75, "e": 751.52, "s": "Question four: the baseline check is not for marks."}, {"t": 751.82, "e": 755.05, "s": "It shows your teacher what you already know."}, {"t": 755.6, "e": 758.97, "s": "Question five: any honest goal is a good one."}, {"t": 759.52, "e": 760.65, "s": "Well done."}, {"t": 760.95, "e": 765.73, "s": "In class, you do the baseline check, and you follow the safety rules."}, {"t": 766.03, "e": 770.14, "s": "Next lesson, you start Chapter one, and ask the question:"}, {"t": 770.44, "e": 771.85, "s": "What is Physics?"}, {"t": 772.15, "e": 773.77, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 120.46, "resume": 120.71}, {"code": "C2", "t": 202.29, "resume": 202.54}, {"code": "C3", "t": 249.22, "resume": 249.47}, {"code": "C4", "t": 281.2, "resume": 281.45}, {"code": "C5", "t": 315.05, "resume": 315.3}, {"code": "C6", "t": 361.84, "resume": 362.09}, {"code": "C7", "t": 388.85, "resume": 389.1}, {"code": "C8", "t": 455.62, "resume": 455.87}, {"code": "C9", "t": 534.54, "resume": 534.79}, {"code": "C10", "t": 557.93, "resume": 558.18}, {"code": "C11", "t": 580.82, "resume": 581.07}, {"code": "C12", "t": 611.82, "resume": 612.07}, {"code": "C13", "t": 662.69, "resume": 662.94}, {"code": "C14", "t": 694.27, "resume": 694.52}, {"code": "C15", "t": 730.08, "resume": 730.33}], "questions": {"C1": {"title": "Stone and wood in a basin of water", "fields": [{"kind": "choice", "opts": ["Both of them float", "The wood floats and the stone sinks", "The stone floats and the wood sinks", "Both of them sink"], "label": "A stone and a piece of dry wood go into a basin of water. What happens?", "a": 1}], "hint": "Think of a log on Lake Victoria, and of a stone that you throw into the lake.", "alt": [{"title": "A pebble and a dry stick in water", "fields": [{"kind": "choice", "opts": ["The pebble floats and the stick sinks", "Both of them sink", "Both of them float", "The stick floats and the pebble sinks"], "label": "A pebble and a dry stick go into a bucket of water. What happens?", "a": 3}]}, {"title": "An iron nail and a dry leaf in water", "fields": [{"kind": "choice", "opts": ["Both of them sink", "The nail floats and the leaf sinks", "The leaf floats and the nail sinks", "Both of them float"], "label": "An iron nail and a dry leaf go into a bowl of water. What happens?", "a": 2}]}], "gate": "check"}, "C2": {"title": "A rule for a Physics room", "fields": [{"kind": "text", "label": "One rule that a Physics room needs", "m": "Any sensible rule, for example: do not touch the apparatus until the teacher says so."}], "gate": "any", "hint": ""}, "C3": {"title": "Apparatus and a broken beaker", "fields": [{"kind": "choice", "opts": ["Start at once, to save time", "Wait until the teacher says you may", "Ask a friend to touch it first"], "label": "Before you touch the apparatus, you…", "a": 1}, {"kind": "choice", "opts": ["Pick up the pieces with your hands", "Say nothing and move away", "Tell the teacher at once"], "label": "When the beaker breaks, you…", "a": 2}], "hint": "Think about water, glass and electricity: who decides when it is safe to start, and who must know when something breaks?", "alt": [{"title": "A plug on your desk and a spill", "fields": [{"kind": "choice", "opts": ["Plug it in to see what happens", "Leave it alone until the teacher says you may use it", "Give it to a friend"], "label": "A plug and a wire are on your desk. You…", "a": 1}, {"kind": "choice", "opts": ["Wipe it up and say nothing", "Tell the teacher at once", "Wait to see who slips"], "label": "You spill water on the floor. You…", "a": 1}]}, {"title": "A lamp, a battery and a cracked glass", "fields": [{"kind": "choice", "opts": ["Switch them on to test them", "Wait until the teacher says you may touch them", "Take them to another desk"], "label": "A lamp and a battery are on your desk. You…", "a": 1}, {"kind": "choice", "opts": ["Hide the glass in your bag", "Pick it up and throw it away", "Tell the teacher at once"], "label": "You see a glass tube with a crack in it. You…", "a": 2}]}], "gate": "check"}, "C4": {"title": "Why a Physics room needs more rules", "fields": [{"kind": "choice", "opts": ["Because the room is bigger", "Because Physics is a harder subject", "Because we use water, glass, heat and electricity that can hurt us"], "label": "Why does a Physics room need more rules than some other rooms?", "a": 2}], "hint": "Think about what is on the desks in a Physics room, and what could go wrong with it.", "alt": [{"title": "The best reason for strict rules", "fields": [{"kind": "choice", "opts": ["Hot things, glass and electricity can hurt people", "The teacher likes a quiet room", "Physics books are expensive"], "label": "Which is the best reason for strict safety rules in a Physics room?", "a": 0}]}, {"title": "Which room needs the most safety rules?", "fields": [{"kind": "choice", "opts": ["A library with books only", "A room with water, glass, heat and electricity", "A room with only chairs"], "label": "Which of these rooms needs the most safety rules?", "a": 1}]}], "gate": "check"}, "C5": {"title": "Your Physics book: the chapter list", "read": {"book": "Physics Student’s Book Form One", "look": "Find the contents page, the list of chapters. Read the chapter titles."}, "fields": [{"kind": "text", "label": "The chapter you would like to read first"}, {"kind": "text", "label": "Why you chose it", "m": "Any honest reason, for example: I want to know how boats float."}], "gate": "any", "hint": ""}, "C6": {"title": "A pendulum, a stopwatch and a ruler", "fields": [{"kind": "choice", "opts": ["Apply Physics in daily life", "Conduct experiments", "Evaluate and use information"], "label": "You measure and time a swinging pendulum. Which competence are you building?", "a": 1}], "hint": "You test a pendulum with a stopwatch and a ruler. What kind of work is that?", "alt": [{"title": "Timing a ball on a slope", "fields": [{"kind": "choice", "opts": ["Evaluate and use information", "Apply Physics in daily life", "Conduct experiments"], "label": "You roll a ball down a slope and time it three times. Which competence are you building?", "a": 2}]}, {"title": "Measuring how far a toy car rolls", "fields": [{"kind": "choice", "opts": ["Conduct experiments", "Evaluate and use information", "Apply Physics in daily life"], "label": "You measure how far a toy car rolls on three kinds of floor. Which competence are you building?", "a": 0}]}], "gate": "check"}, "C7": {"title": "Numbers and a graph", "fields": [{"kind": "choice", "opts": ["Apply Physics in daily life", "Conduct experiments", "Evaluate and use information"], "label": "You collect numbers in a table, and then you draw a graph. Which competence are you building?", "a": 2}], "hint": "Think about what you do with numbers after you have collected them.", "alt": [{"title": "Reading a graph of monthly rain", "fields": [{"kind": "choice", "opts": ["Evaluate and use information", "Conduct experiments", "Apply Physics in daily life"], "label": "You read a graph of the rain each month and say which month was driest. Which competence are you building?", "a": 0}]}, {"title": "Comparing two toy cars from a table", "fields": [{"kind": "choice", "opts": ["Conduct experiments", "Evaluate and use information", "Apply Physics in daily life"], "label": "A table shows the times of two toy cars. You use it to decide which car is faster. Which competence are you building?", "a": 1}]}], "gate": "check"}, "C8": {"title": "Physics periods in ten weeks", "fields": [{"kind": "text", "label": "You have 3 Physics periods every week. How many periods is that in 10 weeks?", "a": "^\\s*(30|thirty)\\s*(periods?)?\\s*$", "eg": "30", "m": "30: three periods a week for ten weeks"}], "hint": "That is 3 periods in one week. For 10 weeks, add 3 ten times, or multiply 3 by 10.", "alt": [{"title": "Physics periods in five weeks", "fields": [{"kind": "text", "label": "There are 3 Physics periods every week. How many periods is that in 5 weeks?", "a": "^\\s*(15|fifteen)\\s*(periods?)?\\s*$", "eg": "15", "m": "15: three periods a week for five weeks"}]}, {"title": "Physics periods in eight weeks", "fields": [{"kind": "text", "label": "From Week 12 to Week 19 is 8 weeks, with 3 Physics periods every week. How many periods is that?", "a": "^\\s*(24|twenty[- ]?four)\\s*(periods?)?\\s*$", "eg": "24", "m": "24: three periods a week for eight weeks"}]}], "gate": "check"}, "C9": {"title": "What is the baseline check for?", "fields": [{"kind": "choice", "opts": ["To give you a mark for your school report", "To show your teacher what you already know from primary science", "To find out who finishes first"], "label": "What is the baseline check for?", "a": 1}], "hint": "Think about what your teacher needs to know before planning your lessons.", "alt": [{"title": "What the check tells your teacher", "fields": [{"kind": "choice", "opts": ["What you already know from primary science", "Who can write the longest answers", "Who should sit at the front"], "label": "What does the baseline check tell your teacher?", "a": 0}]}, {"title": "The baseline check and your report", "fields": [{"kind": "choice", "opts": ["True", "False"], "label": "True or false: your baseline check mark goes into your school report.", "a": 1}]}], "gate": "check"}, "C10": {"title": "An item you cannot answer", "fields": [{"kind": "choice", "opts": ["Leave the space empty and wait", "Write not sure and move on", "Copy from your neighbour"], "label": "You do not know the answer to an item. What do you do?", "a": 1}], "hint": "Think back to how the check tells you to deal with an item that you are not sure about.", "alt": [{"title": "Stuck on one item", "fields": [{"kind": "choice", "opts": ["Write not sure, and move on to the next item", "Stay on that item until the end", "Put your pen down and stop"], "label": "You are stuck on one item and time is running out. What is best?", "a": 0}]}, {"title": "A very hard item", "fields": [{"kind": "choice", "opts": ["Nothing, leave the space empty", "A long answer about something else", "Not sure"], "label": "An item is too hard for you. What is the best thing to write?", "a": 2}]}], "gate": "check"}, "C11": {"title": "A timing result: what is missing?", "fields": [{"kind": "choice", "opts": ["A drawing of the pendulum", "The unit, for example seconds", "The date"], "label": "A learner times a swinging pendulum and writes: time = 12. What is missing?", "a": 1}], "hint": "A number alone does not say what was measured. What must go with it?", "alt": [{"title": "A length: what is missing?", "fields": [{"kind": "choice", "opts": ["The unit, for example cm", "The name of the book", "A drawing of the book"], "label": "A learner measures a book and writes: length = 30. What is missing?", "a": 0}]}, {"title": "A volume: what is missing?", "fields": [{"kind": "choice", "opts": ["The date", "A bigger number", "The unit, for example ml"], "label": "A learner measures water in a cup and writes: volume = 250. What is missing?", "a": 2}]}], "gate": "check"}, "C12": {"title": "Minutes left in the check", "fields": [{"kind": "text", "label": "The check lasts 15 minutes. How many minutes are left after 10 minutes?", "a": "^\\s*(5|five)\\s*(minutes?|mins?)?\\s*$", "eg": "5", "m": "5 minutes: 15 minus 10"}], "hint": "Count on from 10 up to 15.", "alt": [{"title": "Minutes left in a test", "fields": [{"kind": "text", "label": "A test lasts 30 minutes. How many minutes are left after 20 minutes?", "a": "^\\s*(10|ten)\\s*(minutes?|mins?)?\\s*$", "eg": "10", "m": "10 minutes: 30 minus 20"}]}, {"title": "Minutes left in a lesson", "fields": [{"kind": "text", "label": "A lesson lasts 40 minutes. How many minutes are left after 25 minutes?", "a": "^\\s*(15|fifteen)\\s*(minutes?|mins?)?\\s*$", "eg": "15", "m": "15 minutes: 40 minus 25"}]}], "gate": "check"}, "C13": {"title": "Your goal for Physics", "fields": [{"kind": "text", "label": "In Physics this year I want to…", "m": "A goal that says what you want to learn or do, for example: understand how electricity reaches my home."}], "gate": "any", "hint": ""}, "C14": {"title": "The big question: what Physics is, how you learn it", "fields": [{"kind": "text", "label": "What is Physics about?"}, {"kind": "text", "label": "How will you learn it this year?", "m": "Physics explains everyday things such as boats, boda boda motorbikes, solar panels and lightning. I will learn it by applying Physics in daily life, conducting experiments, and evaluating and using information."}], "uaq": true, "gate": "any", "hint": ""}, "C15": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["Physics is only about books", "Physics explains everyday things, such as boats and lightning", "Physics has nothing to do with daily life"], "label": "1. Which sentence is true?", "a": 1}, {"kind": "choice", "opts": ["Conduct experiments", "Copy notes without thinking", "Learn every formula by heart"], "label": "2. One of your three competences is to", "a": 0}, {"kind": "choice", "opts": ["Try the apparatus before the teacher comes", "Hide a broken beaker", "Report every breakage or spill at once"], "label": "3. Which rule keeps you safe in a Physics room?", "a": 2}, {"kind": "choice", "opts": ["Graded, and it goes in your report", "Not for marks: it shows your teacher what you already know", "Only for the best learners"], "label": "4. The baseline check is", "a": 1}, {"kind": "text", "label": "5. One goal for Physics this year", "m": "Any honest goal, for example: In Physics this year I want to understand how electricity reaches my home."}], "exit": true, "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s5_4": "shots/s5_4.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s9_0": "shots/s9_0.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp"}, "audio": "audio.m4a"}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const A = $('audio'), P = D.pauses, Q = D.questions;
+/* ---------- opened from the student lesson page ---------- */
+const LESSON_ID = 'Physics BL1';
+let ME = null;
+try{ ME = JSON.parse(sessionStorage.getItem('sla-student') || localStorage.getItem('sla-student')); }catch(e){}
+if(!ME || !(ME.open || []).includes(LESSON_ID)){ location.replace('../../'); throw new Error('lesson not open'); }
+const KEY = 'bl1-physics-lesson:' + ME.code;                 // each student keeps their own place on a shared computer
+function markDone(){ try{ const k = 'sla-done:' + ME.code, had = JSON.parse(localStorage.getItem(k) || '[]');
+  if(!had.includes(LESSON_ID)) localStorage.setItem(k, JSON.stringify([...had, LESSON_ID])); }catch(e){} }
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => A.pause()));
+const blank = () => ({name:'', pos:0, far:0, ans:{}, tries:{}, until:{}});
+let S = blank();
+try{ S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+let asking = null, picks = [], words = true, shown = '', ready = false, lastSave = 0, cur = null, redo = null, lockTimer = 0;
+const TRIES = 3, WAITS = [10, 0, 15];   // wrong answers that are turned back; seconds to wait after the 1st, 2nd (listen again instead) and 3rd. The 4th try always lets the student go on.
+const pace = () => typeof window.PACE === 'number' ? window.PACE : 1;   // the walk-through shrinks every wait
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const nextGate = () => P.find(p => !S.ans[p.code]);
+const limit = () => Math.min(S.far, nextGate() ? nextGate().t : D.duration);
+const tag = fd => fd.label ? fd.label.replace(/[.?:\s]+$/, '') + ': ' : '';
+const el = (tag, props={}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- reporting to the teacher's dashboard ---------- */
+const DASHBOARD_URL = 'https://script.google.com/macros/s/AKfycbwVf6zGMiIIkne7asrvu01ySM-oEeuznHm3Dm3qi8XMAHD3FQEDxHPb1UvNFKNWH-7Gjg/exec';
+const LESSON = {code: 'BL1', title: 'Orientation to Physics and baseline check', subject: 'Physics'};
+const live = /^https?:/.test(DASHBOARD_URL);
+let sending = false;
+function tellDashboard(type, extra = {}){
+  if(!live || !S.attempt) return;
+  const rec = {type, attempt: S.attempt, subject: LESSON.subject, lesson: LESSON.code, title: LESSON.title, subject: 'Physics', code: ME.code, name: S.name, cls: S.cls, startedAt: S.startedAt,
+    answered: Object.keys(S.ans).length, total: P.length, ...extra};
+  S.outbox = (S.outbox || []).filter(o => !(type === 'progress' && o.type === 'progress' && o.attempt === rec.attempt));
+  S.outbox.push(rec); save(); send();
+}
+async function send(){
+  if(sending || !live) return;
+  sending = true;
+  try{
+    while((S.outbox || []).length){
+      const item = S.outbox[0];
+      const reply = await (await fetch(DASHBOARD_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})).json();
+      if(!reply.ok) throw new Error(reply.error);
+      S.outbox = S.outbox.filter(o => o !== item); save();
+    }
+  }catch(e){}                              // no internet: kept, and tried again later
+  sending = false; showSent();
+}
+function showSent(){
+  const box = $('sent'); if(!live || !box) return;
+  const waiting = (S.outbox || []).length;
+  box.textContent = waiting ? 'Not sent to your teacher yet (no internet). Open this lesson again when you have internet, or give your teacher the PDF.' : 'Your results have been sent to your teacher.';
+  box.style.color = waiting ? 'var(--bad)' : 'var(--ok)';
+}
+addEventListener('online', send);
+function finalResults(){
+  const {rows} = report();
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), count = k => checked.filter(r => r.a.result === k).length;
+  const exit = rows.find(r => r.q.exit), marks = exit && exit.a ? exit.a.marks.filter(m => m !== null) : [], score = marks.filter(Boolean).length;
+  const words = {'right first time':'first time', 'right on the second try':'second try', 'right on the third try':'third try', 'right on the fourth try':'fourth try', 'shown the answer':'answer shown', 'sent':'sent'};
+  return {minutes: Math.round((Date.now() - Date.parse(S.startedAt)) / 60000), first: count('right first time'), second: count('right on the second try') + count('right on the third try') + count('right on the fourth try'),
+    shown: count('shown the answer'), exitScore: marks.length ? score : '', exitMax: marks.length || '',
+    level: marks.length ? (score >= 0.8 * marks.length ? 'Secure' : score >= 0.4 * marks.length ? 'Developing' : 'Not yet') : '',
+    missed: checked.filter(r => r.a.result !== 'right first time').map(r => r.q.title),
+    questions: rows.map((r, i) => ({code: P[i].code, title: r.q.title, result: r.a ? words[r.a.result] || r.a.result : 'not answered'})),
+    written: rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' ?
+      {q: r.q.title + (fd.label && fd.label !== 'My answer' ? ' (' + fd.label + ')' : ''), a: (r.a.vals || r.a.answers)[i], m: fd.m || ''} : null) : []).filter(Boolean)};
+}
+function sendFinish(){ markDone(); if(S.sentFinish) return send(); S.sentFinish = true; tellDashboard('finish', finalResults()); }
+
+/* ---------- picture, words, progress ---------- */
+function paint(){
+  const t = A.currentTime;
+  let k = D.events[0].k; for(const e of D.events){ if(e.t <= t + .02) k = e.k; else break; }
+  if(k !== shown){ $('slide').src = D.shots[k]; shown = k; }
+  let c = null; for(const x of D.captions){ if(x.t <= t + .05) c = x; else break; }
+  $('caption').textContent = words && c && t < c.e + 1.2 ? c.s : '';
+  $('done').style.width = (t/D.duration*100) + '%';
+  $('reach').style.width = (S.far/D.duration*100) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(D.duration);
+}
+function watch(){
+  if(!asking && !A.seeking){
+    const t = A.currentTime, gate = nextGate();
+    if(redo){ if(t > redo.reach + 1.5){ A.currentTime = redo.reach; return paint(); } redo.reach = Math.max(redo.reach, t); }   // a part that must be listened to again cannot be skipped
+    if(gate && t >= gate.t && !A.paused){ ask(gate); }
+    else {
+      const done = P.find(p => S.ans[p.code] && t >= p.t && t < p.resume - .08);
+      if(done && !A.paused){ if(redo) redo.reach = done.resume; A.currentTime = done.resume; }   // skip the thinking silence once answered
+      S.far = Math.max(S.far, gate ? Math.min(A.currentTime, gate.t) : A.currentTime);
+      S.pos = A.currentTime;
+      if(Math.abs(S.pos - lastSave) > 3){ lastSave = S.pos; save(); }
+    }
+  }
+  paint();
+}
+(function loop(){ if(ready && !A.paused) watch(); requestAnimationFrame(loop); })();
+A.ontimeupdate = () => { if(ready) watch(); };
+A.onseeked = paint;
+A.onplay = A.onpause = () => { $('play').textContent = A.paused ? '▶ Play' : '❚❚ Pause'; };
+function seek(t){ closeAsk(); A.currentTime = Math.max(0, Math.min(t, limit())); paint(); }
+function play(){ $('end').hidden = true; A.play().catch(() => {}); }
+
+/* ---------- questions ---------- */
+const loose = o => /above|below|both|all of|none of|neither|either/i.test(o);
+function reorder(fields, seed){   // the choices in another order on a retry (the same order after a reload)
+  return fields.map((fd, n) => {
+    if(fd.kind !== 'choice' || fd.opts.some(loose)) return fd;
+    const idx = fd.opts.map((_, i) => i); let s = (seed + 7) * 9301 + n * 4973;
+    for(let i = idx.length - 1; i > 0; i--){ s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if(idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return {...fd, opts: idx.map(i => fd.opts[i]), a: fd.a === undefined ? undefined : idx.indexOf(fd.a)};
+  });
+}
+function version(p, w){   // w = wrong tries so far; 0 is the question the voice asked, later ones are the "alt" versions
+  const q = Q[p.code]; if(!w) return {title:q.title, fields:q.fields};
+  const pool = [...(q.alt || []), q], base = pool[(w - 1) % pool.length], seed = [...p.code].reduce((h, c) => h * 31 + c.charCodeAt(0), w) % 100000;
+  return {title:base.title, fields:reorder(base.fields.map(f => ({label:'', ...f})), seed)};
+}
+function lock(p){   // Check waits while S.until[code] is in the future
+  clearInterval(lockTimer);
+  const tick = () => { const left = Math.ceil(((S.until[p.code] || 0) - Date.now()) / 1000), b = $('check');
+    if(left > 0 && asking === p && !b.hidden){ b.disabled = true; b.textContent = `Wait ${left} s…`; }
+    else { clearInterval(lockTimer); b.disabled = false; b.textContent = Q[p.code].gate === 'check' ? 'Check my answer' : 'Send my answer'; } };
+  tick(); lockTimer = setInterval(tick, 250);
+}
+function ask(p){
+  A.pause(); A.currentTime = p.t; asking = p; redo = null; paint();
+  S.far = Math.max(S.far, p.t); S.pos = p.t; save();
+  const q = Q[p.code], f = $('qform'), w = S.tries[p.code] || 0;
+  cur = version(p, w);
+  $('qtitle').textContent = cur.title; f.textContent = ''; picks = [];
+  $('tryline').textContent = w ? (w >= TRIES ? 'Last try. After this one we move on.' : `A new version. Try ${w + 1} of ${TRIES + 1}.`) : ''; $('tryline').className = w >= TRIES ? 'last' : '';
+  $('material').textContent = ''; $('app').classList.toggle('watching', !!q.watch);
+  if(q.watch) $('material').append(watchCard(q.watch));
+  if(q.read) $('material').append(readCard(q.read));
+  cur.fields.forEach((fd, i) => {
+    const box = el('div', {className:'field'}), label = el('span', {className:'label', textContent:fd.label});
+    box.append(label); picks[i] = {box, value:() => null};
+    if(fd.kind === 'choice'){
+      let chosen = null; const row = el('div', {className:'opts'});
+      fd.opts.forEach((o, j) => row.append(el('button', {type:'button', textContent:o, onclick:e => {
+        chosen = j; [...row.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); box.classList.remove('wrong'); }})));
+      box.append(row); picks[i].value = () => chosen; picks[i].fill = () => row.children[fd.a].click();
+    } else if(fd.kind === 'coord' || fd.kind === 'pair'){
+      const x = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' column' : ' x')});
+      const y = el('input', {inputMode:'text', ariaLabel:fd.label + (fd.kind === 'pair' ? ' row' : ' y')});
+      if(fd.kind === 'pair'){ x.placeholder = 'column'; y.placeholder = 'row'; box.append(el('div', {className:'coord'}, x, y)); }
+      else box.append(el('div', {className:'coord'}, '(', x, ',', y, ')'));
+      x.oninput = y.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => x.value.trim() && y.value.trim() ? [x.value.trim(), y.value.trim()] : null;
+      picks[i].fill = () => { x.value = String(fd.a[0]).replace('-', '−'); y.value = String(fd.a[1]).replace('-', '−'); };
+    } else {
+      const t = el('textarea', {rows:2, maxLength:400, ariaLabel:fd.label}); box.append(t);
+      t.oninput = () => box.classList.remove('wrong');
+      picks[i].value = () => t.value.trim() || null;
+      picks[i].fill = () => { t.value = fd.eg || ''; };       // shows the answer after a second wrong try
+    }
+    f.append(box);
+  });
+  $('feedback').textContent = ''; $('feedback').className = '';
+  $('check').hidden = false; $('check').textContent = q.gate === 'check' ? 'Check my answer' : 'Send my answer'; $('go').hidden = true; $('redo').hidden = true;
+  $('app').classList.add('asking'); $('play').disabled = true; $('ask').scrollTop = 0; lock(p);
+}
+function closeAsk(){ clearInterval(lockTimer); asking = null; $('app').classList.remove('asking', 'watching'); $('material').textContent = ''; $('play').disabled = false; }   // emptying #material stops a playing video
+const link = (href, text) => el('p', {}, el('a', {href, target:'_blank', rel:'noopener', textContent:text}));
+function watchCard(w){   // YouTube refuses to play inside a page opened as a file (error 153): that copy gets a link only
+  const inside = /^https?:$/.test(location.protocol);
+  return el('div', {className:'material'},
+    el('p', {textContent:`▶ Watch from ${fmt(w.start)} to ${fmt(w.end)} (about ${w.end - w.start < 90 ? `${w.end - w.start} seconds` : `${Math.round((w.end - w.start) / 60)} minutes`}). Then answer below.`}),
+    ...(inside ? [el('div', {className:'video'}, el('iframe', {src:`https://www.youtube-nocookie.com/embed/${w.youtube}?start=${w.start}&end=${w.end}&rel=0`, title:w.title,
+      allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'}))] : []),
+    link(`https://www.youtube.com/watch?v=${w.youtube}&t=${w.start}s`, inside ? 'Video not playing? Open it on YouTube ↗' : `Open the video on YouTube, stop at ${fmt(w.end)}, then come back here ↗`));
+}
+function readCard(r){
+  const many = /[–,-]|and/.test(r.pages || ''), first = parseInt(r.pages, 10);
+  // the online copy of the Form One Mathematics book opens at its cover, and its numbers are 7 higher than the printed pages
+  const online = /rwbnv\/fxih/.test(r.link || '') && first ? first + 7 : 0;
+  return el('div', {className:'material'},
+    el('p', {textContent: r.pages ? `📖 Open your textbook, ${r.book}, at ${many ? 'pages' : 'page'} ${r.pages}. Read ${many ? 'them' : 'it'}, then answer below.` : `📖 Open your textbook, ${r.book}. Do the activity described below, then answer.`}),
+    ...(r.look ? [el('p', {textContent:r.look})] : []), ...(r.link ? [link(r.link, `Read ${many ? 'them' : 'it'} online ↗`)] : []),
+    ...(online ? [el('p', {textContent:`The online book may open at its cover. Its numbers are 7 higher than the printed pages, so page ${first} is number ${online} there.`})] : []));
+}
+const number = s => { const v = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(v) ? Number(v) : NaN; };
+function isRight(fd, v){
+  if(fd.a === undefined) return null;
+  if(fd.kind === 'choice') return v === fd.a;
+  if(fd.kind === 'coord') return number(v[0]) === fd.a[0] && number(v[1]) === fd.a[1];
+  return new RegExp(fd.a, 'i').test(v);
+}
+const show = (fd, v) => fd.kind === 'choice' ? fd.opts[v] : fd.kind === 'coord' ? `(${v[0]}, ${v[1]})` : fd.kind === 'pair' ? `column ${v[0]}, row ${v[1]}` : v;
+function feedback(text, cls){ $('feedback').textContent = text; $('feedback').className = cls; $('feedback').scrollIntoView({block:'nearest'}); }
+const open = fd => fd.kind === 'text' && fd.a === undefined;
+const junk = s => { const t = String(s).trim(); if(/\d/.test(t)) return false; const L = t.replace(/[^\p{L}]/gu, '');   // nothing written, or keys pressed at random
+  return L.length < 3 || /^(.)\1*$/u.test(L) || !/[aeiouy]/i.test(L) || /^(asdf|qwer|zxcv|hjkl|sdfg|test)/i.test(L); };
+const LATER = ['right first time', 'right on the second try', 'right on the third try', 'right on the fourth try'];
+function check(){
+  const p = asking; if(!p || $('check').disabled) return;
+  const q = Q[p.code], values = picks.map(x => x.value());
+  if(values.some(v => v === null)) return feedback('Answer every part first.', 'bad');
+  const w = S.tries[p.code] || 0, last = w >= TRIES;   // w wrong answers so far; the fourth try always lets the student go on
+  const marks = cur.fields.map((fd, i) => isRight(fd, values[i])), thin = cur.fields.map((fd, i) => open(fd) && junk(values[i]));
+  const entry = {answers: cur.fields.map((fd, i) => tag(fd) + show(fd, values[i])), vals: cur.fields.map((fd, i) => show(fd, values[i])), marks, at: new Date().toISOString(), version: w};
+  const finish = (result, message, cls) => { S.ans[p.code] = {...entry, result}; save(); feedback(message, cls); $('check').hidden = true; $('go').hidden = false; $('go').focus(); dots(); if(Object.keys(S.ans).length === P.length) sendFinish(); else tellDashboard('progress'); };
+  if(q.gate !== 'check'){   // saved as it is, but nothing written is turned back (three times)
+    if(!thin.some(Boolean) || last) return finish('sent', 'Thank you. Your answer is saved.', 'ok');
+    picks.forEach((x, i) => x.box.classList.toggle('wrong', thin[i])); S.tries[p.code] = w + 1; save();
+    return feedback('Please write a real answer in your own words: a few words at least.', 'bad');
+  }
+  picks.forEach((x, i) => { if(marks[i] !== null || thin[i]){ x.box.classList.toggle('right', marks[i] !== false && !thin[i]); x.box.classList.toggle('wrong', marks[i] === false || thin[i]); } });
+  if(!marks.includes(false) && !thin.some(Boolean)){ $('tryline').textContent = ''; return finish(LATER[Math.min(w, 3)], 'Correct! Well done.', 'ok'); }
+  if(last){   // after three answers turned back, the fourth try lets the student go on, with the answer shown
+    picks.forEach((x, i) => { if(marks[i] === false){ x.fill(); x.box.classList.remove('wrong'); x.box.classList.add('right'); } });
+    $('tryline').textContent = '';
+    return finish('shown the answer', 'Here is the answer. Now listen to the explanation.', 'bad');
+  }
+  const n = w + 1, why = !marks.includes(false) ? 'Please write a real answer.' : q.hint;
+  S.tries[p.code] = n; S.until[p.code] = WAITS[n - 1] ? Date.now() + WAITS[n - 1] * 1000 * pace() : 0; save();
+  if(n === 2){   // the second wrong answer: listen to the part again, then a new version
+    feedback('Not quite. ' + why + ' Listen to the part again, then try a new version.', 'bad');
+    $('check').hidden = true; $('redo').hidden = false; $('redo').focus(); return;
+  }
+  ask(p); feedback(`Not quite. ${why} ${n === 1 ? 'Wait a few seconds, think, then try the new version.' : 'This is your last try.'}`, 'bad');
+}
+$('redo').onclick = () => {   // a part the student must hear again before the next version
+  const p = asking, i = P.indexOf(p), before = i ? P[i - 1].resume : 0;
+  let from = Math.max(before, p.t - 90 * pace()); if(p.t - from < 8 * pace()) from = Math.max(0, p.t - 25 * pace());
+  closeAsk(); redo = {code:p.code, reach:from}; A.currentTime = from; play();
+};
+function resume(){ const p = asking; closeAsk(); A.currentTime = p.resume; play(); }
+
+/* ---------- controls ---------- */
+function dots(){ $('track').querySelectorAll('.dot').forEach(d => d.remove());
+  P.forEach(p => $('track').append(el('i', {className:'dot' + (S.ans[p.code] ? ' done' : ''), style:`left:${p.t/D.duration*100}%`}))); }
+$('slide').onclick = () => { if(innerWidth > 820) return; $('big').src = $('slide').src; $('zoom').hidden = false; };
+$('shut').onclick = () => { $('zoom').hidden = true; };
+$('play').onclick = () => A.paused ? play() : A.pause();
+$('back').onclick = () => { const was = !A.paused; seek(A.currentTime - 10); if(was) play(); };
+$('again10').onclick = () => { const p = asking; closeAsk(); A.currentTime = Math.max(0, p.t - 20); play(); };
+$('check').onclick = check; $('go').onclick = resume;
+$('qform').onsubmit = e => { e.preventDefault(); if(!$('check').hidden) check(); };
+$('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); check(); } });
+$('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
+$('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
+$('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
+document.addEventListener('keydown', e => {
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
+  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
+});
+
+/* ---------- start, end, saving answers ---------- */
+function report(){
+  const rows = P.map(p => ({q: Q[p.code], a: S.ans[p.code]}));
+  const exit = rows.find(r => r.q.exit);
+  let score = '';
+  if(exit && exit.a){ const m = exit.a.marks.filter(x => x !== null); score = `Exit ticket: ${m.filter(Boolean).length} of ${m.length} marked parts correct. Your teacher reads the written answers.`; }
+  return {rows, score};
+}
+function finishLesson(){
+  const {rows, score} = report(), t = $('summary'); t.textContent = '';
+  t.append(el('tr', {}, el('th', {textContent:'Question'}), el('th', {textContent:'My answer'}), el('th', {textContent:'Result'})));
+  rows.forEach(r => t.append(el('tr', {}, el('td', {textContent:r.q.title.replace(/ …/g, '\u00a0…').replace(/non-/g, 'non\u2011')}), el('td', {textContent:r.a ? r.a.answers.join('; ') : ''}), el('td', {textContent:r.a ? (r.a.result === 'sent' ? 'sent to teacher' : r.a.result) : 'not answered'}))));
+  $('score').textContent = score; A.pause(); $('end').hidden = false;
+  sendFinish(); showSent();
+}
+A.onended = () => { if(!nextGate()) finishLesson(); };
+/* ---------- the student's PDF report (built here, no libraries; Helvetica is built into every PDF viewer) ---------- */
+function latin(s){
+  let out = '';
+  for(const ch of String(s).replace(/[−–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/•/g, '*').replace(/✔/g, 'tick').replace(/[▶⟲]/g, '').replace(/[  -​\t\r\n]/g, ' ')){
+    const c = ch.codePointAt(0);
+    out += (c >= 32 && c < 127) || (c >= 161 && c <= 255) ? ch : '?';
+  }
+  return out;
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const inkWidth = (s, size, bold) => { ruler.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return ruler.measureText(s).width * size / 100; };
+const correctText = fd => fd.kind === 'choice' ? fd.opts[fd.a] : fd.kind === 'coord' ? `(${fd.a[0]}, ${fd.a[1]})` : (fd.m || fd.eg || null);
+function pdfFile(streams, title){
+  const objs = [], add = b => objs.push(b);
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  streams.forEach(c => {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length + ' 0 R');
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  add(`<< /Title (${latin(title).replace(/[\\()]/g, '\\$&')}) /Producer (self-study lesson) >>`);
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const at = [];
+  objs.forEach((b, i) => { at.push(out.length); out += `${i + 1} 0 obj\n${b}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + at.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info ${objs.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], {type:'application/pdf'});
+}
+function makePdf(){
+  const {rows} = report(), W = 595.28, H = 841.89, M = 44, CW = W - 2 * M, FOOT = 40;
+  const C = {navy:'0 0.137 0.408', gold:'1 0.776 0.169', ink:'0.11 0.14 0.2', grey:'0.4 0.44 0.52', green:'0.08 0.42 0.26', amber:'0.71 0.28 0.03', red:'0.7 0.14 0.09', pale:'0.91 0.93 0.97', cream:'1 0.97 0.87', white:'1 1 1'};
+  const pages = []; let ops = [], y = M;
+  const esc = s => s.replace(/[\\()]/g, '\\$&');
+  const text = (s, x, top, size, bold, rgb) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb} rg ${x.toFixed(1)} ${(H - top - size * .78).toFixed(1)} Td (${esc(latin(s))}) Tj ET`);
+  const rect = (x, top, w, h, rgb) => ops.push(`${rgb} rg ${x.toFixed(1)} ${(H - top - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const wrap = (s, w, size, bold) => {
+    const lines = []; let cur = '';
+    for(let word of latin(s).split(' ').filter(Boolean)){
+      while(inkWidth(word, size, bold) > w){          // a word longer than the line is cut
+        let k = word.length; while(k > 1 && inkWidth(word.slice(0, k), size, bold) > w) k--;
+        if(cur){ lines.push(cur); cur = ''; }
+        lines.push(word.slice(0, k)); word = word.slice(k);
+      }
+      const t = cur ? cur + ' ' + word : word;
+      if(!cur || inkWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  };
+  const fits = h => y + h <= H - FOOT, newPage = () => { pages.push(ops); ops = []; y = M; };
+  const para = (s, x, w, size, bold, rgb, lead = size * 1.34) => wrap(s, w, size, bold).forEach(ln => { if(!fits(lead)) newPage(); text(ln, x, y, size, bold, rgb); y += lead; });
+  const heading = s => { if(!fits(50)) newPage(); y += 10; text(s, M, y, 12.5, true, C.navy); y += 18; rect(M, y - 3, CW, 1.2, C.gold); y += 5; };
+
+  rect(0, 0, W, 80, C.navy);
+  text('My lesson report', M, 22, 22, true, C.white);
+  text('Silverleaf Academy  ·  Form One Physics  ·  BL1 Orientation to Physics and baseline check', M, 54, 9.5, false, C.gold);
+  y = 98;
+  para('Name: ' + S.name + (S.cls ? '     Class: ' + S.cls : ''), M, CW, 11, true, C.ink);
+  para('Date: ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}), M, CW, 9.5, false, C.grey);
+  y += 6;
+
+  const checked = rows.filter(r => r.q.gate === 'check' && r.a), n = k => checked.filter(r => r.a.result === k).length;
+  const marked = code => { const r = rows.find(x => x.q === Q[code]), m = r && r.a ? r.a.marks.filter(v => v !== null) : []; return m.length ? [m.filter(Boolean).length, m.length] : null; };
+  const flagged = f => Object.keys(Q).find(c => Q[c][f]), ex = marked(flagged('exit')), uaq = marked(flagged('uaq'));
+  const summary = [
+    `Questions that had to be right: ${checked.length}. Right first time: ${n('right first time')}. Right on a later try: ${n('right on the second try') + n('right on the third try') + n('right on the fourth try')}. Answer shown: ${n('shown the answer')}.`,
+    uaq && `The big question (UAQ): ${uaq[0]} of ${uaq[1]} marked parts correct. Your teacher marks your explanation.`,
+    ex && `Exit ticket: ${ex[0]} of ${ex[1]} marked parts correct. Your teacher reads the written answers.`,
+    ex && (ex[0] >= 0.8 * ex[1] ? 'Secure: you are ready for the next lesson.' : ex[0] >= 0.4 * ex[1] ? 'Developing: go over the Explain part again before the next lesson.' : 'Not yet: watch the Explain part again and ask your teacher for help.')
+  ].filter(Boolean).map(l => wrap(l, CW - 24, 9.6, false));
+  const boxH = summary.reduce((t, w) => t + w.length * 12.6 + 3, 0) + 16;
+  if(!fits(boxH)) newPage();
+  rect(M, y, CW, boxH, C.cream); y += 9;
+  summary.forEach(ls => { ls.forEach(l => { text(l, M + 12, y, 9.6, false, C.ink); y += 12.6; }); y += 3; });
+  y += 8;
+
+  const verdict = r => { const a = r.a;
+    if(!a) return ['Not answered', C.red];
+    if(a.result === 'right first time') return ['Right first time', C.green];
+    if(a.result === 'right on the second try') return ['Right on 2nd try', C.amber];
+    if(a.result === 'right on the third try') return ['Right on 3rd try', C.amber];
+    if(a.result === 'right on the fourth try') return ['Right on 4th try', C.amber];
+    if(a.result === 'shown the answer') return ['Answer shown', C.red];
+    const m = a.marks.filter(v => v !== null);
+    return m.length ? [`Sent: ${m.filter(Boolean).length} of ${m.length} marked parts correct`, m.every(Boolean) ? C.green : C.amber] : ['Sent', C.grey]; };
+  heading('My answers');
+  const cols = [[M, 22], [M + 22, 150], [M + 172, 215], [M + 387, CW - 387]], LEAD = 10.6;
+  const head = () => { rect(M, y, CW, 16, C.pale); ['#', 'Question', 'My answer', 'Result'].forEach((t, k) => text(t, cols[k][0] + 4, y + 4, 8.6, true, C.navy)); y += 16; };
+  if(!fits(70)) newPage();
+  head();
+  rows.forEach((r, i) => {
+    const [res, colour] = verdict(r), cells = [String(i + 1), r.q.title, r.a ? r.a.answers.join('; ') : '', res];
+    const lines = cells.map((c, k) => wrap(c, cols[k][1] - 8, 8.6, k === 3)), h = Math.max(...lines.map(l => l.length)) * LEAD + 7;
+    if(!fits(h)){ newPage(); head(); }
+    lines.forEach((ls, k) => ls.forEach((ln, j) => text(ln, cols[k][0] + 4, y + 4 + j * LEAD, 8.6, k === 3, k === 3 ? colour : C.ink)));
+    y += h; rect(M, y - .5, CW, .5, C.pale);
+  });
+
+  const revise = rows.map(r => { if(!r.a) return null;
+    const all = LATER.slice(1).includes(r.a.result) || r.a.result === 'shown the answer';
+    const fixes = r.q.fields.map((fd, i) => fd.a !== undefined && (all || r.a.marks[i] === false) ? tag(fd) + correctText(fd) : null).filter(Boolean);
+    return fixes.length ? {title: r.q.title, fixes} : null; }).filter(Boolean);
+  heading('Questions to revise');
+  if(!revise.length) para('Nothing to revise: every question was right first time. Well done!', M, CW, 9.6, false, C.green);
+  revise.forEach(r => { para(r.title, M, CW, 9.4, true, C.ink); para('Correct answer: ' + r.fixes.join('; '), M + 10, CW - 10, 9.2, false, C.ink); y += 3; });
+
+  const mark = rows.flatMap(r => r.a ? r.q.fields.map((fd, i) => fd.kind === 'text' && fd.a === undefined && fd.m ? {title: r.q.title, label: fd.label, mine: r.a.vals ? r.a.vals[i] : r.a.answers[i], model: fd.m} : null) : []).filter(Boolean);
+  if(mark.length){
+    heading('Written answers: compare with the model answer');
+    mark.forEach(m => { para(`${m.title}${m.label && m.label !== 'My answer' ? ' (' + m.label.replace(/[.?:\s]+$/, '') + ')' : ''}`, M, CW, 9.4, true, C.ink);
+      para('My answer: ' + m.mine, M + 10, CW - 10, 9.2, false, C.ink); para('Model answer: ' + m.model, M + 10, CW - 10, 9.2, false, C.green); y += 3; });
+  }
+  y += 6; para('Give this report to your teacher.', M, CW, 10, true, C.navy);
+
+  pages.push(ops);
+  pages.forEach((p, i) => { ops = p; text(`BL1 Orientation to Physics and baseline check  ·  ${S.name.slice(0, 40)}  ·  Page ${i + 1} of ${pages.length}`, M, H - 28, 8, false, C.grey); });
+  return pdfFile(pages.map(p => p.join('\n')), 'BL1 lesson report - ' + S.name);
+}
+$('save').onclick = () => {
+  const a = el('a', {href: URL.createObjectURL(makePdf()), download: `BL1 report - ${S.name.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/\s+/g, ' ').trim() || 'student'}.pdf`});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$('review').onclick = () => { $('end').hidden = true; A.currentTime = 0; paint(); play(); };
+function begin(fresh){
+  const name = $('name').value.trim(), cls = $('cls').value.trim().toUpperCase();
+  if(!name || !cls){ $('startmsg').textContent = 'Please type your name and your class first.'; return (name ? $('cls') : $('name')).focus(); }
+  if(!ready) return $('startmsg').textContent = 'Still loading. Try again in a moment.';
+  if(fresh || (S.name && S.name !== name)){ const kept = S.outbox || []; S = blank(); S.outbox = kept; }
+  S.name = name; S.cls = cls; S.attempt ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.startedAt ||= new Date().toISOString();
+  save(); dots(); $('start').hidden = true; tellDashboard('start');
+  A.currentTime = Math.min(S.pos, limit()); paint(); play();
+}
+$('begin').onclick = () => begin(false); $('restart').onclick = () => begin(true);
+['name', 'cls'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') begin(false); }));
+$('name').value = ME.name; $('cls').value = ME.cls || '-'; $('who').textContent = ME.name + (ME.cls ? ' (' + ME.cls + ')' : ''); send();
+if(S.pos > 5){ $('begin').textContent = 'Continue the lesson'; $('restart').hidden = false; }
+$('mins').textContent = Math.round(D.duration/60);
+$('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
+fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
+  .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+</script>
+</body>
+</html>
