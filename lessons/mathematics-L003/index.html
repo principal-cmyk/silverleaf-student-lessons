@@ -85,8 +85,63 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
   #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
 @media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
 </style>
+<style>
+/* easy navigation (added): top bar, slide buttons, contents */
+:root{--navh:0px}
+body.hasnav{--navh:55px}
+body.hasnav{padding-top:var(--navh)}
+body.hasnav #app{height:100%;height:calc(100dvh - var(--navh))}
+body.hasnav .sheet,body.hasnav #zoom{top:var(--navh)}
+body.hasnav #shut{top:calc(var(--navh) + 8px)}
+#topnav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--navy);border-bottom:3px solid var(--gold)}
+#navwhere{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#d9ecf9}
+.navbtn{flex:1 1 0;max-width:300px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;border:2px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+#navhome{flex:0 0 auto;min-width:92px}
+.navbtn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.2;color:#d9ecf9}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.navbtn:hover small{color:var(--navy)}
+.navbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);outline:3px solid #fff;outline-offset:2px}
+.navbtn:focus-visible small{color:var(--navy)}
+.navbtn[aria-disabled="true"],.navbtn[aria-disabled="true"]:hover{opacity:.7;border-style:dashed;border-color:rgba(255,255,255,.6);background:transparent;color:#fff;cursor:default}
+.navbtn[aria-disabled="true"] small{color:#fff}
+#navnote{position:fixed;z-index:7;top:calc(var(--navh) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#navnote.on{opacity:1}
+#prevslide,#nextslide,#tocbtn{min-width:44px;min-height:44px}
+.keys{display:none;margin:0;font-size:13px;text-align:center;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:821px){.keys{display:block}}
+#app.asking .keys{display:none}
+#toc{position:fixed;z-index:3;top:var(--navh);right:0;bottom:0;width:min(380px,100%);overflow:auto;padding:0 16px 20px;background:#fff;border-left:6px solid var(--gold);box-shadow:-8px 0 24px rgba(0,35,104,.18)}
+.tochd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;background:#fff}
+.tochd h2{margin:0}
+#tocshut{min-height:44px}
+.tochelp{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#toclist{list-style:none;margin:0;padding:0}
+#toclist li{margin:0 0 6px}
+.tocgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 10px;text-align:left}
+.toctm{font-weight:700;color:var(--navy)}
+.toctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;color:var(--mute)}
+#toclist .now .tocgo{border:2px solid var(--navy);background:#eef1f7}
+#toc.nowords .toctx{display:none}
+#slides{display:contents}
+@media(max-width:600px){#navwhere{display:none}.navbtn{max-width:none;padding:2px 6px;font-size:13px}#navhome{min-width:76px}
+  #slides{display:flex;align-items:center;gap:8px;order:-1;flex:1 1 100%}#slides #track{order:0;flex:1 1 0;min-width:0}}
+@media(max-width:480px){.nt{display:none}}
+@media(prefers-reduced-motion:no-preference){#navnote{transition:opacity .2s}}
+</style>
 </head>
 <body>
+<nav id="topnav" aria-label="Lesson navigation" hidden>
+  <a id="navhome" class="navbtn" href="../../" aria-label="Home: go to My lessons"><span>Home</span><small>My lessons</small></a>
+  <span id="navwhere" aria-hidden="true"></span>
+  <a id="navprev" class="navbtn" role="link" aria-disabled="true"><span>&larr; Previous<span class="nt"> lesson</span></span><small></small></a>
+  <a id="navnext" class="navbtn" role="link" aria-disabled="true"><span>Next<span class="nt"> lesson</span> &rarr;</span><small></small></a>
+</nav>
+<p id="navnote" role="status" aria-live="polite"></p>
+<aside id="toc" aria-labelledby="tochead" hidden>
+  <div class="tochd"><h2 id="tochead">Contents</h2><button id="tocshut" type="button">✕ Close</button></div>
+  <p class="tochelp">Choose a slide to listen to it again.</p>
+  <ol id="toclist"></ol>
+</aside>
 <div id="app">
   <div id="main">
     <div id="view"><img id="slide" alt="Lesson slide"></div>
@@ -95,11 +150,17 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
     <div id="bar">
       <button id="play">▶ Play</button>
       <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
-      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <div id="slides">
+        <button id="prevslide" type="button" title="Previous slide (key [ or Page Up)" aria-label="Previous slide" aria-keyshortcuts="[ PageUp"><span aria-hidden="true">◀</span><span class="nt" aria-hidden="true"> Slide</span></button>
+        <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+        <button id="nextslide" type="button" title="Next slide (key ] or Page Down)" aria-label="Next slide" aria-keyshortcuts="] PageDown"><span class="nt" aria-hidden="true">Slide </span><span aria-hidden="true">▶</span></button>
+      </div>
       <span id="time"></span>
       <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
       <button id="cc">Words: on</button>
+      <button id="tocbtn" type="button" hidden aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
+    <p id="keys" class="keys">Keyboard: ← → go back or forward 10 seconds · [ ] previous or next slide · Space play or pause</p>
     <p class="links"><span>Links:</span><a href="https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/10/" target="_blank" rel="noopener">📖 Textbook: Form One Mathematics, pages 3 and 4 (number 10 online)</a><a href="https://www.youtube.com/watch?v=QEzlsjAqADA" target="_blank" rel="noopener">▶ Video: TED-Ed, Why do honeybees love hexagons?</a><a href="https://commons.wikimedia.org/wiki/File:Practical_session_at_Jangwani_Secondary_School_in_Tanzania.jpg" target="_blank" rel="noopener">Photo: a practical lesson at Jangwani Secondary School</a><a href="https://commons.wikimedia.org/wiki/File:Tea_plantations_in_Luewa_District,_Njombe_Region,_Tanzania.JPG" target="_blank" rel="noopener">Photo: tea plantations in Njombe</a><a href="https://en.wikipedia.org/wiki/Mathematics" target="_blank" rel="noopener">Wikipedia: Mathematics</a></p>
   </div>
   <aside id="ask" aria-labelledby="qtitle">
@@ -147,6 +208,7 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
 </div></div>
 
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="order">[{"id":"Mathematics BL1","code":"BL1","slug":"mathematics-BL1","title":"Welcome to Form One Maths"},{"id":"Mathematics BL2","code":"BL2","slug":"mathematics-BL2","title":"Get ready for your baseline"},{"id":"Mathematics BL3","code":"BL3","slug":"mathematics-BL3","title":"Learning from mistakes"},{"id":"Mathematics L001","code":"L001","slug":"mathematics-L001","title":"What is Mathematics?"},{"id":"Mathematics L002","code":"L002","slug":"mathematics-L002","title":"Branches of Mathematics"},{"id":"Mathematics L003","code":"L003","slug":"mathematics-L003","title":"Mathematics in other subjects"},{"id":"Mathematics L004","code":"L004","slug":"mathematics-L004","title":"Why Mathematics matters"},{"id":"Mathematics L005","code":"L005","slug":"mathematics-L005","title":"Classes of numbers"},{"id":"Mathematics L006","code":"L006","slug":"mathematics-L006","title":"Integers on a number line"},{"id":"Mathematics L061","code":"L061","slug":"mathematics-L061","title":"The Cartesian plane"}]</script>
 <script type="application/json" id="data">{"duration": 748.62, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 20.35, "k": "s2_0"}, {"t": 27.69, "k": "s3_0"}, {"t": 39.56, "k": "s4_0"}, {"t": 56.5, "k": "s4_1"}, {"t": 60.89, "k": "s4_2"}, {"t": 63.44, "k": "s4_3"}, {"t": 71.59, "k": "s4_4"}, {"t": 83.8, "k": "s6_0"}, {"t": 107.07, "k": "s6_1"}, {"t": 113.79, "k": "s6_2"}, {"t": 120.41, "k": "s6_3"}, {"t": 125.88, "k": "s6_4"}, {"t": 136.79, "k": "s6_5"}, {"t": 144.52, "k": "s7_0"}, {"t": 151.86, "k": "s8_0"}, {"t": 159.67, "k": "s8_1"}, {"t": 161.77, "k": "s8_2"}, {"t": 163.94, "k": "s8_3"}, {"t": 166.14, "k": "s8_4"}, {"t": 172.57, "k": "s8_5"}, {"t": 175.01, "k": "s8_6"}, {"t": 178.86, "k": "s8_7"}, {"t": 180.85, "k": "s8_8"}, {"t": 231.9, "k": "s9_0"}, {"t": 239.29, "k": "s9_1"}, {"t": 243.37, "k": "s9_2"}, {"t": 247.5, "k": "s9_3"}, {"t": 253.86, "k": "s10_0"}, {"t": 262.12, "k": "s10_1"}, {"t": 269.56, "k": "s10_2"}, {"t": 272.46, "k": "s10_3"}, {"t": 277.99, "k": "s11_0"}, {"t": 286.76, "k": "s11_1"}, {"t": 292.12, "k": "s11_2"}, {"t": 298.9, "k": "s11_3"}, {"t": 308.13, "k": "s11_4"}, {"t": 361.87, "k": "s12_0"}, {"t": 366.74, "k": "s12_1"}, {"t": 369.85, "k": "s12_2"}, {"t": 372.75, "k": "s12_3"}, {"t": 377.36, "k": "s12_4"}, {"t": 381.26, "k": "s12_5"}, {"t": 392.09, "k": "s13_0"}, {"t": 404.76, "k": "s13_1"}, {"t": 411.04, "k": "s13_2"}, {"t": 413.6, "k": "s13_3"}, {"t": 417.69, "k": "s14_0"}, {"t": 432.36, "k": "s14_1"}, {"t": 439.54, "k": "s14_2"}, {"t": 442.22, "k": "s14_3"}, {"t": 446.62, "k": "s15_0"}, {"t": 460.98, "k": "s15_1"}, {"t": 469.28, "k": "s15_2"}, {"t": 472.56, "k": "s15_3"}, {"t": 475.95, "k": "s16_0"}, {"t": 487.32, "k": "s16_1"}, {"t": 491.15, "k": "s16_2"}, {"t": 494.56, "k": "s16_3"}, {"t": 497.77, "k": "s16_4"}, {"t": 501.61, "k": "s17_0"}, {"t": 508.18, "k": "s17_1"}, {"t": 514.08, "k": "s17_2"}, {"t": 528.41, "k": "s17_3"}, {"t": 543.49, "k": "s18_0"}, {"t": 553.84, "k": "s18_1"}, {"t": 556.11, "k": "s18_2"}, {"t": 558.86, "k": "s18_3"}, {"t": 561.13, "k": "s18_4"}, {"t": 575.49, "k": "s19_0"}, {"t": 577.25, "k": "s19_1"}, {"t": 587.49, "k": "s19_2"}, {"t": 597.85, "k": "s19_3"}, {"t": 610.18, "k": "s20_0"}, {"t": 669.35, "k": "s21_0"}, {"t": 717.14, "k": "s22_0"}, {"t": 738.97, "k": "s22_1"}], "captions": [{"t": 0.75, "e": 4.4, "s": "Hello, and welcome to Form One Mathematics."}, {"t": 5.1, "e": 6.8, "s": "I will guide you through this lesson."}, {"t": 7.5, "e": 11.78, "s": "Today we find Mathematics inside your other subjects."}, {"t": 12.48, "e": 16.6, "s": "You will need your exercise book, a pencil and your textbook."}, {"t": 17.05, "e": 19.75, "s": "When the video stops, it is your turn."}, {"t": 20.8, "e": 22.12, "s": "We have five steps."}, {"t": 22.57, "e": 27.09, "s": "Our big question is this: why do other subjects need Mathematics?"}, {"t": 28.14, "e": 34.48, "s": "By the end, you will work out a speed, a real distance on a map and a profit, always with the unit."}, {"t": 35.18, "e": 38.96, "s": "You will also look for Mathematics in your notes from another subject."}, {"t": 40.01, "e": 43.22, "s": "Listen to a weather report from Dodoma."}, {"t": 43.67, "e": 46.94, "s": "On Monday there were 12 millimetres of rain."}, {"t": 47.39, "e": 48.6, "s": "On Tuesday there was none."}, {"t": 49.05, "e": 51.51, "s": "On Wednesday there were 8 millimetres."}, {"t": 52.21, "e": 55.5, "s": "Which school subject is this weather report part of?"}, {"t": 56.65, "e": 58.1, "s": "It is Geography."}, {"t": 58.55, "e": 60.39, "s": "Monday had 12 millimetres."}, {"t": 61.04, "e": 62.94, "s": "Tuesday had 0."}, {"t": 63.59, "e": 65.17, "s": "Wednesday had 8."}, {"t": 65.87, "e": 70.59, "s": "What is the total rainfall for the three days, in millimetres?"}, {"t": 71.74, "e": 77.45, "s": "12 + 0 + 8 = 20 millimetres."}, {"t": 77.9, "e": 83.2, "s": "So here, Mathematics helps Geography to add rainfall."}, {"t": 84.25, "e": 86.64, "s": "Now we Explore."}, {"t": 87.09, "e": 90.51, "s": "Here are five tasks, from five subjects."}, {"t": 90.96, "e": 94.26, "s": "For each one, think about which skill you need."}, {"t": 94.96, "e": 97.22, "s": "Do the five tasks in your book."}, {"t": 97.67, "e": 104.02, "s": "Find the real road, the speed, the profit, the mean number of leaves and the area of the seed bed."}, {"t": 104.47, "e": 106.07, "s": "Then type each answer."}, {"t": 107.22, "e": 113.29, "s": "Geography: each centimetre stands for 5 kilometres, so 4 × 5 = 20 kilometres."}, {"t": 113.94, "e": 119.91, "s": "Physics: speed = 30 ÷ 1.5 = 20 kilometres per hour."}, {"t": 120.56, "e": 125.38, "s": "Business: the profit is 12,000 − 10,000 = 2,000 shillings."}, {"t": 126.03, "e": 127.02, "s": "Biology:"}, {"t": 127.47, "e": 136.29, "s": "6 + 8 + 10 = 24, and 24 ÷ 3 = 8 leaves."}, {"t": 136.94, "e": 143.92, "s": "Agriculture: the area is 3 × 1.5 = 4.5 square metres."}, {"t": 144.97, "e": 151.26, "s": "Under the video there are links to a photo of tea fields in Njombe, and a page about Mathematics."}, {"t": 152.31, "e": 154.0, "s": "Now we Explain."}, {"t": 154.45, "e": 159.17, "s": "Your textbook shows that many subjects use Mathematics."}, {"t": 159.82, "e": 161.27, "s": "Physics uses it."}, {"t": 161.92, "e": 163.44, "s": "So does Geography."}, {"t": 164.09, "e": 165.64, "s": "So does Business Studies."}, {"t": 166.29, "e": 167.56, "s": "And Biology."}, {"t": 168.01, "e": 172.07, "s": "Today we learn three tools that many subjects share."}, {"t": 172.72, "e": 174.51, "s": "Agriculture uses it too."}, {"t": 175.16, "e": 178.36, "s": "So does ICT, which means computers and communication."}, {"t": 179.01, "e": 180.35, "s": "History uses it."}, {"t": 181.0, "e": 183.14, "s": "And so does Music."}, {"t": 183.84, "e": 188.15, "s": "Now read how your textbook connects Mathematics with other subjects."}, {"t": 188.85, "e": 195.04, "s": "Open pages 3 and 4 of your Form One book, or use the link on your screen."}, {"t": 195.74, "e": 204.33, "s": "Look for a computer colour code, a business that loses money, the age of fossils, and the length of an average sentence."}, {"t": 205.03, "e": 206.67, "s": "Your turn."}, {"t": 207.12, "e": 210.27, "s": "Read, then answer the questions on your screen."}, {"t": 211.42, "e": 216.59, "s": "In web pages, the colour code hash, then six zeros, means black."}, {"t": 217.29, "e": 221.36, "s": "A business makes a loss when the buying price is higher than the selling price."}, {"t": 222.06, "e": 226.64, "s": "History can use carbon fourteen to find the ages of fossils."}, {"t": 227.34, "e": 231.3, "s": "And the book says that 20 words make an average sentence."}, {"t": 232.35, "e": 234.35, "s": "Key point one is formulae."}, {"t": 234.8, "e": 238.79, "s": "In Physics, speed = distance ÷ time."}, {"t": 239.44, "e": 242.87, "s": "A bus travels 120 kilometres."}, {"t": 243.52, "e": 247.0, "s": "It takes 3 hours, so we divide 120 by 3."}, {"t": 247.65, "e": 250.71, "s": "The speed is 40 kilometres per hour."}, {"t": 251.16, "e": 253.26, "s": "Always say the units aloud."}, {"t": 254.31, "e": 256.14, "s": "Key point two is scale."}, {"t": 256.59, "e": 261.62, "s": "In Geography, a map may have a scale of 1 centimetre to 5 kilometres."}, {"t": 262.27, "e": 265.41, "s": "A road on this map is 4 centimetres long."}, {"t": 265.86, "e": 269.06, "s": "Each centimetre stands for 5 kilometres."}, {"t": 269.71, "e": 271.96, "s": "So we multiply by 5."}, {"t": 272.61, "e": 277.39, "s": "The real road is 4 × 5 = 20 kilometres long."}, {"t": 278.44, "e": 281.81, "s": "Key point three is money and averages."}, {"t": 282.26, "e": 286.26, "s": "A trader buys something for 10,000 shillings and sells it for 12,000."}, {"t": 286.91, "e": 291.62, "s": "In Business Studies, we subtract the cost from the selling price."}, {"t": 292.27, "e": 294.75, "s": "The profit is 2,000 shillings."}, {"t": 295.2, "e": 298.4, "s": "Profit = selling price − cost price."}, {"t": 299.05, "e": 302.65, "s": "In Biology, three plants have 6, 8 and 10 leaves."}, {"t": 303.1, "e": 307.63, "s": "The mean is 24 ÷ 3 = 8 leaves."}, {"t": 308.28, "e": 311.55, "s": "The mean is the total divided by the number of values."}, {"t": 312.25, "e": 316.36, "s": "Now watch a video from TED-Ed, which shows Mathematics inside Biology."}, {"t": 317.06, "e": 321.15, "s": "It asks why bees build their honeycomb in a special shape."}, {"t": 321.85, "e": 328.05, "s": "Listen for what the cells are made of, how much honey it takes to make it, and what goes wrong with circles."}, {"t": 328.75, "e": 330.39, "s": "Your turn."}, {"t": 330.84, "e": 335.18, "s": "Watch the video on your screen, then answer the questions below it."}, {"t": 336.33, "e": 338.75, "s": "The cells are made of wax."}, {"t": 339.2, "e": 344.59, "s": "A bee must eat 8 ounces of honey to make 1 ounce of wax, so it must not waste it."}, {"t": 345.29, "e": 348.16, "s": "Circles leave wasted gaps between the cells."}, {"t": 348.86, "e": 357.26, "s": "The bees compared the areas of the triangle, the square and the hexagon, and the hexagon gave the most space."}, {"t": 357.96, "e": 361.27, "s": "So Mathematics helps us to understand Biology."}, {"t": 362.32, "e": 366.24, "s": "Here are four steps for using Mathematics in another subject."}, {"t": 366.89, "e": 369.35, "s": "One: find the subject question."}, {"t": 370.0, "e": 372.25, "s": "Two: choose the Maths skill."}, {"t": 372.9, "e": 376.86, "s": "Three: calculate, and keep the units."}, {"t": 377.51, "e": 380.76, "s": "Four: answer in the words of that subject."}, {"t": 381.41, "e": 391.49, "s": "Your teacher may mark with codes: a tick, S for a missing step, U for missing units, and R to learn it again."}, {"t": 392.54, "e": 393.72, "s": "Check yourself."}, {"t": 394.17, "e": 399.97, "s": "A road is 7 centimetres long on a map with a scale of 1 centimetre to 5 kilometres."}, {"t": 400.67, "e": 403.76, "s": "What is the real distance, in kilometres?"}, {"t": 404.91, "e": 410.54, "s": "The map length is 7 centimetres, and the real distance is 35 kilometres."}, {"t": 411.19, "e": 413.1, "s": "We multiply by 5."}, {"t": 413.75, "e": 417.09, "s": "7 × 5 = 35 kilometres."}, {"t": 418.14, "e": 419.61, "s": "Now spot the mistake."}, {"t": 420.06, "e": 426.35, "s": "Someone says: a road 6 centimetres long on that map is 6 kilometres long."}, {"t": 427.05, "e": 428.77, "s": "Is this true or false?"}, {"t": 429.22, "e": 431.36, "s": "And how long is the road really?"}, {"t": 432.51, "e": 433.94, "s": "It is false."}, {"t": 434.39, "e": 439.04, "s": "The road is 6 × 5 = 30 kilometres."}, {"t": 439.69, "e": 441.72, "s": "We must multiply by the scale."}, {"t": 442.37, "e": 446.02, "s": "So the real road is 30 kilometres."}, {"t": 447.07, "e": 448.64, "s": "Here is an exam question."}, {"t": 449.09, "e": 452.6, "s": "A bus covers 180 kilometres in 3 hours."}, {"t": 453.05, "e": 455.49, "s": "Find its average speed."}, {"t": 456.19, "e": 459.98, "s": "Type the speed as a number, then choose its unit."}, {"t": 461.13, "e": 468.78, "s": "Speed = distance ÷ time, so 180 ÷ 3 = 60."}, {"t": 469.43, "e": 472.06, "s": "We divide the distance by 3 hours."}, {"t": 472.71, "e": 475.35, "s": "The speed is 60 kilometres per hour."}, {"t": 476.4, "e": 478.8, "s": "Now we Elaborate."}, {"t": 479.25, "e": 483.19, "s": "In round one, name the subject that uses each skill."}, {"t": 483.89, "e": 486.32, "s": "Choose a subject for each skill on your screen."}, {"t": 487.47, "e": 490.65, "s": "A graph of rainfall belongs to Geography."}, {"t": 491.3, "e": 494.06, "s": "The mass ratio of chemicals belongs to Chemistry."}, {"t": 494.71, "e": 497.27, "s": "A timeline of dates belongs to History."}, {"t": 497.92, "e": 501.01, "s": "And counting beats belongs to Music."}, {"t": 502.06, "e": 505.45, "s": "Round two asks: does History use Mathematics?"}, {"t": 505.9, "e": 507.68, "s": "Think of some evidence."}, {"t": 508.33, "e": 509.85, "s": "Look at two dates."}, {"t": 510.3, "e": 513.58, "s": "The first is 1961."}, {"t": 514.23, "e": 517.52, "s": "The second is 1964."}, {"t": 518.22, "e": 524.81, "s": "How many years are there from 1961 to 1964?"}, {"t": 525.26, "e": 527.41, "s": "And does History use Mathematics?"}, {"t": 528.56, "e": 534.8, "s": "1964 − 1961 = 3 years."}, {"t": 535.25, "e": 536.64, "s": "So yes:"}, {"t": 537.09, "e": 542.89, "s": "History uses Mathematics for the years between events, for population counts and for timelines."}, {"t": 543.94, "e": 546.59, "s": "Now the Ultimate Assessment Question."}, {"t": 547.04, "e": 548.97, "s": "Show every step in your book."}, {"t": 549.42, "e": 553.34, "s": "These codes show what a good answer needs."}, {"t": 553.99, "e": 555.61, "s": "Tick: all correct."}, {"t": 556.26, "e": 558.36, "s": "S: a step is missed."}, {"t": 559.01, "e": 560.63, "s": "U: units are missing."}, {"t": 561.28, "e": 562.98, "s": "R: ask your teacher."}, {"t": 563.68, "e": 569.93, "s": "How does Mathematics help you succeed in at least three other Form One subjects?"}, {"t": 570.38, "e": 574.69, "s": "Give one example calculation, with its unit."}, {"t": 575.74, "e": 576.75, "s": "Let's compare."}, {"t": 577.4, "e": 582.43, "s": "Physics uses formulae, such as speed = distance ÷ time."}, {"t": 582.88, "e": 586.99, "s": "Geography uses map scales and graphs of rainfall."}, {"t": 587.64, "e": 592.67, "s": "Biology and Chemistry use percentages, measuring and recording data."}, {"t": 593.12, "e": 597.35, "s": "For example, take 100 metres in 20 seconds."}, {"t": 598.0, "e": 601.05, "s": "The speed is 5 metres per second."}, {"t": 601.75, "e": 603.45, "s": "Now mark your own answer."}, {"t": 603.9, "e": 605.62, "s": "Which code do you give yourself?"}, {"t": 606.77, "e": 609.58, "s": "If something is missing, add it now."}, {"t": 610.63, "e": 613.03, "s": "Here are five practice questions."}, {"t": 613.48, "e": 615.67, "s": "Write your answers in your book."}, {"t": 616.37, "e": 620.38, "s": "Do questions one, two and three."}, {"t": 621.53, "e": 625.29, "s": "Question one is about averages: we find the mean."}, {"t": 625.99, "e": 627.42, "s": "Question two:"}, {"t": 627.87, "e": 632.15, "s": "200 ÷ 4 = 50 kilometres per hour."}, {"t": 632.85, "e": 633.83, "s": "Question three:"}, {"t": 634.28, "e": 638.1, "s": "6.5 × 2 = 13 kilometres."}, {"t": 638.8, "e": 641.48, "s": "Now do questions four and five."}, {"t": 642.63, "e": 649.54, "s": "Question four: the profit is 10,000 − 8,000 = 2,000 shillings."}, {"t": 649.99, "e": 653.69, "s": "That is one quarter of the cost, or 25%."}, {"t": 654.39, "e": 656.55, "s": "Question five:"}, {"t": 657.0, "e": 661.59, "s": "4 rows of 25 plants make 100 plants."}, {"t": 662.04, "e": 665.07, "s": "With 2 cobs each, that is 200 cobs."}, {"t": 665.52, "e": 668.75, "s": "It is Agriculture, using multiplication."}, {"t": 669.8, "e": 670.93, "s": "Now your exit ticket."}, {"t": 671.38, "e": 673.75, "s": "Do not look back at your Mathematics notes."}, {"t": 674.45, "e": 677.1, "s": "Answer all five questions on your screen."}, {"t": 677.55, "e": 681.22, "s": "For question five, you may open your notes from another subject."}, {"t": 682.37, "e": 691.75, "s": "One: any three of Geography, Physics, Chemistry, Biology, Agriculture, Business Studies, History, Music, ICT, Literature and sports."}, {"t": 692.45, "e": 695.34, "s": "Two: using a scale, by multiplying."}, {"t": 696.04, "e": 697.04, "s": "Three:"}, {"t": 697.49, "e": 702.14, "s": "30 ÷ 2 = 15 kilometres per hour."}, {"t": 702.84, "e": 711.06, "s": "Four: for example, a shop adds 20% profit to a cost of 10,000 shillings, and sells for 12,000."}, {"t": 711.76, "e": 716.54, "s": "Five: two real examples, each with its page or topic."}, {"t": 717.59, "e": 722.77, "s": "For homework, do Activity 1.2 on page 5 of your textbook."}, {"t": 723.22, "e": 727.3, "s": "Find Mathematics in three subjects that the chapter does not discuss."}, {"t": 728.0, "e": 731.2, "s": "Also finish any practice questions you missed."}, {"t": 731.65, "e": 734.13, "s": "Last of all, our big question."}, {"t": 734.83, "e": 737.97, "s": "Why do other subjects need Mathematics?"}, {"t": 739.12, "e": 745.04, "s": "Mathematics is the tool every subject shares, and every answer needs its unit."}, {"t": 745.74, "e": 747.62, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 55.95, "resume": 56.35}, {"code": "C2", "t": 71.04, "resume": 71.44}, {"code": "C3", "t": 106.52, "resume": 106.92}, {"code": "C4", "t": 210.72, "resume": 211.12}, {"code": "C5", "t": 335.63, "resume": 336.03}, {"code": "C6", "t": 404.21, "resume": 404.61}, {"code": "C7", "t": 431.81, "resume": 432.21}, {"code": "C8", "t": 460.43, "resume": 460.83}, {"code": "C9", "t": 486.77, "resume": 487.17}, {"code": "C10", "t": 527.86, "resume": 528.26}, {"code": "C11", "t": 575.14, "resume": 575.44}, {"code": "C12", "t": 606.07, "resume": 606.47}, {"code": "C13", "t": 620.83, "resume": 621.23}, {"code": "C14", "t": 641.93, "resume": 642.33}, {"code": "C15", "t": 681.67, "resume": 682.07}, {"code": "C16", "t": 738.42, "resume": 738.82}], "questions": {"C1": {"title": "Which subject is the weather report part of?", "fields": [{"label": "The subject is", "kind": "choice", "opts": ["History", "Geography", "Music"], "a": 1}], "hint": "Which subject studies the weather and the land?", "gate": "check"}, "C2": {"title": "Total rainfall for the three days", "fields": [{"label": "Total rainfall in millimetres", "kind": "text", "a": "^\\s*(?:20|twenty)\\s*(?:mm|millimet(?:re|er)s?)?\\s*\\.?\\s*$", "eg": "20", "m": "20 mm, because 12 + 0 + 8 = 20"}], "hint": "Add the rain from all three days.", "gate": "check"}, "C3": {"title": "Five tasks from five subjects", "fields": [{"label": "Geography: length of the real road, in km", "kind": "text", "a": "^\\s*(?:20|twenty)\\s*(?:km|kms|kilomet(?:re|er)s?)?\\s*\\.?\\s*$", "eg": "20", "m": "20 km (4 × 5)"}, {"label": "Physics: speed, in km/h", "kind": "text", "a": "^\\s*(?:20|twenty)\\s*(?:km\\s*/\\s*h(?:r|our)?|kmh|km\\s*ph|kph|kilomet(?:re|er)s?\\s+(?:per|an)\\s+hour)?\\s*\\.?\\s*$", "eg": "20", "m": "20 km/h (30 ÷ 1.5)"}, {"label": "Business: profit, in shillings", "kind": "text", "a": "^\\s*(?:tzs|tshs?|shs?)?\\s*\\.?\\s*(?:2[\\s,.]?000)\\s*(?:tzs|tshs?|shs?|shillings?|/=|/-|=)?\\s*\\.?\\s*$", "eg": "2,000", "m": "TZS 2,000 (12,000 − 10,000)"}, {"label": "Biology: mean number of leaves", "kind": "text", "a": "^\\s*(?:8|eight)\\s*(?:leaves)?\\s*\\.?\\s*$", "eg": "8", "m": "8 leaves (24 ÷ 3)"}, {"label": "Agriculture: area of the seed bed, in square metres", "kind": "text", "a": "^\\s*(?:4[.,]5)\\s*(?:m2|m²|square met(?:re|er)s?|sq\\.? ?m)?\\s*\\.?\\s*$", "eg": "4.5", "m": "4.5 m² (3 × 1.5)"}], "hint": "Speed is distance ÷ time. The mean is the total ÷ the number of values. Area is length × width.", "gate": "check"}, "C4": {"title": "Textbook: what do pages 3 and 4 say?", "read": {"book": "Mathematics for Secondary Schools, Form One (Tanzania Institute of Education)", "pages": "3–4", "look": "Read about Mathematics and other subjects, from Biology to Literature.", "link": "https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/10/"}, "fields": [{"label": "In web pages, the colour code #000000 stands for", "kind": "choice", "opts": ["white", "black", "green"], "a": 1}, {"label": "If the buying price is higher than the selling price, the business makes a", "kind": "text", "a": "^\\s*(?:a\\s+)?loss(?:es)?\\s*\\.?\\s*$", "eg": "loss", "m": "loss"}, {"label": "To find the ages of fossils, History can use", "kind": "choice", "opts": ["carbon-14", "a map scale", "a thermometer"], "a": 0}, {"label": "The book calls a sentence of how many words average?", "kind": "text", "a": "^\\s*(?:20|twenty)\\s*(?:words?)?\\s*\\.?\\s*$", "eg": "20", "m": "20 words"}], "hint": "Look under ICT on page 3, and under Business Studies, History and Literature on page 4.", "gate": "check"}, "C5": {"title": "Video: why do bees use this shape?", "watch": {"youtube": "QEzlsjAqADA", "start": 6, "end": 222, "title": "TED-Ed: Why do honeybees love hexagons?"}, "fields": [{"label": "What do bees make their cells from? (one word)", "kind": "text", "a": "^\\s*(?:bees?\\s*)?(?:from\\s+)?(?:bees)?wax\\s*\\.?\\s*$", "eg": "wax", "m": "wax"}, {"label": "How many ounces of honey must a bee eat to make 1 ounce of it?", "kind": "text", "a": "^\\s*(?:8|eight)\\s*(?:ounces?|oz)?\\s*\\.?\\s*$", "eg": "8", "m": "8 ounces"}, {"label": "What was wrong with circle-shaped cells?", "kind": "choice", "opts": ["They were too small", "They left gaps between the cells", "They used too little wax"], "a": 1}, {"label": "To decide, the bees compared the areas of the", "kind": "choice", "opts": ["triangle, square and hexagon", "circle, pentagon and star", "square, rectangle and circle"], "a": 0}], "hint": "Watch again from where the bees talk about wax.", "gate": "check"}, "C6": {"title": "The real distance for 7 cm", "fields": [{"label": "Real distance, in km (1 cm : 5 km)", "kind": "text", "a": "^\\s*(?:35|thirty[- ]five)\\s*(?:km|kms|kilomet(?:re|er)s?)?\\s*\\.?\\s*$", "eg": "35", "m": "35 km"}], "hint": "Each centimetre on the map stands for 5 kilometres.", "gate": "check"}, "C7": {"title": "“A 6 cm road on this map is 6 km long.”", "fields": [{"label": "True or false?", "kind": "choice", "opts": ["True", "False"], "a": 1}, {"label": "The real length of the road, in km", "kind": "text", "a": "^\\s*(?:30|thirty)\\s*(?:km|kms|kilomet(?:re|er)s?)?\\s*\\.?\\s*$", "eg": "30", "m": "30 km (6 × 5)"}], "hint": "The scale is 1 cm : 5 km. Multiply the map length by the scale.", "gate": "check"}, "C8": {"title": "A bus covers 180 km in 3 hours", "fields": [{"label": "Average speed (number)", "kind": "text", "a": "^\\s*(?:60|sixty)\\s*\\s*\\.?\\s*$", "eg": "60", "m": "60"}, {"label": "The unit", "kind": "choice", "opts": ["km", "km/h", "hours"], "a": 1}], "hint": "Speed = distance ÷ time.", "gate": "check"}, "C9": {"title": "Round 1: name the subject", "fields": [{"label": "A graph of rainfall", "kind": "choice", "opts": ["Chemistry", "Geography", "History", "Music"], "a": 1}, {"label": "The mass ratio of chemicals", "kind": "choice", "opts": ["Chemistry", "Geography", "History", "Music"], "a": 0}, {"label": "A timeline of dates", "kind": "choice", "opts": ["Chemistry", "Geography", "History", "Music"], "a": 2}, {"label": "Counting beats", "kind": "choice", "opts": ["Chemistry", "Geography", "History", "Music"], "a": 3}], "hint": "Think: weather, chemicals, dates and beats.", "gate": "check"}, "C10": {"title": "Does History use Mathematics?", "fields": [{"label": "How many years are there from 1961 to 1964?", "kind": "text", "a": "^\\s*(?:3|three)\\s*(?:years?)?\\s*\\.?\\s*$", "eg": "3", "m": "3 years"}, {"label": "Does History use Mathematics?", "kind": "choice", "opts": ["No, History has only stories", "Yes: for dates, counts and timelines"], "a": 1}], "hint": "Subtract the first year from the second.", "gate": "check"}, "C11": {"title": "The big question (UAQ): three subjects", "fields": [{"label": "Name three other subjects. How does Mathematics help in each?", "kind": "text", "m": "For example, Physics: speed = distance ÷ time. Geography: map scales and graphs of rainfall. Biology and Chemistry: percentages, measuring and recording data."}, {"label": "One example calculation, with its unit", "kind": "text", "m": "For example, 100 m in 20 s gives a speed of 5 m/s."}], "uaq": true, "gate": "any", "hint": ""}, "C12": {"title": "Mark your own answer to the big question", "fields": [{"label": "Which code do you give yourself?", "kind": "choice", "opts": ["✔ all correct", "S step missed", "U units missing", "R ask for help"]}], "gate": "any", "hint": ""}, "C13": {"title": "Practice 1 to 3", "fields": [{"label": "1. The skill in “find the mean mass of 5 maize cobs”", "kind": "choice", "opts": ["finding an average (the mean)", "using a map scale", "finding a profit"], "a": 0}, {"label": "2. Speed for 200 km in 4 hours, in km/h", "kind": "text", "a": "^\\s*(?:50|fifty)\\s*(?:km\\s*/\\s*h(?:r|our)?|kmh|km\\s*ph|kph|kilomet(?:re|er)s?\\s+(?:per|an)\\s+hour)?\\s*\\.?\\s*$", "eg": "50", "m": "50 km/h"}, {"label": "3. Real length for 6.5 cm at 1 cm : 2 km, in km", "kind": "text", "a": "^\\s*(?:13|thirteen)\\s*(?:km|kms|kilomet(?:re|er)s?)?\\s*\\.?\\s*$", "eg": "13", "m": "13 km"}], "hint": "Speed is distance ÷ time. On this map each centimetre is 2 km.", "gate": "check"}, "C14": {"title": "Practice 4 and 5: profit and maize", "fields": [{"label": "4. Profit, in shillings", "kind": "text", "a": "^\\s*(?:tzs|tshs?|shs?)?\\s*\\.?\\s*(?:2[\\s,.]?000)\\s*(?:tzs|tshs?|shs?|shillings?|/=|/-|=)?\\s*\\.?\\s*$", "eg": "2,000", "m": "TZS 2,000"}, {"label": "4. Profit as a percentage of the cost", "kind": "text", "a": "^\\s*(?:25|twenty[- ]five)\\s*(?:%|percent|per cent)?\\s*\\.?\\s*$", "eg": "25", "m": "25%, because 2,000 out of 8,000 is one quarter"}, {"label": "5. How many cobs?", "kind": "text", "a": "^\\s*(?:200|two hundred)\\s*(?:cobs?)?\\s*\\.?\\s*$", "eg": "200", "m": "200 cobs (4 × 25 × 2)"}, {"label": "5. The subject and skill", "kind": "choice", "opts": ["Music, with counting beats", "Agriculture, with multiplication", "History, with timelines"], "a": 1}], "hint": "Profit is selling price − cost. For 5, first find how many plants there are.", "gate": "check"}, "C15": {"title": "Exit ticket", "fields": [{"label": "1. List three subjects that use Mathematics.", "kind": "text", "a": "(geog|phys|chem|biol|agri|busi|comm|hist|music|ict|comput|liter|sport|civic|book)[\\s\\S]*?(?!\\1)(geog|phys|chem|biol|agri|busi|comm|hist|music|ict|comput|liter|sport|civic|book)[\\s\\S]*?(?!\\1|\\2)(geog|phys|chem|biol|agri|busi|comm|hist|music|ict|comput|liter|sport|civic|book)", "eg": "Physics, Geography, Business Studies", "m": "any three, for example Physics, Geography and Business Studies"}, {"label": "2. A map shows 1 cm : 5 km. Which skill do you use?", "kind": "choice", "opts": ["finding the mean", "multiplying with a scale", "finding a profit"], "a": 1}, {"label": "3. Speed of a cyclist: 30 km in 2 hours (number)", "kind": "text", "a": "^\\s*(?:15|fifteen)\\s*\\s*\\.?\\s*$", "eg": "15", "m": "15"}, {"label": "3. The unit of this speed", "kind": "choice", "opts": ["km", "km/h", "hours"], "a": 1}, {"label": "4. Which example of percentages is from Business Studies?", "kind": "choice", "opts": ["A road on a map is 4 cm long", "A bus travels 120 km in 3 hours", "A shop adds 20% profit to a cost of TZS 10,000"], "a": 2}, {"label": "5. Another subject: two pieces of evidence that it uses Mathematics (with page or topic)", "kind": "text", "m": "Two real examples, each with its page or topic, such as Geography, page 15: map scale (multiplication)."}], "exit": true, "gate": "any", "hint": ""}, "C16": {"title": "Why do other subjects need Mathematics?", "fields": [{"label": "My answer", "kind": "text", "m": "Mathematics is the tool every subject shares: it helps to measure, calculate and compare, and every answer needs its unit."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s4_4": "shots/s4_4.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s6_4": "shots/s6_4.webp", "s6_5": "shots/s6_5.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s8_5": "shots/s8_5.webp", "s8_6": "shots/s8_6.webp", "s8_7": "shots/s8_7.webp", "s8_8": "shots/s8_8.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s16_4": "shots/s16_4.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s18_3": "shots/s18_3.webp", "s18_4": "shots/s18_4.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s20_0": "shots/s20_0.webp", "s21_0": "shots/s21_0.webp", "s22_0": "shots/s22_0.webp", "s22_1": "shots/s22_1.webp"}, "audio": "audio.m4a"}</script>
 <script>
 "use strict";
@@ -348,10 +410,7 @@ $('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.t
 $('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
 $('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
 $('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
-document.addEventListener('keydown', e => {
-  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
-  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
-});
+document.addEventListener('keydown', navKey);   // the keys: see "easy navigation" at the end of this script
 
 /* ---------- start, end, saving answers ---------- */
 function report(){
@@ -511,6 +570,153 @@ $('mins').textContent = Math.round(D.duration/60);
 $('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
 fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
   .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+/* ---------- easy navigation (added): top bar, slide buttons, keys, contents of a finished lesson ---------- */
+const navDone = () => P.length > 0 && P.every(p => S.ans[p.code]);      // every question answered: the lesson is finished
+let navTimer = 0, navLast = null, navOrder = null, navSl = null, navOpen = false;
+function navNote(text){      // a short message, also read out by screen readers
+  const n = $('navnote'); n.textContent = text; n.classList.add('on');
+  clearTimeout(navTimer); navTimer = setTimeout(() => { n.classList.remove('on'); n.textContent = ''; }, 4500);
+}
+function navStop(){          // why going forward stops here (the page's own limit(): not past what was heard, and not past a question not answered yet)
+  const g = nextGate();
+  return g && g.t <= S.far + .05 ? (asking ? 'Answer the question to go on.' : 'Answer the next question to go on.') : !g && S.far >= D.duration - .05 ? 'This is the end of the lesson.' : 'You can only go forward as far as you have listened.';
+}
+function navGo(to){          // the same limit as the progress bar: seek() never goes past limit(), so a question stop cannot be skipped
+  const was = !A.paused, cap = limit(), again = typeof redo === 'undefined' ? null : redo;                                   // older lessons have no "listen to this part again"
+  if(again && to > again.reach + 1.5){ navNote('Please listen to this part again first.'); to = Math.min(to, again.reach); }   // the page's own rule: a part to listen to again cannot be skipped
+  else if(to > cap + .05){ navNote(navStop()); if(cap <= A.currentTime + .3) return; }                                      // already as far as allowed: nothing to move
+  if(asking && to > A.currentTime) return;                                                                                 // a question is open: going forward leaves it open
+  seek(to); if(was) play();
+}
+function navSlides(){        // one entry for each slide, from the lesson's own list of pictures (D.events): a picture and the steps that build it up are one slide
+  if(navSl) return navSl;
+  const seen = {}; navSl = [];
+  for(const e of D.events){
+    const id = (/^s(\d+)_/.exec(e.k) || [e.k, e.k])[1];
+    if(seen[id]) continue; seen[id] = 1;
+    const c = D.captions.find(x => x.e > e.t - .05);
+    navSl.push({t: e.t, say: c ? c.s : ''});
+  }
+  return navSl;
+}
+function navSlide(dir){      // the previous or next slide; "previous" first goes back to the start of the slide being played
+  const L = navSlides(), t = A.currentTime; let i = 0;
+  while(i + 1 < L.length && L[i + 1].t <= t + .02) i++;
+  if(dir < 0) return navGo(t - L[i].t > 2 ? L[i].t : i ? L[i - 1].t : 0);
+  if(i + 1 >= L.length) return navNote('This is the last slide.');
+  navGo(L[i + 1].t);
+}
+function navKey(e){          // never while typing, or with focus on a button, link, list or the answer controls, or while a question is open
+  if(e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey !== e.altKey) return;      // a lone Ctrl, Alt or Cmd is the browser's own shortcut (Ctrl and Alt together is AltGr, which some keyboards use for [ and ])
+  const t = e.target;
+  if((t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select,button,a,summary')))) || !$('start').hidden || !$('end').hidden || !$('zoom').hidden || asking) return;
+  const k = e.key;
+  if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); if(!e.repeat) $('play').click(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); navGo(A.currentTime + 10); }
+  else if(k === '[' || k === 'PageUp'){ e.preventDefault(); navSlide(-1); }
+  else if(k === ']' || k === 'PageDown'){ e.preventDefault(); navSlide(1); }
+}
+
+/* contents of a finished lesson: one entry for each slide */
+function navTocBuild(){
+  const ol = $('toclist'); ol.textContent = '';
+  navSlides().forEach((s, i) => {
+    const b = el('button', {type:'button', className:'tocgo'}, el('span', {className:'toctm', textContent:`Slide ${i + 1} · ${fmt(s.t)}`}), el('span', {className:'toctx', textContent:s.say}));
+    b.onclick = ev => { navTocShow(false); if(ev.detail) b.blur(); else $('tocbtn').focus(); navGo(s.t); play(); };
+    ol.append(el('li', {}, b));
+  });
+}
+function navTocRefresh(){    // the slide being played, and the slides not listened to yet (limit() is the same as everywhere else)
+  const t = A.currentTime, cap = limit(), L = navSlides(); let now = 0;
+  L.forEach((s, i) => { if(s.t <= t + .02) now = i; });
+  $('toc').classList.toggle('nowords', !words);
+  [...$('toclist').children].forEach((li, i) => {
+    const b = li.firstChild, ahead = L[i].t > cap + .05;
+    li.classList.toggle('now', i === now);
+    if(i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if(b.disabled !== ahead){ b.disabled = ahead; b.title = ahead ? 'You have not listened this far yet.' : ''; }
+  });
+}
+function navTocShow(on){
+  if(on === navOpen) return;
+  navOpen = on; $('toc').hidden = !on; $('tocbtn').setAttribute('aria-expanded', String(on));
+  if(!on) return;
+  if(!$('toclist').children.length) navTocBuild();
+  navTocRefresh();
+  const here = $('toclist').querySelector('.now button:not(:disabled)') || $('toclist').querySelector('button:not(:disabled)');
+  if(here){ here.focus(); here.scrollIntoView({block:'center'}); } else $('tocshut').focus();
+}
+
+/* the top bar: only in the student lessons site (there is a sign-in, and this page carries the list of its subject's lessons) */
+function navFit(){ const h = $('topnav').offsetHeight; if(h) document.body.style.setProperty('--navh', h + 'px'); }
+function navAllow(ids){      // the lesson that opens next checks this list: add what My lessons would add (finished lessons, and the first one not finished), nothing else
+  ME.open = [...(ME.open || []), ...ids];
+  for(const st of [sessionStorage, localStorage]){
+    try{ const raw = st.getItem('sla-student'), me = raw && JSON.parse(raw);
+      if(me && me.code === ME.code){ me.open = [...new Set([...(me.open || []), ...ids])]; st.setItem('sla-student', JSON.stringify(me)); } }catch(e){}
+  }
+}
+function navBarUpdate(){
+  if(!navOrder) return;
+  let got = []; try{ got = JSON.parse(localStorage.getItem('sla-done:' + ME.code)); }catch(e){}
+  const all = new Set([...(ME.done || []), ...(Array.isArray(got) ? got : [])]);          // finished: what the school records and this device say (as on My lessons)
+  const legacy = x => /^Mathematics /.test(x.id) || x.id === 'Chemistry L029';           // old records hold the code only
+  const done = x => all.has(x.id) || (legacy(x) && all.has(x.code)) || (x.id === LESSON_ID && navDone());
+  const first = navOrder.find(x => !done(x));                                            // open: every finished lesson, and the first one not finished
+  const open = x => done(x) || x === first || (ME.open || []).includes(x.id);
+  const at = navOrder.findIndex(x => x.id === LESSON_ID), subject = LESSON_ID.replace(/ \S+$/, '');
+  const side = (a, x, dir) => {
+    const word = dir < 0 ? 'Previous lesson' : 'Next lesson', small = a.querySelector('small');
+    if(x && open(x)){
+      a.setAttribute('href', '../' + x.slug + '/'); a.removeAttribute('aria-disabled'); small.textContent = x.title;
+      a.setAttribute('aria-label', word + ': ' + x.title); a.title = word + ': ' + x.title;
+      return;
+    }
+    const mine = first && first.id === LESSON_ID;
+    const why = !x ? (dir < 0 ? 'First lesson' : 'Last lesson') : mine ? 'Finish this first' : `Finish “${first.title}” first`;
+    const long = !x ? `This is the ${dir < 0 ? 'first' : 'last'} lesson in ${subject}.` : `Finish ${mine ? 'this lesson' : '“' + first.title + '”'} first, to open the ${dir < 0 ? 'previous' : 'next'} lesson.`;
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); small.textContent = why;
+    a.setAttribute('aria-label', word + (x ? ' (locked): ' : ' (not available): ') + long); a.title = long;
+  };
+  side($('navprev'), navOrder[at - 1], -1); side($('navnext'), navOrder[at + 1], 1);
+  navFit();                    // the words under the buttons may take one line or two
+  const need = [navOrder[at - 1], navOrder[at + 1]].filter(x => x && open(x) && !(ME.open || []).includes(x.id)).map(x => x.id);
+  if(need.length) navAllow(need);
+}
+function navBarInit(){
+  const raw = document.getElementById('order');
+  if(typeof ME === 'undefined' || !ME || typeof LESSON_ID === 'undefined' || !raw) return;
+  let list = null; try{ list = JSON.parse(raw.textContent); }catch(e){}
+  if(!Array.isArray(list) || !list.some(x => x.id === LESSON_ID)) return;
+  navOrder = list; $('navwhere').textContent = LESSON_ID;
+  for(const a of [$('navprev'), $('navnext')]) a.addEventListener('click', e => { if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); navNote(a.title); } });
+  document.body.classList.add('hasnav'); $('topnav').hidden = false; navFit();
+  addEventListener('resize', navFit); addEventListener('load', navFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+  if(window.ResizeObserver) new ResizeObserver(navFit).observe($('topnav'));
+  addEventListener('pageshow', e => { if(e.persisted) navBarUpdate(); });
+}
+function navRefresh(){
+  const done = navDone();
+  if(done !== navLast){ navLast = done; $('tocbtn').hidden = !done; if(!done) navTocShow(false); navBarUpdate(); }
+  if(navOpen){ if(!$('start').hidden || !$('end').hidden) navTocShow(false); else navTocRefresh(); }
+}
+$('prevslide').onclick = () => navSlide(-1);
+$('nextslide').onclick = () => navSlide(1);
+$('tocbtn').onclick = () => navTocShow(!navOpen);
+$('tocshut').onclick = e => { navTocShow(false); if(e.detail) $('tocshut').blur(); else $('tocbtn').focus(); };
+$('toc').addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ e.preventDefault(); navTocShow(false); $('tocbtn').focus(); return; }
+  if(!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('tocgo')) return;
+  const all = [...$('toclist').querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if(all[to]){ e.preventDefault(); all[to].focus(); }
+});
+$('bar').addEventListener('click', e => { const b = e.target.closest('button'); if(b && e.detail) b.blur(); });   // after a click with the mouse or a finger, the keys work again
+['timeupdate', 'play', 'pause', 'seeked', 'ended'].forEach(ev => A.addEventListener(ev, navRefresh));
+setInterval(navRefresh, 1000);
+navBarInit(); navRefresh();
 </script>
 </body>
 </html>

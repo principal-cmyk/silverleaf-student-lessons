@@ -86,8 +86,63 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
   #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
 @media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
 </style>
+<style>
+/* easy navigation (added): top bar, slide buttons, contents */
+:root{--navh:0px}
+body.hasnav{--navh:55px}
+body.hasnav{padding-top:var(--navh)}
+body.hasnav #app{height:100%;height:calc(100dvh - var(--navh))}
+body.hasnav .sheet,body.hasnav #zoom{top:var(--navh)}
+body.hasnav #shut{top:calc(var(--navh) + 8px)}
+#topnav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--navy);border-bottom:3px solid var(--gold)}
+#navwhere{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#d9ecf9}
+.navbtn{flex:1 1 0;max-width:300px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;border:2px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+#navhome{flex:0 0 auto;min-width:92px}
+.navbtn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.2;color:#d9ecf9}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.navbtn:hover small{color:var(--navy)}
+.navbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);outline:3px solid #fff;outline-offset:2px}
+.navbtn:focus-visible small{color:var(--navy)}
+.navbtn[aria-disabled="true"],.navbtn[aria-disabled="true"]:hover{opacity:.7;border-style:dashed;border-color:rgba(255,255,255,.6);background:transparent;color:#fff;cursor:default}
+.navbtn[aria-disabled="true"] small{color:#fff}
+#navnote{position:fixed;z-index:7;top:calc(var(--navh) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#navnote.on{opacity:1}
+#prevslide,#nextslide,#tocbtn{min-width:44px;min-height:44px}
+.keys{display:none;margin:0;font-size:13px;text-align:center;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:821px){.keys{display:block}}
+#app.asking .keys{display:none}
+#toc{position:fixed;z-index:3;top:var(--navh);right:0;bottom:0;width:min(380px,100%);overflow:auto;padding:0 16px 20px;background:#fff;border-left:6px solid var(--gold);box-shadow:-8px 0 24px rgba(0,35,104,.18)}
+.tochd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;background:#fff}
+.tochd h2{margin:0}
+#tocshut{min-height:44px}
+.tochelp{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#toclist{list-style:none;margin:0;padding:0}
+#toclist li{margin:0 0 6px}
+.tocgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 10px;text-align:left}
+.toctm{font-weight:700;color:var(--navy)}
+.toctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;color:var(--mute)}
+#toclist .now .tocgo{border:2px solid var(--navy);background:#eef1f7}
+#toc.nowords .toctx{display:none}
+#slides{display:contents}
+@media(max-width:600px){#navwhere{display:none}.navbtn{max-width:none;padding:2px 6px;font-size:13px}#navhome{min-width:76px}
+  #slides{display:flex;align-items:center;gap:8px;order:-1;flex:1 1 100%}#slides #track{order:0;flex:1 1 0;min-width:0}}
+@media(max-width:480px){.nt{display:none}}
+@media(prefers-reduced-motion:no-preference){#navnote{transition:opacity .2s}}
+</style>
 </head>
 <body>
+<nav id="topnav" aria-label="Lesson navigation" hidden>
+  <a id="navhome" class="navbtn" href="../../" aria-label="Home: go to My lessons"><span>Home</span><small>My lessons</small></a>
+  <span id="navwhere" aria-hidden="true"></span>
+  <a id="navprev" class="navbtn" role="link" aria-disabled="true"><span>&larr; Previous<span class="nt"> lesson</span></span><small></small></a>
+  <a id="navnext" class="navbtn" role="link" aria-disabled="true"><span>Next<span class="nt"> lesson</span> &rarr;</span><small></small></a>
+</nav>
+<p id="navnote" role="status" aria-live="polite"></p>
+<aside id="toc" aria-labelledby="tochead" hidden>
+  <div class="tochd"><h2 id="tochead">Contents</h2><button id="tocshut" type="button">✕ Close</button></div>
+  <p class="tochelp">Choose a slide to listen to it again.</p>
+  <ol id="toclist"></ol>
+</aside>
 <div id="app">
   <div id="main">
     <div id="view"><img id="slide" alt="Lesson slide"></div>
@@ -96,11 +151,17 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
     <div id="bar">
       <button id="play">▶ Play</button>
       <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
-      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <div id="slides">
+        <button id="prevslide" type="button" title="Previous slide (key [ or Page Up)" aria-label="Previous slide" aria-keyshortcuts="[ PageUp"><span aria-hidden="true">◀</span><span class="nt" aria-hidden="true"> Slide</span></button>
+        <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+        <button id="nextslide" type="button" title="Next slide (key ] or Page Down)" aria-label="Next slide" aria-keyshortcuts="] PageDown"><span class="nt" aria-hidden="true">Slide </span><span aria-hidden="true">▶</span></button>
+      </div>
       <span id="time"></span>
       <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
       <button id="cc">Words: on</button>
+      <button id="tocbtn" type="button" hidden aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
+    <p id="keys" class="keys">Keyboard: ← → go back or forward 10 seconds · [ ] previous or next slide · Space play or pause</p>
     <p class="links"><span>Links:</span><a href="https://commons.wikimedia.org/wiki/File:KizimkaziMosque1.JPG" target="_blank" rel="noopener">Old Kizimkazi Mosque, Zanzibar (picture)</a><a href="https://en.wikipedia.org/wiki/Islam_in_Tanzania" target="_blank" rel="noopener">Islam in Tanzania: Wikipedia (English)</a></p>
   </div>
   <aside id="ask" aria-labelledby="qtitle">
@@ -150,6 +211,7 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
 </div></div>
 
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="order">[{"id":"Islamic Knowledge BL1","code":"BL1","slug":"islamic-knowledge-BL1","title":"Introduction to Islamic Knowledge and the baseline check"},{"id":"Islamic Knowledge L001","code":"L001","slug":"islamic-knowledge-L001","title":"Meaning of knowledge, its source and the qualities of an educated person"},{"id":"Islamic Knowledge L002","code":"L002","slug":"islamic-knowledge-L002","title":"Aim, importance and types of knowledge"},{"id":"Islamic Knowledge L003","code":"L003","slug":"islamic-knowledge-L003","title":"Meaning of religion in the Qur’an and the Sunnah"}]</script>
 <script type="application/json" id="data">{"duration": 783.52, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 45.35, "k": "s2_0"}, {"t": 90.16, "k": "s3_0"}, {"t": 142.73, "k": "s4_0"}, {"t": 169.78, "k": "s4_1"}, {"t": 189.78, "k": "s5_0"}, {"t": 199.94, "k": "s5_1"}, {"t": 206.45, "k": "s5_2"}, {"t": 221.31, "k": "s6_0"}, {"t": 275.55, "k": "s6_1"}, {"t": 283.29, "k": "s7_0"}, {"t": 303.85, "k": "s7_1"}, {"t": 310.07, "k": "s7_2"}, {"t": 335.67, "k": "s7_3"}, {"t": 343.86, "k": "s7_4"}, {"t": 380.08, "k": "s8_0"}, {"t": 388.6, "k": "s8_1"}, {"t": 394.35, "k": "s8_2"}, {"t": 398.55, "k": "s8_3"}, {"t": 421.27, "k": "s8_4"}, {"t": 428.49, "k": "s8_5"}, {"t": 482.83, "k": "s9_0"}, {"t": 495.44, "k": "s9_1"}, {"t": 538.37, "k": "s10_0"}, {"t": 551.49, "k": "s10_1"}, {"t": 556.92, "k": "s10_2"}, {"t": 560.52, "k": "s10_3"}, {"t": 565.83, "k": "s10_4"}, {"t": 603.55, "k": "s11_0"}, {"t": 656.3, "k": "s12_0"}, {"t": 675.43, "k": "s13_0"}, {"t": 678.64, "k": "s13_1"}, {"t": 683.3, "k": "s13_2"}, {"t": 696.53, "k": "s13_3"}, {"t": 729.27, "k": "s13_4"}, {"t": 735.22, "k": "s14_0"}], "captions": [{"t": 0.75, "e": 5.5, "s": "Assalamu alaykum, and welcome to Form One Islamic Knowledge."}, {"t": 6.2, "e": 7.68, "s": "Please reply aloud:"}, {"t": 8.13, "e": 10.09, "s": "Wa alaykumus-salam."}, {"t": 10.79, "e": 12.59, "s": "I will guide you through this lesson."}, {"t": 13.29, "e": 15.78, "s": "This is your first Islamic Knowledge lesson."}, {"t": 16.23, "e": 21.86, "s": "You will get to know the subject, meet our class routines, and see how the pre-assessment works."}, {"t": 22.31, "e": 24.05, "s": "It is our baseline check."}, {"t": 24.75, "e": 28.48, "s": "You do the pre-assessment later, in class, on paper."}, {"t": 28.93, "e": 32.01, "s": "This lesson does not show you any question from it."}, {"t": 32.71, "e": 35.92, "s": "You only need your subject notebook and a pen."}, {"t": 36.37, "e": 40.19, "s": "Bring your Student's Book too, if you have it."}, {"t": 40.89, "e": 43.29, "s": "When the video stops, it is your turn."}, {"t": 43.74, "e": 44.9, "s": "Let's begin."}, {"t": 45.95, "e": 48.11, "s": "Every lesson has five stages:"}, {"t": 48.56, "e": 54.94, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 55.64, "e": 59.19, "s": "In Engage, you look at a picture and think about a question."}, {"t": 59.89, "e": 64.48, "s": "In Explore, you use a list of topics to answer four questions."}, {"t": 65.18, "e": 70.99, "s": "In Explain, you read the five class routines, and think about honesty."}, {"t": 71.69, "e": 75.65, "s": "In Elaborate, you see how the pre-assessment works."}, {"t": 76.1, "e": 78.91, "s": "You do it later, in class."}, {"t": 79.61, "e": 84.03, "s": "And in Evaluate, you answer an exit ticket on your own."}, {"t": 84.73, "e": 86.52, "s": "Keep one question in mind."}, {"t": 86.97, "e": 89.56, "s": "Why do we study Islamic Religious Knowledge?"}, {"t": 90.61, "e": 98.18, "s": "By the end of the lesson, you will know that Islamic Religious Knowledge has two lessons per week, and seven topics in Form One."}, {"t": 98.88, "e": 107.88, "s": "You will know the topics of this term: knowledge, religion, faith, Tawhid, the Qur'an, Sunnah and Hadith, and Islam and the Shahada."}, {"t": 108.58, "e": 115.43, "s": "You will also know that every lesson ends with an exit ticket, which shows whether the objective was reached."}, {"t": 116.13, "e": 122.28, "s": "And you will know that the pre-assessment gives no report marks, but helps your teacher plan the teaching."}, {"t": 122.98, "e": 130.23, "s": "Then you will be able to name three of the seven topics, and name three parts of the Syllabus that you study this term."}, {"t": 130.93, "e": 135.39, "s": "You will be able to write the five class routines in your subject notebook."}, {"t": 136.09, "e": 142.13, "s": "And you will be ready to answer the 10 pre-assessment questions honestly, without copying."}, {"t": 143.18, "e": 144.84, "s": "Let's begin with a picture."}, {"t": 145.29, "e": 149.19, "s": "It shows the Old Kizimkazi Mosque, in Zanzibar."}, {"t": 149.89, "e": 151.48, "s": "Look at the picture carefully."}, {"t": 151.93, "e": 157.41, "s": "Think about where this old mosque is, and what an old mosque can remind us of."}, {"t": 157.86, "e": 159.14, "s": "Think for a moment."}, {"t": 162.84, "e": 168.78, "s": "Where do we see this old mosque, and what does it remind us about Islam in East Africa?"}, {"t": 169.93, "e": 174.72, "s": "We see the Old Kizimkazi Mosque in Kizimkazi, in Zanzibar."}, {"t": 175.17, "e": 179.5, "s": "It reminds us that Islam reached the East African coast long ago."}, {"t": 179.95, "e": 184.24, "s": "It also reminds us that mosques are places of worship and learning."}, {"t": 184.94, "e": 187.41, "s": "Did your answer have one of these ideas?"}, {"t": 187.86, "e": 189.33, "s": "Then it was a good answer."}, {"t": 190.38, "e": 192.94, "s": "Here is the guiding question for today."}, {"t": 193.39, "e": 195.98, "s": "Why do we study Islamic Religious Knowledge?"}, {"t": 196.68, "e": 199.44, "s": "We come back to this question at the end of the lesson."}, {"t": 200.09, "e": 202.81, "s": "Here is what you will be able to do by the end."}, {"t": 203.26, "e": 205.95, "s": "You can read the four points on the slide."}, {"t": 206.6, "e": 209.17, "s": "And here is the Ultimate Assessment Question."}, {"t": 209.62, "e": 215.88, "s": "Name one thing you already know about the Islamic religion, and one question you would like this subject to answer for you."}, {"t": 216.58, "e": 218.62, "s": "Think about your answer as you work."}, {"t": 219.07, "e": 220.71, "s": "You write it near the end."}, {"t": 221.76, "e": 223.65, "s": "Now we Explore."}, {"t": 224.1, "e": 227.99, "s": "Here are the seven topics of Form One Islamic Knowledge."}, {"t": 228.69, "e": 229.98, "s": "Topic one:"}, {"t": 230.43, "e": 233.62, "s": "Knowledge, religion, faith and Tawhid."}, {"t": 234.32, "e": 235.22, "s": "Topic two:"}, {"t": 235.67, "e": 237.06, "s": "The Qur'an."}, {"t": 237.76, "e": 239.07, "s": "Topic three:"}, {"t": 239.52, "e": 242.31, "s": "Sunnah and Hadith."}, {"t": 243.01, "e": 244.4, "s": "Topic four:"}, {"t": 244.85, "e": 249.16, "s": "Islam, Shahadah, Salah and the deceased."}, {"t": 249.86, "e": 251.73, "s": "Topic five:"}, {"t": 252.18, "e": 253.04, "s": "Fiqh."}, {"t": 253.74, "e": 255.27, "s": "Topic six:"}, {"t": 255.72, "e": 256.75, "s": "Da`wah."}, {"t": 257.45, "e": 258.94, "s": "Topic seven:"}, {"t": 259.39, "e": 262.36, "s": "The history of mankind and the Prophets."}, {"t": 263.06, "e": 264.58, "s": "Now it is your turn."}, {"t": 265.03, "e": 270.07, "s": "On your own, use the list to answer the four questions at the bottom of the slide."}, {"t": 270.52, "e": 272.47, "s": "Write your answers in your notebook."}, {"t": 272.92, "e": 275.05, "s": "Pause the video if you need more time."}, {"t": 275.7, "e": 277.97, "s": "Two more lines have appeared under the list."}, {"t": 278.42, "e": 280.9, "s": "They help with the last two questions."}, {"t": 281.35, "e": 282.84, "s": "Read them carefully."}, {"t": 283.89, "e": 287.13, "s": "Now we check your answers, one by one."}, {"t": 287.58, "e": 288.87, "s": "Look at your notebook."}, {"t": 289.32, "e": 292.11, "s": "Think about the first two questions."}, {"t": 292.56, "e": 293.84, "s": "Think for a moment."}, {"t": 297.54, "e": 302.85, "s": "Which topic is the first one in the list, and which topic is the last one?"}, {"t": 304.0, "e": 309.57, "s": "Question one: the first topic is Knowledge, religion, faith and Tawhid."}, {"t": 310.22, "e": 315.68, "s": "Question two: the last topic is The history of mankind and the Prophets."}, {"t": 316.38, "e": 317.77, "s": "Did you get both?"}, {"t": 318.22, "e": 319.06, "s": "Well done."}, {"t": 319.51, "e": 322.9, "s": "Now think about the next two questions."}, {"t": 323.35, "e": 324.63, "s": "Think for a moment."}, {"t": 328.33, "e": 334.67, "s": "Which of these is one of the four Surahs we will read, and which book will we read Hadiths from?"}, {"t": 335.82, "e": 343.36, "s": "Question three: the four Surahs are Al-Fatihah, Al-Ikhlas, Al-Falaq and An-Nas."}, {"t": 344.01, "e": 349.93, "s": "Question four: we will read Hadiths from the book Riyad as-Salihin."}, {"t": 350.63, "e": 351.47, "s": "Well done."}, {"t": 351.92, "e": 357.48, "s": "Now you have met our seven topics, our four Surahs and our Hadith book."}, {"t": 358.18, "e": 360.0, "s": "Think about the seven topics."}, {"t": 360.45, "e": 362.62, "s": "Which one are you looking forward to most?"}, {"t": 363.07, "e": 364.35, "s": "Think for a moment."}, {"t": 368.05, "e": 371.1, "s": "Which topic are you looking forward to most?"}, {"t": 372.25, "e": 374.34, "s": "Any topic is a good answer."}, {"t": 374.79, "e": 375.7, "s": "Keep it in mind."}, {"t": 376.15, "e": 379.63, "s": "It may help you with your own question, at the end of the lesson."}, {"t": 380.68, "e": 382.3, "s": "Now we Explain."}, {"t": 382.75, "e": 385.98, "s": "These are our five class routines."}, {"t": 386.43, "e": 388.1, "s": "They are on the class poster."}, {"t": 388.75, "e": 393.85, "s": "Routine one: we greet one another, and we listen to the person speaking."}, {"t": 394.5, "e": 398.05, "s": "Routine two: we raise our hand before speaking."}, {"t": 398.7, "e": 403.09, "s": "Routine three: we come with the Student's Book, a notebook and a pen."}, {"t": 403.79, "e": 406.78, "s": "Now think about a fourth routine."}, {"t": 407.23, "e": 411.71, "s": "Imagine that a classmate gives an answer, and it is wrong."}, {"t": 412.16, "e": 413.44, "s": "Think for a moment."}, {"t": 417.14, "e": 420.27, "s": "What do our class routines ask you to do?"}, {"t": 421.42, "e": 424.24, "s": "Routine four: we respect one another."}, {"t": 424.69, "e": 427.99, "s": "We do not laugh at our classmates' answers."}, {"t": 428.64, "e": 433.8, "s": "Routine five: we are honest in our work and in assessments."}, {"t": 434.5, "e": 437.22, "s": "These routines are our manners in the classroom."}, {"t": 437.67, "e": 440.49, "s": "The Prophet, peace be upon him, said:"}, {"t": 440.94, "e": 447.59, "s": "\"I was sent only to perfect good character.\" This saying is from Muwatta Malik."}, {"t": 448.29, "e": 451.59, "s": "Now open the first page of your subject notebook."}, {"t": 452.04, "e": 457.34, "s": "Write the heading \"Our class routines\", and copy all five routines from the poster."}, {"t": 457.79, "e": 459.24, "s": "Pause the video to do this."}, {"t": 459.69, "e": 461.18, "s": "Press play when you have finished."}, {"t": 461.88, "e": 464.19, "s": "Now look at your five routines."}, {"t": 464.64, "e": 468.14, "s": "Think about which one you will focus on most this term."}, {"t": 468.59, "e": 469.87, "s": "Think for a moment."}, {"t": 473.57, "e": 476.74, "s": "Which routine will you focus on most this term?"}, {"t": 477.89, "e": 480.49, "s": "Any routine is a good choice."}, {"t": 480.94, "e": 482.38, "s": "Work on it all term."}, {"t": 483.43, "e": 485.67, "s": "Now a question about honesty."}, {"t": 486.12, "e": 487.4, "s": "Think for a moment."}, {"t": 491.1, "e": 494.44, "s": "Why is honesty important during an assessment?"}, {"t": 495.59, "e": 498.19, "s": "An assessment shows what you have really learned."}, {"t": 498.64, "e": 502.73, "s": "Cheating is a moral wrong, and it stops your teacher from helping you."}, {"t": 503.43, "e": 507.6, "s": "So we are honest in our work, and in assessments."}, {"t": 508.3, "e": 511.49, "s": "Soon, in class, you will do the pre-assessment."}, {"t": 511.94, "e": 513.71, "s": "Think about what it is for."}, {"t": 514.16, "e": 515.44, "s": "Think for a moment."}, {"t": 519.14, "e": 521.0, "s": "What is the pre-assessment used for?"}, {"t": 522.15, "e": 524.64, "s": "The pre-assessment is not for the report."}, {"t": 525.09, "e": 530.59, "s": "It shows your teacher what you already know, so that they can plan the teaching."}, {"t": 531.29, "e": 534.72, "s": "It is not about passing or failing."}, {"t": 535.17, "e": 537.77, "s": "So do your best, and be honest."}, {"t": 538.82, "e": 540.1, "s": "Now we Elaborate."}, {"t": 540.55, "e": 544.04, "s": "Here is how the pre-assessment goes in class."}, {"t": 544.49, "e": 547.01, "s": "You work on your own, in silence."}, {"t": 547.46, "e": 550.99, "s": "There are 10 questions, and 10 marks."}, {"t": 551.64, "e": 556.42, "s": "At minute 25, books are closed, and the papers lie face down."}, {"t": 557.07, "e": 560.02, "s": "At minute 27, you turn over, and begin."}, {"t": 560.67, "e": 563.71, "s": "At minute 33, your teacher says:"}, {"t": 564.16, "e": 565.33, "s": "2 minutes remaining."}, {"t": 565.98, "e": 569.1, "s": "At minute 35, pens down."}, {"t": 569.55, "e": 571.05, "s": "The papers are collected."}, {"t": 571.75, "e": 574.14, "s": "Now think about the times on the slide."}, {"t": 574.59, "e": 575.87, "s": "Think for a moment."}, {"t": 579.57, "e": 585.84, "s": "The paper starts at minute 27, and pens go down at minute 35."}, {"t": 586.29, "e": 587.7, "s": "How many minutes is that?"}, {"t": 588.85, "e": 592.39, "s": "35 − 27 = 8."}, {"t": 592.84, "e": 595.26, "s": "So you have 8 minutes to work."}, {"t": 595.71, "e": 602.95, "s": "At minute 33, there are 2 minutes remaining, because 35 − 33 = 2."}, {"t": 604.0, "e": 607.66, "s": "Here is how the paper is set out."}, {"t": 608.11, "e": 609.62, "s": "It has two sections."}, {"t": 610.32, "e": 613.19, "s": "Section A has 8 marks."}, {"t": 613.64, "e": 616.75, "s": "You circle the letter of the correct answer."}, {"t": 617.2, "e": 619.3, "s": "There are 8 questions."}, {"t": 620.0, "e": 622.27, "s": "Section B has 2 marks."}, {"t": 622.72, "e": 624.45, "s": "You answer in one sentence."}, {"t": 624.9, "e": 626.53, "s": "There are 2 questions."}, {"t": 627.23, "e": 629.94, "s": "Now think about the whole paper."}, {"t": 630.39, "e": 631.67, "s": "Think for a moment."}, {"t": 635.37, "e": 639.94, "s": "Section A has 8 marks, and Section B has 2 marks."}, {"t": 640.39, "e": 642.13, "s": "How many marks is the whole paper?"}, {"t": 643.28, "e": 645.93, "s": "8 + 2 = 10."}, {"t": 646.38, "e": 648.4, "s": "So the paper has 10 marks."}, {"t": 648.85, "e": 652.57, "s": "Remember, it is not about passing or failing."}, {"t": 653.02, "e": 655.7, "s": "It helps your teacher plan the teaching."}, {"t": 656.75, "e": 658.6, "s": "Now we Evaluate."}, {"t": 659.05, "e": 661.14, "s": "It is time for your exit ticket."}, {"t": 661.59, "e": 662.82, "s": "You work on your own."}, {"t": 663.27, "e": 665.51, "s": "There are four questions on the slide."}, {"t": 665.96, "e": 670.11, "s": "Question four is the big question, and we answer it after the others."}, {"t": 670.81, "e": 674.63, "s": "Answer questions one, two and three on your own."}, {"t": 675.68, "e": 678.14, "s": "Here are the answers to the exit ticket."}, {"t": 678.79, "e": 682.8, "s": "Question one: seven topics, and two lessons per week."}, {"t": 683.45, "e": 686.58, "s": "Question two: any topic of this term."}, {"t": 687.03, "e": 696.03, "s": "That is knowledge, religion, faith, Tawhid, the Qur'an, Sunnah and Hadith, or Islam and the Shahada."}, {"t": 696.68, "e": 700.4, "s": "Question three: any two of our routines."}, {"t": 700.85, "e": 709.45, "s": "They are listening to the speaker, raising a hand, bringing the Student's Book and notebook, respecting one another, and honesty in work and tests."}, {"t": 710.15, "e": 713.0, "s": "Now question four, the big question."}, {"t": 713.45, "e": 716.58, "s": "Think about it, and write your answer in your notebook too."}, {"t": 717.03, "e": 718.31, "s": "Think for a moment."}, {"t": 722.01, "e": 728.27, "s": "Name one thing you already know about the Islamic religion, and one question you would like this subject to answer for you."}, {"t": 729.42, "e": 734.77, "s": "Any true answer is a good one, if it gives something you already know, and a real question."}, {"t": 735.82, "e": 736.66, "s": "Well done."}, {"t": 737.11, "e": 738.6, "s": "Now your homework."}, {"t": 739.05, "e": 743.62, "s": "Ask a parent or an elder one thing they love about their religion, and why."}, {"t": 744.07, "e": 746.71, "s": "Write three sentences in your notebook."}, {"t": 747.16, "e": 750.83, "s": "In the next lesson, we begin the first topic: knowledge."}, {"t": 751.53, "e": 755.09, "s": "Now, back to the guiding question from the start of the lesson."}, {"t": 755.54, "e": 757.27, "s": "Think about your own answer."}, {"t": 757.72, "e": 759.0, "s": "Think for a moment."}, {"t": 762.7, "e": 765.29, "s": "Why do we study Islamic Religious Knowledge?"}, {"t": 765.74, "e": 767.74, "s": "Say your answer in one sentence."}, {"t": 768.89, "e": 772.72, "s": "Any thoughtful answer, in your own words, is a good one."}, {"t": 773.42, "e": 775.16, "s": "Thank you for working so well."}, {"t": 775.61, "e": 780.8, "s": "In class, you do the pre-assessment on your own, and you are honest in your work."}, {"t": 781.25, "e": 782.52, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 169.23, "resume": 169.63}, {"code": "C2", "t": 303.3, "resume": 303.7}, {"code": "C3", "t": 335.12, "resume": 335.52}, {"code": "C4", "t": 371.55, "resume": 371.95}, {"code": "C5", "t": 420.72, "resume": 421.12}, {"code": "C6", "t": 477.19, "resume": 477.59}, {"code": "C7", "t": 494.89, "resume": 495.29}, {"code": "C8", "t": 521.45, "resume": 521.85}, {"code": "C9", "t": 588.15, "resume": 588.55}, {"code": "C10", "t": 642.58, "resume": 642.98}, {"code": "C11", "t": 675.08, "resume": 675.38}, {"code": "C12", "t": 728.72, "resume": 729.12}, {"code": "C13", "t": 768.19, "resume": 768.59}], "questions": {"C1": {"title": "An old mosque in Zanzibar", "fields": [{"kind": "text", "label": "Where do we see this old mosque, and what does it remind us about Islam in East Africa?", "m": "Kizimkazi, in Zanzibar. It reminds us that Islam reached the East African coast long ago, and that mosques are places of worship and learning."}], "gate": "any", "hint": ""}, "C2": {"title": "The first and the last topic", "fields": [{"kind": "choice", "label": "Which is the first topic in the list of seven?", "opts": ["The Qur’an", "Fiqh", "Knowledge, religion, faith and Tawhid", "Da`wah"], "a": 2}, {"kind": "choice", "label": "Which is the last topic in the list of seven?", "opts": ["Sunnah and Hadith", "Da`wah", "Islam, Shahadah, Salah and the deceased", "The history of mankind and the Prophets"], "a": 3}], "hint": "Look at the list of seven topics again. Check the first box and the last box.", "alt": [{"title": "Topics number two and three", "fields": [{"kind": "choice", "label": "In the list of seven topics, which is topic number two?", "opts": ["Fiqh", "The Qur’an", "Da`wah", "Sunnah and Hadith"], "a": 1}, {"kind": "choice", "label": "Which is topic number three?", "opts": ["Knowledge, religion, faith and Tawhid", "Islam, Shahadah, Salah and the deceased", "Sunnah and Hadith", "Fiqh"], "a": 2}]}, {"title": "The topics next to Fiqh", "fields": [{"kind": "choice", "label": "Which topic comes just before Fiqh in the list?", "opts": ["Da`wah", "Islam, Shahadah, Salah and the deceased", "Sunnah and Hadith", "The Qur’an"], "a": 1}, {"kind": "choice", "label": "Which topic comes just after Fiqh?", "opts": ["Da`wah", "The Qur’an", "The history of mankind and the Prophets", "Sunnah and Hadith"], "a": 0}]}], "gate": "check"}, "C3": {"title": "A Surah and the Hadith book", "fields": [{"kind": "choice", "label": "Which of these is one of the four Surahs we will read?", "opts": ["Tawhid", "Fiqh", "Al-Falaq", "Da`wah"], "a": 2}, {"kind": "choice", "label": "From which book will we read Hadiths?", "opts": ["Riyad as-Salihin", "Al-Ikhlas", "Sunnah", "Salah"], "a": 0}], "hint": "Look again at the two lines under the list of topics: one names the Surahs, and one names a book.", "alt": [{"title": "Which Surah, and which book?", "fields": [{"kind": "choice", "label": "Which of these is a Surah we will read?", "opts": ["Sunnah", "An-Nas", "Fiqh", "Salah"], "a": 1}, {"kind": "choice", "label": "Hadiths in this subject come from which book?", "opts": ["Da`wah", "Al-Fatihah", "Tawhid", "Riyad as-Salihin"], "a": 3}]}, {"title": "Surah and Hadith book once more", "fields": [{"kind": "choice", "label": "Pick the Surah that we will read.", "opts": ["Al-Fatihah", "Shahadah", "Hadith", "Salah"], "a": 0}, {"kind": "choice", "label": "Which book will we read for Hadiths?", "opts": ["Al-Ikhlas", "Riyad as-Salihin", "An-Nas", "Tawhid"], "a": 1}]}], "gate": "check"}, "C4": {"title": "A topic you look forward to", "fields": [{"kind": "choice", "label": "Which topic are you looking forward to most?", "opts": ["Knowledge, religion, faith and Tawhid", "The Qur’an", "Sunnah and Hadith", "Islam, Shahadah, Salah and the deceased", "Fiqh", "Da`wah", "The history of mankind and the Prophets"]}], "gate": "any", "hint": ""}, "C5": {"title": "A classmate gives a wrong answer", "fields": [{"kind": "choice", "label": "A classmate gives an answer, and it is wrong. What do our class routines ask you to do?", "opts": ["Laugh quietly with a friend", "Listen respectfully, and do not laugh", "Say loudly that the answer is wrong", "Turn away and start talking"], "a": 1}], "hint": "Think about how you would like others to treat your own answers.", "alt": [{"title": "A classmate makes a mistake", "fields": [{"kind": "choice", "label": "A classmate makes a mistake while answering. Which response shows respect?", "opts": ["Whisper about the mistake to a neighbour", "Copy the mistake on purpose", "Shout the right answer over the classmate", "Listen kindly, and do not laugh"], "a": 3}]}, {"title": "Which one is not respectful?", "fields": [{"kind": "choice", "label": "Which of these is NOT respectful in our class?", "opts": ["Listening to the person speaking", "Laughing at a classmate’s answer", "Raising your hand before speaking", "Greeting one another"], "a": 1}]}], "gate": "check"}, "C6": {"title": "The routine to focus on", "fields": [{"kind": "choice", "label": "Which routine will you focus on most this term?", "opts": ["Greeting one another and listening", "Raising my hand before speaking", "Bringing my Student’s Book, a notebook and a pen", "Respecting one another", "Being honest in my work and in assessments"]}], "gate": "any", "hint": ""}, "C7": {"title": "Why honesty matters", "fields": [{"kind": "choice", "label": "Why is honesty important during an assessment?", "opts": ["Honesty does not matter if the paper is not for the report", "Honest learners always finish before the others", "An assessment shows what you have really learned, so your teacher can help you", "Honesty gives you more marks than the other learners"], "a": 2}], "hint": "Think about what your teacher learns from your paper, and what happens when the answers are not your own.", "alt": [{"title": "Cheating in an assessment", "fields": [{"kind": "choice", "label": "Which sentence about cheating in an assessment is true?", "opts": ["It is only wrong if the teacher sees it", "It is a moral wrong, and it stops your teacher from helping you", "It is fine when the paper is not for the report", "It shows your teacher what you have really learned"], "a": 1}]}, {"title": "What an honest paper shows", "fields": [{"kind": "choice", "label": "What does an honest paper show your teacher?", "opts": ["How fast you can write", "What your neighbour knows", "How many pens you have", "What you have really learned"], "a": 3}]}], "gate": "check"}, "C8": {"title": "What is the pre-assessment for?", "fields": [{"kind": "choice", "label": "What is the pre-assessment used for?", "opts": ["To give you a mark for your school report", "To decide who passes Form One", "To find out who finishes first", "To show your teacher what you already know, so that they can plan the teaching"], "a": 3}], "hint": "Think about what a teacher needs to find out before planning the lessons.", "alt": [{"title": "A fact about the pre-assessment", "fields": [{"kind": "choice", "label": "Which sentence about the pre-assessment is true?", "opts": ["It is graded, and the mark goes in your report", "It is not for the report: it helps your teacher plan", "It is only for the learners who write fastest", "It decides where you sit in class"], "a": 1}]}, {"title": "Who learns from the pre-assessment?", "fields": [{"kind": "choice", "label": "Who learns something from your pre-assessment?", "opts": ["Your teacher, who sees what you already know", "The learners in other schools", "Only the headteacher", "Nobody"], "a": 0}]}], "gate": "check"}, "C9": {"title": "How long is the paper?", "fields": [{"kind": "text", "label": "The paper starts at minute 27 and pens go down at minute 35. How many minutes is that?", "a": "^\\s*(8|eight)\\s*(minutes?|mins?)?\\s*$", "eg": "8", "m": "8 minutes: 35 − 27 = 8"}], "hint": "Take the start minute away from the minute when pens go down.", "alt": [{"title": "Time to the warning", "fields": [{"kind": "text", "label": "A paper starts at minute 27. Your teacher says 2 minutes remaining at minute 33. How many minutes have gone by then?", "a": "^\\s*(6|six)\\s*(minutes?|mins?)?\\s*$", "eg": "6", "m": "6 minutes: 33 − 27 = 6"}]}, {"title": "Another paper", "fields": [{"kind": "text", "label": "Another paper starts at minute 20 and pens go down at minute 27. How many minutes is that?", "a": "^\\s*(7|seven)\\s*(minutes?|mins?)?\\s*$", "eg": "7", "m": "7 minutes: 27 − 20 = 7"}]}], "gate": "check"}, "C10": {"title": "Marks in the paper", "fields": [{"kind": "text", "label": "Section A is 8 marks and Section B is 2 marks. How many marks is the whole paper?", "a": "^\\s*(10|ten)\\s*(marks?)?\\s*$", "eg": "10", "m": "10 marks: 8 + 2 = 10"}], "hint": "Add the marks of Section A and Section B.", "alt": [{"title": "Marks in Section B", "fields": [{"kind": "text", "label": "The whole paper is 10 marks. Section A is 8 marks. How many marks is Section B?", "a": "^\\s*(2|two)\\s*(marks?)?\\s*$", "eg": "2", "m": "2 marks: 10 − 8 = 2"}]}, {"title": "Marks in another paper", "fields": [{"kind": "text", "label": "Another paper has Section A with 6 marks and Section B with 3 marks. How many marks is the whole paper?", "a": "^\\s*(9|nine)\\s*(marks?)?\\s*$", "eg": "9", "m": "9 marks: 6 + 3 = 9"}]}], "gate": "check"}, "C11": {"title": "Exit ticket", "fields": [{"kind": "choice", "label": "1. How many topics does Islamic Knowledge have in Form One?", "opts": ["Five topics", "Seven topics", "Nine topics"], "a": 1}, {"kind": "choice", "label": "1. How many lessons does it have each week?", "opts": ["Two lessons a week", "Three lessons a week", "Four lessons a week"], "a": 0}, {"kind": "choice", "label": "2. One topic of this term", "opts": ["Fiqh", "Da`wah", "The history of mankind and the Prophets", "Sunnah and Hadith"], "a": 3}, {"kind": "choice", "label": "3. One class routine we agreed on", "opts": ["We shout the answer when we know it", "We raise our hand before speaking", "We come to class without a notebook", "We laugh when a classmate is wrong"], "a": 1}, {"kind": "choice", "label": "3. Another class routine we agreed on", "opts": ["We copy from a neighbour", "We talk while others speak", "We are honest in our work and in assessments", "We skip the routines"], "a": 2}], "exit": true, "gate": "any", "hint": ""}, "C12": {"title": "The big question: what you know and ask", "fields": [{"kind": "text", "label": "One thing I already know about the Islamic religion"}, {"kind": "text", "label": "One question I would like this subject to answer for me", "m": "Any true answer that gives something you already know, and a real question."}], "uaq": true, "gate": "any", "hint": ""}, "C13": {"title": "The guiding question", "fields": [{"kind": "text", "label": "Why do we study Islamic Religious Knowledge? Answer in one sentence.", "m": "Any thoughtful answer, in your own words."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s8_5": "shots/s8_5.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s11_0": "shots/s11_0.webp", "s12_0": "shots/s12_0.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s14_0": "shots/s14_0.webp"}, "audio": "audio.m4a"}</script>
 <script>
 "use strict";
@@ -400,10 +462,7 @@ $('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.t
 $('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
 $('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
 $('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
-document.addEventListener('keydown', e => {
-  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
-  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
-});
+document.addEventListener('keydown', navKey);   // the keys: see "easy navigation" at the end of this script
 
 /* ---------- start, end, saving answers ---------- */
 function report(){
@@ -565,6 +624,153 @@ $('mins').textContent = Math.round(D.duration/60);
 $('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
 fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
   .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+/* ---------- easy navigation (added): top bar, slide buttons, keys, contents of a finished lesson ---------- */
+const navDone = () => P.length > 0 && P.every(p => S.ans[p.code]);      // every question answered: the lesson is finished
+let navTimer = 0, navLast = null, navOrder = null, navSl = null, navOpen = false;
+function navNote(text){      // a short message, also read out by screen readers
+  const n = $('navnote'); n.textContent = text; n.classList.add('on');
+  clearTimeout(navTimer); navTimer = setTimeout(() => { n.classList.remove('on'); n.textContent = ''; }, 4500);
+}
+function navStop(){          // why going forward stops here (the page's own limit(): not past what was heard, and not past a question not answered yet)
+  const g = nextGate();
+  return g && g.t <= S.far + .05 ? (asking ? 'Answer the question to go on.' : 'Answer the next question to go on.') : !g && S.far >= D.duration - .05 ? 'This is the end of the lesson.' : 'You can only go forward as far as you have listened.';
+}
+function navGo(to){          // the same limit as the progress bar: seek() never goes past limit(), so a question stop cannot be skipped
+  const was = !A.paused, cap = limit(), again = typeof redo === 'undefined' ? null : redo;                                   // older lessons have no "listen to this part again"
+  if(again && to > again.reach + 1.5){ navNote('Please listen to this part again first.'); to = Math.min(to, again.reach); }   // the page's own rule: a part to listen to again cannot be skipped
+  else if(to > cap + .05){ navNote(navStop()); if(cap <= A.currentTime + .3) return; }                                      // already as far as allowed: nothing to move
+  if(asking && to > A.currentTime) return;                                                                                 // a question is open: going forward leaves it open
+  seek(to); if(was) play();
+}
+function navSlides(){        // one entry for each slide, from the lesson's own list of pictures (D.events): a picture and the steps that build it up are one slide
+  if(navSl) return navSl;
+  const seen = {}; navSl = [];
+  for(const e of D.events){
+    const id = (/^s(\d+)_/.exec(e.k) || [e.k, e.k])[1];
+    if(seen[id]) continue; seen[id] = 1;
+    const c = D.captions.find(x => x.e > e.t - .05);
+    navSl.push({t: e.t, say: c ? c.s : ''});
+  }
+  return navSl;
+}
+function navSlide(dir){      // the previous or next slide; "previous" first goes back to the start of the slide being played
+  const L = navSlides(), t = A.currentTime; let i = 0;
+  while(i + 1 < L.length && L[i + 1].t <= t + .02) i++;
+  if(dir < 0) return navGo(t - L[i].t > 2 ? L[i].t : i ? L[i - 1].t : 0);
+  if(i + 1 >= L.length) return navNote('This is the last slide.');
+  navGo(L[i + 1].t);
+}
+function navKey(e){          // never while typing, or with focus on a button, link, list or the answer controls, or while a question is open
+  if(e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey !== e.altKey) return;      // a lone Ctrl, Alt or Cmd is the browser's own shortcut (Ctrl and Alt together is AltGr, which some keyboards use for [ and ])
+  const t = e.target;
+  if((t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select,button,a,summary')))) || !$('start').hidden || !$('end').hidden || !$('zoom').hidden || asking) return;
+  const k = e.key;
+  if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); if(!e.repeat) $('play').click(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); navGo(A.currentTime + 10); }
+  else if(k === '[' || k === 'PageUp'){ e.preventDefault(); navSlide(-1); }
+  else if(k === ']' || k === 'PageDown'){ e.preventDefault(); navSlide(1); }
+}
+
+/* contents of a finished lesson: one entry for each slide */
+function navTocBuild(){
+  const ol = $('toclist'); ol.textContent = '';
+  navSlides().forEach((s, i) => {
+    const b = el('button', {type:'button', className:'tocgo'}, el('span', {className:'toctm', textContent:`Slide ${i + 1} · ${fmt(s.t)}`}), el('span', {className:'toctx', textContent:s.say}));
+    b.onclick = ev => { navTocShow(false); if(ev.detail) b.blur(); else $('tocbtn').focus(); navGo(s.t); play(); };
+    ol.append(el('li', {}, b));
+  });
+}
+function navTocRefresh(){    // the slide being played, and the slides not listened to yet (limit() is the same as everywhere else)
+  const t = A.currentTime, cap = limit(), L = navSlides(); let now = 0;
+  L.forEach((s, i) => { if(s.t <= t + .02) now = i; });
+  $('toc').classList.toggle('nowords', !words);
+  [...$('toclist').children].forEach((li, i) => {
+    const b = li.firstChild, ahead = L[i].t > cap + .05;
+    li.classList.toggle('now', i === now);
+    if(i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if(b.disabled !== ahead){ b.disabled = ahead; b.title = ahead ? 'You have not listened this far yet.' : ''; }
+  });
+}
+function navTocShow(on){
+  if(on === navOpen) return;
+  navOpen = on; $('toc').hidden = !on; $('tocbtn').setAttribute('aria-expanded', String(on));
+  if(!on) return;
+  if(!$('toclist').children.length) navTocBuild();
+  navTocRefresh();
+  const here = $('toclist').querySelector('.now button:not(:disabled)') || $('toclist').querySelector('button:not(:disabled)');
+  if(here){ here.focus(); here.scrollIntoView({block:'center'}); } else $('tocshut').focus();
+}
+
+/* the top bar: only in the student lessons site (there is a sign-in, and this page carries the list of its subject's lessons) */
+function navFit(){ const h = $('topnav').offsetHeight; if(h) document.body.style.setProperty('--navh', h + 'px'); }
+function navAllow(ids){      // the lesson that opens next checks this list: add what My lessons would add (finished lessons, and the first one not finished), nothing else
+  ME.open = [...(ME.open || []), ...ids];
+  for(const st of [sessionStorage, localStorage]){
+    try{ const raw = st.getItem('sla-student'), me = raw && JSON.parse(raw);
+      if(me && me.code === ME.code){ me.open = [...new Set([...(me.open || []), ...ids])]; st.setItem('sla-student', JSON.stringify(me)); } }catch(e){}
+  }
+}
+function navBarUpdate(){
+  if(!navOrder) return;
+  let got = []; try{ got = JSON.parse(localStorage.getItem('sla-done:' + ME.code)); }catch(e){}
+  const all = new Set([...(ME.done || []), ...(Array.isArray(got) ? got : [])]);          // finished: what the school records and this device say (as on My lessons)
+  const legacy = x => /^Mathematics /.test(x.id) || x.id === 'Chemistry L029';           // old records hold the code only
+  const done = x => all.has(x.id) || (legacy(x) && all.has(x.code)) || (x.id === LESSON_ID && navDone());
+  const first = navOrder.find(x => !done(x));                                            // open: every finished lesson, and the first one not finished
+  const open = x => done(x) || x === first || (ME.open || []).includes(x.id);
+  const at = navOrder.findIndex(x => x.id === LESSON_ID), subject = LESSON_ID.replace(/ \S+$/, '');
+  const side = (a, x, dir) => {
+    const word = dir < 0 ? 'Previous lesson' : 'Next lesson', small = a.querySelector('small');
+    if(x && open(x)){
+      a.setAttribute('href', '../' + x.slug + '/'); a.removeAttribute('aria-disabled'); small.textContent = x.title;
+      a.setAttribute('aria-label', word + ': ' + x.title); a.title = word + ': ' + x.title;
+      return;
+    }
+    const mine = first && first.id === LESSON_ID;
+    const why = !x ? (dir < 0 ? 'First lesson' : 'Last lesson') : mine ? 'Finish this first' : `Finish “${first.title}” first`;
+    const long = !x ? `This is the ${dir < 0 ? 'first' : 'last'} lesson in ${subject}.` : `Finish ${mine ? 'this lesson' : '“' + first.title + '”'} first, to open the ${dir < 0 ? 'previous' : 'next'} lesson.`;
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); small.textContent = why;
+    a.setAttribute('aria-label', word + (x ? ' (locked): ' : ' (not available): ') + long); a.title = long;
+  };
+  side($('navprev'), navOrder[at - 1], -1); side($('navnext'), navOrder[at + 1], 1);
+  navFit();                    // the words under the buttons may take one line or two
+  const need = [navOrder[at - 1], navOrder[at + 1]].filter(x => x && open(x) && !(ME.open || []).includes(x.id)).map(x => x.id);
+  if(need.length) navAllow(need);
+}
+function navBarInit(){
+  const raw = document.getElementById('order');
+  if(typeof ME === 'undefined' || !ME || typeof LESSON_ID === 'undefined' || !raw) return;
+  let list = null; try{ list = JSON.parse(raw.textContent); }catch(e){}
+  if(!Array.isArray(list) || !list.some(x => x.id === LESSON_ID)) return;
+  navOrder = list; $('navwhere').textContent = LESSON_ID;
+  for(const a of [$('navprev'), $('navnext')]) a.addEventListener('click', e => { if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); navNote(a.title); } });
+  document.body.classList.add('hasnav'); $('topnav').hidden = false; navFit();
+  addEventListener('resize', navFit); addEventListener('load', navFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+  if(window.ResizeObserver) new ResizeObserver(navFit).observe($('topnav'));
+  addEventListener('pageshow', e => { if(e.persisted) navBarUpdate(); });
+}
+function navRefresh(){
+  const done = navDone();
+  if(done !== navLast){ navLast = done; $('tocbtn').hidden = !done; if(!done) navTocShow(false); navBarUpdate(); }
+  if(navOpen){ if(!$('start').hidden || !$('end').hidden) navTocShow(false); else navTocRefresh(); }
+}
+$('prevslide').onclick = () => navSlide(-1);
+$('nextslide').onclick = () => navSlide(1);
+$('tocbtn').onclick = () => navTocShow(!navOpen);
+$('tocshut').onclick = e => { navTocShow(false); if(e.detail) $('tocshut').blur(); else $('tocbtn').focus(); };
+$('toc').addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ e.preventDefault(); navTocShow(false); $('tocbtn').focus(); return; }
+  if(!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('tocgo')) return;
+  const all = [...$('toclist').querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if(all[to]){ e.preventDefault(); all[to].focus(); }
+});
+$('bar').addEventListener('click', e => { const b = e.target.closest('button'); if(b && e.detail) b.blur(); });   // after a click with the mouse or a finger, the keys work again
+['timeupdate', 'play', 'pause', 'seeked', 'ended'].forEach(ev => A.addEventListener(ev, navRefresh));
+setInterval(navRefresh, 1000);
+navBarInit(); navRefresh();
 </script>
 </body>
 </html>

@@ -85,8 +85,63 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
   #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
 @media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
 </style>
+<style>
+/* easy navigation (added): top bar, slide buttons, contents */
+:root{--navh:0px}
+body.hasnav{--navh:55px}
+body.hasnav{padding-top:var(--navh)}
+body.hasnav #app{height:100%;height:calc(100dvh - var(--navh))}
+body.hasnav .sheet,body.hasnav #zoom{top:var(--navh)}
+body.hasnav #shut{top:calc(var(--navh) + 8px)}
+#topnav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--navy);border-bottom:3px solid var(--gold)}
+#navwhere{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#d9ecf9}
+.navbtn{flex:1 1 0;max-width:300px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;border:2px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+#navhome{flex:0 0 auto;min-width:92px}
+.navbtn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.2;color:#d9ecf9}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.navbtn:hover small{color:var(--navy)}
+.navbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);outline:3px solid #fff;outline-offset:2px}
+.navbtn:focus-visible small{color:var(--navy)}
+.navbtn[aria-disabled="true"],.navbtn[aria-disabled="true"]:hover{opacity:.7;border-style:dashed;border-color:rgba(255,255,255,.6);background:transparent;color:#fff;cursor:default}
+.navbtn[aria-disabled="true"] small{color:#fff}
+#navnote{position:fixed;z-index:7;top:calc(var(--navh) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#navnote.on{opacity:1}
+#prevslide,#nextslide,#tocbtn{min-width:44px;min-height:44px}
+.keys{display:none;margin:0;font-size:13px;text-align:center;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:821px){.keys{display:block}}
+#app.asking .keys{display:none}
+#toc{position:fixed;z-index:3;top:var(--navh);right:0;bottom:0;width:min(380px,100%);overflow:auto;padding:0 16px 20px;background:#fff;border-left:6px solid var(--gold);box-shadow:-8px 0 24px rgba(0,35,104,.18)}
+.tochd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;background:#fff}
+.tochd h2{margin:0}
+#tocshut{min-height:44px}
+.tochelp{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#toclist{list-style:none;margin:0;padding:0}
+#toclist li{margin:0 0 6px}
+.tocgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 10px;text-align:left}
+.toctm{font-weight:700;color:var(--navy)}
+.toctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;color:var(--mute)}
+#toclist .now .tocgo{border:2px solid var(--navy);background:#eef1f7}
+#toc.nowords .toctx{display:none}
+#slides{display:contents}
+@media(max-width:600px){#navwhere{display:none}.navbtn{max-width:none;padding:2px 6px;font-size:13px}#navhome{min-width:76px}
+  #slides{display:flex;align-items:center;gap:8px;order:-1;flex:1 1 100%}#slides #track{order:0;flex:1 1 0;min-width:0}}
+@media(max-width:480px){.nt{display:none}}
+@media(prefers-reduced-motion:no-preference){#navnote{transition:opacity .2s}}
+</style>
 </head>
 <body>
+<nav id="topnav" aria-label="Lesson navigation" hidden>
+  <a id="navhome" class="navbtn" href="../../" aria-label="Home: go to My lessons"><span>Home</span><small>My lessons</small></a>
+  <span id="navwhere" aria-hidden="true"></span>
+  <a id="navprev" class="navbtn" role="link" aria-disabled="true"><span>&larr; Previous<span class="nt"> lesson</span></span><small></small></a>
+  <a id="navnext" class="navbtn" role="link" aria-disabled="true"><span>Next<span class="nt"> lesson</span> &rarr;</span><small></small></a>
+</nav>
+<p id="navnote" role="status" aria-live="polite"></p>
+<aside id="toc" aria-labelledby="tochead" hidden>
+  <div class="tochd"><h2 id="tochead">Contents</h2><button id="tocshut" type="button">✕ Close</button></div>
+  <p class="tochelp">Choose a slide to listen to it again.</p>
+  <ol id="toclist"></ol>
+</aside>
 <div id="app">
   <div id="main">
     <div id="view"><img id="slide" alt="Lesson slide"></div>
@@ -95,11 +150,17 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
     <div id="bar">
       <button id="play">▶ Play</button>
       <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
-      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <div id="slides">
+        <button id="prevslide" type="button" title="Previous slide (key [ or Page Up)" aria-label="Previous slide" aria-keyshortcuts="[ PageUp"><span aria-hidden="true">◀</span><span class="nt" aria-hidden="true"> Slide</span></button>
+        <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+        <button id="nextslide" type="button" title="Next slide (key ] or Page Down)" aria-label="Next slide" aria-keyshortcuts="] PageDown"><span class="nt" aria-hidden="true">Slide </span><span aria-hidden="true">▶</span></button>
+      </div>
       <span id="time"></span>
       <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
       <button id="cc">Words: on</button>
+      <button id="tocbtn" type="button" hidden aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
+    <p id="keys" class="keys">Keyboard: ← → go back or forward 10 seconds · [ ] previous or next slide · Space play or pause</p>
   </div>
   <aside id="ask" aria-labelledby="qtitle">
     <div class="kicker">Your turn</div>
@@ -146,6 +207,7 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
 </div></div>
 
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="order">[{"id":"English BL1","code":"BL1","slug":"english-BL1","title":"Welcome to Form One English"},{"id":"English BL2","code":"BL2","slug":"english-BL2","title":"Get ready for your baseline"},{"id":"English BL3","code":"BL3","slug":"english-BL3","title":"Learning from my mistakes"},{"id":"English L001","code":"L001","slug":"english-L001","title":"ICT tools around us"},{"id":"English L002","code":"L002","slug":"english-L002","title":"Reading the ICT poem"},{"id":"English L003","code":"L003","slug":"english-L003","title":"How information saved Lwaga"},{"id":"English L004","code":"L004","slug":"english-L004","title":"Browsers and search engines"},{"id":"English L005","code":"L005","slug":"english-L005","title":"Five common web browsers"},{"id":"English L006","code":"L006","slug":"english-L006","title":"Four types of search engines"}]</script>
 <script type="application/json" id="data">{"duration": 985.77, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 35.93, "k": "s2_0"}, {"t": 68.58, "k": "s3_0"}, {"t": 92.67, "k": "s4_0"}, {"t": 106.97, "k": "s4_1"}, {"t": 115.83, "k": "s4_2"}, {"t": 123.44, "k": "s4_3"}, {"t": 138.75, "k": "s5_0"}, {"t": 166.86, "k": "s5_1"}, {"t": 174.92, "k": "s6_0"}, {"t": 188.81, "k": "s6_1"}, {"t": 204.0, "k": "s6_2"}, {"t": 221.39, "k": "s6_3"}, {"t": 244.22, "k": "s6_4"}, {"t": 266.62, "k": "s7_0"}, {"t": 281.29, "k": "s7_1"}, {"t": 293.09, "k": "s7_2"}, {"t": 303.33, "k": "s8_0"}, {"t": 312.29, "k": "s8_1"}, {"t": 320.41, "k": "s8_2"}, {"t": 326.85, "k": "s8_3"}, {"t": 333.52, "k": "s8_4"}, {"t": 378.15, "k": "s9_0"}, {"t": 395.21, "k": "s9_1"}, {"t": 399.95, "k": "s9_2"}, {"t": 404.57, "k": "s9_3"}, {"t": 409.72, "k": "s9_4"}, {"t": 413.91, "k": "s9_5"}, {"t": 423.12, "k": "s10_0"}, {"t": 441.62, "k": "s10_1"}, {"t": 454.23, "k": "s10_2"}, {"t": 461.5, "k": "s10_3"}, {"t": 468.69, "k": "s10_4"}, {"t": 476.36, "k": "s11_0"}, {"t": 479.0, "k": "s11_1"}, {"t": 481.57, "k": "s11_2"}, {"t": 483.81, "k": "s11_3"}, {"t": 485.81, "k": "s11_4"}, {"t": 503.27, "k": "s11_5"}, {"t": 513.82, "k": "s12_0"}, {"t": 528.76, "k": "s12_1"}, {"t": 534.7, "k": "s12_2"}, {"t": 561.32, "k": "s12_3"}, {"t": 579.89, "k": "s13_0"}, {"t": 585.92, "k": "s13_1"}, {"t": 594.23, "k": "s13_2"}, {"t": 600.46, "k": "s13_3"}, {"t": 618.01, "k": "s13_4"}, {"t": 627.15, "k": "s13_5"}, {"t": 642.95, "k": "s14_0"}, {"t": 666.9, "k": "s14_1"}, {"t": 688.39, "k": "s14_2"}, {"t": 694.91, "k": "s15_0"}, {"t": 725.38, "k": "s15_1"}, {"t": 742.03, "k": "s16_0"}, {"t": 750.2, "k": "s16_1"}, {"t": 753.23, "k": "s16_2"}, {"t": 756.9, "k": "s16_3"}, {"t": 760.6, "k": "s16_4"}, {"t": 765.82, "k": "s16_5"}, {"t": 791.12, "k": "s17_0"}, {"t": 819.14, "k": "s18_0"}, {"t": 822.91, "k": "s18_1"}, {"t": 834.2, "k": "s18_2"}, {"t": 857.34, "k": "s19_0"}, {"t": 896.38, "k": "s19_1"}, {"t": 904.54, "k": "s19_2"}, {"t": 907.78, "k": "s19_3"}, {"t": 916.67, "k": "s19_4"}, {"t": 921.31, "k": "s19_5"}, {"t": 945.04, "k": "s20_0"}], "captions": [{"t": 0.75, "e": 4.25, "s": "Hello, and welcome to Form One English."}, {"t": 4.95, "e": 6.91, "s": "I will guide you through this lesson."}, {"t": 7.61, "e": 12.14, "s": "This is your first English lesson, and it is about how we work together."}, {"t": 12.84, "e": 16.37, "s": "You will learn our routines and the four things you need."}, {"t": 16.82, "e": 19.35, "s": "You will also set up your first page."}, {"t": 20.05, "e": 24.74, "s": "You need your exercise book, a pen or pencil and your vocabulary notebook."}, {"t": 25.19, "e": 28.23, "s": "A slate or a spare sheet of paper helps too."}, {"t": 28.68, "e": 30.96, "s": "Have your Student’s Book with you as well."}, {"t": 31.66, "e": 33.91, "s": "When the video stops, it is your turn."}, {"t": 34.36, "e": 35.33, "s": "Let's begin."}, {"t": 36.38, "e": 38.99, "s": "Every English lesson has five stages:"}, {"t": 39.44, "e": 44.25, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 44.95, "e": 50.94, "s": "Today you will look at the timetable, read four routine cards, and learn how to set out a page."}, {"t": 51.39, "e": 54.17, "s": "Then you will practise."}, {"t": 54.62, "e": 58.96, "s": "The last stage, Evaluate, is the exit ticket."}, {"t": 59.66, "e": 61.7, "s": "Keep one question in mind."}, {"t": 62.15, "e": 67.98, "s": "How will you work in English, so that you can speak, read and write with confidence?"}, {"t": 69.03, "e": 73.78, "s": "By the end, you will know why English matters in all your subjects."}, {"t": 74.23, "e": 78.14, "s": "You will know the five stages, and how to set out a page."}, {"t": 78.84, "e": 84.23, "s": "You will also be able to introduce yourself in English, and to write a goal with a reason."}, {"t": 84.93, "e": 88.47, "s": "At the end, you will answer one big question."}, {"t": 88.92, "e": 92.07, "s": "It is on the slide, but do not worry about it yet."}, {"t": 93.12, "e": 95.42, "s": "Here is the Form One timetable."}, {"t": 95.87, "e": 97.88, "s": "Look at every subject on it."}, {"t": 98.58, "e": 99.79, "s": "Think for a moment."}, {"t": 103.49, "e": 105.97, "s": "In which subjects will you use English?"}, {"t": 107.12, "e": 109.13, "s": "These subjects use English:"}, {"t": 109.58, "e": 115.33, "s": "Mathematics, Biology, Geography, History, Civics and Business Studies."}, {"t": 115.98, "e": 119.02, "s": "Only Kiswahili uses Kiswahili."}, {"t": 119.47, "e": 122.94, "s": "So you use English in every subject except Kiswahili."}, {"t": 123.59, "e": 126.73, "s": "English is the medium of instruction."}, {"t": 127.18, "e": 131.09, "s": "In Kiswahili, that is lugha ya kufundishia."}, {"t": 131.54, "e": 134.38, "s": "It is the language the teacher uses to teach."}, {"t": 135.08, "e": 138.15, "s": "If your English grows, all your subjects grow."}, {"t": 139.2, "e": 141.4, "s": "Here is a sentence to say aloud."}, {"t": 141.85, "e": 144.32, "s": "English helps me learn every subject."}, {"t": 145.02, "e": 146.39, "s": "Say it once more."}, {"t": 146.84, "e": 149.31, "s": "English helps me learn every subject."}, {"t": 150.01, "e": 151.53, "s": "Now count."}, {"t": 151.98, "e": 153.8, "s": "Look at the seven boxes."}, {"t": 154.25, "e": 157.48, "s": "Show me on your fingers how many subjects use English."}, {"t": 158.18, "e": 159.39, "s": "Think for a moment."}, {"t": 163.09, "e": 165.86, "s": "How many of these subjects use English?"}, {"t": 167.01, "e": 168.4, "s": "Six."}, {"t": 168.85, "e": 171.01, "s": "Every subject except Kiswahili."}, {"t": 171.46, "e": 174.32, "s": "You can count them on your own timetable too."}, {"t": 175.37, "e": 177.15, "s": "Next, four routines."}, {"t": 177.6, "e": 179.82, "s": "We use them in every English lesson."}, {"t": 180.27, "e": 183.64, "s": "In class you will practise them with others."}, {"t": 184.09, "e": 188.31, "s": "Today, read each card, and picture yourself doing it."}, {"t": 188.96, "e": 190.99, "s": "Routine one is the entry warm-up."}, {"t": 191.44, "e": 193.74, "s": "Walk in quietly and sit down."}, {"t": 194.19, "e": 198.71, "s": "Open your exercise book, and write the date and the lesson code."}, {"t": 199.16, "e": 203.5, "s": "Then read the question on the board, and answer it in one sentence."}, {"t": 204.15, "e": 206.74, "s": "Routine two is the book layout."}, {"t": 207.19, "e": 211.52, "s": "The date goes on the right, and the lesson code goes on the left."}, {"t": 211.97, "e": 215.15, "s": "The heading goes in the middle, and you underline it."}, {"t": 215.6, "e": 218.42, "s": "Then come the New Words box and your work."}, {"t": 218.87, "e": 220.89, "s": "At the end, you rule off."}, {"t": 221.54, "e": 224.37, "s": "Routine three is the class signals."}, {"t": 224.82, "e": 229.84, "s": "Show me means you write your answer on your slate, and hold it up within five seconds."}, {"t": 230.29, "e": 236.94, "s": "Thumbs up means you agree, thumbs down means you disagree, and thumbs sideways means you are not sure."}, {"t": 237.39, "e": 243.72, "s": "Cold-call means your teacher chooses anyone to answer, so everyone gets ready."}, {"t": 244.37, "e": 247.15, "s": "Routine four is the exit ticket."}, {"t": 247.6, "e": 253.99, "s": "At the end of the lesson, you answer five questions on your own, in silence."}, {"t": 254.44, "e": 257.39, "s": "Your teacher uses it to see what you learned."}, {"t": 258.09, "e": 259.85, "s": "Ask yourself two questions."}, {"t": 260.3, "e": 263.85, "s": "What does each routine look like when it is done well?"}, {"t": 264.3, "e": 266.02, "s": "And what does it sound like?"}, {"t": 267.07, "e": 270.68, "s": "Now think about the third card, the Show me signal."}, {"t": 271.38, "e": 272.59, "s": "Think for a moment."}, {"t": 276.29, "e": 278.81, "s": "Your teacher says, Show me."}, {"t": 279.26, "e": 280.29, "s": "What do you do?"}, {"t": 281.44, "e": 284.56, "s": "When it is done well, it looks like this."}, {"t": 285.01, "e": 287.46, "s": "You write on your slate, and hold it up."}, {"t": 287.91, "e": 290.41, "s": "And it sounds like this."}, {"t": 290.86, "e": 292.59, "s": "It is quiet while you work."}, {"t": 293.24, "e": 297.33, "s": "So Show me means slate up within five seconds."}, {"t": 297.78, "e": 302.73, "s": "You write an answer on your slate, and you hold it up when your teacher says, Show me."}, {"t": 303.78, "e": 307.16, "s": "Every English lesson, you need four things."}, {"t": 307.61, "e": 309.61, "s": "Hold up your own, as I name them."}, {"t": 310.06, "e": 311.79, "s": "Then say the list aloud."}, {"t": 312.44, "e": 315.53, "s": "One: your exercise book."}, {"t": 315.98, "e": 319.91, "s": "In Kiswahili, daftari la mazoezi."}, {"t": 320.56, "e": 323.69, "s": "Two: a pen or a pencil."}, {"t": 324.14, "e": 326.35, "s": "In Kiswahili, kalamu."}, {"t": 327.0, "e": 329.3, "s": "Three: your vocabulary notebook."}, {"t": 329.75, "e": 333.02, "s": "In Kiswahili, daftari la msamiati."}, {"t": 333.67, "e": 336.4, "s": "Four: a dictionary, if you have one."}, {"t": 336.85, "e": 338.92, "s": "In Kiswahili, kamusi."}, {"t": 339.62, "e": 341.21, "s": "Say the list once more."}, {"t": 341.66, "e": 347.0, "s": "Exercise book, pen or pencil, vocabulary notebook, dictionary."}, {"t": 347.7, "e": 350.58, "s": "Your Student’s Book helps you in every lesson."}, {"t": 351.03, "e": 354.83, "s": "Open it now, and find the chapter list, the contents page."}, {"t": 355.53, "e": 358.78, "s": "Read the chapter titles, and find Chapter One."}, {"t": 359.23, "e": 361.78, "s": "Pause the video now, and look."}, {"t": 362.23, "e": 365.96, "s": "Then press play, and answer."}, {"t": 366.66, "e": 369.02, "s": "Write the title of Chapter One."}, {"t": 369.47, "e": 373.4, "s": "Then write the title of the chapter you would like to read first."}, {"t": 374.55, "e": 377.55, "s": "Keep your book with you in every English lesson."}, {"t": 378.6, "e": 381.89, "s": "Now, the shape of every English lesson."}, {"t": 382.34, "e": 386.44, "s": "It has five steps, and they always come in the same order."}, {"t": 387.14, "e": 388.35, "s": "Think for a moment."}, {"t": 392.05, "e": 394.21, "s": "In which stage do you answer the exit ticket?"}, {"t": 395.36, "e": 397.09, "s": "First, Engage."}, {"t": 397.54, "e": 399.45, "s": "We start with something interesting."}, {"t": 400.1, "e": 402.22, "s": "Second, Explore."}, {"t": 402.67, "e": 404.07, "s": "You try a task."}, {"t": 404.72, "e": 406.28, "s": "Third, Explain."}, {"t": 406.73, "e": 409.22, "s": "Your teacher shows the key points."}, {"t": 409.87, "e": 411.4, "s": "Fourth, Elaborate."}, {"t": 411.85, "e": 413.41, "s": "You practise."}, {"t": 414.06, "e": 415.66, "s": "Fifth, Evaluate."}, {"t": 416.11, "e": 418.55, "s": "That is the exit ticket, on your own."}, {"t": 419.25, "e": 422.52, "s": "The exit ticket tells you and your teacher what you learned."}, {"t": 423.57, "e": 427.37, "s": "Now, your exercise-book page."}, {"t": 427.82, "e": 430.56, "s": "In every lesson, your page looks the same."}, {"t": 431.01, "e": 432.23, "s": "Have your book ready."}, {"t": 432.93, "e": 437.02, "s": "Before I show you, what do you remember from the book layout card?"}, {"t": 437.72, "e": 440.62, "s": "Where do you write the date, and where do you write the lesson code?"}, {"t": 441.77, "e": 443.77, "s": "The code goes on the left."}, {"t": 444.22, "e": 447.87, "s": "For this lesson, it is BL1."}, {"t": 448.32, "e": 449.88, "s": "The date goes on the right."}, {"t": 450.33, "e": 453.73, "s": "Here it is only an example, so write your own date."}, {"t": 454.38, "e": 457.56, "s": "The heading goes in the middle, and you underline it."}, {"t": 458.01, "e": 461.0, "s": "Our heading is, My English goal."}, {"t": 461.65, "e": 464.08, "s": "Next comes the New Words box."}, {"t": 464.53, "e": 468.19, "s": "You write the English word, and its Kiswahili meaning in brackets."}, {"t": 468.84, "e": 470.37, "s": "Then comes your work."}, {"t": 470.82, "e": 473.29, "s": "Here, it is one goal."}, {"t": 473.74, "e": 475.76, "s": "At the end, you rule off."}, {"t": 476.81, "e": 478.5, "s": "English has four skills."}, {"t": 479.15, "e": 481.07, "s": "One: listening."}, {"t": 481.72, "e": 483.31, "s": "Two: speaking."}, {"t": 483.96, "e": 485.31, "s": "Three: reading."}, {"t": 485.96, "e": 487.93, "s": "Four: writing."}, {"t": 488.63, "e": 489.93, "s": "Now be honest."}, {"t": 490.38, "e": 492.27, "s": "Which skill do you find hardest?"}, {"t": 492.72, "e": 499.68, "s": "Say the number: one finger for listening, two for speaking, three for reading, and four for writing."}, {"t": 500.38, "e": 502.27, "s": "Which skill do you find hardest?"}, {"t": 503.42, "e": 504.2, "s": "Thank you."}, {"t": 504.65, "e": 507.82, "s": "An honest answer helps you to set a goal."}, {"t": 508.27, "e": 513.22, "s": "Keep it in mind, because the next slide is about goals."}, {"t": 514.27, "e": 516.21, "s": "A goal helps you to improve."}, {"t": 516.66, "e": 520.03, "s": "Here is a model, with three steps and a frame."}, {"t": 520.48, "e": 528.26, "s": "The frame is: my goal is to, blank, because, blank."}, {"t": 528.91, "e": 531.39, "s": "Step one: name the skill."}, {"t": 531.84, "e": 534.2, "s": "This learner chose speaking."}, {"t": 534.85, "e": 537.16, "s": "Step two: give evidence."}, {"t": 537.61, "e": 540.37, "s": "Evidence is a real fact from the past."}, {"t": 540.82, "e": 546.77, "s": "In Standard Seven, this learner never answered questions in class, because of a fear of mistakes."}, {"t": 547.47, "e": 550.74, "s": "Step three is to write the goal, using the frame."}, {"t": 551.19, "e": 552.4, "s": "Think for a moment."}, {"t": 556.1, "e": 560.32, "s": "Which sentence uses the frame, the skill and the evidence?"}, {"t": 561.47, "e": 562.54, "s": "Here is the goal."}, {"t": 562.99, "e": 569.48, "s": "My goal is to speak in class every week, because I was too shy to answer in Standard Seven."}, {"t": 570.18, "e": 573.61, "s": "It names the skill, and the reason is real evidence."}, {"t": 574.06, "e": 579.29, "s": "Later, you will write your own goal in the same way."}, {"t": 580.34, "e": 583.23, "s": "Here are five new words for your vocabulary notebook."}, {"t": 583.68, "e": 585.42, "s": "Say each one aloud."}, {"t": 586.07, "e": 587.5, "s": "Routine."}, {"t": 587.95, "e": 590.25, "s": "In Kiswahili, utaratibu."}, {"t": 590.7, "e": 593.73, "s": "A routine is the way we do something every time."}, {"t": 594.38, "e": 595.58, "s": "Exercise book."}, {"t": 596.03, "e": 599.96, "s": "In Kiswahili, daftari la mazoezi."}, {"t": 600.61, "e": 601.48, "s": "Goal."}, {"t": 601.93, "e": 603.74, "s": "In Kiswahili, lengo."}, {"t": 604.44, "e": 606.0, "s": "Now think."}, {"t": 606.45, "e": 609.05, "s": "Which English word means ushahidi?"}, {"t": 609.5, "e": 610.71, "s": "Think for a moment."}, {"t": 614.41, "e": 617.01, "s": "Which English word means ushahidi?"}, {"t": 618.16, "e": 619.53, "s": "Evidence."}, {"t": 619.98, "e": 622.16, "s": "In Kiswahili, ushahidi."}, {"t": 622.61, "e": 626.65, "s": "Evidence is a fact that shows something is true, such as a mark."}, {"t": 627.3, "e": 628.7, "s": "Medium of instruction."}, {"t": 629.15, "e": 632.31, "s": "In Kiswahili, lugha ya kufundishia."}, {"t": 632.76, "e": 635.6, "s": "It is the language the teacher uses to teach."}, {"t": 636.3, "e": 642.35, "s": "Copy all five words into your vocabulary notebook, with their Kiswahili meanings."}, {"t": 643.4, "e": 647.35, "s": "Now we Elaborate, and you practise."}, {"t": 647.8, "e": 649.66, "s": "Round one is Show me."}, {"t": 650.11, "e": 653.92, "s": "Have your slate or a sheet of paper ready."}, {"t": 654.62, "e": 661.12, "s": "When you hear, Show me, you write your answer and hold it up for five seconds."}, {"t": 661.82, "e": 663.51, "s": "Let us practise once."}, {"t": 664.21, "e": 665.9, "s": "Show me the word English."}, {"t": 667.05, "e": 669.25, "s": "Your slate says, English."}, {"t": 669.7, "e": 672.08, "s": "Hold it up, and keep it still."}, {"t": 672.53, "e": 674.27, "s": "Well done."}, {"t": 674.97, "e": 677.62, "s": "Now a thumbs question."}, {"t": 678.07, "e": 681.78, "s": "Put your thumb up if you agree, and down if you do not."}, {"t": 682.48, "e": 684.54, "s": "Thumbs up if you agree."}, {"t": 684.99, "e": 687.39, "s": "English is used in Biology."}, {"t": 688.54, "e": 689.69, "s": "Thumbs up."}, {"t": 690.14, "e": 691.68, "s": "You saw it on the timetable."}, {"t": 692.13, "e": 694.31, "s": "Biology is taught in English."}, {"t": 695.36, "e": 697.22, "s": "Round two is about you."}, {"t": 697.67, "e": 700.31, "s": "Ask yourself three questions, in English."}, {"t": 700.76, "e": 702.21, "s": "What is your name?"}, {"t": 702.66, "e": 704.87, "s": "Which primary school did you go to?"}, {"t": 705.32, "e": 707.67, "s": "Which skill is easy for you?"}, {"t": 708.37, "e": 711.8, "s": "Then introduce yourself, using your three answers."}, {"t": 712.25, "e": 715.5, "s": "Say it aloud, and then write it."}, {"t": 716.2, "e": 718.85, "s": "Write three short sentences about yourself."}, {"t": 719.3, "e": 724.38, "s": "Give your name, your primary school, and one skill that is easy for you."}, {"t": 725.53, "e": 726.83, "s": "Here is a model."}, {"t": 727.28, "e": 728.61, "s": "I am Juma."}, {"t": 729.06, "e": 732.25, "s": "I went to Uhuru Primary School."}, {"t": 732.7, "e": 734.3, "s": "Reading is easy for me."}, {"t": 735.0, "e": 739.38, "s": "Did you give your name, your school and an easy skill?"}, {"t": 739.83, "e": 741.43, "s": "If you did, well done."}, {"t": 742.48, "e": 745.5, "s": "Round three is page one of your exercise book."}, {"t": 745.95, "e": 747.95, "s": "Set it up like the model page."}, {"t": 748.4, "e": 749.7, "s": "Here is the checklist."}, {"t": 750.35, "e": 752.73, "s": "One: today's date, on the right."}, {"t": 753.38, "e": 756.4, "s": "Two: the code BL1, on the left."}, {"t": 757.05, "e": 760.1, "s": "Three: the heading, My English goal."}, {"t": 760.75, "e": 765.32, "s": "Four: a New Words box, with five words from the vocabulary slide."}, {"t": 765.97, "e": 768.65, "s": "Five: your goal, using the frame."}, {"t": 769.1, "e": 773.78, "s": "My goal is to, blank, because, blank."}, {"t": 774.48, "e": 778.46, "s": "Now set up page one in your exercise book."}, {"t": 778.91, "e": 782.08, "s": "When you have finished, tell me how it went."}, {"t": 782.78, "e": 784.7, "s": "How is page one going?"}, {"t": 785.85, "e": 787.86, "s": "If something is missing, add it now."}, {"t": 788.31, "e": 790.52, "s": "The checklist is still on the screen."}, {"t": 791.57, "e": 796.64, "s": "Now the most important question, the Ultimate Assessment Question."}, {"t": 797.09, "e": 801.19, "s": "Work alone, and write your answer in your exercise book."}, {"t": 801.64, "e": 803.42, "s": "Use evidence."}, {"t": 804.12, "e": 806.75, "s": "What do you need at the start of every English lesson?"}, {"t": 807.2, "e": 811.54, "s": "And why does English matter in all your Form One subjects?"}, {"t": 812.69, "e": 815.76, "s": "Now let us compare your answer with a model answer."}, {"t": 816.21, "e": 818.54, "s": "Use a different colour for any change."}, {"t": 819.59, "e": 822.41, "s": "Now check your answer against this one."}, {"t": 823.06, "e": 824.75, "s": "Point one is what you need."}, {"t": 825.2, "e": 831.96, "s": "An exercise book, a pen or pencil, a vocabulary notebook, and a dictionary if you have one."}, {"t": 832.41, "e": 833.7, "s": "Tick it if you wrote it."}, {"t": 834.35, "e": 836.93, "s": "Point two is why English matters."}, {"t": 837.38, "e": 842.64, "s": "English is the medium of instruction in every subject except Kiswahili."}, {"t": 843.09, "e": 844.38, "s": "Tick it if you wrote it."}, {"t": 845.08, "e": 846.72, "s": "Now mark your own answer."}, {"t": 847.17, "e": 849.02, "s": "How many points did you tick?"}, {"t": 850.17, "e": 854.13, "s": "If a point is missing, add it now, in a different colour."}, {"t": 854.58, "e": 856.74, "s": "Adding it helps you to remember it."}, {"t": 857.79, "e": 860.46, "s": "Now we Evaluate, with your exit ticket."}, {"t": 860.91, "e": 862.91, "s": "Do not look back at your notes."}, {"t": 863.61, "e": 868.5, "s": "Read all five questions, and write your answers in your exercise book."}, {"t": 869.2, "e": 873.08, "s": "One: list three things you must bring to every English lesson."}, {"t": 873.78, "e": 876.75, "s": "Two: what do you do in the Elaborate stage?"}, {"t": 877.45, "e": 880.29, "s": "Three: lay out a page correctly."}, {"t": 880.74, "e": 882.76, "s": "Which features does it need?"}, {"t": 883.46, "e": 890.56, "s": "Four: name the four language skills, and say which one you find hardest."}, {"t": 891.26, "e": 895.38, "s": "Five: write one English goal for Term One, with evidence."}, {"t": 896.53, "e": 904.04, "s": "One: any three of exercise book, pen or pencil, vocabulary notebook, and a dictionary if you have one."}, {"t": 904.69, "e": 907.28, "s": "Two: you practise what you learned."}, {"t": 907.93, "e": 914.18, "s": "Three: the code on the left, the date on the right, a heading in the middle, and a New Words box."}, {"t": 914.63, "e": 916.17, "s": "All four features."}, {"t": 916.82, "e": 920.81, "s": "Four: listening, speaking, reading and writing."}, {"t": 921.46, "e": 930.97, "s": "Five: a good goal names a skill or a habit, and gives evidence, such as a mark, a past difficulty or a comment from a teacher."}, {"t": 931.67, "e": 933.73, "s": "Give yourself one mark for each."}, {"t": 934.18, "e": 936.88, "s": "With four or five marks, you are Secure."}, {"t": 937.33, "e": 940.95, "s": "With two or three, watch the page layout part again."}, {"t": 941.4, "e": 944.44, "s": "With fewer, ask your teacher for help."}, {"t": 945.49, "e": 951.58, "s": "For homework, bring your exercise book, a pen and your vocabulary notebook to every English lesson."}, {"t": 952.03, "e": 954.74, "s": "Soon you will do a short baseline check."}, {"t": 955.19, "e": 956.78, "s": "It is not for marks."}, {"t": 957.48, "e": 960.18, "s": "Now, back to the guiding question."}, {"t": 960.88, "e": 967.22, "s": "How will you work in Form One English, so that you can speak, read and write with confidence?"}, {"t": 968.37, "e": 974.23, "s": "Follow the same five stages and the same routines, and speak English every day."}, {"t": 974.93, "e": 978.64, "s": "Your next lesson helps you to get ready for the baseline check."}, {"t": 979.09, "e": 982.17, "s": "It helps your teacher to plan your lessons."}, {"t": 982.87, "e": 984.77, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 106.42, "resume": 106.82}, {"code": "C2", "t": 166.31, "resume": 166.71}, {"code": "C3", "t": 280.74, "resume": 281.14}, {"code": "C4", "t": 373.85, "resume": 374.25}, {"code": "C5", "t": 394.66, "resume": 395.06}, {"code": "C6", "t": 441.07, "resume": 441.47}, {"code": "C7", "t": 502.72, "resume": 503.12}, {"code": "C8", "t": 560.77, "resume": 561.17}, {"code": "C9", "t": 617.46, "resume": 617.86}, {"code": "C10", "t": 666.35, "resume": 666.75}, {"code": "C11", "t": 687.84, "resume": 688.24}, {"code": "C12", "t": 724.83, "resume": 725.23}, {"code": "C13", "t": 785.15, "resume": 785.55}, {"code": "C14", "t": 811.99, "resume": 812.39}, {"code": "C15", "t": 849.47, "resume": 849.87}, {"code": "C16", "t": 895.83, "resume": 896.23}, {"code": "C17", "t": 967.67, "resume": 968.07}], "questions": {"C1": {"title": "In which subjects will you use English?", "fields": [{"kind": "choice", "opts": ["Only in English lessons", "In every subject except Kiswahili", "Only in Mathematics and Biology"], "a": 1, "label": ""}], "hint": "Think about your Form One timetable, subject by subject.", "gate": "check"}, "C2": {"title": "How many subjects on the timetable use English?", "fields": [{"label": "Subjects that use English", "kind": "text", "a": "^\\s*(6|six)(\\s*subjects?)?\\s*\\.?\\s*$", "eg": "6", "m": "6 subjects"}], "hint": "Count the boxes with the letter E.", "gate": "check"}, "C3": {"title": "What does Show me tell you to do?", "fields": [{"kind": "choice", "opts": ["Write an answer and hold it up within five seconds", "Put your thumb up if you agree", "Wait for your teacher to choose you"], "a": 0, "label": ""}], "hint": "Think of the card with the slate on it.", "gate": "check"}, "C4": {"title": "Student’s Book: the chapter list", "read": {"book": "English for Secondary Schools, Student’s Book Form One", "look": "Find the contents page, the list of chapters. Read the chapter titles."}, "fields": [{"kind": "text", "label": "The title of Chapter One"}, {"kind": "text", "label": "The chapter you would like to read first", "m": "Any chapter title from the contents page."}], "gate": "any", "hint": ""}, "C5": {"title": "In which stage do you answer the exit ticket?", "fields": [{"kind": "choice", "opts": ["Engage", "Evaluate", "Explore"], "a": 1, "label": ""}], "hint": "Think about the end of the lesson.", "gate": "check"}, "C6": {"title": "Where do the date and the code go?", "fields": [{"label": "The date and the lesson code", "kind": "choice", "opts": ["Date on the right, code on the left", "Date on the left, code on the right", "Both in the middle"], "a": 0}], "hint": "Think about the book layout card.", "gate": "check"}, "C7": {"title": "Which skill do you find hardest?", "fields": [{"label": "The skill I find hardest", "kind": "choice", "opts": ["Listening", "Speaking", "Reading", "Writing"]}], "gate": "any", "hint": ""}, "C8": {"title": "Which sentence is a good goal?", "fields": [{"kind": "choice", "opts": ["My goal is to speak in class every week because I was too shy to answer in Standard VII.", "My goal is to speak in class every week because speaking is good.", "I will try to do better in English."], "a": 0, "label": ""}], "hint": "Which sentence names the skill and gives a real reason from the past?", "gate": "check"}, "C9": {"title": "Which English word means ushahidi?", "fields": [{"kind": "choice", "opts": ["Routine", "Evidence", "Goal"], "a": 1, "label": ""}], "hint": "It is a fact that shows something is true, such as a mark.", "gate": "check"}, "C10": {"title": "Show me: write the word English", "fields": [{"label": "Your slate", "kind": "text", "m": "English"}], "gate": "any", "hint": ""}, "C11": {"title": "Thumbs up or thumbs down?", "fields": [{"label": "English is used in Biology", "kind": "choice", "opts": ["Thumbs up: I agree", "Thumbs down: I disagree"], "a": 0}], "hint": "Remember the Form One timetable.", "gate": "check"}, "C12": {"title": "Introduce yourself in English", "fields": [{"label": "Your name, your primary school and an easy skill", "kind": "text", "m": "For example: I am Juma. I went to Uhuru Primary School. Reading is easy for me."}], "gate": "any", "hint": ""}, "C13": {"title": "How is page one going?", "fields": [{"label": "Page one of my exercise book", "kind": "choice", "opts": ["All five parts are done", "One or two parts are missing", "I will finish it after the video"]}], "gate": "any", "hint": ""}, "C14": {"title": "The big question: your tools, and why English matters", "fields": [{"label": "What do you need at the start of every English lesson?", "kind": "text", "m": "An exercise book, a pen or pencil, a vocabulary notebook, and a dictionary if I have one."}, {"label": "Why does English matter in all your Form One subjects?", "kind": "text", "m": "English is the medium of instruction in every subject except Kiswahili."}], "uaq": true, "gate": "any", "hint": ""}, "C15": {"title": "Mark your own answer to the big question", "fields": [{"label": "How many points did you tick?", "kind": "choice", "opts": ["Both points", "One point", "No points yet"]}], "gate": "any", "hint": ""}, "C16": {"title": "Exit ticket", "fields": [{"label": "1. Three things to bring to every English lesson", "kind": "choice", "opts": ["an exercise book, a pen or pencil and a vocabulary notebook", "a ball, a phone and a pencil", "only a pencil"], "a": 0}, {"label": "2. In the Elaborate stage you", "kind": "choice", "opts": ["start with something interesting", "practise what you learned", "answer the exit ticket"], "a": 1}, {"label": "3. A correct page layout has", "kind": "choice", "opts": ["code on the left, date on the right, heading, New Words box", "date on the left, code on the right, no heading", "heading on the right, no New Words box"], "a": 0}, {"label": "4. The four language skills", "kind": "choice", "opts": ["listening, speaking, reading, writing", "listening, singing, reading, counting", "speaking, drawing, reading, writing"], "a": 0}, {"label": "5. One English goal for Term One, with evidence", "kind": "text", "m": "For example: My goal is to read English stories every week, because I found reading slow in Standard VII."}], "exit": true, "gate": "any", "hint": ""}, "C17": {"title": "How will you work in Form One English?", "fields": [{"label": "My answer", "kind": "text", "m": "For example: I will follow the five stages, speak English every day and bring my tools to every lesson."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s6_4": "shots/s6_4.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s13_5": "shots/s13_5.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s16_4": "shots/s16_4.webp", "s16_5": "shots/s16_5.webp", "s17_0": "shots/s17_0.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp"}, "audio": "audio.m4a"}</script>
 <script>
 "use strict";
@@ -347,10 +409,7 @@ $('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.t
 $('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
 $('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
 $('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
-document.addEventListener('keydown', e => {
-  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
-  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
-});
+document.addEventListener('keydown', navKey);   // the keys: see "easy navigation" at the end of this script
 
 /* ---------- start, end, saving answers ---------- */
 function report(){
@@ -510,6 +569,153 @@ $('mins').textContent = Math.round(D.duration/60);
 $('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
 fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
   .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+/* ---------- easy navigation (added): top bar, slide buttons, keys, contents of a finished lesson ---------- */
+const navDone = () => P.length > 0 && P.every(p => S.ans[p.code]);      // every question answered: the lesson is finished
+let navTimer = 0, navLast = null, navOrder = null, navSl = null, navOpen = false;
+function navNote(text){      // a short message, also read out by screen readers
+  const n = $('navnote'); n.textContent = text; n.classList.add('on');
+  clearTimeout(navTimer); navTimer = setTimeout(() => { n.classList.remove('on'); n.textContent = ''; }, 4500);
+}
+function navStop(){          // why going forward stops here (the page's own limit(): not past what was heard, and not past a question not answered yet)
+  const g = nextGate();
+  return g && g.t <= S.far + .05 ? (asking ? 'Answer the question to go on.' : 'Answer the next question to go on.') : !g && S.far >= D.duration - .05 ? 'This is the end of the lesson.' : 'You can only go forward as far as you have listened.';
+}
+function navGo(to){          // the same limit as the progress bar: seek() never goes past limit(), so a question stop cannot be skipped
+  const was = !A.paused, cap = limit(), again = typeof redo === 'undefined' ? null : redo;                                   // older lessons have no "listen to this part again"
+  if(again && to > again.reach + 1.5){ navNote('Please listen to this part again first.'); to = Math.min(to, again.reach); }   // the page's own rule: a part to listen to again cannot be skipped
+  else if(to > cap + .05){ navNote(navStop()); if(cap <= A.currentTime + .3) return; }                                      // already as far as allowed: nothing to move
+  if(asking && to > A.currentTime) return;                                                                                 // a question is open: going forward leaves it open
+  seek(to); if(was) play();
+}
+function navSlides(){        // one entry for each slide, from the lesson's own list of pictures (D.events): a picture and the steps that build it up are one slide
+  if(navSl) return navSl;
+  const seen = {}; navSl = [];
+  for(const e of D.events){
+    const id = (/^s(\d+)_/.exec(e.k) || [e.k, e.k])[1];
+    if(seen[id]) continue; seen[id] = 1;
+    const c = D.captions.find(x => x.e > e.t - .05);
+    navSl.push({t: e.t, say: c ? c.s : ''});
+  }
+  return navSl;
+}
+function navSlide(dir){      // the previous or next slide; "previous" first goes back to the start of the slide being played
+  const L = navSlides(), t = A.currentTime; let i = 0;
+  while(i + 1 < L.length && L[i + 1].t <= t + .02) i++;
+  if(dir < 0) return navGo(t - L[i].t > 2 ? L[i].t : i ? L[i - 1].t : 0);
+  if(i + 1 >= L.length) return navNote('This is the last slide.');
+  navGo(L[i + 1].t);
+}
+function navKey(e){          // never while typing, or with focus on a button, link, list or the answer controls, or while a question is open
+  if(e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey !== e.altKey) return;      // a lone Ctrl, Alt or Cmd is the browser's own shortcut (Ctrl and Alt together is AltGr, which some keyboards use for [ and ])
+  const t = e.target;
+  if((t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select,button,a,summary')))) || !$('start').hidden || !$('end').hidden || !$('zoom').hidden || asking) return;
+  const k = e.key;
+  if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); if(!e.repeat) $('play').click(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); navGo(A.currentTime + 10); }
+  else if(k === '[' || k === 'PageUp'){ e.preventDefault(); navSlide(-1); }
+  else if(k === ']' || k === 'PageDown'){ e.preventDefault(); navSlide(1); }
+}
+
+/* contents of a finished lesson: one entry for each slide */
+function navTocBuild(){
+  const ol = $('toclist'); ol.textContent = '';
+  navSlides().forEach((s, i) => {
+    const b = el('button', {type:'button', className:'tocgo'}, el('span', {className:'toctm', textContent:`Slide ${i + 1} · ${fmt(s.t)}`}), el('span', {className:'toctx', textContent:s.say}));
+    b.onclick = ev => { navTocShow(false); if(ev.detail) b.blur(); else $('tocbtn').focus(); navGo(s.t); play(); };
+    ol.append(el('li', {}, b));
+  });
+}
+function navTocRefresh(){    // the slide being played, and the slides not listened to yet (limit() is the same as everywhere else)
+  const t = A.currentTime, cap = limit(), L = navSlides(); let now = 0;
+  L.forEach((s, i) => { if(s.t <= t + .02) now = i; });
+  $('toc').classList.toggle('nowords', !words);
+  [...$('toclist').children].forEach((li, i) => {
+    const b = li.firstChild, ahead = L[i].t > cap + .05;
+    li.classList.toggle('now', i === now);
+    if(i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if(b.disabled !== ahead){ b.disabled = ahead; b.title = ahead ? 'You have not listened this far yet.' : ''; }
+  });
+}
+function navTocShow(on){
+  if(on === navOpen) return;
+  navOpen = on; $('toc').hidden = !on; $('tocbtn').setAttribute('aria-expanded', String(on));
+  if(!on) return;
+  if(!$('toclist').children.length) navTocBuild();
+  navTocRefresh();
+  const here = $('toclist').querySelector('.now button:not(:disabled)') || $('toclist').querySelector('button:not(:disabled)');
+  if(here){ here.focus(); here.scrollIntoView({block:'center'}); } else $('tocshut').focus();
+}
+
+/* the top bar: only in the student lessons site (there is a sign-in, and this page carries the list of its subject's lessons) */
+function navFit(){ const h = $('topnav').offsetHeight; if(h) document.body.style.setProperty('--navh', h + 'px'); }
+function navAllow(ids){      // the lesson that opens next checks this list: add what My lessons would add (finished lessons, and the first one not finished), nothing else
+  ME.open = [...(ME.open || []), ...ids];
+  for(const st of [sessionStorage, localStorage]){
+    try{ const raw = st.getItem('sla-student'), me = raw && JSON.parse(raw);
+      if(me && me.code === ME.code){ me.open = [...new Set([...(me.open || []), ...ids])]; st.setItem('sla-student', JSON.stringify(me)); } }catch(e){}
+  }
+}
+function navBarUpdate(){
+  if(!navOrder) return;
+  let got = []; try{ got = JSON.parse(localStorage.getItem('sla-done:' + ME.code)); }catch(e){}
+  const all = new Set([...(ME.done || []), ...(Array.isArray(got) ? got : [])]);          // finished: what the school records and this device say (as on My lessons)
+  const legacy = x => /^Mathematics /.test(x.id) || x.id === 'Chemistry L029';           // old records hold the code only
+  const done = x => all.has(x.id) || (legacy(x) && all.has(x.code)) || (x.id === LESSON_ID && navDone());
+  const first = navOrder.find(x => !done(x));                                            // open: every finished lesson, and the first one not finished
+  const open = x => done(x) || x === first || (ME.open || []).includes(x.id);
+  const at = navOrder.findIndex(x => x.id === LESSON_ID), subject = LESSON_ID.replace(/ \S+$/, '');
+  const side = (a, x, dir) => {
+    const word = dir < 0 ? 'Previous lesson' : 'Next lesson', small = a.querySelector('small');
+    if(x && open(x)){
+      a.setAttribute('href', '../' + x.slug + '/'); a.removeAttribute('aria-disabled'); small.textContent = x.title;
+      a.setAttribute('aria-label', word + ': ' + x.title); a.title = word + ': ' + x.title;
+      return;
+    }
+    const mine = first && first.id === LESSON_ID;
+    const why = !x ? (dir < 0 ? 'First lesson' : 'Last lesson') : mine ? 'Finish this first' : `Finish “${first.title}” first`;
+    const long = !x ? `This is the ${dir < 0 ? 'first' : 'last'} lesson in ${subject}.` : `Finish ${mine ? 'this lesson' : '“' + first.title + '”'} first, to open the ${dir < 0 ? 'previous' : 'next'} lesson.`;
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); small.textContent = why;
+    a.setAttribute('aria-label', word + (x ? ' (locked): ' : ' (not available): ') + long); a.title = long;
+  };
+  side($('navprev'), navOrder[at - 1], -1); side($('navnext'), navOrder[at + 1], 1);
+  navFit();                    // the words under the buttons may take one line or two
+  const need = [navOrder[at - 1], navOrder[at + 1]].filter(x => x && open(x) && !(ME.open || []).includes(x.id)).map(x => x.id);
+  if(need.length) navAllow(need);
+}
+function navBarInit(){
+  const raw = document.getElementById('order');
+  if(typeof ME === 'undefined' || !ME || typeof LESSON_ID === 'undefined' || !raw) return;
+  let list = null; try{ list = JSON.parse(raw.textContent); }catch(e){}
+  if(!Array.isArray(list) || !list.some(x => x.id === LESSON_ID)) return;
+  navOrder = list; $('navwhere').textContent = LESSON_ID;
+  for(const a of [$('navprev'), $('navnext')]) a.addEventListener('click', e => { if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); navNote(a.title); } });
+  document.body.classList.add('hasnav'); $('topnav').hidden = false; navFit();
+  addEventListener('resize', navFit); addEventListener('load', navFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+  if(window.ResizeObserver) new ResizeObserver(navFit).observe($('topnav'));
+  addEventListener('pageshow', e => { if(e.persisted) navBarUpdate(); });
+}
+function navRefresh(){
+  const done = navDone();
+  if(done !== navLast){ navLast = done; $('tocbtn').hidden = !done; if(!done) navTocShow(false); navBarUpdate(); }
+  if(navOpen){ if(!$('start').hidden || !$('end').hidden) navTocShow(false); else navTocRefresh(); }
+}
+$('prevslide').onclick = () => navSlide(-1);
+$('nextslide').onclick = () => navSlide(1);
+$('tocbtn').onclick = () => navTocShow(!navOpen);
+$('tocshut').onclick = e => { navTocShow(false); if(e.detail) $('tocshut').blur(); else $('tocbtn').focus(); };
+$('toc').addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ e.preventDefault(); navTocShow(false); $('tocbtn').focus(); return; }
+  if(!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('tocgo')) return;
+  const all = [...$('toclist').querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if(all[to]){ e.preventDefault(); all[to].focus(); }
+});
+$('bar').addEventListener('click', e => { const b = e.target.closest('button'); if(b && e.detail) b.blur(); });   // after a click with the mouse or a finger, the keys work again
+['timeupdate', 'play', 'pause', 'seeked', 'ended'].forEach(ev => A.addEventListener(ev, navRefresh));
+setInterval(navRefresh, 1000);
+navBarInit(); navRefresh();
 </script>
 </body>
 </html>

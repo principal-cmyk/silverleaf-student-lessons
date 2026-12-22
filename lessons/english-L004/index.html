@@ -85,8 +85,63 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
   #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
 @media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
 </style>
+<style>
+/* easy navigation (added): top bar, slide buttons, contents */
+:root{--navh:0px}
+body.hasnav{--navh:55px}
+body.hasnav{padding-top:var(--navh)}
+body.hasnav #app{height:100%;height:calc(100dvh - var(--navh))}
+body.hasnav .sheet,body.hasnav #zoom{top:var(--navh)}
+body.hasnav #shut{top:calc(var(--navh) + 8px)}
+#topnav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--navy);border-bottom:3px solid var(--gold)}
+#navwhere{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#d9ecf9}
+.navbtn{flex:1 1 0;max-width:300px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;border:2px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+#navhome{flex:0 0 auto;min-width:92px}
+.navbtn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.2;color:#d9ecf9}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.navbtn:hover small{color:var(--navy)}
+.navbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);outline:3px solid #fff;outline-offset:2px}
+.navbtn:focus-visible small{color:var(--navy)}
+.navbtn[aria-disabled="true"],.navbtn[aria-disabled="true"]:hover{opacity:.7;border-style:dashed;border-color:rgba(255,255,255,.6);background:transparent;color:#fff;cursor:default}
+.navbtn[aria-disabled="true"] small{color:#fff}
+#navnote{position:fixed;z-index:7;top:calc(var(--navh) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#navnote.on{opacity:1}
+#prevslide,#nextslide,#tocbtn{min-width:44px;min-height:44px}
+.keys{display:none;margin:0;font-size:13px;text-align:center;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:821px){.keys{display:block}}
+#app.asking .keys{display:none}
+#toc{position:fixed;z-index:3;top:var(--navh);right:0;bottom:0;width:min(380px,100%);overflow:auto;padding:0 16px 20px;background:#fff;border-left:6px solid var(--gold);box-shadow:-8px 0 24px rgba(0,35,104,.18)}
+.tochd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;background:#fff}
+.tochd h2{margin:0}
+#tocshut{min-height:44px}
+.tochelp{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#toclist{list-style:none;margin:0;padding:0}
+#toclist li{margin:0 0 6px}
+.tocgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 10px;text-align:left}
+.toctm{font-weight:700;color:var(--navy)}
+.toctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;color:var(--mute)}
+#toclist .now .tocgo{border:2px solid var(--navy);background:#eef1f7}
+#toc.nowords .toctx{display:none}
+#slides{display:contents}
+@media(max-width:600px){#navwhere{display:none}.navbtn{max-width:none;padding:2px 6px;font-size:13px}#navhome{min-width:76px}
+  #slides{display:flex;align-items:center;gap:8px;order:-1;flex:1 1 100%}#slides #track{order:0;flex:1 1 0;min-width:0}}
+@media(max-width:480px){.nt{display:none}}
+@media(prefers-reduced-motion:no-preference){#navnote{transition:opacity .2s}}
+</style>
 </head>
 <body>
+<nav id="topnav" aria-label="Lesson navigation" hidden>
+  <a id="navhome" class="navbtn" href="../../" aria-label="Home: go to My lessons"><span>Home</span><small>My lessons</small></a>
+  <span id="navwhere" aria-hidden="true"></span>
+  <a id="navprev" class="navbtn" role="link" aria-disabled="true"><span>&larr; Previous<span class="nt"> lesson</span></span><small></small></a>
+  <a id="navnext" class="navbtn" role="link" aria-disabled="true"><span>Next<span class="nt"> lesson</span> &rarr;</span><small></small></a>
+</nav>
+<p id="navnote" role="status" aria-live="polite"></p>
+<aside id="toc" aria-labelledby="tochead" hidden>
+  <div class="tochd"><h2 id="tochead">Contents</h2><button id="tocshut" type="button">✕ Close</button></div>
+  <p class="tochelp">Choose a slide to listen to it again.</p>
+  <ol id="toclist"></ol>
+</aside>
 <div id="app">
   <div id="main">
     <div id="view"><img id="slide" alt="Lesson slide"></div>
@@ -95,11 +150,17 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
     <div id="bar">
       <button id="play">▶ Play</button>
       <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
-      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <div id="slides">
+        <button id="prevslide" type="button" title="Previous slide (key [ or Page Up)" aria-label="Previous slide" aria-keyshortcuts="[ PageUp"><span aria-hidden="true">◀</span><span class="nt" aria-hidden="true"> Slide</span></button>
+        <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+        <button id="nextslide" type="button" title="Next slide (key ] or Page Down)" aria-label="Next slide" aria-keyshortcuts="] PageDown"><span class="nt" aria-hidden="true">Slide </span><span aria-hidden="true">▶</span></button>
+      </div>
       <span id="time"></span>
       <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
       <button id="cc">Words: on</button>
+      <button id="tocbtn" type="button" hidden aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
+    <p id="keys" class="keys">Keyboard: ← → go back or forward 10 seconds · [ ] previous or next slide · Space play or pause</p>
     <p class="links"><span>Links:</span><a href="https://ed.ted.com/lessons/what-is-the-world-wide-web-twila-camp" target="_blank" rel="noopener">▶ What is the World Wide Web? (TED-Ed)</a><a href="https://en.wikipedia.org/wiki/Search_engine" target="_blank" rel="noopener">Search engine (Wikipedia): more about how they work</a><a href="https://commons.wikimedia.org/wiki/Category:Laptops" target="_blank" rel="noopener">Photo: Laptops</a></p>
   </div>
   <aside id="ask" aria-labelledby="qtitle">
@@ -147,6 +208,7 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
 </div></div>
 
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="order">[{"id":"English BL1","code":"BL1","slug":"english-BL1","title":"Welcome to Form One English"},{"id":"English BL2","code":"BL2","slug":"english-BL2","title":"Get ready for your baseline"},{"id":"English BL3","code":"BL3","slug":"english-BL3","title":"Learning from my mistakes"},{"id":"English L001","code":"L001","slug":"english-L001","title":"ICT tools around us"},{"id":"English L002","code":"L002","slug":"english-L002","title":"Reading the ICT poem"},{"id":"English L003","code":"L003","slug":"english-L003","title":"How information saved Lwaga"},{"id":"English L004","code":"L004","slug":"english-L004","title":"Browsers and search engines"},{"id":"English L005","code":"L005","slug":"english-L005","title":"Five common web browsers"},{"id":"English L006","code":"L006","slug":"english-L006","title":"Four types of search engines"}]</script>
 <script type="application/json" id="data">{"duration": 762.38, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 29.54, "k": "s2_0"}, {"t": 55.17, "k": "s3_0"}, {"t": 74.68, "k": "s4_0"}, {"t": 91.84, "k": "s4_1"}, {"t": 96.08, "k": "s4_2"}, {"t": 100.17, "k": "s5_0"}, {"t": 127.3, "k": "s5_1"}, {"t": 134.04, "k": "s6_0"}, {"t": 164.33, "k": "s6_1"}, {"t": 177.11, "k": "s6_2"}, {"t": 196.37, "k": "s6_3"}, {"t": 204.75, "k": "s7_0"}, {"t": 213.89, "k": "s7_1"}, {"t": 220.77, "k": "s7_2"}, {"t": 227.13, "k": "s8_0"}, {"t": 272.62, "k": "s9_0"}, {"t": 296.87, "k": "s9_1"}, {"t": 309.11, "k": "s9_2"}, {"t": 310.92, "k": "s9_3"}, {"t": 312.42, "k": "s9_4"}, {"t": 315.29, "k": "s9_5"}, {"t": 317.38, "k": "s9_6"}, {"t": 327.99, "k": "s9_7"}, {"t": 330.64, "k": "s9_8"}, {"t": 332.06, "k": "s9_9"}, {"t": 339.48, "k": "s10_0"}, {"t": 349.87, "k": "s10_1"}, {"t": 352.8, "k": "s10_2"}, {"t": 368.8, "k": "s10_3"}, {"t": 374.54, "k": "s10_4"}, {"t": 384.38, "k": "s11_0"}, {"t": 398.67, "k": "s11_1"}, {"t": 403.56, "k": "s11_2"}, {"t": 408.89, "k": "s12_0"}, {"t": 417.79, "k": "s12_1"}, {"t": 422.52, "k": "s12_2"}, {"t": 427.97, "k": "s12_3"}, {"t": 432.54, "k": "s12_4"}, {"t": 438.6, "k": "s12_5"}, {"t": 442.58, "k": "s13_0"}, {"t": 462.21, "k": "s13_1"}, {"t": 468.62, "k": "s14_0"}, {"t": 490.06, "k": "s14_1"}, {"t": 500.85, "k": "s15_0"}, {"t": 526.42, "k": "s15_1"}, {"t": 528.53, "k": "s15_2"}, {"t": 530.72, "k": "s15_3"}, {"t": 532.94, "k": "s15_4"}, {"t": 535.3, "k": "s15_5"}, {"t": 537.72, "k": "s15_6"}, {"t": 540.59, "k": "s16_0"}, {"t": 569.36, "k": "s16_1"}, {"t": 571.83, "k": "s16_2"}, {"t": 574.94, "k": "s16_3"}, {"t": 580.2, "k": "s16_4"}, {"t": 584.1, "k": "s17_0"}, {"t": 603.39, "k": "s17_1"}, {"t": 606.42, "k": "s17_2"}, {"t": 610.23, "k": "s17_3"}, {"t": 613.74, "k": "s17_4"}, {"t": 618.1, "k": "s18_0"}, {"t": 650.66, "k": "s19_0"}, {"t": 655.8, "k": "s19_1"}, {"t": 660.52, "k": "s19_2"}, {"t": 666.72, "k": "s19_3"}, {"t": 686.63, "k": "s20_0"}, {"t": 698.8, "k": "s20_1"}, {"t": 705.28, "k": "s20_2"}, {"t": 713.08, "k": "s20_3"}, {"t": 720.98, "k": "s20_4"}, {"t": 727.1, "k": "s20_5"}, {"t": 740.07, "k": "s21_0"}], "captions": [{"t": 0.75, "e": 4.25, "s": "Hello, and welcome to Form One English."}, {"t": 4.95, "e": 6.91, "s": "I will guide you through this lesson."}, {"t": 7.61, "e": 13.58, "s": "Today we ask: what is the difference between a web browser and a search engine?"}, {"t": 14.28, "e": 19.24, "s": "You will need your exercise book, a pencil and your Student’s Book."}, {"t": 19.94, "e": 24.2, "s": "You will also read a part of your book and watch a short video."}, {"t": 24.9, "e": 27.55, "s": "When the video stops, it is your turn."}, {"t": 28.0, "e": 28.94, "s": "Let’s begin."}, {"t": 29.99, "e": 31.52, "s": "We have five steps:"}, {"t": 31.97, "e": 37.96, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 38.66, "e": 47.71, "s": "You will look at a screen, decide which pictures show a browser and which show a search engine, learn the meanings, and practise the four steps for finding information."}, {"t": 48.41, "e": 50.17, "s": "Keep one question in mind."}, {"t": 50.62, "e": 54.57, "s": "What is the difference between a web browser and a search engine?"}, {"t": 55.62, "e": 61.36, "s": "By the end, you will know what a web browser is, and what a search engine is, with an example of each."}, {"t": 62.06, "e": 70.17, "s": "You will name the address bar and the search box, and explain step by step how a browser and a search engine work together to find information."}, {"t": 70.87, "e": 74.08, "s": "You will also explain the difference in one sentence."}, {"t": 75.13, "e": 79.87, "s": "Look at this screen: a window, and a page inside the window."}, {"t": 80.32, "e": 82.76, "s": "How many different programs can you see here?"}, {"t": 83.21, "e": 84.97, "s": "One, two or three?"}, {"t": 85.42, "e": 86.98, "s": "Make a guess."}, {"t": 87.68, "e": 90.84, "s": "How many different programs can you see on this screen?"}, {"t": 91.99, "e": 92.95, "s": "There are two."}, {"t": 93.4, "e": 95.58, "s": "The window is the browser."}, {"t": 96.23, "e": 99.57, "s": "And the page inside the window is the search engine."}, {"t": 100.62, "e": 103.12, "s": "Here is a sentence to remember:"}, {"t": 103.57, "e": 107.4, "s": "A browser opens websites; a search engine finds them."}, {"t": 108.1, "e": 111.18, "s": "Now say it aloud, twice."}, {"t": 116.88, "e": 118.51, "s": "Have you used Google before?"}, {"t": 118.96, "e": 120.43, "s": "Think about it."}, {"t": 123.88, "e": 126.8, "s": "Yes or no, both answers are fine."}, {"t": 127.45, "e": 129.65, "s": "Many people have used Google."}, {"t": 130.1, "e": 133.44, "s": "Today you will learn exactly what it is."}, {"t": 134.49, "e": 136.11, "s": "Now we Explore."}, {"t": 136.56, "e": 138.22, "s": "Look at the four screenshots."}, {"t": 138.67, "e": 140.9, "s": "Find every part you recognise."}, {"t": 141.35, "e": 148.59, "s": "Then decide: which pictures show a browser, and which show a search engine?"}, {"t": 149.04, "e": 151.23, "s": "Say B or S for each picture."}, {"t": 151.68, "e": 152.82, "s": "Think for a moment."}, {"t": 156.52, "e": 160.26, "s": "Is picture one, the Chrome window, a browser or a search engine?"}, {"t": 160.71, "e": 163.33, "s": "And picture three, the Google search page?"}, {"t": 164.48, "e": 169.8, "s": "Pictures one and two, the Chrome and Firefox windows, are browsers."}, {"t": 170.25, "e": 176.61, "s": "Pictures three and four, the Google and Bing search pages, are search engines."}, {"t": 177.26, "e": 181.59, "s": "Now think: where do you type a website address?"}, {"t": 182.04, "e": 184.27, "s": "And where do you type a question?"}, {"t": 184.72, "e": 185.86, "s": "Think for a moment."}, {"t": 189.56, "e": 192.69, "s": "Where do you type a website address?"}, {"t": 193.14, "e": 195.37, "s": "And where do you type a question?"}, {"t": 196.52, "e": 199.89, "s": "A website address goes in the browser’s address bar."}, {"t": 200.34, "e": 204.15, "s": "A question goes in the search engine’s search box."}, {"t": 205.2, "e": 206.81, "s": "Look at this picture."}, {"t": 207.26, "e": 208.8, "s": "Find the address bar."}, {"t": 209.25, "e": 210.39, "s": "Think for a moment."}, {"t": 214.04, "e": 217.58, "s": "It is the long bar at the very top of the browser window."}, {"t": 218.03, "e": 220.27, "s": "This is where you type a website address."}, {"t": 220.92, "e": 223.63, "s": "Now find the search box."}, {"t": 224.08, "e": 226.53, "s": "This is where you type a question."}, {"t": 227.58, "e": 230.5, "s": "Now watch a short video, about a minute."}, {"t": 230.95, "e": 236.35, "s": "It shows that the web is a collection of pages, and that a browser opens them."}, {"t": 237.05, "e": 240.67, "s": "Listen for these things: how are web pages written?"}, {"t": 241.12, "e": 243.28, "s": "What does a browser do with the code?"}, {"t": 243.73, "e": 246.4, "s": "And who owns the Web?"}, {"t": 247.1, "e": 250.51, "s": "There is also a link to read more about search engines."}, {"t": 250.96, "e": 253.15, "s": "You can open it after the lesson."}, {"t": 253.85, "e": 255.69, "s": "How are web pages written?"}, {"t": 256.14, "e": 258.3, "s": "What does a browser do with the code?"}, {"t": 258.75, "e": 260.5, "s": "Who owns the Web?"}, {"t": 261.65, "e": 265.67, "s": "Web pages are written in web languages, which are code."}, {"t": 266.12, "e": 270.1, "s": "A browser turns the code into words, pictures and video."}, {"t": 270.55, "e": 272.02, "s": "And nobody owns the Web."}, {"t": 273.07, "e": 274.52, "s": "Now we Explain."}, {"t": 274.97, "e": 279.68, "s": "Open your Student’s Book at Chapter One, Activity 1, and find task f."}, {"t": 280.13, "e": 284.15, "s": "It asks you to list the browsers and search engines you use."}, {"t": 284.85, "e": 288.31, "s": "Pause the video now, and do task f."}, {"t": 288.76, "e": 291.49, "s": "Then press play, and answer."}, {"t": 292.19, "e": 295.87, "s": "Which browsers and which search engines do you use?"}, {"t": 297.01, "e": 300.15, "s": "Now compare your lists with these two columns."}, {"t": 300.6, "e": 307.43, "s": "A web browser, in Kiswahili kivinjari, is a program we use to open and view websites."}, {"t": 307.88, "e": 308.61, "s": "Chrome."}, {"t": 309.26, "e": 310.42, "s": "Firefox."}, {"t": 311.07, "e": 311.92, "s": "Edge."}, {"t": 312.57, "e": 314.79, "s": "Safari."}, {"t": 315.44, "e": 316.88, "s": "Opera Mini."}, {"t": 317.53, "e": 326.45, "s": "A search engine, in Kiswahili injini ya utafutaji, is a website that finds information or websites when we type keywords."}, {"t": 326.9, "e": 327.49, "s": "Google."}, {"t": 328.14, "e": 330.14, "s": "Bing."}, {"t": 330.79, "e": 331.56, "s": "Yahoo."}, {"t": 332.21, "e": 333.67, "s": "DuckDuckGo."}, {"t": 334.37, "e": 338.88, "s": "Copy the two meanings and the two lists into your exercise book."}, {"t": 339.93, "e": 343.16, "s": "A browser and a search engine work together."}, {"t": 343.61, "e": 349.37, "s": "Here are four steps, with an example: finding the TIE Online Library."}, {"t": 350.02, "e": 352.3, "s": "Step one: open the browser."}, {"t": 352.95, "e": 356.11, "s": "Step two: go to a search engine."}, {"t": 356.81, "e": 359.85, "s": "Can you guess steps three and four?"}, {"t": 360.3, "e": 361.44, "s": "Think for a moment."}, {"t": 365.14, "e": 366.15, "s": "What is step three?"}, {"t": 366.6, "e": 367.8, "s": "And what is step four?"}, {"t": 368.95, "e": 374.04, "s": "Step three: type keywords, for example, TIE online library."}, {"t": 374.69, "e": 378.15, "s": "Step four: choose a result, the one that fits."}, {"t": 378.85, "e": 381.9, "s": "Browser, search engine, keywords, result."}, {"t": 382.35, "e": 383.78, "s": "Remember the order."}, {"t": 384.83, "e": 387.18, "s": "Here is a mistake that many people make."}, {"t": 387.63, "e": 389.3, "s": "Asha says:"}, {"t": 389.75, "e": 392.16, "s": "Google and Chrome are the same thing."}, {"t": 392.61, "e": 393.58, "s": "Is she right?"}, {"t": 394.03, "e": 395.17, "s": "Think for a moment."}, {"t": 398.82, "e": 399.89, "s": "No."}, {"t": 400.34, "e": 403.06, "s": "Chrome is the browser, the window."}, {"t": 403.71, "e": 408.29, "s": "Google is the search engine, which we open inside the window."}, {"t": 409.34, "e": 412.87, "s": "Here are five new words, with Kiswahili."}, {"t": 413.32, "e": 417.29, "s": "Say each word twice, then listen to the meaning."}, {"t": 417.94, "e": 419.29, "s": "Web browser."}, {"t": 419.74, "e": 422.02, "s": "In Kiswahili, kivinjari."}, {"t": 422.67, "e": 423.9, "s": "Search engine."}, {"t": 424.35, "e": 427.47, "s": "In Kiswahili, injini ya utafutaji."}, {"t": 428.12, "e": 429.48, "s": "Website."}, {"t": 429.93, "e": 432.04, "s": "In Kiswahili, tovuti."}, {"t": 432.69, "e": 434.17, "s": "Address bar."}, {"t": 434.62, "e": 438.1, "s": "In Kiswahili, kisanduku cha anwani."}, {"t": 438.75, "e": 440.05, "s": "Link."}, {"t": 440.5, "e": 441.98, "s": "In Kiswahili, kiungo."}, {"t": 443.03, "e": 445.24, "s": "Now check yourself."}, {"t": 445.69, "e": 447.1, "s": "Here is the sentence again:"}, {"t": 447.55, "e": 449.96, "s": "Google and Chrome are the same thing."}, {"t": 450.41, "e": 451.42, "s": "Right or wrong?"}, {"t": 451.87, "e": 453.01, "s": "Think for a moment."}, {"t": 456.71, "e": 458.35, "s": "True or false?"}, {"t": 458.8, "e": 461.21, "s": "Google and Chrome are the same thing."}, {"t": 462.36, "e": 464.12, "s": "It is false."}, {"t": 464.57, "e": 466.03, "s": "Chrome is a browser."}, {"t": 466.48, "e": 468.02, "s": "Google is a search engine."}, {"t": 469.07, "e": 471.36, "s": "Here is an exam-style question."}, {"t": 471.81, "e": 475.76, "s": "Write the four steps to find information on the internet."}, {"t": 476.21, "e": 479.98, "s": "Think of the steps first, then choose the right order."}, {"t": 480.43, "e": 481.57, "s": "Think for a moment."}, {"t": 485.27, "e": 489.06, "s": "Which list has the four steps in the right order?"}, {"t": 490.21, "e": 491.74, "s": "Open a browser."}, {"t": 492.19, "e": 493.67, "s": "Go to a search engine."}, {"t": 494.12, "e": 495.89, "s": "Type keywords."}, {"t": 496.34, "e": 497.38, "s": "Choose a result."}, {"t": 497.83, "e": 500.25, "s": "Check each step, and the order."}, {"t": 501.3, "e": 503.06, "s": "Now we Elaborate."}, {"t": 503.51, "e": 504.44, "s": "Round one."}, {"t": 504.89, "e": 509.24, "s": "Read each name, and say browser or search engine:"}, {"t": 509.69, "e": 514.24, "s": "Chrome, Google, Opera Mini, Yahoo, Safari, Bing."}, {"t": 514.69, "e": 515.83, "s": "Think for a moment."}, {"t": 519.53, "e": 522.26, "s": "Opera Mini, Yahoo, Safari and Bing."}, {"t": 522.71, "e": 525.42, "s": "Is each one a browser or a search engine?"}, {"t": 526.57, "e": 528.03, "s": "Chrome is a browser."}, {"t": 528.68, "e": 530.22, "s": "Google is a search engine."}, {"t": 530.87, "e": 532.44, "s": "Opera Mini is a browser."}, {"t": 533.09, "e": 534.8, "s": "Yahoo is a search engine."}, {"t": 535.45, "e": 537.22, "s": "Safari is a browser."}, {"t": 537.87, "e": 539.99, "s": "Bing is a search engine."}, {"t": 541.04, "e": 541.93, "s": "Round two."}, {"t": 542.38, "e": 550.63, "s": "Copy the browser window into your exercise book, and label four parts: the address bar, the search box, the results, and the tabs."}, {"t": 551.08, "e": 553.38, "s": "Take three minutes."}, {"t": 554.08, "e": 557.45, "s": "Pause the video now, and label your picture."}, {"t": 557.9, "e": 560.63, "s": "Then press play, and answer."}, {"t": 561.33, "e": 562.68, "s": "Where are the tabs?"}, {"t": 563.13, "e": 564.74, "s": "Where is the address bar?"}, {"t": 565.19, "e": 566.62, "s": "Where is the search box?"}, {"t": 567.07, "e": 568.36, "s": "What are the results?"}, {"t": 569.51, "e": 571.33, "s": "The tabs are at the very top."}, {"t": 571.98, "e": 574.44, "s": "The address bar is below the tabs."}, {"t": 575.09, "e": 579.7, "s": "The search box is in the middle of the search engine page."}, {"t": 580.35, "e": 583.5, "s": "The results are the list of links after searching."}, {"t": 584.55, "e": 586.19, "s": "Now work alone."}, {"t": 586.64, "e": 592.82, "s": "Write the four steps to find the TIE Online Library, using a browser and a search engine."}, {"t": 593.27, "e": 597.39, "s": "Write them in your exercise book, and then type them here."}, {"t": 598.09, "e": 602.39, "s": "Write the four steps to find the TIE Online Library."}, {"t": 603.54, "e": 605.92, "s": "Step one: open a browser."}, {"t": 606.57, "e": 609.73, "s": "Step two: go to a search engine."}, {"t": 610.38, "e": 613.24, "s": "Step three: type keywords."}, {"t": 613.89, "e": 617.5, "s": "Step four: choose a result."}, {"t": 618.55, "e": 622.53, "s": "Now the most important question, the Ultimate Assessment Question."}, {"t": 622.98, "e": 627.22, "s": "Work alone, and write your answer in your exercise book."}, {"t": 627.67, "e": 629.34, "s": "Asha says:"}, {"t": 629.79, "e": 632.2, "s": "Google and Chrome are the same thing."}, {"t": 632.65, "e": 634.11, "s": "Is she correct?"}, {"t": 634.56, "e": 637.11, "s": "Explain, and use evidence."}, {"t": 637.81, "e": 641.84, "s": "Asha says Google and Chrome are the same thing."}, {"t": 642.29, "e": 643.75, "s": "Is she correct?"}, {"t": 644.2, "e": 645.22, "s": "Explain."}, {"t": 646.37, "e": 650.06, "s": "Next you will see the model answer, so you can check your own."}, {"t": 651.11, "e": 653.17, "s": "Check your answer against the model."}, {"t": 653.62, "e": 655.3, "s": "Tick each point you wrote."}, {"t": 655.95, "e": 656.72, "s": "Point one:"}, {"t": 657.17, "e": 660.02, "s": "No, Asha is not correct."}, {"t": 660.67, "e": 661.92, "s": "Point two:"}, {"t": 662.37, "e": 666.22, "s": "Chrome is a browser, the program that opens websites."}, {"t": 666.87, "e": 667.8, "s": "Point three:"}, {"t": 668.25, "e": 673.64, "s": "Google is a search engine, the website we open inside the browser to find information."}, {"t": 674.34, "e": 675.74, "s": "Missing a point?"}, {"t": 676.19, "e": 677.9, "s": "Add it in a different colour."}, {"t": 678.6, "e": 681.86, "s": "How many of the three points did you write?"}, {"t": 683.01, "e": 686.03, "s": "If you missed a point, you have it now for next time."}, {"t": 687.08, "e": 688.38, "s": "Now the exit ticket."}, {"t": 688.83, "e": 692.03, "s": "On your own, answer the five questions."}, {"t": 692.48, "e": 694.23, "s": "Then you will see the answers."}, {"t": 694.93, "e": 697.8, "s": "Answer all five questions on your own."}, {"t": 698.95, "e": 704.78, "s": "Question one: a web browser is a program used to open and view websites."}, {"t": 705.43, "e": 712.58, "s": "Question two: a search engine is a website or tool that finds information, using keywords."}, {"t": 713.23, "e": 716.87, "s": "Question three: the browsers are Chrome and Firefox."}, {"t": 717.32, "e": 720.48, "s": "The search engines are Google and Bing."}, {"t": 721.13, "e": 726.6, "s": "Question four: type a website address in the address bar, and type a question in the search box."}, {"t": 727.25, "e": 729.62, "s": "Question five: no."}, {"t": 730.07, "e": 733.38, "s": "Chrome is a browser, the program."}, {"t": 733.83, "e": 737.19, "s": "Google is a search engine, used inside the browser."}, {"t": 737.64, "e": 739.47, "s": "A good answer gives both."}, {"t": 740.52, "e": 741.6, "s": "Well done."}, {"t": 742.05, "e": 746.21, "s": "For homework, ask a family member which browser is on their phone."}, {"t": 746.66, "e": 748.91, "s": "Write its name in your book."}, {"t": 749.61, "e": 751.9, "s": "Now go back to the guiding question."}, {"t": 752.6, "e": 756.55, "s": "What is the difference between a web browser and a search engine?"}, {"t": 757.7, "e": 759.45, "s": "Thank you for working so well."}, {"t": 759.9, "e": 761.38, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 91.29, "resume": 91.69}, {"code": "C2", "t": 163.78, "resume": 164.18}, {"code": "C3", "t": 195.82, "resume": 196.22}, {"code": "C4", "t": 260.95, "resume": 261.35}, {"code": "C5", "t": 296.32, "resume": 296.71}, {"code": "C6", "t": 368.25, "resume": 368.65}, {"code": "C7", "t": 461.66, "resume": 462.06}, {"code": "C8", "t": 489.51, "resume": 489.91}, {"code": "C9", "t": 525.87, "resume": 526.27}, {"code": "C10", "t": 568.81, "resume": 569.21}, {"code": "C11", "t": 602.84, "resume": 603.24}, {"code": "C12", "t": 645.67, "resume": 646.07}, {"code": "C13", "t": 682.31, "resume": 682.71}, {"code": "C14", "t": 698.25, "resume": 698.65}, {"code": "C15", "t": 757.0, "resume": 757.4}], "questions": {"C1": {"title": "How many programs?", "fields": [{"kind": "choice", "opts": ["One program", "Two programs", "Three programs"], "label": "How many different programs can you see on this screen?", "a": 1}], "hint": "Think about the window, and about the page inside the window.", "gate": "check"}, "C2": {"title": "Browser or search engine?", "fields": [{"kind": "choice", "opts": ["It is a browser", "It is a search engine"], "label": "Picture 1, the Chrome window", "a": 0}, {"kind": "choice", "opts": ["It is a browser", "It is a search engine"], "label": "Picture 3, the Google search page", "a": 1}], "hint": "A browser opens websites. A search engine finds them.", "gate": "check"}, "C3": {"title": "Where do you type?", "fields": [{"kind": "choice", "opts": ["In the browser’s address bar", "In the search engine’s search box"], "label": "A website address", "a": 0}, {"kind": "choice", "opts": ["In the browser’s address bar", "In the search engine’s search box"], "label": "A question", "a": 1}], "hint": "Think about the long bar at the top, and the box in the middle of the page.", "gate": "check"}, "C4": {"title": "The video: pages and browsers", "watch": {"youtube": "J8hzJxb0rpc", "start": 87, "end": 150, "title": "What is the World Wide Web? (TED-Ed)"}, "fields": [{"kind": "choice", "opts": ["In web languages, which are code", "In Kiswahili only", "By hand, on paper"], "label": "How are web pages written?", "a": 0}, {"kind": "choice", "opts": ["It deletes the code", "It turns the code into words, pictures and video", "It sends the code to your teacher"], "label": "What does a browser do with the code?", "a": 1}, {"kind": "choice", "opts": ["Google", "The government of Tanzania", "Nobody owns it"], "label": "Who owns the Web?", "a": 2}], "hint": "Watch the clip again and listen for these three points.", "gate": "check"}, "C5": {"title": "Student’s Book: task f", "read": {"book": "English for Secondary Schools, Student’s Book Form One, Chapter One", "look": "Activity 1, task (f): list the browsers and search engines you use."}, "fields": [{"kind": "text", "label": "Browsers I use", "m": "For example: Chrome, Firefox, Edge, Safari or Opera Mini."}, {"kind": "text", "label": "Search engines I use", "m": "For example: Google, Bing, Yahoo or DuckDuckGo."}], "gate": "any", "hint": ""}, "C6": {"title": "Steps three and four", "fields": [{"kind": "choice", "opts": ["Choose a result", "Type keywords", "Open the browser"], "label": "Step 3", "a": 1}, {"kind": "choice", "opts": ["Choose a result", "Type keywords", "Go to a search engine"], "label": "Step 4", "a": 0}], "hint": "Step 1 is to open the browser. Step 2 is to go to a search engine.", "gate": "check"}, "C7": {"title": "True or false?", "fields": [{"kind": "choice", "opts": ["True", "False"], "label": "Google and Chrome are the same thing", "a": 1}], "hint": "Think about which one is the window and which one is the page inside it.", "gate": "check"}, "C8": {"title": "The four steps", "fields": [{"kind": "choice", "opts": ["Open a browser, go to a search engine, type keywords, choose a result", "Type keywords, open a browser, choose a result, go to a search engine", "Choose a result, type keywords, go to a search engine, open a browser"], "label": "Which list has the four steps in the right order?", "a": 0}], "hint": "You cannot type keywords before you have a search engine open.", "gate": "check"}, "C9": {"title": "Round one", "fields": [{"kind": "choice", "opts": ["It is a browser", "It is a search engine"], "label": "Opera Mini", "a": 0}, {"kind": "choice", "opts": ["It is a browser", "It is a search engine"], "label": "Yahoo", "a": 1}, {"kind": "choice", "opts": ["It is a browser", "It is a search engine"], "label": "Safari", "a": 0}, {"kind": "choice", "opts": ["It is a browser", "It is a search engine"], "label": "Bing", "a": 1}], "hint": "A browser opens websites. A search engine finds them.", "gate": "check"}, "C10": {"title": "Round two: the parts of the window", "fields": [{"kind": "choice", "opts": ["At the very top of the window", "In the middle of the search page", "Below the list of links"], "label": "Where are the tabs?", "a": 0}, {"kind": "choice", "opts": ["Just below the tabs", "In the middle of the search page", "At the bottom of the window"], "label": "Where is the address bar?", "a": 0}, {"kind": "choice", "opts": ["At the very top of the window", "In the middle of the search engine page", "Next to the tabs"], "label": "Where is the search box?", "a": 1}, {"kind": "choice", "opts": ["The list of links after searching", "The names of the tabs", "The box where you type"], "label": "What are the results?", "a": 0}], "hint": "Look at the picture again, from the top of the window to the bottom.", "gate": "check"}, "C11": {"title": "Your four steps", "fields": [{"kind": "text", "label": "The four steps to find the TIE Online Library", "m": "Open a browser; go to a search engine; type keywords; choose a result."}], "gate": "any", "hint": ""}, "C12": {"title": "The big question", "fields": [{"kind": "choice", "opts": ["Yes", "No"], "label": "Asha says Google and Chrome are the same thing. Is she correct?"}, {"kind": "text", "label": "Explain your answer", "m": "No, Asha is not correct. Chrome is a browser: the program that opens websites (the window). Google is a search engine: the website we open inside the browser to find information."}], "uaq": true, "gate": "any", "hint": ""}, "C13": {"title": "Mark your own answer", "fields": [{"kind": "choice", "opts": ["All three", "Two", "One or none yet"], "label": "How many of the three points did you write?"}], "gate": "any", "hint": ""}, "C14": {"title": "Exit ticket", "fields": [{"kind": "choice", "opts": ["A program used to open and view websites", "A website that finds information when we type keywords", "A laptop with a big screen"], "label": "1. What is a web browser?", "a": 0}, {"kind": "choice", "opts": ["A program used to open and view websites", "A website or tool that finds information using keywords", "A tool for printing pages"], "label": "2. What is a search engine?", "a": 1}, {"kind": "choice", "opts": ["Browsers: Chrome, Firefox. Search engines: Google, Bing", "Browsers: Google, Bing. Search engines: Chrome, Firefox", "Browsers: Chrome, Google. Search engines: Firefox, Bing"], "label": "3. Sort: Chrome, Google, Firefox, Bing.", "a": 0}, {"kind": "choice", "opts": ["Address bar: type a website address. Search box: type a question", "Address bar: type a question. Search box: type a website address", "Both are places to type a website address"], "label": "4. Name the address bar and the search box.", "a": 0}, {"kind": "text", "label": "5. Answer Asha’s claim with a reason", "m": "No; Chrome is a browser (the program), Google is a search engine (used inside the browser). A good answer gives both roles."}], "exit": true, "gate": "any", "hint": ""}, "C15": {"title": "Browser or search engine: the difference", "fields": [{"kind": "text", "label": "My answer"}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s8_0": "shots/s8_0.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s9_6": "shots/s9_6.webp", "s9_7": "shots/s9_7.webp", "s9_8": "shots/s9_8.webp", "s9_9": "shots/s9_9.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s12_5": "shots/s12_5.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s15_4": "shots/s15_4.webp", "s15_5": "shots/s15_5.webp", "s15_6": "shots/s15_6.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s16_4": "shots/s16_4.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s17_4": "shots/s17_4.webp", "s18_0": "shots/s18_0.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s20_2": "shots/s20_2.webp", "s20_3": "shots/s20_3.webp", "s20_4": "shots/s20_4.webp", "s20_5": "shots/s20_5.webp", "s21_0": "shots/s21_0.webp"}, "audio": "audio.m4a"}</script>
 <script>
 "use strict";
@@ -348,10 +410,7 @@ $('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.t
 $('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
 $('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
 $('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
-document.addEventListener('keydown', e => {
-  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
-  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
-});
+document.addEventListener('keydown', navKey);   // the keys: see "easy navigation" at the end of this script
 
 /* ---------- start, end, saving answers ---------- */
 function report(){
@@ -511,6 +570,153 @@ $('mins').textContent = Math.round(D.duration/60);
 $('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
 fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
   .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+/* ---------- easy navigation (added): top bar, slide buttons, keys, contents of a finished lesson ---------- */
+const navDone = () => P.length > 0 && P.every(p => S.ans[p.code]);      // every question answered: the lesson is finished
+let navTimer = 0, navLast = null, navOrder = null, navSl = null, navOpen = false;
+function navNote(text){      // a short message, also read out by screen readers
+  const n = $('navnote'); n.textContent = text; n.classList.add('on');
+  clearTimeout(navTimer); navTimer = setTimeout(() => { n.classList.remove('on'); n.textContent = ''; }, 4500);
+}
+function navStop(){          // why going forward stops here (the page's own limit(): not past what was heard, and not past a question not answered yet)
+  const g = nextGate();
+  return g && g.t <= S.far + .05 ? (asking ? 'Answer the question to go on.' : 'Answer the next question to go on.') : !g && S.far >= D.duration - .05 ? 'This is the end of the lesson.' : 'You can only go forward as far as you have listened.';
+}
+function navGo(to){          // the same limit as the progress bar: seek() never goes past limit(), so a question stop cannot be skipped
+  const was = !A.paused, cap = limit(), again = typeof redo === 'undefined' ? null : redo;                                   // older lessons have no "listen to this part again"
+  if(again && to > again.reach + 1.5){ navNote('Please listen to this part again first.'); to = Math.min(to, again.reach); }   // the page's own rule: a part to listen to again cannot be skipped
+  else if(to > cap + .05){ navNote(navStop()); if(cap <= A.currentTime + .3) return; }                                      // already as far as allowed: nothing to move
+  if(asking && to > A.currentTime) return;                                                                                 // a question is open: going forward leaves it open
+  seek(to); if(was) play();
+}
+function navSlides(){        // one entry for each slide, from the lesson's own list of pictures (D.events): a picture and the steps that build it up are one slide
+  if(navSl) return navSl;
+  const seen = {}; navSl = [];
+  for(const e of D.events){
+    const id = (/^s(\d+)_/.exec(e.k) || [e.k, e.k])[1];
+    if(seen[id]) continue; seen[id] = 1;
+    const c = D.captions.find(x => x.e > e.t - .05);
+    navSl.push({t: e.t, say: c ? c.s : ''});
+  }
+  return navSl;
+}
+function navSlide(dir){      // the previous or next slide; "previous" first goes back to the start of the slide being played
+  const L = navSlides(), t = A.currentTime; let i = 0;
+  while(i + 1 < L.length && L[i + 1].t <= t + .02) i++;
+  if(dir < 0) return navGo(t - L[i].t > 2 ? L[i].t : i ? L[i - 1].t : 0);
+  if(i + 1 >= L.length) return navNote('This is the last slide.');
+  navGo(L[i + 1].t);
+}
+function navKey(e){          // never while typing, or with focus on a button, link, list or the answer controls, or while a question is open
+  if(e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey !== e.altKey) return;      // a lone Ctrl, Alt or Cmd is the browser's own shortcut (Ctrl and Alt together is AltGr, which some keyboards use for [ and ])
+  const t = e.target;
+  if((t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select,button,a,summary')))) || !$('start').hidden || !$('end').hidden || !$('zoom').hidden || asking) return;
+  const k = e.key;
+  if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); if(!e.repeat) $('play').click(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); navGo(A.currentTime + 10); }
+  else if(k === '[' || k === 'PageUp'){ e.preventDefault(); navSlide(-1); }
+  else if(k === ']' || k === 'PageDown'){ e.preventDefault(); navSlide(1); }
+}
+
+/* contents of a finished lesson: one entry for each slide */
+function navTocBuild(){
+  const ol = $('toclist'); ol.textContent = '';
+  navSlides().forEach((s, i) => {
+    const b = el('button', {type:'button', className:'tocgo'}, el('span', {className:'toctm', textContent:`Slide ${i + 1} · ${fmt(s.t)}`}), el('span', {className:'toctx', textContent:s.say}));
+    b.onclick = ev => { navTocShow(false); if(ev.detail) b.blur(); else $('tocbtn').focus(); navGo(s.t); play(); };
+    ol.append(el('li', {}, b));
+  });
+}
+function navTocRefresh(){    // the slide being played, and the slides not listened to yet (limit() is the same as everywhere else)
+  const t = A.currentTime, cap = limit(), L = navSlides(); let now = 0;
+  L.forEach((s, i) => { if(s.t <= t + .02) now = i; });
+  $('toc').classList.toggle('nowords', !words);
+  [...$('toclist').children].forEach((li, i) => {
+    const b = li.firstChild, ahead = L[i].t > cap + .05;
+    li.classList.toggle('now', i === now);
+    if(i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if(b.disabled !== ahead){ b.disabled = ahead; b.title = ahead ? 'You have not listened this far yet.' : ''; }
+  });
+}
+function navTocShow(on){
+  if(on === navOpen) return;
+  navOpen = on; $('toc').hidden = !on; $('tocbtn').setAttribute('aria-expanded', String(on));
+  if(!on) return;
+  if(!$('toclist').children.length) navTocBuild();
+  navTocRefresh();
+  const here = $('toclist').querySelector('.now button:not(:disabled)') || $('toclist').querySelector('button:not(:disabled)');
+  if(here){ here.focus(); here.scrollIntoView({block:'center'}); } else $('tocshut').focus();
+}
+
+/* the top bar: only in the student lessons site (there is a sign-in, and this page carries the list of its subject's lessons) */
+function navFit(){ const h = $('topnav').offsetHeight; if(h) document.body.style.setProperty('--navh', h + 'px'); }
+function navAllow(ids){      // the lesson that opens next checks this list: add what My lessons would add (finished lessons, and the first one not finished), nothing else
+  ME.open = [...(ME.open || []), ...ids];
+  for(const st of [sessionStorage, localStorage]){
+    try{ const raw = st.getItem('sla-student'), me = raw && JSON.parse(raw);
+      if(me && me.code === ME.code){ me.open = [...new Set([...(me.open || []), ...ids])]; st.setItem('sla-student', JSON.stringify(me)); } }catch(e){}
+  }
+}
+function navBarUpdate(){
+  if(!navOrder) return;
+  let got = []; try{ got = JSON.parse(localStorage.getItem('sla-done:' + ME.code)); }catch(e){}
+  const all = new Set([...(ME.done || []), ...(Array.isArray(got) ? got : [])]);          // finished: what the school records and this device say (as on My lessons)
+  const legacy = x => /^Mathematics /.test(x.id) || x.id === 'Chemistry L029';           // old records hold the code only
+  const done = x => all.has(x.id) || (legacy(x) && all.has(x.code)) || (x.id === LESSON_ID && navDone());
+  const first = navOrder.find(x => !done(x));                                            // open: every finished lesson, and the first one not finished
+  const open = x => done(x) || x === first || (ME.open || []).includes(x.id);
+  const at = navOrder.findIndex(x => x.id === LESSON_ID), subject = LESSON_ID.replace(/ \S+$/, '');
+  const side = (a, x, dir) => {
+    const word = dir < 0 ? 'Previous lesson' : 'Next lesson', small = a.querySelector('small');
+    if(x && open(x)){
+      a.setAttribute('href', '../' + x.slug + '/'); a.removeAttribute('aria-disabled'); small.textContent = x.title;
+      a.setAttribute('aria-label', word + ': ' + x.title); a.title = word + ': ' + x.title;
+      return;
+    }
+    const mine = first && first.id === LESSON_ID;
+    const why = !x ? (dir < 0 ? 'First lesson' : 'Last lesson') : mine ? 'Finish this first' : `Finish “${first.title}” first`;
+    const long = !x ? `This is the ${dir < 0 ? 'first' : 'last'} lesson in ${subject}.` : `Finish ${mine ? 'this lesson' : '“' + first.title + '”'} first, to open the ${dir < 0 ? 'previous' : 'next'} lesson.`;
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); small.textContent = why;
+    a.setAttribute('aria-label', word + (x ? ' (locked): ' : ' (not available): ') + long); a.title = long;
+  };
+  side($('navprev'), navOrder[at - 1], -1); side($('navnext'), navOrder[at + 1], 1);
+  navFit();                    // the words under the buttons may take one line or two
+  const need = [navOrder[at - 1], navOrder[at + 1]].filter(x => x && open(x) && !(ME.open || []).includes(x.id)).map(x => x.id);
+  if(need.length) navAllow(need);
+}
+function navBarInit(){
+  const raw = document.getElementById('order');
+  if(typeof ME === 'undefined' || !ME || typeof LESSON_ID === 'undefined' || !raw) return;
+  let list = null; try{ list = JSON.parse(raw.textContent); }catch(e){}
+  if(!Array.isArray(list) || !list.some(x => x.id === LESSON_ID)) return;
+  navOrder = list; $('navwhere').textContent = LESSON_ID;
+  for(const a of [$('navprev'), $('navnext')]) a.addEventListener('click', e => { if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); navNote(a.title); } });
+  document.body.classList.add('hasnav'); $('topnav').hidden = false; navFit();
+  addEventListener('resize', navFit); addEventListener('load', navFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+  if(window.ResizeObserver) new ResizeObserver(navFit).observe($('topnav'));
+  addEventListener('pageshow', e => { if(e.persisted) navBarUpdate(); });
+}
+function navRefresh(){
+  const done = navDone();
+  if(done !== navLast){ navLast = done; $('tocbtn').hidden = !done; if(!done) navTocShow(false); navBarUpdate(); }
+  if(navOpen){ if(!$('start').hidden || !$('end').hidden) navTocShow(false); else navTocRefresh(); }
+}
+$('prevslide').onclick = () => navSlide(-1);
+$('nextslide').onclick = () => navSlide(1);
+$('tocbtn').onclick = () => navTocShow(!navOpen);
+$('tocshut').onclick = e => { navTocShow(false); if(e.detail) $('tocshut').blur(); else $('tocbtn').focus(); };
+$('toc').addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ e.preventDefault(); navTocShow(false); $('tocbtn').focus(); return; }
+  if(!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('tocgo')) return;
+  const all = [...$('toclist').querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if(all[to]){ e.preventDefault(); all[to].focus(); }
+});
+$('bar').addEventListener('click', e => { const b = e.target.closest('button'); if(b && e.detail) b.blur(); });   // after a click with the mouse or a finger, the keys work again
+['timeupdate', 'play', 'pause', 'seeked', 'ended'].forEach(ev => A.addEventListener(ev, navRefresh));
+setInterval(navRefresh, 1000);
+navBarInit(); navRefresh();
 </script>
 </body>
 </html>

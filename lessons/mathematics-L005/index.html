@@ -85,8 +85,63 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
   #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
 @media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
 </style>
+<style>
+/* easy navigation (added): top bar, slide buttons, contents */
+:root{--navh:0px}
+body.hasnav{--navh:55px}
+body.hasnav{padding-top:var(--navh)}
+body.hasnav #app{height:100%;height:calc(100dvh - var(--navh))}
+body.hasnav .sheet,body.hasnav #zoom{top:var(--navh)}
+body.hasnav #shut{top:calc(var(--navh) + 8px)}
+#topnav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--navy);border-bottom:3px solid var(--gold)}
+#navwhere{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#d9ecf9}
+.navbtn{flex:1 1 0;max-width:300px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;border:2px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+#navhome{flex:0 0 auto;min-width:92px}
+.navbtn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.2;color:#d9ecf9}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.navbtn:hover small{color:var(--navy)}
+.navbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);outline:3px solid #fff;outline-offset:2px}
+.navbtn:focus-visible small{color:var(--navy)}
+.navbtn[aria-disabled="true"],.navbtn[aria-disabled="true"]:hover{opacity:.7;border-style:dashed;border-color:rgba(255,255,255,.6);background:transparent;color:#fff;cursor:default}
+.navbtn[aria-disabled="true"] small{color:#fff}
+#navnote{position:fixed;z-index:7;top:calc(var(--navh) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#navnote.on{opacity:1}
+#prevslide,#nextslide,#tocbtn{min-width:44px;min-height:44px}
+.keys{display:none;margin:0;font-size:13px;text-align:center;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:821px){.keys{display:block}}
+#app.asking .keys{display:none}
+#toc{position:fixed;z-index:3;top:var(--navh);right:0;bottom:0;width:min(380px,100%);overflow:auto;padding:0 16px 20px;background:#fff;border-left:6px solid var(--gold);box-shadow:-8px 0 24px rgba(0,35,104,.18)}
+.tochd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;background:#fff}
+.tochd h2{margin:0}
+#tocshut{min-height:44px}
+.tochelp{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#toclist{list-style:none;margin:0;padding:0}
+#toclist li{margin:0 0 6px}
+.tocgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 10px;text-align:left}
+.toctm{font-weight:700;color:var(--navy)}
+.toctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;color:var(--mute)}
+#toclist .now .tocgo{border:2px solid var(--navy);background:#eef1f7}
+#toc.nowords .toctx{display:none}
+#slides{display:contents}
+@media(max-width:600px){#navwhere{display:none}.navbtn{max-width:none;padding:2px 6px;font-size:13px}#navhome{min-width:76px}
+  #slides{display:flex;align-items:center;gap:8px;order:-1;flex:1 1 100%}#slides #track{order:0;flex:1 1 0;min-width:0}}
+@media(max-width:480px){.nt{display:none}}
+@media(prefers-reduced-motion:no-preference){#navnote{transition:opacity .2s}}
+</style>
 </head>
 <body>
+<nav id="topnav" aria-label="Lesson navigation" hidden>
+  <a id="navhome" class="navbtn" href="../../" aria-label="Home: go to My lessons"><span>Home</span><small>My lessons</small></a>
+  <span id="navwhere" aria-hidden="true"></span>
+  <a id="navprev" class="navbtn" role="link" aria-disabled="true"><span>&larr; Previous<span class="nt"> lesson</span></span><small></small></a>
+  <a id="navnext" class="navbtn" role="link" aria-disabled="true"><span>Next<span class="nt"> lesson</span> &rarr;</span><small></small></a>
+</nav>
+<p id="navnote" role="status" aria-live="polite"></p>
+<aside id="toc" aria-labelledby="tochead" hidden>
+  <div class="tochd"><h2 id="tochead">Contents</h2><button id="tocshut" type="button">✕ Close</button></div>
+  <p class="tochelp">Choose a slide to listen to it again.</p>
+  <ol id="toclist"></ol>
+</aside>
 <div id="app">
   <div id="main">
     <div id="view"><img id="slide" alt="Lesson slide"></div>
@@ -95,11 +150,17 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
     <div id="bar">
       <button id="play">▶ Play</button>
       <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
-      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <div id="slides">
+        <button id="prevslide" type="button" title="Previous slide (key [ or Page Up)" aria-label="Previous slide" aria-keyshortcuts="[ PageUp"><span aria-hidden="true">◀</span><span class="nt" aria-hidden="true"> Slide</span></button>
+        <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+        <button id="nextslide" type="button" title="Next slide (key ] or Page Down)" aria-label="Next slide" aria-keyshortcuts="] PageDown"><span class="nt" aria-hidden="true">Slide </span><span aria-hidden="true">▶</span></button>
+      </div>
       <span id="time"></span>
       <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
       <button id="cc">Words: on</button>
+      <button id="tocbtn" type="button" hidden aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
+    <p id="keys" class="keys">Keyboard: ← → go back or forward 10 seconds · [ ] previous or next slide · Space play or pause</p>
     <p class="links"><span>Links:</span><a href="https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/29/" target="_blank" rel="noopener">📖 Textbook: Form One Mathematics, pages 22–23 (number 29 online)</a><a href="https://www.youtube.com/watch?v=Ksu1lo312BM" target="_blank" rel="noopener">▶ Khan Academy: Number sets</a><a href="https://commons.wikimedia.org/wiki/File:Yemi_Alade_performing_for_50,000_fans_in_Benjamin_Mkapa_National_Stadium,_Dar-es-Salaam,_Tanzania.png" target="_blank" rel="noopener">Photo: Benjamin Mkapa Stadium</a><a href="https://commons.wikimedia.org/wiki/Category:Number_lines" target="_blank" rel="noopener">Pictures of number lines</a><a href="https://www.mathsisfun.com/whole-numbers.html" target="_blank" rel="noopener">Math is Fun: whole numbers and integers</a></p>
   </div>
   <aside id="ask" aria-labelledby="qtitle">
@@ -147,6 +208,7 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
 </div></div>
 
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="order">[{"id":"Mathematics BL1","code":"BL1","slug":"mathematics-BL1","title":"Welcome to Form One Maths"},{"id":"Mathematics BL2","code":"BL2","slug":"mathematics-BL2","title":"Get ready for your baseline"},{"id":"Mathematics BL3","code":"BL3","slug":"mathematics-BL3","title":"Learning from mistakes"},{"id":"Mathematics L001","code":"L001","slug":"mathematics-L001","title":"What is Mathematics?"},{"id":"Mathematics L002","code":"L002","slug":"mathematics-L002","title":"Branches of Mathematics"},{"id":"Mathematics L003","code":"L003","slug":"mathematics-L003","title":"Mathematics in other subjects"},{"id":"Mathematics L004","code":"L004","slug":"mathematics-L004","title":"Why Mathematics matters"},{"id":"Mathematics L005","code":"L005","slug":"mathematics-L005","title":"Classes of numbers"},{"id":"Mathematics L006","code":"L006","slug":"mathematics-L006","title":"Integers on a number line"},{"id":"Mathematics L061","code":"L061","slug":"mathematics-L061","title":"The Cartesian plane"}]</script>
 <script type="application/json" id="data">{"duration": 816.33, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 19.75, "k": "s2_0"}, {"t": 28.54, "k": "s3_0"}, {"t": 42.51, "k": "s4_0"}, {"t": 57.11, "k": "s4_1"}, {"t": 63.2, "k": "s4_2"}, {"t": 79.21, "k": "s4_3"}, {"t": 93.54, "k": "s5_0"}, {"t": 102.8, "k": "s5_1"}, {"t": 104.83, "k": "s5_2"}, {"t": 108.0, "k": "s5_3"}, {"t": 109.39, "k": "s5_4"}, {"t": 111.56, "k": "s5_5"}, {"t": 119.39, "k": "s6_0"}, {"t": 154.39, "k": "s6_1"}, {"t": 163.81, "k": "s6_2"}, {"t": 171.34, "k": "s6_3"}, {"t": 181.48, "k": "s7_0"}, {"t": 195.87, "k": "s8_0"}, {"t": 208.16, "k": "s8_1"}, {"t": 212.76, "k": "s8_2"}, {"t": 216.19, "k": "s8_3"}, {"t": 220.09, "k": "s9_0"}, {"t": 226.34, "k": "s9_1"}, {"t": 230.64, "k": "s9_2"}, {"t": 233.33, "k": "s9_3"}, {"t": 235.41, "k": "s9_4"}, {"t": 236.56, "k": "s9_5"}, {"t": 241.31, "k": "s9_6"}, {"t": 250.62, "k": "s10_0"}, {"t": 256.21, "k": "s10_1"}, {"t": 260.7, "k": "s10_2"}, {"t": 264.58, "k": "s10_3"}, {"t": 267.04, "k": "s10_4"}, {"t": 269.47, "k": "s10_5"}, {"t": 271.88, "k": "s10_6"}, {"t": 274.15, "k": "s11_0"}, {"t": 280.82, "k": "s11_1"}, {"t": 284.97, "k": "s11_2"}, {"t": 286.87, "k": "s11_3"}, {"t": 337.66, "k": "s12_0"}, {"t": 348.35, "k": "s12_1"}, {"t": 353.71, "k": "s12_2"}, {"t": 361.57, "k": "s12_3"}, {"t": 365.61, "k": "s13_0"}, {"t": 373.7, "k": "s13_1"}, {"t": 380.35, "k": "s13_2"}, {"t": 387.15, "k": "s13_3"}, {"t": 395.38, "k": "s13_4"}, {"t": 399.66, "k": "s13_5"}, {"t": 404.02, "k": "s14_0"}, {"t": 410.42, "k": "s14_1"}, {"t": 413.08, "k": "s14_2"}, {"t": 417.24, "k": "s14_3"}, {"t": 422.5, "k": "s15_0"}, {"t": 432.09, "k": "s15_1"}, {"t": 437.74, "k": "s15_2"}, {"t": 441.12, "k": "s15_3"}, {"t": 443.55, "k": "s16_0"}, {"t": 456.25, "k": "s16_1"}, {"t": 460.58, "k": "s16_2"}, {"t": 464.38, "k": "s16_3"}, {"t": 474.05, "k": "s17_0"}, {"t": 492.3, "k": "s17_1"}, {"t": 494.53, "k": "s17_2"}, {"t": 497.85, "k": "s17_3"}, {"t": 500.79, "k": "s17_4"}, {"t": 503.46, "k": "s17_5"}, {"t": 507.59, "k": "s18_0"}, {"t": 517.39, "k": "s18_1"}, {"t": 520.82, "k": "s18_2"}, {"t": 574.77, "k": "s19_0"}, {"t": 584.94, "k": "s19_1"}, {"t": 587.6, "k": "s19_2"}, {"t": 590.55, "k": "s19_3"}, {"t": 594.36, "k": "s19_4"}, {"t": 597.99, "k": "s19_5"}, {"t": 610.14, "k": "s20_0"}, {"t": 611.87, "k": "s20_1"}, {"t": 621.58, "k": "s20_2"}, {"t": 627.93, "k": "s20_3"}, {"t": 639.61, "k": "s21_0"}, {"t": 715.98, "k": "s22_0"}, {"t": 781.71, "k": "s23_0"}, {"t": 799.98, "k": "s23_1"}], "captions": [{"t": 0.75, "e": 4.4, "s": "Hello, and welcome to Form One Mathematics."}, {"t": 5.1, "e": 6.8, "s": "I will guide you through this lesson."}, {"t": 7.5, "e": 11.57, "s": "Today we ask: are all numbers the same kind of number?"}, {"t": 12.27, "e": 15.97, "s": "Have your exercise book, a pencil and your textbook ready."}, {"t": 16.67, "e": 19.15, "s": "When the video stops, it is your turn."}, {"t": 20.2, "e": 21.78, "s": "We have five steps:"}, {"t": 22.23, "e": 27.94, "s": "Engage, Explore, Explain, Elaborate and Evaluate."}, {"t": 28.99, "e": 37.89, "s": "By the end, you will know three sets of numbers: natural numbers, whole numbers and integers."}, {"t": 38.59, "e": 41.91, "s": "A set is a collection of things that belong together."}, {"t": 42.96, "e": 46.13, "s": "We count fans with 1, 2, 3."}, {"t": 46.58, "e": 51.7, "s": "Are −7, 28 and 0 the same kind of number?"}, {"t": 52.15, "e": 53.61, "s": "Think for a moment."}, {"t": 57.26, "e": 62.7, "s": "About 50,000 fans filled Benjamin Mkapa Stadium for a concert."}, {"t": 63.35, "e": 67.48, "s": "On Kilimanjaro, a night can be −7 degrees."}, {"t": 67.93, "e": 70.9, "s": "In Dar es Salaam it can be 28 degrees."}, {"t": 71.6, "e": 78.21, "s": "Which of these is a counting number, like 1, 2, 3: −7, 28 or 0?"}, {"t": 79.36, "e": 82.0, "s": "Only 28 is a counting number."}, {"t": 82.45, "e": 92.94, "s": "The number −7 is below zero, and 0 means there is nothing to count, like an empty mobile money account."}, {"t": 93.99, "e": 97.39, "s": "Which number could you use to count the learners in your class?"}, {"t": 97.84, "e": 99.3, "s": "Think for a moment."}, {"t": 102.95, "e": 104.33, "s": "You count one,"}, {"t": 104.98, "e": 107.5, "s": "two,"}, {"t": 108.15, "e": 108.89, "s": "three,"}, {"t": 109.54, "e": 111.06, "s": "and so on."}, {"t": 111.71, "e": 115.9, "s": "We never use 0 or a negative number to count the learners."}, {"t": 116.35, "e": 118.79, "s": "We use a positive counting number."}, {"t": 119.84, "e": 121.49, "s": "Now we Explore."}, {"t": 121.94, "e": 125.32, "s": "Draw three circles, one inside another."}, {"t": 126.02, "e": 132.93, "s": "The middle circle is for natural numbers, the second is for whole numbers, and the big one is for integers."}, {"t": 133.63, "e": 136.91, "s": "A big circle also holds everything inside it."}, {"t": 137.61, "e": 140.05, "s": "Now place these numbers:"}, {"t": 140.5, "e": 146.41, "s": "1, 9, 0, −3, −8, one half, and 2.5."}, {"t": 147.11, "e": 151.69, "s": "Where do 0, −8 and 2.5 go?"}, {"t": 152.14, "e": 153.39, "s": "Choose on your screen."}, {"t": 154.54, "e": 158.19, "s": "The big circle is Z, the integers."}, {"t": 158.64, "e": 163.31, "s": "The negative numbers −8 and −3 go here."}, {"t": 163.96, "e": 167.71, "s": "The second circle is W, the whole numbers."}, {"t": 168.16, "e": 170.84, "s": "0 goes here, but not in the middle."}, {"t": 171.49, "e": 176.88, "s": "The middle circle is N, the counting numbers, such as 1 and 9."}, {"t": 177.33, "e": 180.88, "s": "One half and 2.5 stay outside."}, {"t": 181.93, "e": 185.09, "s": "Under the video there are links to read more."}, {"t": 185.79, "e": 189.0, "s": "Some websites say that 0 can be a natural number."}, {"t": 189.45, "e": 193.25, "s": "In your textbook, natural numbers start at 1."}, {"t": 193.7, "e": 195.27, "s": "Follow your textbook."}, {"t": 196.32, "e": 198.19, "s": "Now we Explain."}, {"t": 198.64, "e": 202.38, "s": "Your textbook calls this the concept of numbers."}, {"t": 202.83, "e": 207.66, "s": "Each set has a letter, and its numbers go inside curly brackets."}, {"t": 208.31, "e": 212.26, "s": "The letter N is for natural numbers."}, {"t": 212.91, "e": 215.69, "s": "The letter W is for whole numbers."}, {"t": 216.34, "e": 219.49, "s": "The letter Z is for integers."}, {"t": 220.54, "e": 221.67, "s": "Key point one."}, {"t": 222.12, "e": 225.84, "s": "Natural numbers are the counting numbers."}, {"t": 226.49, "e": 227.17, "s": "One."}, {"t": 227.62, "e": 230.14, "s": "We never count zero learners."}, {"t": 230.79, "e": 232.83, "s": "Two."}, {"t": 233.48, "e": 234.91, "s": "Three."}, {"t": 235.56, "e": 236.06, "s": "Four."}, {"t": 236.71, "e": 237.37, "s": "Five."}, {"t": 238.07, "e": 240.31, "s": "What is the biggest natural number of all?"}, {"t": 241.46, "e": 243.26, "s": "There is no biggest one."}, {"t": 243.71, "e": 247.69, "s": "You can always add 1, so the list never ends."}, {"t": 248.14, "e": 250.02, "s": "That is what the three dots mean."}, {"t": 251.07, "e": 251.96, "s": "Key point two."}, {"t": 252.41, "e": 255.71, "s": "Whole numbers are the natural numbers plus zero."}, {"t": 256.36, "e": 260.2, "s": "So 0 is whole, but it is not natural."}, {"t": 260.85, "e": 264.08, "s": "Then 1,"}, {"t": 264.73, "e": 266.54, "s": "2,"}, {"t": 267.19, "e": 268.97, "s": "3,"}, {"t": 269.62, "e": 271.38, "s": "4,"}, {"t": 272.03, "e": 273.55, "s": "and so on."}, {"t": 274.6, "e": 276.08, "s": "Key point three."}, {"t": 276.53, "e": 280.32, "s": "Integers are the whole numbers plus the negative numbers."}, {"t": 280.97, "e": 284.47, "s": "On the number line, the negatives are to the left of 0."}, {"t": 285.12, "e": 286.37, "s": "Zero is in the middle."}, {"t": 287.02, "e": 289.26, "s": "The positives are to the right."}, {"t": 289.71, "e": 293.58, "s": "The dots show that integers go on for ever, both ways."}, {"t": 294.28, "e": 298.56, "s": "Your textbook shows that there are even more sets of numbers."}, {"t": 299.26, "e": 304.18, "s": "Open pages 22 and 23, or use the link on your screen."}, {"t": 304.88, "e": 309.76, "s": "On page 22, read the part called Real numbers."}, {"t": 310.21, "e": 314.52, "s": "On page 23, look at Figure 2.1 and the Note."}, {"t": 315.22, "e": 316.61, "s": "Your turn."}, {"t": 317.06, "e": 320.01, "s": "Read the two pages, then answer on your screen."}, {"t": 321.16, "e": 326.39, "s": "Natural numbers, whole numbers and integers are all rational numbers."}, {"t": 327.09, "e": 332.18, "s": "The biggest set is the real numbers, which also holds the irrational numbers."}, {"t": 332.88, "e": 337.06, "s": "And 0 is neither positive nor negative."}, {"t": 338.11, "e": 339.89, "s": "Key point four."}, {"t": 340.34, "e": 345.3, "s": "Our three sets sit one inside another, like bowls in a stack."}, {"t": 345.75, "e": 347.85, "s": "We call them nested sets."}, {"t": 348.5, "e": 349.39, "s": "Take 5."}, {"t": 349.84, "e": 353.21, "s": "It is natural, so it is also whole and an integer."}, {"t": 353.86, "e": 355.67, "s": "Now 0."}, {"t": 356.12, "e": 361.07, "s": "It is not natural, but it is whole and an integer."}, {"t": 361.72, "e": 365.01, "s": "And −2 is only an integer."}, {"t": 366.06, "e": 371.0, "s": "To classify a number means to say which sets it belongs to."}, {"t": 371.45, "e": 373.2, "s": "Use four steps."}, {"t": 373.85, "e": 376.93, "s": "One: is it a counting number?"}, {"t": 377.38, "e": 379.85, "s": "Then it is in N."}, {"t": 380.5, "e": 383.34, "s": "Two: is it 0 or a counting number?"}, {"t": 383.79, "e": 386.65, "s": "Then it is in W."}, {"t": 387.3, "e": 392.76, "s": "Three: is it positive, negative or zero, with no fraction part?"}, {"t": 393.21, "e": 394.88, "s": "Then it is in Z."}, {"t": 395.53, "e": 399.16, "s": "Four: list every set it belongs to."}, {"t": 399.81, "e": 403.42, "s": "Your teacher may mark your work with these codes."}, {"t": 404.47, "e": 406.25, "s": "Now try the four steps."}, {"t": 406.95, "e": 409.42, "s": "List all the sets for −2."}, {"t": 410.57, "e": 412.58, "s": "The answer is Z only."}, {"t": 413.23, "e": 416.74, "s": "It is negative, so it is not a counting number, and it is not 0."}, {"t": 417.39, "e": 421.9, "s": "But it has no fraction part, so it is an integer."}, {"t": 422.95, "e": 424.3, "s": "Now spot the mistake."}, {"t": 425.0, "e": 429.16, "s": "A student says that 0 is a natural number."}, {"t": 429.61, "e": 431.09, "s": "True or false?"}, {"t": 432.24, "e": 433.63, "s": "False."}, {"t": 434.08, "e": 437.24, "s": "Natural numbers start at 1."}, {"t": 437.89, "e": 440.62, "s": "But 0 is a whole number,"}, {"t": 441.27, "e": 442.95, "s": "and 0 is an integer."}, {"t": 444.0, "e": 445.88, "s": "Now an exam question."}, {"t": 446.58, "e": 455.25, "s": "From −4, 0, 3, two and a half, 17 and −1, write the natural numbers, the whole numbers and the integers."}, {"t": 456.4, "e": 460.08, "s": "The natural numbers are 3 and 17."}, {"t": 460.73, "e": 463.88, "s": "The whole numbers are 0, 3 and 17."}, {"t": 464.53, "e": 469.88, "s": "The integers are −4, −1, 0, 3 and 17."}, {"t": 470.33, "e": 473.45, "s": "Two and a half has a fraction part, so it is in none of them."}, {"t": 474.5, "e": 476.28, "s": "Now we Elaborate."}, {"t": 476.73, "e": 480.36, "s": "For each number, name the smallest set that it belongs to."}, {"t": 480.81, "e": 483.29, "s": "That is the innermost circle that holds it."}, {"t": 483.99, "e": 491.3, "s": "Choose the smallest set for 7, 0, −4, 100 and −1."}, {"t": 492.45, "e": 494.03, "s": "For 7, it is N."}, {"t": 494.68, "e": 497.35, "s": "For 0, it is W."}, {"t": 498.0, "e": 500.29, "s": "For −4, it is Z."}, {"t": 500.94, "e": 502.96, "s": "For 100, it is N."}, {"t": 503.61, "e": 506.99, "s": "And for −1, it is Z."}, {"t": 508.04, "e": 509.07, "s": "Now the Switcher."}, {"t": 509.52, "e": 510.81, "s": "Look at the number line."}, {"t": 511.51, "e": 513.96, "s": "Is 2.5 an integer?"}, {"t": 514.41, "e": 516.39, "s": "Prove it, then answer."}, {"t": 517.54, "e": 520.32, "s": "The integers next to it are 2 and 3."}, {"t": 520.97, "e": 524.39, "s": "So 2.5 is not an integer."}, {"t": 524.84, "e": 529.39, "s": "It has a decimal part, and it sits between them."}, {"t": 530.09, "e": 532.37, "s": "Now watch a lesson from Khan Academy."}, {"t": 532.82, "e": 536.43, "s": "The teacher sorts one third, 7 and −15."}, {"t": 537.13, "e": 543.23, "s": "Listen for how he writes 7 as a fraction, and which sets each number belongs to."}, {"t": 543.93, "e": 545.32, "s": "Your turn."}, {"t": 545.77, "e": 549.7, "s": "Watch the video, then answer the questions below it."}, {"t": 550.85, "e": 556.28, "s": "One third is rational, but not natural, whole or an integer."}, {"t": 556.98, "e": 560.04, "s": "He writes 7 as 7 over 1."}, {"t": 560.74, "e": 567.53, "s": "The number −15 is an integer and rational, but not natural or whole."}, {"t": 568.23, "e": 574.17, "s": "Numbers that cannot be written as a fraction of two integers are called irrational."}, {"t": 575.22, "e": 577.8, "s": "Now the Ultimate Assessment Question."}, {"t": 578.25, "e": 580.48, "s": "Work alone, and show every step."}, {"t": 581.18, "e": 584.44, "s": "The codes show what a good answer needs."}, {"t": 585.09, "e": 587.1, "s": "A tick means all correct."}, {"t": 587.75, "e": 590.05, "s": "S means a missed step."}, {"t": 590.7, "e": 593.86, "s": "Z means zero is in the wrong place."}, {"t": 594.51, "e": 597.49, "s": "N means a negative number is in the wrong set."}, {"t": 598.14, "e": 599.96, "s": "R means we teach it again."}, {"t": 600.66, "e": 606.17, "s": "Which of −4, 0, 7, 15 and −1 belong to all three sets?"}, {"t": 606.62, "e": 609.34, "s": "Explain why the others do not."}, {"t": 610.39, "e": 611.37, "s": "Check your answer."}, {"t": 612.02, "e": 616.34, "s": "The numbers 7 and 15 are in all three sets."}, {"t": 616.79, "e": 621.08, "s": "0 is whole and an integer, but not natural."}, {"t": 621.73, "e": 627.43, "s": "The numbers −4 and −1 are only integers,"}, {"t": 628.08, "e": 632.1, "s": "because natural and whole numbers are never negative."}, {"t": 632.8, "e": 635.22, "s": "Which code do you give your own answer?"}, {"t": 636.37, "e": 639.01, "s": "If something is missing, add it now."}, {"t": 640.06, "e": 643.18, "s": "Here are five practice questions."}, {"t": 643.63, "e": 645.33, "s": "Write your answers in your book."}, {"t": 646.03, "e": 647.95, "s": "Do questions one and two."}, {"t": 649.1, "e": 650.24, "s": "One:"}, {"t": 650.69, "e": 652.43, "s": "0, 1, 2 and 3."}, {"t": 652.88, "e": 658.69, "s": "Two: −2, −1, 0 and 1."}, {"t": 659.14, "e": 663.12, "s": "The end numbers, −3 and 2, are not between."}, {"t": 663.82, "e": 665.81, "s": "Now do question three."}, {"t": 666.96, "e": 676.42, "s": "The number 14 is in all three sets, −14 is only in Z, and 0 is in W and Z."}, {"t": 677.12, "e": 686.89, "s": "In question four, 3 and 21 go in the middle, 0 in the second circle, and −7 and −1 in the big circle."}, {"t": 687.59, "e": 689.85, "s": "Now question five."}, {"t": 690.3, "e": 697.98, "s": "Write both as integers, then find the distance from the bottom of the borehole to the top of the tower."}, {"t": 699.13, "e": 706.24, "s": "The bottom of the borehole is at −45 metres, and the top of the tower is at +12 metres."}, {"t": 706.94, "e": 710.64, "s": "Up to the ground is 45 metres, then 12 more."}, {"t": 711.09, "e": 715.38, "s": "45 + 12 = 57 metres."}, {"t": 716.43, "e": 718.55, "s": "Now your exit ticket."}, {"t": 719.0, "e": 722.26, "s": "Do not look back at your notes."}, {"t": 722.96, "e": 725.98, "s": "One: write the first five natural numbers."}, {"t": 726.68, "e": 731.32, "s": "Two: which whole number is not a natural number?"}, {"t": 732.02, "e": 735.31, "s": "Three: classify −6, 0 and 9."}, {"t": 736.01, "e": 739.78, "s": "Four: give a real-life situation for −5."}, {"t": 740.48, "e": 741.06, "s": "Five:"}, {"t": 741.51, "e": 745.94, "s": "Neema says that 0 is a natural number because it is a number."}, {"t": 746.39, "e": 747.87, "s": "Is she right?"}, {"t": 749.02, "e": 750.15, "s": "One:"}, {"t": 750.6, "e": 753.18, "s": "1, 2, 3, 4 and 5."}, {"t": 753.63, "e": 754.3, "s": "Two:"}, {"t": 754.75, "e": 756.01, "s": "0."}, {"t": 756.71, "e": 763.9, "s": "Three: −6 is an integer only, 0 is whole and an integer, and 9 is in all three sets."}, {"t": 764.6, "e": 768.1, "s": "Four: for example, 5 degrees below zero."}, {"t": 768.55, "e": 770.46, "s": "Five: no."}, {"t": 770.91, "e": 773.52, "s": "Natural numbers start from 1."}, {"t": 774.22, "e": 777.2, "s": "With four or five marks, you are ready."}, {"t": 777.65, "e": 781.11, "s": "With fewer, go over the Explain part again."}, {"t": 782.16, "e": 786.27, "s": "For homework, read Concept of numbers on page 7."}, {"t": 786.97, "e": 794.17, "s": "Then, as in Activity 2.1, write five numbers you see at home, and name their sets."}, {"t": 794.87, "e": 797.65, "s": "Are all numbers the same kind of number?"}, {"t": 798.1, "e": 798.98, "s": "Say why."}, {"t": 800.13, "e": 801.72, "s": "No."}, {"t": 802.17, "e": 807.13, "s": "The set N sits inside W, and W sits inside Z."}, {"t": 807.58, "e": 812.78, "s": "Some numbers, such as 2.5, are in none of these three sets."}, {"t": 813.48, "e": 815.33, "s": "Well done, and goodbye."}], "pauses": [{"code": "C1", "t": 78.66, "resume": 79.06}, {"code": "C2", "t": 153.84, "resume": 154.24}, {"code": "C3", "t": 240.76, "resume": 241.16}, {"code": "C4", "t": 320.46, "resume": 320.86}, {"code": "C5", "t": 409.87, "resume": 410.27}, {"code": "C6", "t": 431.54, "resume": 431.94}, {"code": "C7", "t": 455.7, "resume": 456.1}, {"code": "C8", "t": 491.75, "resume": 492.15}, {"code": "C9", "t": 516.84, "resume": 517.24}, {"code": "C10", "t": 550.15, "resume": 550.55}, {"code": "C11", "t": 609.79, "resume": 610.09}, {"code": "C12", "t": 635.67, "resume": 636.07}, {"code": "C13", "t": 648.4, "resume": 648.8}, {"code": "C14", "t": 666.26, "resume": 666.66}, {"code": "C15", "t": 698.43, "resume": 698.83}, {"code": "C16", "t": 748.32, "resume": 748.72}, {"code": "C17", "t": 799.43, "resume": 799.83}], "questions": {"C1": {"title": "Which of −7, 28 and 0 is a counting number?", "fields": [{"label": "", "kind": "choice", "opts": ["28 and 0", "only 28", "all three"], "a": 1}], "hint": "Counting starts at 1 and goes up.", "gate": "check"}, "C2": {"title": "Where do 0, −8 and 2.5 go in the circles?", "fields": [{"label": "0 goes", "kind": "choice", "opts": ["in the middle circle", "in the second circle, but not the middle", "only in the big circle", "outside all the circles"], "a": 1}, {"label": "−8 goes", "kind": "choice", "opts": ["outside all the circles", "in the big circle, but not the second", "in the middle circle", "in the second circle"], "a": 1}, {"label": "2.5 goes", "kind": "choice", "opts": ["in the middle circle", "only in the big circle", "outside all the circles"], "a": 2}], "hint": "The middle circle holds counting numbers. Each bigger circle adds more kinds of number.", "gate": "check"}, "C3": {"title": "What is the biggest natural number?", "fields": [{"label": "", "kind": "choice", "opts": ["100", "1,000,000", "There is no biggest one"], "a": 2}], "hint": "Think of any big number. What happens if you add 1?", "gate": "check"}, "C4": {"title": "Textbook: what do pages 22 and 23 say?", "read": {"book": "Mathematics for Secondary Schools, Form One (Tanzania Institute of Education)", "pages": "22–23", "look": "Read Real numbers on page 22, then look at Figure 2.1 and the Note on page 23.", "link": "https://fliphtml5.com/rwbnv/fxih/Mathematics_for_Secondary_School_Students_Book_Form_One/29/"}, "fields": [{"label": "Natural numbers, whole numbers and integers are all", "kind": "choice", "opts": ["irrational numbers", "rational numbers", "fractions"], "a": 1}, {"label": "In Figure 2.1, the biggest set, which holds all the others, is", "kind": "choice", "opts": ["rational numbers", "integers", "real numbers"], "a": 2}, {"label": "In Figure 2.1, which set is outside the rational numbers?", "kind": "choice", "opts": ["irrational numbers", "whole numbers", "natural numbers"], "a": 0}, {"label": "The Note says that 0 is neither", "kind": "choice", "opts": ["whole nor natural", "positive nor negative", "rational nor real"], "a": 1}], "hint": "Look at the words under Real numbers on page 22, then at the figure and the Note on page 23.", "gate": "check"}, "C5": {"title": "Which sets does −2 belong to?", "fields": [{"label": "", "kind": "choice", "opts": ["N, W and Z", "W and Z only", "Z only"], "a": 2}], "hint": "Is it a counting number? Is it 0? Does it have a fraction part?", "gate": "check"}, "C6": {"title": "“0 is a natural number.” True or false?", "fields": [{"label": "", "kind": "choice", "opts": ["True", "False"], "a": 1}], "hint": "Where does counting start?", "gate": "check"}, "C7": {"title": "From −4, 0, 3, 2½, 17, −1: make three lists", "fields": [{"label": "(a) the natural numbers", "kind": "text", "a": "^(?=.*3)(?=.*17)[^\\d\\-−–½]*\\+?(?:3|17)(?:[^\\d\\-−–½]+\\+?(?:3|17)){1}[^\\d\\-−–½]*$", "eg": "3, 17", "m": "3, 17"}, {"label": "(b) the whole numbers", "kind": "text", "a": "^(?=.*0)(?=.*3)(?=.*17)[^\\d\\-−–½]*\\+?(?:0|3|17)(?:[^\\d\\-−–½]+\\+?(?:0|3|17)){2}[^\\d\\-−–½]*$", "eg": "0, 3, 17", "m": "0, 3, 17"}, {"label": "(c) the integers", "kind": "text", "a": "^(?=.*4)(?=.*[-−–]\\s*1)(?=.*0)(?=.*3)(?=.*17)[^\\d\\-−–½]*(?:[-−–]\\s*[41]|\\+?(?:0|3|17))(?:[^\\d\\-−–½]+(?:[-−–]\\s*[41]|\\+?(?:0|3|17))){4}[^\\d\\-−–½]*$", "eg": "-4, -1, 0, 3, 17", "m": "−4, −1, 0, 3, 17"}], "hint": "Natural numbers start at 1. Whole numbers also have 0. Integers also have the negatives, but no fractions.", "gate": "check"}, "C8": {"title": "What is the smallest set for each card?", "fields": [{"label": "7", "kind": "choice", "opts": ["N", "W", "Z"], "a": 0}, {"label": "0", "kind": "choice", "opts": ["N", "W", "Z"], "a": 1}, {"label": "−4", "kind": "choice", "opts": ["N", "W", "Z"], "a": 2}, {"label": "100", "kind": "choice", "opts": ["N", "W", "Z"], "a": 0}, {"label": "−1", "kind": "choice", "opts": ["N", "W", "Z"], "a": 2}], "hint": "Try N first. If it does not fit, try W, then Z.", "gate": "check"}, "C9": {"title": "Is 2.5 an integer?", "fields": [{"label": "", "kind": "choice", "opts": ["Yes", "No"], "a": 1}, {"label": "How do you know?", "kind": "text", "m": "An integer has no fraction or decimal part. 2.5 lies between the integers 2 and 3."}], "hint": "Find the integers just before and just after 2.5.", "gate": "check"}, "C10": {"title": "Video: what are 1/3, 7 and −15?", "watch": {"youtube": "Ksu1lo312BM", "start": 0, "end": 316, "title": "Khan Academy: Number sets"}, "fields": [{"label": "One third is", "kind": "choice", "opts": ["a whole number", "an integer", "rational, but not an integer"], "a": 2}, {"label": "To show that 7 is rational, the teacher writes it as", "kind": "choice", "opts": ["7 + 0", "7 over 1", "7 × 7"], "a": 1}, {"label": "The number −15 is", "kind": "choice", "opts": ["an integer, but not a whole number", "a whole number and an integer", "a natural number"], "a": 0}, {"label": "A number that cannot be written as a fraction of two integers is called", "kind": "text", "a": "^\\s*(an?\\s+)?ir{1,2}ational(\\s+numbers?)?\\s*\\.?\\s*$", "eg": "irrational", "m": "an irrational number"}], "hint": "Watch again from where the teacher starts sorting the numbers, at about 2 minutes 40 seconds.", "gate": "check"}, "C11": {"title": "The big question (UAQ): all three sets", "fields": [{"label": "Which of −4, 0, 7, 15, −1 are in all three sets?", "kind": "text", "a": "^[^\\d\\-−–]*(7[^\\d\\-−–]+15|15[^\\d\\-−–]+7)[^\\d\\-−–]*$", "eg": "7, 15", "m": "7 and 15"}, {"label": "Why are the others not in all three?", "kind": "text", "m": "0 is a whole number and an integer, but not a natural number. −4 and −1 are only integers, because natural and whole numbers are never negative."}], "uaq": true, "gate": "any", "hint": ""}, "C12": {"title": "Mark your own answer to the big question", "fields": [{"label": "Which code do you give yourself?", "kind": "choice", "opts": ["✔ all correct", "S step missed", "Z zero misplaced", "N negative in the wrong set", "R teach me again"]}], "gate": "any", "hint": ""}, "C13": {"title": "Practice 1 and 2: list the numbers", "fields": [{"label": "1. The whole numbers less than 4", "kind": "text", "a": "^(?=.*0)(?=.*1)(?=.*2)(?=.*3)[^\\d\\-−–]*\\+?[0-3](?:[^\\d\\-−–]+\\+?[0-3]){3}[^\\d\\-−–]*$", "eg": "0, 1, 2, 3", "m": "0, 1, 2, 3"}, {"label": "2. The integers between −3 and 2", "kind": "text", "a": "^(?=.*[-−–]\\s*2)(?=.*[-−–]\\s*1)(?=.*0)(?=.*(?:^|[^\\-−–\\s])\\s*\\+?1)[^\\d\\-−–]*(?:[-−–]\\s*[12]|\\+?[01])(?:[^\\d\\-−–]+(?:[-−–]\\s*[12]|\\+?[01])){3}[^\\d\\-−–]*$", "eg": "-2, -1, 0, 1", "m": "−2, −1, 0, 1"}], "hint": "Less than 4 does not include 4. Between −3 and 2 does not include −3 or 2.", "gate": "check"}, "C14": {"title": "Practice 3: classify 14, −14 and 0", "fields": [{"label": "14 is in", "kind": "choice", "opts": ["N, W and Z", "N only", "Z only"], "a": 0}, {"label": "−14 is in", "kind": "choice", "opts": ["W and Z", "Z only", "N, W and Z"], "a": 1}, {"label": "0 is in", "kind": "choice", "opts": ["N, W and Z", "Z only", "W and Z"], "a": 2}], "hint": "Check each number: is it a counting number, is it 0, or is it negative?", "gate": "check"}, "C15": {"title": "Practice 5: the borehole and the water tower", "fields": [{"label": "The bottom of the borehole, as an integer", "kind": "text", "a": "^\\s*[-−–]\\s*45\\s*(m|metres?|meters?)?\\s*\\.?\\s*$", "eg": "-45", "m": "−45"}, {"label": "The top of the tower, as an integer", "kind": "text", "a": "^\\s*\\+?\\s*12\\s*(m|metres?|meters?)?\\s*\\.?\\s*$", "eg": "12", "m": "+12"}, {"label": "The distance from the bottom to the top, in metres", "kind": "text", "a": "^\\s*\\+?\\s*57\\s*(m|metres?|meters?)?\\s*\\.?\\s*$", "eg": "57", "m": "57 m, because 45 + 12 = 57"}], "hint": "Go from the bottom up to the ground, then from the ground up to the top.", "gate": "check"}, "C16": {"title": "Exit ticket", "fields": [{"label": "1. Write the first five natural numbers", "kind": "text", "a": "^\\D*1\\D+2\\D+3\\D+4\\D+5\\D*$", "eg": "1, 2, 3, 4, 5", "m": "1, 2, 3, 4, 5"}, {"label": "2. Which whole number is not a natural number?", "kind": "text", "a": "^\\s*(0|zero)\\s*\\.?\\s*$", "eg": "0", "m": "0"}, {"label": "3. Classify −6, 0 and 9", "kind": "choice", "opts": ["−6: W and Z; 0: N, W and Z; 9: N only", "−6: Z only; 0: N, W and Z; 9: N, W and Z", "−6: Z only; 0: W and Z; 9: N, W and Z"], "a": 2}, {"label": "4. Give a real-life situation for −5", "kind": "text", "m": "For example: 5 degrees below zero, owing 5 shillings, or 5 m below sea level."}, {"label": "5. Neema: “0 is a natural number because it is a number.” Is she right?", "kind": "choice", "opts": ["Yes, every number is a natural number", "No, natural numbers are counting numbers starting from 1", "No, because 0 is not a number"], "a": 1}], "exit": true, "gate": "any", "hint": ""}, "C17": {"title": "Are all numbers the same kind of number?", "fields": [{"label": "My answer", "kind": "text", "m": "No. Natural numbers are inside the whole numbers, which are inside the integers. Some numbers, such as 2.5, are in none of these three sets."}], "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s5_2": "shots/s5_2.webp", "s5_3": "shots/s5_3.webp", "s5_4": "shots/s5_4.webp", "s5_5": "shots/s5_5.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s6_3": "shots/s6_3.webp", "s7_0": "shots/s7_0.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s9_6": "shots/s9_6.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s10_4": "shots/s10_4.webp", "s10_5": "shots/s10_5.webp", "s10_6": "shots/s10_6.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s13_5": "shots/s13_5.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp", "s17_0": "shots/s17_0.webp", "s17_1": "shots/s17_1.webp", "s17_2": "shots/s17_2.webp", "s17_3": "shots/s17_3.webp", "s17_4": "shots/s17_4.webp", "s17_5": "shots/s17_5.webp", "s18_0": "shots/s18_0.webp", "s18_1": "shots/s18_1.webp", "s18_2": "shots/s18_2.webp", "s19_0": "shots/s19_0.webp", "s19_1": "shots/s19_1.webp", "s19_2": "shots/s19_2.webp", "s19_3": "shots/s19_3.webp", "s19_4": "shots/s19_4.webp", "s19_5": "shots/s19_5.webp", "s20_0": "shots/s20_0.webp", "s20_1": "shots/s20_1.webp", "s20_2": "shots/s20_2.webp", "s20_3": "shots/s20_3.webp", "s21_0": "shots/s21_0.webp", "s22_0": "shots/s22_0.webp", "s23_0": "shots/s23_0.webp", "s23_1": "shots/s23_1.webp"}, "audio": "audio.m4a"}</script>
 <script>
 "use strict";
@@ -348,10 +410,7 @@ $('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.t
 $('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
 $('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
 $('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
-document.addEventListener('keydown', e => {
-  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
-  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
-});
+document.addEventListener('keydown', navKey);   // the keys: see "easy navigation" at the end of this script
 
 /* ---------- start, end, saving answers ---------- */
 function report(){
@@ -511,6 +570,153 @@ $('mins').textContent = Math.round(D.duration/60);
 $('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
 fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
   .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+/* ---------- easy navigation (added): top bar, slide buttons, keys, contents of a finished lesson ---------- */
+const navDone = () => P.length > 0 && P.every(p => S.ans[p.code]);      // every question answered: the lesson is finished
+let navTimer = 0, navLast = null, navOrder = null, navSl = null, navOpen = false;
+function navNote(text){      // a short message, also read out by screen readers
+  const n = $('navnote'); n.textContent = text; n.classList.add('on');
+  clearTimeout(navTimer); navTimer = setTimeout(() => { n.classList.remove('on'); n.textContent = ''; }, 4500);
+}
+function navStop(){          // why going forward stops here (the page's own limit(): not past what was heard, and not past a question not answered yet)
+  const g = nextGate();
+  return g && g.t <= S.far + .05 ? (asking ? 'Answer the question to go on.' : 'Answer the next question to go on.') : !g && S.far >= D.duration - .05 ? 'This is the end of the lesson.' : 'You can only go forward as far as you have listened.';
+}
+function navGo(to){          // the same limit as the progress bar: seek() never goes past limit(), so a question stop cannot be skipped
+  const was = !A.paused, cap = limit(), again = typeof redo === 'undefined' ? null : redo;                                   // older lessons have no "listen to this part again"
+  if(again && to > again.reach + 1.5){ navNote('Please listen to this part again first.'); to = Math.min(to, again.reach); }   // the page's own rule: a part to listen to again cannot be skipped
+  else if(to > cap + .05){ navNote(navStop()); if(cap <= A.currentTime + .3) return; }                                      // already as far as allowed: nothing to move
+  if(asking && to > A.currentTime) return;                                                                                 // a question is open: going forward leaves it open
+  seek(to); if(was) play();
+}
+function navSlides(){        // one entry for each slide, from the lesson's own list of pictures (D.events): a picture and the steps that build it up are one slide
+  if(navSl) return navSl;
+  const seen = {}; navSl = [];
+  for(const e of D.events){
+    const id = (/^s(\d+)_/.exec(e.k) || [e.k, e.k])[1];
+    if(seen[id]) continue; seen[id] = 1;
+    const c = D.captions.find(x => x.e > e.t - .05);
+    navSl.push({t: e.t, say: c ? c.s : ''});
+  }
+  return navSl;
+}
+function navSlide(dir){      // the previous or next slide; "previous" first goes back to the start of the slide being played
+  const L = navSlides(), t = A.currentTime; let i = 0;
+  while(i + 1 < L.length && L[i + 1].t <= t + .02) i++;
+  if(dir < 0) return navGo(t - L[i].t > 2 ? L[i].t : i ? L[i - 1].t : 0);
+  if(i + 1 >= L.length) return navNote('This is the last slide.');
+  navGo(L[i + 1].t);
+}
+function navKey(e){          // never while typing, or with focus on a button, link, list or the answer controls, or while a question is open
+  if(e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey !== e.altKey) return;      // a lone Ctrl, Alt or Cmd is the browser's own shortcut (Ctrl and Alt together is AltGr, which some keyboards use for [ and ])
+  const t = e.target;
+  if((t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select,button,a,summary')))) || !$('start').hidden || !$('end').hidden || !$('zoom').hidden || asking) return;
+  const k = e.key;
+  if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); if(!e.repeat) $('play').click(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); navGo(A.currentTime + 10); }
+  else if(k === '[' || k === 'PageUp'){ e.preventDefault(); navSlide(-1); }
+  else if(k === ']' || k === 'PageDown'){ e.preventDefault(); navSlide(1); }
+}
+
+/* contents of a finished lesson: one entry for each slide */
+function navTocBuild(){
+  const ol = $('toclist'); ol.textContent = '';
+  navSlides().forEach((s, i) => {
+    const b = el('button', {type:'button', className:'tocgo'}, el('span', {className:'toctm', textContent:`Slide ${i + 1} · ${fmt(s.t)}`}), el('span', {className:'toctx', textContent:s.say}));
+    b.onclick = ev => { navTocShow(false); if(ev.detail) b.blur(); else $('tocbtn').focus(); navGo(s.t); play(); };
+    ol.append(el('li', {}, b));
+  });
+}
+function navTocRefresh(){    // the slide being played, and the slides not listened to yet (limit() is the same as everywhere else)
+  const t = A.currentTime, cap = limit(), L = navSlides(); let now = 0;
+  L.forEach((s, i) => { if(s.t <= t + .02) now = i; });
+  $('toc').classList.toggle('nowords', !words);
+  [...$('toclist').children].forEach((li, i) => {
+    const b = li.firstChild, ahead = L[i].t > cap + .05;
+    li.classList.toggle('now', i === now);
+    if(i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if(b.disabled !== ahead){ b.disabled = ahead; b.title = ahead ? 'You have not listened this far yet.' : ''; }
+  });
+}
+function navTocShow(on){
+  if(on === navOpen) return;
+  navOpen = on; $('toc').hidden = !on; $('tocbtn').setAttribute('aria-expanded', String(on));
+  if(!on) return;
+  if(!$('toclist').children.length) navTocBuild();
+  navTocRefresh();
+  const here = $('toclist').querySelector('.now button:not(:disabled)') || $('toclist').querySelector('button:not(:disabled)');
+  if(here){ here.focus(); here.scrollIntoView({block:'center'}); } else $('tocshut').focus();
+}
+
+/* the top bar: only in the student lessons site (there is a sign-in, and this page carries the list of its subject's lessons) */
+function navFit(){ const h = $('topnav').offsetHeight; if(h) document.body.style.setProperty('--navh', h + 'px'); }
+function navAllow(ids){      // the lesson that opens next checks this list: add what My lessons would add (finished lessons, and the first one not finished), nothing else
+  ME.open = [...(ME.open || []), ...ids];
+  for(const st of [sessionStorage, localStorage]){
+    try{ const raw = st.getItem('sla-student'), me = raw && JSON.parse(raw);
+      if(me && me.code === ME.code){ me.open = [...new Set([...(me.open || []), ...ids])]; st.setItem('sla-student', JSON.stringify(me)); } }catch(e){}
+  }
+}
+function navBarUpdate(){
+  if(!navOrder) return;
+  let got = []; try{ got = JSON.parse(localStorage.getItem('sla-done:' + ME.code)); }catch(e){}
+  const all = new Set([...(ME.done || []), ...(Array.isArray(got) ? got : [])]);          // finished: what the school records and this device say (as on My lessons)
+  const legacy = x => /^Mathematics /.test(x.id) || x.id === 'Chemistry L029';           // old records hold the code only
+  const done = x => all.has(x.id) || (legacy(x) && all.has(x.code)) || (x.id === LESSON_ID && navDone());
+  const first = navOrder.find(x => !done(x));                                            // open: every finished lesson, and the first one not finished
+  const open = x => done(x) || x === first || (ME.open || []).includes(x.id);
+  const at = navOrder.findIndex(x => x.id === LESSON_ID), subject = LESSON_ID.replace(/ \S+$/, '');
+  const side = (a, x, dir) => {
+    const word = dir < 0 ? 'Previous lesson' : 'Next lesson', small = a.querySelector('small');
+    if(x && open(x)){
+      a.setAttribute('href', '../' + x.slug + '/'); a.removeAttribute('aria-disabled'); small.textContent = x.title;
+      a.setAttribute('aria-label', word + ': ' + x.title); a.title = word + ': ' + x.title;
+      return;
+    }
+    const mine = first && first.id === LESSON_ID;
+    const why = !x ? (dir < 0 ? 'First lesson' : 'Last lesson') : mine ? 'Finish this first' : `Finish “${first.title}” first`;
+    const long = !x ? `This is the ${dir < 0 ? 'first' : 'last'} lesson in ${subject}.` : `Finish ${mine ? 'this lesson' : '“' + first.title + '”'} first, to open the ${dir < 0 ? 'previous' : 'next'} lesson.`;
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); small.textContent = why;
+    a.setAttribute('aria-label', word + (x ? ' (locked): ' : ' (not available): ') + long); a.title = long;
+  };
+  side($('navprev'), navOrder[at - 1], -1); side($('navnext'), navOrder[at + 1], 1);
+  navFit();                    // the words under the buttons may take one line or two
+  const need = [navOrder[at - 1], navOrder[at + 1]].filter(x => x && open(x) && !(ME.open || []).includes(x.id)).map(x => x.id);
+  if(need.length) navAllow(need);
+}
+function navBarInit(){
+  const raw = document.getElementById('order');
+  if(typeof ME === 'undefined' || !ME || typeof LESSON_ID === 'undefined' || !raw) return;
+  let list = null; try{ list = JSON.parse(raw.textContent); }catch(e){}
+  if(!Array.isArray(list) || !list.some(x => x.id === LESSON_ID)) return;
+  navOrder = list; $('navwhere').textContent = LESSON_ID;
+  for(const a of [$('navprev'), $('navnext')]) a.addEventListener('click', e => { if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); navNote(a.title); } });
+  document.body.classList.add('hasnav'); $('topnav').hidden = false; navFit();
+  addEventListener('resize', navFit); addEventListener('load', navFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+  if(window.ResizeObserver) new ResizeObserver(navFit).observe($('topnav'));
+  addEventListener('pageshow', e => { if(e.persisted) navBarUpdate(); });
+}
+function navRefresh(){
+  const done = navDone();
+  if(done !== navLast){ navLast = done; $('tocbtn').hidden = !done; if(!done) navTocShow(false); navBarUpdate(); }
+  if(navOpen){ if(!$('start').hidden || !$('end').hidden) navTocShow(false); else navTocRefresh(); }
+}
+$('prevslide').onclick = () => navSlide(-1);
+$('nextslide').onclick = () => navSlide(1);
+$('tocbtn').onclick = () => navTocShow(!navOpen);
+$('tocshut').onclick = e => { navTocShow(false); if(e.detail) $('tocshut').blur(); else $('tocbtn').focus(); };
+$('toc').addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ e.preventDefault(); navTocShow(false); $('tocbtn').focus(); return; }
+  if(!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('tocgo')) return;
+  const all = [...$('toclist').querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if(all[to]){ e.preventDefault(); all[to].focus(); }
+});
+$('bar').addEventListener('click', e => { const b = e.target.closest('button'); if(b && e.detail) b.blur(); });   // after a click with the mouse or a finger, the keys work again
+['timeupdate', 'play', 'pause', 'seeked', 'ended'].forEach(ev => A.addEventListener(ev, navRefresh));
+setInterval(navRefresh, 1000);
+navBarInit(); navRefresh();
 </script>
 </body>
 </html>

@@ -85,8 +85,63 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
   #track{order:-1;flex:1 1 100%}.dot{top:5px;width:6px;height:6px;margin-left:-3px}}
 @media(max-width:820px){#app.asking .links,#app.asking #main .tip{display:none}}
 </style>
+<style>
+/* easy navigation (added): top bar, slide buttons, contents */
+:root{--navh:0px}
+body.hasnav{--navh:55px}
+body.hasnav{padding-top:var(--navh)}
+body.hasnav #app{height:100%;height:calc(100dvh - var(--navh))}
+body.hasnav .sheet,body.hasnav #zoom{top:var(--navh)}
+body.hasnav #shut{top:calc(var(--navh) + 8px)}
+#topnav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--navy);border-bottom:3px solid var(--gold)}
+#navwhere{flex:1 1 0;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#d9ecf9}
+.navbtn{flex:1 1 0;max-width:300px;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;border:2px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+#navhome{flex:0 0 auto;min-width:92px}
+.navbtn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;overflow-wrap:anywhere;font-size:11px;font-weight:600;line-height:1.2;color:#d9ecf9}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.navbtn:hover small{color:var(--navy)}
+.navbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy);outline:3px solid #fff;outline-offset:2px}
+.navbtn:focus-visible small{color:var(--navy)}
+.navbtn[aria-disabled="true"],.navbtn[aria-disabled="true"]:hover{opacity:.7;border-style:dashed;border-color:rgba(255,255,255,.6);background:transparent;color:#fff;cursor:default}
+.navbtn[aria-disabled="true"] small{color:#fff}
+#navnote{position:fixed;z-index:7;top:calc(var(--navh) + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);margin:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#navnote.on{opacity:1}
+#prevslide,#nextslide,#tocbtn{min-width:44px;min-height:44px}
+.keys{display:none;margin:0;font-size:13px;text-align:center;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:821px){.keys{display:block}}
+#app.asking .keys{display:none}
+#toc{position:fixed;z-index:3;top:var(--navh);right:0;bottom:0;width:min(380px,100%);overflow:auto;padding:0 16px 20px;background:#fff;border-left:6px solid var(--gold);box-shadow:-8px 0 24px rgba(0,35,104,.18)}
+.tochd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;background:#fff}
+.tochd h2{margin:0}
+#tocshut{min-height:44px}
+.tochelp{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#toclist{list-style:none;margin:0;padding:0}
+#toclist li{margin:0 0 6px}
+.tocgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 10px;text-align:left}
+.toctm{font-weight:700;color:var(--navy)}
+.toctx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;color:var(--mute)}
+#toclist .now .tocgo{border:2px solid var(--navy);background:#eef1f7}
+#toc.nowords .toctx{display:none}
+#slides{display:contents}
+@media(max-width:600px){#navwhere{display:none}.navbtn{max-width:none;padding:2px 6px;font-size:13px}#navhome{min-width:76px}
+  #slides{display:flex;align-items:center;gap:8px;order:-1;flex:1 1 100%}#slides #track{order:0;flex:1 1 0;min-width:0}}
+@media(max-width:480px){.nt{display:none}}
+@media(prefers-reduced-motion:no-preference){#navnote{transition:opacity .2s}}
+</style>
 </head>
 <body>
+<nav id="topnav" aria-label="Lesson navigation" hidden>
+  <a id="navhome" class="navbtn" href="../../" aria-label="Home: go to My lessons"><span>Home</span><small>My lessons</small></a>
+  <span id="navwhere" aria-hidden="true"></span>
+  <a id="navprev" class="navbtn" role="link" aria-disabled="true"><span>&larr; Previous<span class="nt"> lesson</span></span><small></small></a>
+  <a id="navnext" class="navbtn" role="link" aria-disabled="true"><span>Next<span class="nt"> lesson</span> &rarr;</span><small></small></a>
+</nav>
+<p id="navnote" role="status" aria-live="polite"></p>
+<aside id="toc" aria-labelledby="tochead" hidden>
+  <div class="tochd"><h2 id="tochead">Contents</h2><button id="tocshut" type="button">✕ Close</button></div>
+  <p class="tochelp">Choose a slide to listen to it again.</p>
+  <ol id="toclist"></ol>
+</aside>
 <div id="app">
   <div id="main">
     <div id="view"><img id="slide" alt="Lesson slide"></div>
@@ -95,11 +150,17 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
     <div id="bar">
       <button id="play">▶ Play</button>
       <button id="back" title="Go back 10 seconds">⟲ 10 s</button>
-      <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+      <div id="slides">
+        <button id="prevslide" type="button" title="Previous slide (key [ or Page Up)" aria-label="Previous slide" aria-keyshortcuts="[ PageUp"><span aria-hidden="true">◀</span><span class="nt" aria-hidden="true"> Slide</span></button>
+        <div id="track" role="slider" aria-label="Lesson progress" tabindex="0"><div id="reach"></div><div id="done"></div></div>
+        <button id="nextslide" type="button" title="Next slide (key ] or Page Down)" aria-label="Next slide" aria-keyshortcuts="] PageDown"><span class="nt" aria-hidden="true">Slide </span><span aria-hidden="true">▶</span></button>
+      </div>
       <span id="time"></span>
       <select id="speed" aria-label="Speed"><option value="0.85">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select>
       <button id="cc">Words: on</button>
+      <button id="tocbtn" type="button" hidden aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
+    <p id="keys" class="keys">Keyboard: ← → go back or forward 10 seconds · [ ] previous or next slide · Space play or pause</p>
   </div>
   <aside id="ask" aria-labelledby="qtitle">
     <div class="kicker">Your turn</div>
@@ -146,6 +207,7 @@ html,body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial
 </div></div>
 
 <audio id="audio" preload="auto"></audio>
+<script type="application/json" id="order">[{"id":"English BL1","code":"BL1","slug":"english-BL1","title":"Welcome to Form One English"},{"id":"English BL2","code":"BL2","slug":"english-BL2","title":"Get ready for your baseline"},{"id":"English BL3","code":"BL3","slug":"english-BL3","title":"Learning from my mistakes"},{"id":"English L001","code":"L001","slug":"english-L001","title":"ICT tools around us"},{"id":"English L002","code":"L002","slug":"english-L002","title":"Reading the ICT poem"},{"id":"English L003","code":"L003","slug":"english-L003","title":"How information saved Lwaga"},{"id":"English L004","code":"L004","slug":"english-L004","title":"Browsers and search engines"},{"id":"English L005","code":"L005","slug":"english-L005","title":"Five common web browsers"},{"id":"English L006","code":"L006","slug":"english-L006","title":"Four types of search engines"}]</script>
 <script type="application/json" id="data">{"duration": 686.57, "events": [{"t": 0.0, "k": "s1_0"}, {"t": 27.72, "k": "s2_0"}, {"t": 51.78, "k": "s3_0"}, {"t": 75.67, "k": "s4_0"}, {"t": 98.08, "k": "s4_1"}, {"t": 100.99, "k": "s4_2"}, {"t": 103.93, "k": "s4_3"}, {"t": 108.07, "k": "s5_0"}, {"t": 130.84, "k": "s5_1"}, {"t": 135.33, "k": "s6_0"}, {"t": 154.08, "k": "s6_1"}, {"t": 160.33, "k": "s6_2"}, {"t": 179.76, "k": "s7_0"}, {"t": 195.34, "k": "s7_1"}, {"t": 198.52, "k": "s7_2"}, {"t": 201.21, "k": "s7_3"}, {"t": 205.09, "k": "s7_4"}, {"t": 208.0, "k": "s7_5"}, {"t": 216.48, "k": "s8_0"}, {"t": 221.43, "k": "s8_1"}, {"t": 235.82, "k": "s8_2"}, {"t": 252.58, "k": "s8_3"}, {"t": 263.76, "k": "s8_4"}, {"t": 272.5, "k": "s8_5"}, {"t": 280.65, "k": "s9_0"}, {"t": 314.72, "k": "s9_1"}, {"t": 317.38, "k": "s9_2"}, {"t": 320.35, "k": "s9_3"}, {"t": 323.48, "k": "s9_4"}, {"t": 342.16, "k": "s9_5"}, {"t": 350.64, "k": "s10_0"}, {"t": 376.54, "k": "s10_1"}, {"t": 381.13, "k": "s10_2"}, {"t": 386.8, "k": "s10_3"}, {"t": 393.42, "k": "s11_0"}, {"t": 401.02, "k": "s11_1"}, {"t": 403.81, "k": "s11_2"}, {"t": 411.47, "k": "s11_3"}, {"t": 413.97, "k": "s11_4"}, {"t": 418.52, "k": "s11_5"}, {"t": 429.91, "k": "s12_0"}, {"t": 461.78, "k": "s12_1"}, {"t": 464.36, "k": "s12_2"}, {"t": 467.26, "k": "s12_3"}, {"t": 469.61, "k": "s12_4"}, {"t": 479.55, "k": "s13_0"}, {"t": 497.0, "k": "s13_1"}, {"t": 500.72, "k": "s13_2"}, {"t": 505.88, "k": "s13_3"}, {"t": 509.65, "k": "s13_4"}, {"t": 514.24, "k": "s13_5"}, {"t": 519.18, "k": "s13_6"}, {"t": 526.43, "k": "s13_7"}, {"t": 532.84, "k": "s14_0"}, {"t": 553.77, "k": "s14_1"}, {"t": 559.19, "k": "s14_2"}, {"t": 565.03, "k": "s14_3"}, {"t": 570.45, "k": "s14_4"}, {"t": 587.67, "k": "s15_0"}, {"t": 592.29, "k": "s15_1"}, {"t": 601.04, "k": "s15_2"}, {"t": 606.74, "k": "s15_3"}, {"t": 633.32, "k": "s16_0"}, {"t": 638.88, "k": "s16_1"}, {"t": 647.82, "k": "s16_2"}, {"t": 651.83, "k": "s16_3"}], "captions": [{"t": 0.75, "e": 4.25, "s": "Hello, and welcome to Form One English."}, {"t": 4.95, "e": 6.91, "s": "I will guide you through this lesson."}, {"t": 7.61, "e": 10.19, "s": "Soon you will sit your baseline check."}, {"t": 10.64, "e": 12.8, "s": "You do it in class, on paper."}, {"t": 13.5, "e": 15.71, "s": "This short lesson helps you to get ready."}, {"t": 16.16, "e": 19.27, "s": "It does not show you any question from the test."}, {"t": 19.97, "e": 23.12, "s": "You only need your exercise book and a pen or pencil."}, {"t": 23.82, "e": 25.74, "s": "When the video stops, it is your turn."}, {"t": 26.19, "e": 27.12, "s": "Let’s begin."}, {"t": 28.17, "e": 29.52, "s": "Here is the plan."}, {"t": 29.97, "e": 32.93, "s": "First, you hear what a baseline check is for."}, {"t": 33.38, "e": 39.02, "s": "Then you learn how the paper begins, how it is set out, and four steps for every question."}, {"t": 39.72, "e": 45.5, "s": "You also learn how the test time works, and at the end you say how you feel about each skill."}, {"t": 46.2, "e": 48.24, "s": "Keep one question in mind."}, {"t": 48.69, "e": 51.18, "s": "What can I already do in English?"}, {"t": 52.23, "e": 55.41, "s": "The baseline is not graded for reports."}, {"t": 55.86, "e": 60.76, "s": "It shows what you already know, so that lessons can start in the right place."}, {"t": 61.46, "e": 68.29, "s": "On the day, you read all the questions first, and you try every item, even when you are unsure."}, {"t": 68.99, "e": 75.07, "s": "You will also see how to write a good paragraph, and how to keep to the time."}, {"t": 76.12, "e": 78.21, "s": "In class you will do a baseline check."}, {"t": 78.66, "e": 82.43, "s": "In Kiswahili, baseline is kipimo cha awali."}, {"t": 82.88, "e": 86.15, "s": "It is not a test for marks or for your report."}, {"t": 86.85, "e": 89.37, "s": "What do you think your teacher will use it for?"}, {"t": 89.82, "e": 91.1, "s": "Think for a moment."}, {"t": 94.8, "e": 97.08, "s": "What is a baseline check used for?"}, {"t": 98.23, "e": 100.49, "s": "A baseline check is a map."}, {"t": 101.14, "e": 103.43, "s": "It shows where each of you is now."}, {"t": 104.08, "e": 107.47, "s": "So your teacher can plan the right lessons for you."}, {"t": 108.52, "e": 111.27, "s": "Here is a sentence to remember on the day:"}, {"t": 111.72, "e": 115.05, "s": "I try every question; I show what I know."}, {"t": 115.75, "e": 118.7, "s": "Now say it aloud, twice."}, {"t": 124.4, "e": 130.34, "s": "Give yourself a thumbs up if you understand that this check is a map, not a report mark."}, {"t": 130.99, "e": 132.5, "s": "Thumbs up, I hope."}, {"t": 132.95, "e": 134.73, "s": "This check is a map."}, {"t": 135.78, "e": 139.01, "s": "In class, your paper is given out face down."}, {"t": 139.46, "e": 140.97, "s": "Do not turn it over yet."}, {"t": 141.42, "e": 143.25, "s": "What do you do first?"}, {"t": 143.7, "e": 144.98, "s": "Think for a moment."}, {"t": 148.68, "e": 150.8, "s": "The paper is face down on your desk."}, {"t": 151.25, "e": 153.08, "s": "What do you do first?"}, {"t": 154.23, "e": 157.28, "s": "First, write your name at the top."}, {"t": 157.73, "e": 159.83, "s": "Then turn the paper over."}, {"t": 160.48, "e": 163.64, "s": "Next, read the instructions on the front page."}, {"t": 164.09, "e": 165.6, "s": "Answer all sections."}, {"t": 166.05, "e": 169.67, "s": "In Section A your teacher reads a story twice."}, {"t": 175.12, "e": 177.57, "s": "Then do B, C and D."}, {"t": 178.02, "e": 179.16, "s": "Write in English."}, {"t": 180.21, "e": 181.59, "s": "Now we look at the paper."}, {"t": 182.04, "e": 183.42, "s": "Think about it first."}, {"t": 183.87, "e": 186.18, "s": "How many sections do you think it has?"}, {"t": 186.63, "e": 187.91, "s": "Think for a moment."}, {"t": 191.61, "e": 194.34, "s": "How many sections does the paper have?"}, {"t": 195.49, "e": 198.02, "s": "Section A is listening."}, {"t": 198.67, "e": 200.71, "s": "Section B is reading."}, {"t": 201.36, "e": 204.59, "s": "Section C is grammar and vocabulary."}, {"t": 205.24, "e": 207.5, "s": "Section D is writing."}, {"t": 208.15, "e": 211.75, "s": "So there are four sections:"}, {"t": 212.2, "e": 213.91, "s": "A, B, C and D."}, {"t": 214.36, "e": 215.88, "s": "Show four fingers."}, {"t": 216.93, "e": 220.93, "s": "Now the marks and the suggested times."}, {"t": 221.58, "e": 226.91, "s": "Section A, listening: five marks, six minutes."}, {"t": 227.36, "e": 235.32, "s": "Your teacher reads a story twice, and you answer five questions: who, what, where, when and why."}, {"t": 235.97, "e": 240.95, "s": "Section B, reading: five marks, seven minutes."}, {"t": 241.4, "e": 243.07, "s": "You read a short passage."}, {"t": 243.52, "e": 252.08, "s": "There are three factual questions, one vocabulary question, and one why-do-you-think question."}, {"t": 252.73, "e": 257.52, "s": "Section C, grammar and vocabulary: ten marks, seven minutes."}, {"t": 257.97, "e": 263.26, "s": "It covers a, an and the, past tense, pronouns and prepositions."}, {"t": 263.91, "e": 268.29, "s": "Section D, writing: ten marks, ten minutes."}, {"t": 268.74, "e": 272.0, "s": "You write a paragraph of five to eight sentences."}, {"t": 272.65, "e": 276.08, "s": "Together that is thirty marks and thirty minutes."}, {"t": 276.53, "e": 280.05, "s": "Answer all sections, and write in English."}, {"t": 281.1, "e": 284.66, "s": "Before the four steps, look back at the table."}, {"t": 285.11, "e": 287.77, "s": "Which section has the most time?"}, {"t": 288.22, "e": 290.98, "s": "And which two sections have the most marks?"}, {"t": 291.43, "e": 292.71, "s": "Think for a moment."}, {"t": 296.41, "e": 299.07, "s": "Which section has the most time?"}, {"t": 299.52, "e": 302.08, "s": "And which two sections carry the most marks?"}, {"t": 303.23, "e": 307.46, "s": "Section D, writing, has ten minutes."}, {"t": 307.91, "e": 311.55, "s": "Sections C and D have ten marks each."}, {"t": 312.0, "e": 314.22, "s": "Now here are the four steps."}, {"t": 314.87, "e": 316.88, "s": "Step one: read the question."}, {"t": 317.53, "e": 319.85, "s": "Step two: answer what you can."}, {"t": 320.5, "e": 322.98, "s": "Step three: come back to the hard ones."}, {"t": 323.63, "e": 327.65, "s": "Step four: check capital letters and full stops."}, {"t": 328.35, "e": 331.25, "s": "Now think."}, {"t": 331.7, "e": 334.16, "s": "You do not know a word in a question."}, {"t": 334.61, "e": 336.08, "s": "What should you do?"}, {"t": 336.78, "e": 339.24, "s": "You do not know a word in a question."}, {"t": 339.69, "e": 341.16, "s": "What should you do?"}, {"t": 342.31, "e": 345.35, "s": "Guess from the sentence, and try."}, {"t": 345.8, "e": 350.04, "s": "A short answer shows your teacher more than an empty space."}, {"t": 351.09, "e": 356.96, "s": "In Section D you write a paragraph of five to eight sentences, about the topic on your paper."}, {"t": 357.66, "e": 361.17, "s": "A paragraph is several sentences about one idea."}, {"t": 361.62, "e": 364.99, "s": "Think about the first and last letters of a sentence."}, {"t": 365.44, "e": 370.14, "s": "What goes at the start of every sentence, and what goes at the end?"}, {"t": 370.84, "e": 375.54, "s": "What goes at the start of every sentence, and what goes at the end?"}, {"t": 376.69, "e": 380.63, "s": "Plan what each sentence will say before you write."}, {"t": 381.28, "e": 386.3, "s": "Start every sentence with a capital letter, and end it with a full stop."}, {"t": 386.95, "e": 390.04, "s": "You may plan in Kiswahili notes."}, {"t": 390.49, "e": 392.82, "s": "But write the paragraph in English."}, {"t": 393.87, "e": 397.64, "s": "Here are five new words for your New Words box."}, {"t": 398.09, "e": 400.52, "s": "Copy each one as it appears."}, {"t": 401.17, "e": 403.31, "s": "Baseline, kipimo cha awali."}, {"t": 403.96, "e": 408.11, "s": "Passage, kifungu cha habari."}, {"t": 408.56, "e": 410.97, "s": "A passage is a short piece of writing."}, {"t": 411.62, "e": 413.47, "s": "Paragraph, aya."}, {"t": 414.12, "e": 416.28, "s": "Instructions, maelekezo."}, {"t": 416.73, "e": 418.02, "s": "They tell you what to do."}, {"t": 418.67, "e": 420.46, "s": "Readiness, utayari."}, {"t": 420.91, "e": 422.18, "s": "It means being ready."}, {"t": 422.88, "e": 426.32, "s": "Copy all five words into your New Words box."}, {"t": 426.77, "e": 429.31, "s": "Then I will ask you two of them."}, {"t": 430.36, "e": 431.99, "s": "Now, from memory."}, {"t": 432.44, "e": 435.43, "s": "Which Kiswahili word means baseline?"}, {"t": 435.88, "e": 438.22, "s": "And which means paragraph?"}, {"t": 438.67, "e": 439.95, "s": "Think for a moment."}, {"t": 443.65, "e": 446.64, "s": "Which Kiswahili word means baseline?"}, {"t": 447.09, "e": 449.43, "s": "And which means paragraph?"}, {"t": 450.58, "e": 455.28, "s": "Baseline is kipimo cha awali, and paragraph is aya."}, {"t": 455.73, "e": 457.24, "s": "Now think about Section A."}, {"t": 457.69, "e": 461.28, "s": "In class, you sit in silence with your pen ready."}, {"t": 461.93, "e": 463.86, "s": "First, the story is read."}, {"t": 464.51, "e": 466.76, "s": "Then there are ten seconds of silence."}, {"t": 467.41, "e": 469.11, "s": "Then it is read again."}, {"t": 469.76, "e": 472.65, "s": "Now you answer the five questions in Section A."}, {"t": 473.1, "e": 474.56, "s": "Do not talk."}, {"t": 475.01, "e": 478.95, "s": "Listen for who, what, where, when and why."}, {"t": 480.0, "e": 481.62, "s": "Next, the time."}, {"t": 482.07, "e": 483.51, "s": "Remember Section A."}, {"t": 483.96, "e": 487.2, "s": "Which five question words do you listen for?"}, {"t": 487.65, "e": 488.93, "s": "Think for a moment."}, {"t": 492.63, "e": 496.0, "s": "Which five question words do you listen for in Section A?"}, {"t": 497.15, "e": 500.22, "s": "Section A is at the start, with the listening."}, {"t": 500.87, "e": 505.38, "s": "At six minutes, you begin Section B, reading."}, {"t": 506.03, "e": 509.15, "s": "At thirteen minutes, you begin Section C."}, {"t": 509.8, "e": 513.74, "s": "At twenty minutes, you begin Section D, writing."}, {"t": 514.39, "e": 518.68, "s": "After six minutes, you continue with B, C and D."}, {"t": 519.33, "e": 522.46, "s": "Five minutes before the end, there is a warning."}, {"t": 522.91, "e": 525.93, "s": "Check your capital letters and full stops."}, {"t": 526.58, "e": 528.39, "s": "The finishing time is on the board."}, {"t": 528.84, "e": 532.24, "s": "Pens down when your teacher says stop."}, {"t": 533.29, "e": 537.41, "s": "While you write, there are four quiet working rules."}, {"t": 537.86, "e": 539.91, "s": "First, think about this."}, {"t": 540.36, "e": 541.93, "s": "You are stuck on a question."}, {"t": 542.38, "e": 543.85, "s": "What should you do?"}, {"t": 544.3, "e": 545.58, "s": "Think for a moment."}, {"t": 549.28, "e": 550.85, "s": "You are stuck on a question."}, {"t": 551.3, "e": 552.77, "s": "What should you do?"}, {"t": 553.92, "e": 558.69, "s": "Rule one: try every question, even when you are unsure."}, {"t": 559.34, "e": 561.52, "s": "Rule two: stuck?"}, {"t": 561.97, "e": 564.53, "s": "Go to the next question, and try that one."}, {"t": 565.18, "e": 569.95, "s": "Rule three: your teacher will not translate or explain the questions."}, {"t": 570.6, "e": 581.82, "s": "Rule four: in Section D, Kiswahili notes are fine for planning, but the paragraph must be in English."}, {"t": 582.27, "e": 587.07, "s": "Remember, this is a map, not a report mark."}, {"t": 588.12, "e": 591.79, "s": "When your teacher says stop, pass your papers to the front."}, {"t": 592.44, "e": 594.32, "s": "Then you take three sticky notes."}, {"t": 594.77, "e": 600.54, "s": "Write Listening on the first, Reading on the second and Writing on the third."}, {"t": 601.19, "e": 606.24, "s": "Next to each, write one word: easy, OK or hard."}, {"t": 606.89, "e": 608.35, "s": "Here is an example:"}, {"t": 608.8, "e": 611.12, "s": "Listening, OK."}, {"t": 611.57, "e": 614.16, "s": "Your teacher collects the notes."}, {"t": 614.61, "e": 618.12, "s": "They show how you feel about each skill."}, {"t": 618.82, "e": 620.47, "s": "Now try it yourself."}, {"t": 621.17, "e": 626.08, "s": "How do you feel about each skill: listening, reading and writing?"}, {"t": 627.23, "e": 628.41, "s": "Thank you."}, {"t": 628.86, "e": 630.21, "s": "Be honest."}, {"t": 630.66, "e": 632.72, "s": "Your answers help your teacher to plan."}, {"t": 633.77, "e": 635.44, "s": "Back to our guiding question:"}, {"t": 635.89, "e": 638.38, "s": "What can I already do in English?"}, {"t": 639.03, "e": 642.59, "s": "In class, you do the baseline paper, thirty marks."}, {"t": 643.04, "e": 647.32, "s": "It shows what you can do now, so lessons can start in the right place."}, {"t": 647.97, "e": 651.33, "s": "Your teacher marks it, and records each section score."}, {"t": 651.98, "e": 656.1, "s": "Next lesson, you get your results and your learning group."}, {"t": 656.8, "e": 659.41, "s": "Now answer the guiding question yourself."}, {"t": 660.11, "e": 666.43, "s": "What can you already do in English, and what do you need to learn this year?"}, {"t": 667.58, "e": 668.11, "s": "Good."}, {"t": 668.56, "e": 670.12, "s": "That is your own map."}, {"t": 670.57, "e": 672.36, "s": "On the day, show what you know."}, {"t": 673.06, "e": 675.78, "s": "Answer all five questions on your own."}, {"t": 676.93, "e": 678.75, "s": "Well done."}, {"t": 679.2, "e": 683.54, "s": "Try every question, and show what you know."}, {"t": 683.99, "e": 685.57, "s": "See you in class."}], "pauses": [{"code": "C1", "t": 97.53, "resume": 97.93}, {"code": "C2", "t": 153.53, "resume": 153.93}, {"code": "C3", "t": 194.79, "resume": 195.19}, {"code": "C4", "t": 302.53, "resume": 302.93}, {"code": "C5", "t": 341.61, "resume": 342.01}, {"code": "C6", "t": 375.99, "resume": 376.39}, {"code": "C7", "t": 449.88, "resume": 450.28}, {"code": "C8", "t": 496.45, "resume": 496.85}, {"code": "C9", "t": 553.22, "resume": 553.62}, {"code": "C10", "t": 626.53, "resume": 626.93}, {"code": "C11", "t": 666.88, "resume": 667.28}, {"code": "C12", "t": 676.23, "resume": 676.63}], "questions": {"C1": {"title": "What is a baseline check used for?", "fields": [{"kind": "choice", "opts": ["To give a mark for your school report", "To plan lessons that start in the right place", "To decide who sits at the front"], "a": 1, "label": ""}], "hint": "Think about a map: it shows where you are now.", "gate": "check"}, "C2": {"title": "The paper is face down. What do you do first?", "fields": [{"kind": "choice", "opts": ["Turn the paper over at once", "Start Section A", "Write your name at the top, then turn the paper over"], "a": 2, "label": ""}], "hint": "Think about what goes at the top of the paper.", "gate": "check"}, "C3": {"title": "How many sections does the paper have?", "fields": [{"kind": "choice", "opts": ["Three", "Four", "Five"], "a": 1, "label": ""}], "hint": "Think about what the paper tests: listening, reading, grammar and vocabulary, and writing.", "gate": "check"}, "C4": {"title": "The most time, the most marks", "fields": [{"kind": "choice", "opts": ["A, Listening", "B, Reading", "C, Grammar and vocabulary", "D, Writing"], "label": "Which section has the most time?", "a": 3}, {"kind": "choice", "opts": ["A and B", "B and C", "C and D"], "label": "Which two sections carry the most marks?", "a": 2}], "hint": "Look back at the table of marks and times.", "gate": "check"}, "C5": {"title": "You do not know a word in a question", "fields": [{"kind": "choice", "opts": ["Leave the answer empty", "Guess from the sentence and try", "Ask your teacher to translate it"], "a": 1, "label": ""}], "hint": "Think about what shows your teacher more: an empty space or a try?", "gate": "check"}, "C6": {"title": "The start and the end of a sentence", "fields": [{"kind": "choice", "opts": ["A capital letter", "A full stop", "A comma"], "label": "At the start of every sentence", "a": 0}, {"kind": "choice", "opts": ["A capital letter", "A comma", "A full stop"], "label": "At the end of every sentence", "a": 2}], "hint": "Think about how a paragraph is written correctly.", "gate": "check"}, "C7": {"title": "Two Kiswahili words", "fields": [{"kind": "choice", "opts": ["Aya", "Maelekezo", "Kipimo cha awali"], "label": "Baseline", "a": 2}, {"kind": "choice", "opts": ["Aya", "Utayari", "Kifungu cha habari"], "label": "Paragraph", "a": 0}], "hint": "You saw both words a moment ago, on the vocabulary slide.", "gate": "check"}, "C8": {"title": "Five question words", "fields": [{"kind": "choice", "opts": ["Who, what, where, when and why", "Who, which, whose, whom and how", "Is, are, was, were and will"], "a": 0, "label": ""}], "hint": "Think about the five questions in Section A.", "gate": "check"}, "C9": {"title": "You are stuck on a question", "fields": [{"kind": "choice", "opts": ["Wait and do nothing", "Ask your teacher to explain it", "Go to the next question and try that one"], "a": 2, "label": ""}], "hint": "Think about the quiet working rule: try every question.", "gate": "check"}, "C10": {"title": "How do you feel about each skill?", "fields": [{"kind": "choice", "opts": ["easy", "OK", "hard"], "label": "Listening"}, {"kind": "choice", "opts": ["easy", "OK", "hard"], "label": "Reading"}, {"kind": "choice", "opts": ["easy", "OK", "hard"], "label": "Writing"}], "gate": "any", "hint": ""}, "C11": {"title": "What can you already do in English?", "fields": [{"kind": "text", "label": "What I can already do in English"}, {"kind": "text", "label": "What I need to learn this year", "m": "Any honest answer, for example: I can read short passages; I need to practise writing paragraphs."}], "uaq": true, "gate": "any", "hint": ""}, "C12": {"title": "Ready check", "fields": [{"kind": "choice", "opts": ["turn it over at once", "write your name at the top", "start Section A"], "label": "1. When your paper is face down, you first", "a": 1}, {"kind": "choice", "opts": ["Once", "Twice", "Three times"], "label": "2. In Section A the story is read", "a": 1}, {"kind": "choice", "opts": ["Section A", "Section B", "Section C", "Section D"], "label": "3. The section where you write a paragraph", "a": 3}, {"kind": "choice", "opts": ["leave it empty", "ask for a translation", "guess from the sentence and try"], "label": "4. A word you do not know", "a": 2}, {"kind": "text", "label": "5. One thing you will do to get ready", "m": "Any sensible plan, for example: I will read all the questions first."}], "exit": true, "gate": "any", "hint": ""}}, "shots": {"s1_0": "shots/s1_0.webp", "s2_0": "shots/s2_0.webp", "s3_0": "shots/s3_0.webp", "s4_0": "shots/s4_0.webp", "s4_1": "shots/s4_1.webp", "s4_2": "shots/s4_2.webp", "s4_3": "shots/s4_3.webp", "s5_0": "shots/s5_0.webp", "s5_1": "shots/s5_1.webp", "s6_0": "shots/s6_0.webp", "s6_1": "shots/s6_1.webp", "s6_2": "shots/s6_2.webp", "s7_0": "shots/s7_0.webp", "s7_1": "shots/s7_1.webp", "s7_2": "shots/s7_2.webp", "s7_3": "shots/s7_3.webp", "s7_4": "shots/s7_4.webp", "s7_5": "shots/s7_5.webp", "s8_0": "shots/s8_0.webp", "s8_1": "shots/s8_1.webp", "s8_2": "shots/s8_2.webp", "s8_3": "shots/s8_3.webp", "s8_4": "shots/s8_4.webp", "s8_5": "shots/s8_5.webp", "s9_0": "shots/s9_0.webp", "s9_1": "shots/s9_1.webp", "s9_2": "shots/s9_2.webp", "s9_3": "shots/s9_3.webp", "s9_4": "shots/s9_4.webp", "s9_5": "shots/s9_5.webp", "s10_0": "shots/s10_0.webp", "s10_1": "shots/s10_1.webp", "s10_2": "shots/s10_2.webp", "s10_3": "shots/s10_3.webp", "s11_0": "shots/s11_0.webp", "s11_1": "shots/s11_1.webp", "s11_2": "shots/s11_2.webp", "s11_3": "shots/s11_3.webp", "s11_4": "shots/s11_4.webp", "s11_5": "shots/s11_5.webp", "s12_0": "shots/s12_0.webp", "s12_1": "shots/s12_1.webp", "s12_2": "shots/s12_2.webp", "s12_3": "shots/s12_3.webp", "s12_4": "shots/s12_4.webp", "s13_0": "shots/s13_0.webp", "s13_1": "shots/s13_1.webp", "s13_2": "shots/s13_2.webp", "s13_3": "shots/s13_3.webp", "s13_4": "shots/s13_4.webp", "s13_5": "shots/s13_5.webp", "s13_6": "shots/s13_6.webp", "s13_7": "shots/s13_7.webp", "s14_0": "shots/s14_0.webp", "s14_1": "shots/s14_1.webp", "s14_2": "shots/s14_2.webp", "s14_3": "shots/s14_3.webp", "s14_4": "shots/s14_4.webp", "s15_0": "shots/s15_0.webp", "s15_1": "shots/s15_1.webp", "s15_2": "shots/s15_2.webp", "s15_3": "shots/s15_3.webp", "s16_0": "shots/s16_0.webp", "s16_1": "shots/s16_1.webp", "s16_2": "shots/s16_2.webp", "s16_3": "shots/s16_3.webp"}, "audio": "audio.m4a"}</script>
 <script>
 "use strict";
@@ -347,10 +409,7 @@ $('qform').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.t
 $('track').onclick = e => { const r = $('track').getBoundingClientRect(), was = !A.paused; seek((e.clientX - r.left)/r.width*D.duration); if(was) play(); };
 $('speed').onchange = e => { A.playbackRate = A.defaultPlaybackRate = +e.target.value; };
 $('cc').onclick = () => { words = !words; $('cc').textContent = 'Words: ' + (words ? 'on' : 'off'); paint(); };
-document.addEventListener('keydown', e => {
-  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) || !$('start').hidden || !$('end').hidden || asking) return;
-  if(e.key === ' '){ e.preventDefault(); $('play').click(); } else if(e.key === 'ArrowLeft') $('back').click();
-});
+document.addEventListener('keydown', navKey);   // the keys: see "easy navigation" at the end of this script
 
 /* ---------- start, end, saving answers ---------- */
 function report(){
@@ -510,6 +569,153 @@ $('mins').textContent = Math.round(D.duration/60);
 $('slide').src = D.shots[D.events[0].k]; shown = D.events[0].k; dots();
 fetch(D.audio).then(r => { if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { A.src = URL.createObjectURL(b); A.addEventListener('loadedmetadata', () => { ready = true; paint(); Object.values(D.shots).forEach(u => { new Image().src = u; }); }, {once:true}); })
   .catch(() => { $('startmsg').textContent = 'The sound did not load. Check your internet, then reload this page.'; });
+/* ---------- easy navigation (added): top bar, slide buttons, keys, contents of a finished lesson ---------- */
+const navDone = () => P.length > 0 && P.every(p => S.ans[p.code]);      // every question answered: the lesson is finished
+let navTimer = 0, navLast = null, navOrder = null, navSl = null, navOpen = false;
+function navNote(text){      // a short message, also read out by screen readers
+  const n = $('navnote'); n.textContent = text; n.classList.add('on');
+  clearTimeout(navTimer); navTimer = setTimeout(() => { n.classList.remove('on'); n.textContent = ''; }, 4500);
+}
+function navStop(){          // why going forward stops here (the page's own limit(): not past what was heard, and not past a question not answered yet)
+  const g = nextGate();
+  return g && g.t <= S.far + .05 ? (asking ? 'Answer the question to go on.' : 'Answer the next question to go on.') : !g && S.far >= D.duration - .05 ? 'This is the end of the lesson.' : 'You can only go forward as far as you have listened.';
+}
+function navGo(to){          // the same limit as the progress bar: seek() never goes past limit(), so a question stop cannot be skipped
+  const was = !A.paused, cap = limit(), again = typeof redo === 'undefined' ? null : redo;                                   // older lessons have no "listen to this part again"
+  if(again && to > again.reach + 1.5){ navNote('Please listen to this part again first.'); to = Math.min(to, again.reach); }   // the page's own rule: a part to listen to again cannot be skipped
+  else if(to > cap + .05){ navNote(navStop()); if(cap <= A.currentTime + .3) return; }                                      // already as far as allowed: nothing to move
+  if(asking && to > A.currentTime) return;                                                                                 // a question is open: going forward leaves it open
+  seek(to); if(was) play();
+}
+function navSlides(){        // one entry for each slide, from the lesson's own list of pictures (D.events): a picture and the steps that build it up are one slide
+  if(navSl) return navSl;
+  const seen = {}; navSl = [];
+  for(const e of D.events){
+    const id = (/^s(\d+)_/.exec(e.k) || [e.k, e.k])[1];
+    if(seen[id]) continue; seen[id] = 1;
+    const c = D.captions.find(x => x.e > e.t - .05);
+    navSl.push({t: e.t, say: c ? c.s : ''});
+  }
+  return navSl;
+}
+function navSlide(dir){      // the previous or next slide; "previous" first goes back to the start of the slide being played
+  const L = navSlides(), t = A.currentTime; let i = 0;
+  while(i + 1 < L.length && L[i + 1].t <= t + .02) i++;
+  if(dir < 0) return navGo(t - L[i].t > 2 ? L[i].t : i ? L[i - 1].t : 0);
+  if(i + 1 >= L.length) return navNote('This is the last slide.');
+  navGo(L[i + 1].t);
+}
+function navKey(e){          // never while typing, or with focus on a button, link, list or the answer controls, or while a question is open
+  if(e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey !== e.altKey) return;      // a lone Ctrl, Alt or Cmd is the browser's own shortcut (Ctrl and Alt together is AltGr, which some keyboards use for [ and ])
+  const t = e.target;
+  if((t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select,button,a,summary')))) || !$('start').hidden || !$('end').hidden || !$('zoom').hidden || asking) return;
+  const k = e.key;
+  if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); if(!e.repeat) $('play').click(); }
+  else if(k === 'ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); navGo(A.currentTime + 10); }
+  else if(k === '[' || k === 'PageUp'){ e.preventDefault(); navSlide(-1); }
+  else if(k === ']' || k === 'PageDown'){ e.preventDefault(); navSlide(1); }
+}
+
+/* contents of a finished lesson: one entry for each slide */
+function navTocBuild(){
+  const ol = $('toclist'); ol.textContent = '';
+  navSlides().forEach((s, i) => {
+    const b = el('button', {type:'button', className:'tocgo'}, el('span', {className:'toctm', textContent:`Slide ${i + 1} · ${fmt(s.t)}`}), el('span', {className:'toctx', textContent:s.say}));
+    b.onclick = ev => { navTocShow(false); if(ev.detail) b.blur(); else $('tocbtn').focus(); navGo(s.t); play(); };
+    ol.append(el('li', {}, b));
+  });
+}
+function navTocRefresh(){    // the slide being played, and the slides not listened to yet (limit() is the same as everywhere else)
+  const t = A.currentTime, cap = limit(), L = navSlides(); let now = 0;
+  L.forEach((s, i) => { if(s.t <= t + .02) now = i; });
+  $('toc').classList.toggle('nowords', !words);
+  [...$('toclist').children].forEach((li, i) => {
+    const b = li.firstChild, ahead = L[i].t > cap + .05;
+    li.classList.toggle('now', i === now);
+    if(i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if(b.disabled !== ahead){ b.disabled = ahead; b.title = ahead ? 'You have not listened this far yet.' : ''; }
+  });
+}
+function navTocShow(on){
+  if(on === navOpen) return;
+  navOpen = on; $('toc').hidden = !on; $('tocbtn').setAttribute('aria-expanded', String(on));
+  if(!on) return;
+  if(!$('toclist').children.length) navTocBuild();
+  navTocRefresh();
+  const here = $('toclist').querySelector('.now button:not(:disabled)') || $('toclist').querySelector('button:not(:disabled)');
+  if(here){ here.focus(); here.scrollIntoView({block:'center'}); } else $('tocshut').focus();
+}
+
+/* the top bar: only in the student lessons site (there is a sign-in, and this page carries the list of its subject's lessons) */
+function navFit(){ const h = $('topnav').offsetHeight; if(h) document.body.style.setProperty('--navh', h + 'px'); }
+function navAllow(ids){      // the lesson that opens next checks this list: add what My lessons would add (finished lessons, and the first one not finished), nothing else
+  ME.open = [...(ME.open || []), ...ids];
+  for(const st of [sessionStorage, localStorage]){
+    try{ const raw = st.getItem('sla-student'), me = raw && JSON.parse(raw);
+      if(me && me.code === ME.code){ me.open = [...new Set([...(me.open || []), ...ids])]; st.setItem('sla-student', JSON.stringify(me)); } }catch(e){}
+  }
+}
+function navBarUpdate(){
+  if(!navOrder) return;
+  let got = []; try{ got = JSON.parse(localStorage.getItem('sla-done:' + ME.code)); }catch(e){}
+  const all = new Set([...(ME.done || []), ...(Array.isArray(got) ? got : [])]);          // finished: what the school records and this device say (as on My lessons)
+  const legacy = x => /^Mathematics /.test(x.id) || x.id === 'Chemistry L029';           // old records hold the code only
+  const done = x => all.has(x.id) || (legacy(x) && all.has(x.code)) || (x.id === LESSON_ID && navDone());
+  const first = navOrder.find(x => !done(x));                                            // open: every finished lesson, and the first one not finished
+  const open = x => done(x) || x === first || (ME.open || []).includes(x.id);
+  const at = navOrder.findIndex(x => x.id === LESSON_ID), subject = LESSON_ID.replace(/ \S+$/, '');
+  const side = (a, x, dir) => {
+    const word = dir < 0 ? 'Previous lesson' : 'Next lesson', small = a.querySelector('small');
+    if(x && open(x)){
+      a.setAttribute('href', '../' + x.slug + '/'); a.removeAttribute('aria-disabled'); small.textContent = x.title;
+      a.setAttribute('aria-label', word + ': ' + x.title); a.title = word + ': ' + x.title;
+      return;
+    }
+    const mine = first && first.id === LESSON_ID;
+    const why = !x ? (dir < 0 ? 'First lesson' : 'Last lesson') : mine ? 'Finish this first' : `Finish “${first.title}” first`;
+    const long = !x ? `This is the ${dir < 0 ? 'first' : 'last'} lesson in ${subject}.` : `Finish ${mine ? 'this lesson' : '“' + first.title + '”'} first, to open the ${dir < 0 ? 'previous' : 'next'} lesson.`;
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); small.textContent = why;
+    a.setAttribute('aria-label', word + (x ? ' (locked): ' : ' (not available): ') + long); a.title = long;
+  };
+  side($('navprev'), navOrder[at - 1], -1); side($('navnext'), navOrder[at + 1], 1);
+  navFit();                    // the words under the buttons may take one line or two
+  const need = [navOrder[at - 1], navOrder[at + 1]].filter(x => x && open(x) && !(ME.open || []).includes(x.id)).map(x => x.id);
+  if(need.length) navAllow(need);
+}
+function navBarInit(){
+  const raw = document.getElementById('order');
+  if(typeof ME === 'undefined' || !ME || typeof LESSON_ID === 'undefined' || !raw) return;
+  let list = null; try{ list = JSON.parse(raw.textContent); }catch(e){}
+  if(!Array.isArray(list) || !list.some(x => x.id === LESSON_ID)) return;
+  navOrder = list; $('navwhere').textContent = LESSON_ID;
+  for(const a of [$('navprev'), $('navnext')]) a.addEventListener('click', e => { if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); navNote(a.title); } });
+  document.body.classList.add('hasnav'); $('topnav').hidden = false; navFit();
+  addEventListener('resize', navFit); addEventListener('load', navFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+  if(window.ResizeObserver) new ResizeObserver(navFit).observe($('topnav'));
+  addEventListener('pageshow', e => { if(e.persisted) navBarUpdate(); });
+}
+function navRefresh(){
+  const done = navDone();
+  if(done !== navLast){ navLast = done; $('tocbtn').hidden = !done; if(!done) navTocShow(false); navBarUpdate(); }
+  if(navOpen){ if(!$('start').hidden || !$('end').hidden) navTocShow(false); else navTocRefresh(); }
+}
+$('prevslide').onclick = () => navSlide(-1);
+$('nextslide').onclick = () => navSlide(1);
+$('tocbtn').onclick = () => navTocShow(!navOpen);
+$('tocshut').onclick = e => { navTocShow(false); if(e.detail) $('tocshut').blur(); else $('tocbtn').focus(); };
+$('toc').addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ e.preventDefault(); navTocShow(false); $('tocbtn').focus(); return; }
+  if(!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('tocgo')) return;
+  const all = [...$('toclist').querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if(all[to]){ e.preventDefault(); all[to].focus(); }
+});
+$('bar').addEventListener('click', e => { const b = e.target.closest('button'); if(b && e.detail) b.blur(); });   // after a click with the mouse or a finger, the keys work again
+['timeupdate', 'play', 'pause', 'seeked', 'ended'].forEach(ev => A.addEventListener(ev, navRefresh));
+setInterval(navRefresh, 1000);
+navBarInit(); navRefresh();
 </script>
 </body>
 </html>

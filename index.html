@@ -214,10 +214,10 @@ function lessonCard(lesson, state, waitFor){
   const badge = el('span', 'badge'); badge.innerHTML = ICONS[state]; badge.setAttribute('aria-hidden', 'true');
   const body = el('div');
   body.append(el('h4', '', lesson.title), el('p', 'about', lesson.about),
-    el('p', 'meta', `Lesson ${/^L\d+$/.test(lesson.code) ? Number(lesson.code.slice(1)) : lesson.code} · about ${lesson.minutes} minutes of teaching · ${lesson.questions} questions`));
+    el('p', 'meta', (state === 'done' ? 'Finished · ' : '') + `Lesson ${/^L\d+$/.test(lesson.code) ? Number(lesson.code.slice(1)) : lesson.code} · about ${lesson.minutes} minutes of teaching · ${lesson.questions} questions`));
   if(state === 'locked') body.append(el('p', 'why', `Locked. Finish “${waitFor}” first.`));
   const started = (read(localStorage, lesson.key + ':' + me.code) || {}).pos > 5;
-  card.append(badge, body, el('span', 'action', state === 'done' ? 'Watch again' : started ? 'Continue' : 'Start lesson'));
+  card.append(badge, body, el('span', 'action', state === 'done' ? 'Listen again' : started ? 'Continue' : 'Start lesson'));
   return card;
 }
 
